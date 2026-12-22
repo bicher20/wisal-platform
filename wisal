@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Lanceur Bash (Linux, macOS, Git Bash) : ./wisal status | repos | sync-check | audit | graph | impact "<changement>" | validate
+set -euo pipefail
+exec node "$(cd "$(dirname "$0")" && pwd)/tools/wisal.mjs" "$@"

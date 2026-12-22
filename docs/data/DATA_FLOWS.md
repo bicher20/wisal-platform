@@ -1,0 +1,240 @@
+# Flux de données (parcours métier)
+
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c). Ne pas modifier à la main : relancer `wisal graph`.
+
+Chaque parcours part d'une route réelle et suit l'index : appel du site → route (contrôles) → fonctions → tables écrites → tâches qui relisent ces tables → écrans de l'admin qui consomment des routes lisant ces tables. Seules les relations trouvées dans le code sont dessinées.
+
+## Demande de contact sur une annonce immobilière
+
+```text
+Professionnel
+      │
+      ▼
+Site : src/components/immo/contact-panel.tsx
+      │
+      ▼
+API POST /api/immo/listings/:id/contact  (src/modules/immo/immo.routes.ts:92)
+      ├── authentification : facultative
+      ├── validation : Zod (validate)
+      ├── droits : aucun
+      │
+      ▼
+Fonctions : contactListing()
+      │
+      ▼
+PostgreSQL (écrit) : listings, lead_events, leads
+      ├── effets transverses : notifications
+      │
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, daily-digest, listing-lifecycle, promotions-expire, career-reminders, geo-reassign
+      ▼
+Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
+```
+
+## Demande générique (cession, rubriques) via le moteur de leads
+
+```text
+Professionnel
+      │
+      ▼
+Site : src/components/transfer/sell-form.tsx
+      │
+      ▼
+API POST /api/leads  (src/modules/leads/leads.routes.ts:38)
+      ├── authentification : facultative
+      ├── validation : Zod (validate)
+      ├── droits : aucun
+      │
+      ▼
+Fonctions : createLead()
+      │
+      ▼
+PostgreSQL (écrit) : lead_events, leads, lead_routing_rules
+      ├── effets transverses : notifications, outbox
+      │
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, daily-digest
+      ▼
+Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
+```
+
+## Demande de financement
+
+```text
+Professionnel
+      │
+      ▼
+Site : src/components/finance/request-flow.tsx
+      │
+      ▼
+API POST /api/finance/requests  (src/modules/finance/finance.routes.ts:50)
+      ├── authentification : obligatoire
+      ├── validation : Zod (validate)
+      ├── droits : aucun
+      │
+      ▼
+Fonctions : createLead()
+      │
+      ▼
+PostgreSQL (écrit) : lead_events, leads, lead_routing_rules
+      ├── effets transverses : notifications, outbox
+      │
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, daily-digest
+      ▼
+Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
+```
+
+## Inscription à une session de formation
+
+```text
+Professionnel
+      │
+      ▼
+Site : src/components/academy/sessions-panel.tsx
+      │
+      ▼
+API POST /api/academy/sessions/:id/register  (src/modules/academy/academy.routes.ts:63)
+      ├── authentification : obligatoire
+      ├── validation : Zod (validate)
+      ├── droits : aucun
+      │
+      ▼
+Fonctions : registerToSession()
+      │
+      ▼
+PostgreSQL (écrit) : academy_registrations, academy_sessions
+      ├── effets transverses : —
+      │
+      ├── tâches qui relisent ces données : academy-reminders, payments-expire
+      ▼
+Admin : src/app/(admin)/academy/page.tsx, src/components/content/content-courses.tsx, src/components/content/shared.tsx, src/components/ops/ops-tables.tsx
+```
+
+## Candidature à une offre d'emploi
+
+```text
+Professionnel
+      │
+      ▼
+Site : src/components/career/apply-panel.tsx
+      │
+      ▼
+API POST /api/career/jobs/:id/apply  (src/modules/career/career.routes.ts:160)
+      ├── authentification : obligatoire
+      ├── validation : Zod (validate)
+      ├── droits : aucun
+      │
+      ▼
+Fonctions : apply()
+      │
+      ▼
+PostgreSQL (écrit) : job_application_events, job_applications, listings, documents
+      ├── effets transverses : notifications, audit_logs
+      │
+      ├── tâches qui relisent ces données : listing-lifecycle, promotions-expire, career-reminders, geo-reassign
+      ▼
+Admin : src/app/(admin)/career/page.tsx, src/app/(admin)/transfer/page.tsx, src/components/rubrics/listings-moderation.tsx, src/app/(admin)/moderation/a-la-une/page.tsx
+```
+
+## Demande de projet (aménagement, travaux)
+
+```text
+Professionnel
+      │
+      ▼
+Site : src/components/designbuild/project-form.tsx
+      │
+      ▼
+API POST /api/projects  (src/modules/designbuild/designbuild.routes.ts:112)
+      ├── authentification : facultative
+      ├── validation : Zod (validate)
+      ├── droits : aucun
+      │
+      ▼
+Fonctions : createProject()
+      │
+      ▼
+PostgreSQL (écrit) : leads, project_requests, lead_events, project_events
+      ├── effets transverses : —
+      │
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, daily-digest
+      ▼
+Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
+```
+
+## Commande de fournitures
+
+```text
+Professionnel
+      │
+      ▼
+Site : src/components/supply/checkout.tsx
+      │
+      ▼
+API POST /api/supply/checkout  (src/modules/supply/supply.routes.ts:105)
+      ├── authentification : facultative
+      ├── validation : Zod (validate)
+      ├── droits : aucun
+      │
+      ▼
+Fonctions : placeOrder()
+      │
+      ▼
+PostgreSQL (écrit) : supply_cart_items, supply_order_events, supply_order_items, supply_orders, supply_promo_codes, supply_promo_usages, supply_variants, payment_events, payments
+      ├── effets transverses : —
+      │
+      ├── tâches qui relisent ces données : payments-expire
+      ▼
+Admin : src/app/(admin)/donnees-exemple/page.tsx, src/app/(admin)/supply/produits/page.tsx, src/app/(admin)/supply/promotions/page.tsx, src/app/(admin)/supply/commandes/page.tsx
+```
+
+## Demande de devis fournitures
+
+```text
+Professionnel
+      │
+      ▼
+Site : src/components/supply/checkout.tsx
+      │
+      ▼
+API POST /api/supply/quotes  (src/modules/supply/supply.routes.ts:163)
+      ├── authentification : obligatoire
+      ├── validation : aucune déclarée au montage
+      ├── droits : aucun
+      │
+      ▼
+Fonctions : createQuote()
+      │
+      ▼
+PostgreSQL (écrit) : supply_quotes, supply_carts
+      ├── effets transverses : —
+      │
+      ├── tâches qui relisent ces données : —
+      ▼
+Admin : src/app/(admin)/supply/devis/page.tsx
+```
+
+## Bon de travail laboratoire
+
+```text
+Professionnel
+      │
+      ▼
+Site : src/components/lab/order-form.tsx
+      │
+      ▼
+API POST /api/lab/orders  (src/modules/lab/lab.routes.ts:113)
+      ├── authentification : obligatoire
+      ├── validation : Zod (validate)
+      ├── droits : aucun
+      │
+      ▼
+Fonctions : createOrder()
+      │
+      ▼
+PostgreSQL (écrit) : lab_order_events, lab_orders
+      ├── effets transverses : outbox, audit_logs
+      │
+      ├── tâches qui relisent ces données : —
+      ▼
+Admin : src/app/(admin)/donnees-exemple/page.tsx, src/app/(admin)/lab/page.tsx
+```
+

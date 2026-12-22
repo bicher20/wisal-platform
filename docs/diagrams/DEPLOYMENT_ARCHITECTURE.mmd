@@ -1,0 +1,52 @@
+%% Généré par tools/graph.mjs depuis wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c
+flowchart TB
+  traefik{{"Traefik Dokploy HTTPS"}}
+  s_postgres["postgres 1536M"]
+  s_redis["redis 384M"]
+  s_openfga_migrate["openfga-migrate"]
+  s_openfga["openfga 512M"]
+  s_clamav["clamav 3G"]
+  s_api["api 768M"]
+  s_worker["worker 512M"]
+  s_statique["statique 128M"]
+  s_photon["photon ${PHOTON_MEMORY_LIMIT:-2G} profil secours"]
+  s_sauvegarde["sauvegarde 512M"]
+  app_front["Application Dokploy wisal-front"]
+  app_admin["Application Dokploy wisal-admin"]
+  s_openfga_migrate --> s_postgres
+  s_openfga --> s_postgres
+  s_openfga --> s_openfga_migrate
+  s_api --> s_postgres
+  s_api --> s_redis
+  s_api --> s_openfga
+  s_api --> s_clamav
+  s_worker --> s_api
+  s_statique --> s_api
+  s_sauvegarde --> s_postgres
+  s_sauvegarde --> s_api
+  v_pgdata[("volume pgdata")]
+  s_postgres -.- v_pgdata
+  v_redisdata[("volume redisdata")]
+  s_redis -.- v_redisdata
+  v_clamdb[("volume clamdb")]
+  s_clamav -.- v_clamdb
+  v_storage[("volume storage")]
+  s_api -.- v_storage
+  s_worker -.- v_storage
+  s_statique -.- v_storage
+  s_sauvegarde -.- v_storage
+  v_photondata[("volume photondata")]
+  s_photon -.- v_photondata
+  v_sauvegardes[("volume sauvegardes")]
+  s_worker -.- v_sauvegardes
+  s_sauvegarde -.- v_sauvegardes
+  traefik -- "wisal.ma" --> app_front
+  traefik -- "wisal.ma Path /api/revalidate PathPrefix /api/revalidate/" --> app_front
+  traefik -- "api.wisal.ma" --> s_api
+  traefik -- "api.wisal.ma Method POST Method PUT Method PATCH" --> s_api
+  traefik -- "api.wisal.ma Path /api/admin PathPrefix /api/admin/" --> s_api
+  traefik -- "admin.wisal.ma" --> app_admin
+  traefik -- "media.wisal.ma" --> s_statique
+  traefik -- "tiles.wisal.ma" --> s_statique
+  app_front --> s_api
+  app_admin --> s_api

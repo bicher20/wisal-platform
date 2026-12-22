@@ -1,0 +1,16 @@
+[submodule "repos/wisal-front"]
+	path = repos/wisal-front
+	url = https://github.com/bicher20/wisal-front.git
+	branch = main
+[submodule "repos/wisal-backend"]
+	path = repos/wisal-backend
+	url = https://github.com/bicher20/wisal-backend.git
+	branch = main
+[submodule "repos/wisal-admin"]
+	path = repos/wisal-admin
+	url = https://github.com/bicher20/wisal-admin.git
+	branch = main
+[submodule "repos/wisal-Deploy"]
+	path = repos/wisal-Deploy
+	url = https://github.com/bicher20/wisal-Deploy.git
+	branch = main

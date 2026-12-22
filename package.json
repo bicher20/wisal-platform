@@ -1,0 +1,13 @@
+{
+  "name": "wisal-platform",
+  "private": true,
+  "description": "Espace de travail central de Wisal : 4 dépôts en sous-modules, cartographie et analyse d'impact",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "wisal": "node tools/wisal.mjs"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  }
+}

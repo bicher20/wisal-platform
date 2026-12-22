@@ -1,0 +1,5 @@
+node_modules/
+# Index et rapports JSON : régénérés par « wisal audit » / « wisal impact » (volumineux, dérivés du code)
+reports/index.json
+reports/impact/*.json
+.unlazy/

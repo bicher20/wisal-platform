@@ -1,0 +1,109 @@
+%% Généré par tools/graph.mjs depuis wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c
+flowchart LR
+  F["wisal-front"]
+  A["wisal-admin"]
+  m_academy["academy : 26 routes, 20 tables"]
+  m_account["account : 14 routes, 20 tables"]
+  m_admin["admin : 11 routes, 18 tables"]
+  m_admin_content["admin-content : 72 routes, 45 tables"]
+  m_ads["ads : 5 routes, 2 tables"]
+  m_alerts["alerts : 4 routes, 1 tables"]
+  m_auth["auth : 20 routes, 0 tables"]
+  m_automations["automations : 20 routes, 14 tables"]
+  m_career["career : 46 routes, 39 tables"]
+  m_chat["chat : 10 routes, 10 tables"]
+  m_cms["cms : 29 routes, 12 tables"]
+  m_content["content : 8 routes, 3 tables"]
+  m_credits["credits : 4 routes, 13 tables"]
+  m_demo["demo : 2 routes, 30 tables"]
+  m_designbuild["designbuild : 33 routes, 25 tables"]
+  m_documents["documents : 1 routes, 2 tables"]
+  m_emails["emails : 15 routes, 6 tables"]
+  m_equip["equip : 31 routes, 15 tables"]
+  m_finance["finance : 8 routes, 12 tables"]
+  m_geo["geo : 17 routes, 9 tables"]
+  m_health["health : 2 routes, 0 tables"]
+  m_immo["immo : 20 routes, 26 tables"]
+  m_lab["lab : 19 routes, 15 tables"]
+  m_leads["leads : 18 routes, 17 tables"]
+  m_listings["listings : 1 routes, 3 tables"]
+  m_media["media : 11 routes, 7 tables"]
+  m_mediatheque["mediatheque : 7 routes, 4 tables"]
+  m_moderation["moderation : 6 routes, 6 tables"]
+  m_newsletter["newsletter : 3 routes, 2 tables"]
+  m_notifications["notifications : 2 routes, 1 tables"]
+  m_organizations["organizations : 2 routes, 2 tables"]
+  m_payments["payments : 8 routes, 6 tables"]
+  m_promotions["promotions : 9 routes, 12 tables"]
+  m_seo["seo : 9 routes, 8 tables"]
+  m_settings["settings : 3 routes, 3 tables"]
+  m_stockage["stockage : 2 routes, 1 tables"]
+  m_supply["supply : 53 routes, 34 tables"]
+  m_tags["tags : 19 routes, 12 tables"]
+  m_taxonomy["taxonomy : 12 routes, 2 tables"]
+  m_team_notifications["team-notifications : 6 routes, 6 tables"]
+  m_transfer["transfer : 29 routes, 25 tables"]
+  F -- "8" --> m_cms
+  F -- "32" --> m_academy
+  F -- "4" --> m_alerts
+  F -- "23" --> m_immo
+  F -- "26" --> m_transfer
+  F -- "23" --> m_supply
+  F -- "2" --> m_credits
+  F -- "2" --> m_payments
+  F -- "4" --> m_leads
+  F -- "7" --> m_finance
+  F -- "3" --> m_listings
+  F -- "23" --> m_lab
+  F -- "7" --> m_chat
+  F -- "6" --> m_account
+  F -- "32" --> m_auth
+  F -- "17" --> m_equip
+  F -- "4" --> m_automations
+  F -- "48" --> m_career
+  F -- "24" --> m_designbuild
+  F -- "4" --> m_promotions
+  F -- "1" --> m_newsletter
+  F -- "6" --> m_tags
+  F -- "9" --> m_seo
+  F -- "3" --> m_content
+  F -- "5" --> m_geo
+  F -- "8" --> m_media
+  F -- "2" --> m_notifications
+  F -- "1" --> m_stockage
+  A -- "6" --> m_academy
+  A -- "89" --> m_admin_content
+  A -- "13" --> m_admin
+  A -- "22" --> m_automations
+  A -- "7" --> m_career
+  A -- "8" --> m_moderation
+  A -- "7" --> m_chat
+  A -- "24" --> m_cms
+  A -- "15" --> m_taxonomy
+  A -- "11" --> m_emails
+  A -- "8" --> m_content
+  A -- "8" --> m_mediatheque
+  A -- "4" --> m_seo
+  A -- "9" --> m_settings
+  A -- "17" --> m_tags
+  A -- "2" --> m_credits
+  A -- "18" --> m_leads
+  A -- "16" --> m_designbuild
+  A -- "2" --> m_demo
+  A -- "18" --> m_equip
+  A -- "5" --> m_organizations
+  A -- "8" --> m_lab
+  A -- "6" --> m_media
+  A -- "1" --> m_immo
+  A -- "3" --> m_transfer
+  A -- "1" --> m_documents
+  A -- "5" --> m_promotions
+  A -- "8" --> m_team_notifications
+  A -- "3" --> m_payments
+  A -- "3" --> m_ads
+  A -- "11" --> m_geo
+  A -- "33" --> m_supply
+  A -- "2" --> m_account
+  A -- "9" --> m_auth
+  A -- "2" --> m_finance
+  A -- "2" --> m_stockage

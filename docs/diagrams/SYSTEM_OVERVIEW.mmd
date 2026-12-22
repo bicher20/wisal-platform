@@ -1,0 +1,20 @@
+%% Généré par tools/graph.mjs depuis wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c
+flowchart LR
+  visiteur(["Professionnel / visiteur"]) --> front["wisal-front site public Next.js"]
+  equipe(["Équipe Wisal"]) --> admin["wisal-admin back-office et CRM"]
+  front -- "306 appels /api" --> api["API Express wisal-backend"]
+  admin -- "374 appels /api" --> api
+  api --> postgres[("postgres")]
+  api --> redis[("redis")]
+  api --> openfga[("openfga")]
+  api --> clamav[("clamav")]
+  worker["worker BullMQ"] --> redis
+  worker --> postgres
+  worker -- "revalidation" --> front
+  statique["statique Caddy media et tuiles"] -. "lecture seule" .- vstorage[("volume storage")]
+  api --> vstorage
+  sauvegarde["sauvegarde restic"] --> postgres
+  sauvegarde --> vstorage
+  api --> resend{{"Resend e-mails"}}
+  api --> cmi{{"Banque CMI paiements"}}
+  api --> google{{"Google Maps, Places, connexion"}}

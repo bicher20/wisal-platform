@@ -1,0 +1,14 @@
+%% Généré par tools/graph.mjs depuis wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c
+flowchart LR
+  F["wisal-front"]
+  A["wisal-admin"]
+  B["wisal-backend"]
+  D["wisal-Deploy"]
+  F -- "HTTP : 306 appels vers 28 modules" --> B
+  A -- "HTTP : 374 appels vers 36 modules" --> B
+  B -- "POST /api/revalidate du site REVALIDATE_TOKEN" --> F
+  F -. "clés du dictionnaire rien en dur déclarées dans le registre de l'API" .-> B
+  D -- "construit api et worker depuis la branche production" --> B
+  D -- "versions.env : commits déployés" --> F
+  D -- "versions.env" --> A
+  D -. "CI : contrat env.schema.json de l'API" .-> B
