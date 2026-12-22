@@ -111,11 +111,15 @@ Commandes exécutées : `wisal audit`, `wisal graph`, `wisal validate` (46 docum
 | Dépôt | CI | Sécurité |
 |---|---|---|
 | wisal-front | success, run 51176309346 | success, run 51176309516 |
-| wisal-backend | voir ci-dessous (run 51176206973) | success, run 51176206922 |
+| wisal-backend | success, run 51176206973 (2e tentative) | success, run 51176206922 |
 | wisal-admin | success, run 51176270580 | success, run 51176270470 |
 | wisal-Deploy | success, run 51176874609 | success, run 51176874941 |
 
-**CI backend de `main` (run 51176206973) :** **en attente d'un exécuteur GitHub** (statut `pending`, aucun job démarré) au moment de la rédaction. L'état final figure dans la réponse de clôture de la mission. La preuve principale reste l'exécution locale du même arbre (§ 6). La CI de chaque PR backend (#61, #62, #63) était verte avant la fusion.
+**CI backend de `main` (run 51176206973) :**
+- **1re tentative en échec** : 722 tests réussis sur 723. Le seul échec est `tests/stockage/stockage.test.ts:98`, un test **instable** : la séquence `GPS` apparaît par hasard dans une image de bruit aléatoire, dans environ 1,9 % des exécutions (TST-4, § 12). Ce test n'a pas été modifié par la mission et passe dans les exécutions locales du même arbre.
+- **2e tentative** (seul le job en échec relancé) : **success**.
+
+La CI de chaque PR backend (#61, #62, #63) était verte avant la fusion.
 
 **CI des PR avant fusion :** verte pour les 7 PR fusionnées (contrôles `qualite`, `secrets`, `dependances` ; `deploiement` et `secrets` pour Deploy). Le job `image` ne tourne que sur `main`.
 
@@ -412,12 +416,15 @@ Tous correspondent.
 | TST-1 | P3 | `wisal-backend/tests/import-order.test.ts` | Échec sous Windows (`node --import tsx`), identique sur `main` | Suite locale non verte sous Windows | Rendre le test portable | Suite sous Windows | Proposé |
 | TST-2 | P3 | `wisal-backend/tests/stockage/stockage.test.ts` | `EBUSY` au nettoyage sous Windows, identique sur `main` | Idem | Fermer les fichiers avant `unlink` | Idem | Proposé |
 | TST-3 | P3 | `wisal-backend/tests/authz-sync.test.ts` | `spawn npx ENOENT` sous Windows, identique sur `main` | Idem | `shell: true` ou `npx.cmd` | Idem | Proposé |
+| TST-4 | P3 | `wisal-backend/tests/stockage/stockage.test.ts:98` | Test instable : l'image de test est un bruit gaussien aléatoire, et la séquence de 3 octets `GPS` apparaît par hasard dans le WebP compressé dans environ 1,9 % des exécutions (environ 160 ko par image, soit 2 × 160 000 / 2^24). Échec observé sur la CI de `main` (run 51176206973, 1re tentative), test inchangé par la mission | CI rouge sans défaut réel | Chercher des marqueurs longs et uniques (`Telephone`, `Salma`) au lieu de `GPS` ; l'absence d'EXIF est déjà vérifiée par `metadata().exif` | Le test reste vert sur plusieurs centaines d'exécutions | Proposé |
 
 **Bilan :**
 - **1 P0**, corrigé ;
 - **5 P1** : 2 corrigés (INF-01, VID-1), 3 demandent une action humaine (SEC-01, INF-02, INF-03) ;
-- **15 P2** : 8 corrigés, 7 proposés ou à faire par une personne ;
-- **44 P3**, dont 2 infirmés.
+- **15 P2** : 7 corrigés, 4 proposés, 4 demandent une action humaine ;
+- **48 P3** : 5 corrigés, 41 proposés, 2 infirmés.
+
+Ces chiffres sont recomptés à partir du tableau ci-dessus.
 
 ## 13. Modifications effectuées
 
@@ -508,4 +515,4 @@ Chaque fusion a été précédée d'une intégration locale réussie de l'arbre 
 
 **Limites de cette vérification :**
 9. Les écrans de l'admin connecté (CRM, médiathèque, Studio, statistiques) ont été audités par le code, mais **pas parcourus en réel** : il n'existe aucun compte d'équipe de démonstration. À faire en recette.
-10. La CI backend de `main` (run 51176206973) était en attente d'un exécuteur au moment de la rédaction ; l'état final figure dans la réponse de clôture.
+10. Un test backend est instable (TST-4) : à corriger dans une PR, pour éviter les relances de CI qui consomment le quota.
