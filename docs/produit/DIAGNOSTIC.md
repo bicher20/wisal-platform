@@ -1,6 +1,6 @@
 # Diagnostics produit, technique et UX — premier passage V5 (22/12/2026)
 
-> **Sources.** Le code des quatre dépôts (main à jour du 22/12, après les fusions des PR #49, #30, #34 et #4) et l'index
+> **Sources.** Le code des quatre dépôts (main à jour du 22/12, après les fusions des PR backend #49 et #51, admin #30, front #34 et #35, Deploy #4) et l'index
 > `wisal-platform` (`wisal audit`). S'y ajoutent 28 captures réelles du site local prises avec Playwright, en desktop
 > 1440×900 et en mobile 390×844 émulé (`outils-v5/capturer.mjs`, mesures dans `wisal-video/assets/ecrans/mesures.json`).
 >
@@ -34,7 +34,7 @@ Le produit **existe**. Ce qui lui manque, c'est le **lien entre les besoins** et
 
 **Forces mesurées** (sources : `wisal audit` et les CI) :
 - 617 routes, dont les 320 routes admin sont toutes protégées ;
-- 105 tables, 54 migrations ;
+- 105 tables avant L8, 55 migrations (0000 à 0054) ;
 - 22 tâches de fond BullMQ ;
 - environ 612 tests d'API sur une vraie base en CI ;
 - CI verte sur main pour les 4 dépôts, avec analyse des secrets (gitleaks) et des dépendances (osv-scanner) ;
@@ -49,7 +49,7 @@ Le produit **existe**. Ce qui lui manque, c'est le **lien entre les besoins** et
 
 | Point | Détail | Priorité |
 |---|---|---|
-| Recherche en `ILIKE` sans index | `wisal-backend/src/modules/listings/listings.service.ts` ; tsvector calculé à la volée dans `media.service.ts` | P1 : lot L8, PR en cours (pg_trgm, unaccent, tsvector) |
+| Recherche en `ILIKE` sans index (avant le 22/12) | `wisal-backend/src/modules/listings/listings.service.ts` ; tsvector calculé à la volée dans `media.service.ts` | **Traité** : lot L8 fusionné le 22/12 (backend #51, front #35) : pg_trgm, unaccent, tsvector, `wisal-backend/drizzle/0054_recherche_postgres.sql` ; performance sur volume réel non mesurée |
 | Aucun test de parcours en CI | Les 62 scripts de `wisal-backend/e2e` se lancent seulement à la main | P1 : lot L4, PR en cours |
 | Sonde de santé incomplète | `/health/live` ne vérifie ni la base ni Redis ; si Redis tombe, le limiteur de débit bloque probablement toute l'API (INFERRED) | P1 |
 | Variantes d'image insuffisantes | 2 tailles seulement (grande et 480×360), pas d'AVIF, pas de `srcset` intermédiaire | P2 : lot L-IMG-VARIANTES |
@@ -60,14 +60,14 @@ Le produit **existe**. Ce qui lui manque, c'est le **lien entre les besoins** et
 
 | Dépôt | integration → main | main → integration | Fusion simulée (`git merge-tree`) |
 |---|---|---|---|
-| wisal-front | 6 | 14 | conflits : `package.json`, `package-lock.json` |
-| wisal-backend | 8 | 11 | conflits : `docs/00-decisions.md`, `drizzle/meta/_journal.json`, **`drizzle/meta/0053_snapshot.json`** (deux migrations 0053 différentes : `0053_juridique_contact` côté branche, `0053_crm_relances` côté main), `deploy/dokploy/tests/tester-runner.sh` supprimé d'un côté, modifié de l'autre |
+| wisal-front | 6 | 16 | conflits : `package.json`, `package-lock.json` |
+| wisal-backend | 8 | 13 | conflits : `docs/00-decisions.md`, `drizzle/meta/_journal.json`, `src/app.ts`, `content.registry.ts`, `supply.service.ts`, **`drizzle/meta/0053_snapshot.json`** (deux migrations 0053 différentes : `0053_juridique_contact` côté branche, `0053_crm_relances` côté main), `deploy/dokploy/tests/tester-runner.sh` supprimé d'un côté, modifié de l'autre |
 | wisal-admin | 6 | 8 | sans conflit |
 | wisal-Deploy | 5 | 10 | conflits : `ci.yml`, `docker-compose.yml`, `README`, `wisal-doctor.sh`, deux tests |
 
 La branche porte trois fonctionnalités : statistiques (Umami), juridique et contact (identité ALL MEDICAL, WhatsApp,
 textes légaux FR et AR), et le déplacement du déploiement vers wisal-Deploy.
-**Elle n'est pas fusionnée.** Il faut d'abord renuméroter sa migration en 0054 (ou 0055 si la recherche L8 passe avant)
+**Elle n'est pas fusionnée.** Il faut d'abord renuméroter sa migration en 0055 (main contient désormais 0053 CRM et 0054 recherche)
 et la régénérer avec `npm run db:generate`. Le texte juridique doit aussi être validé par ALL MEDICAL. Décision à prendre : lot L-INTEG.
 
 **Production.** Rien n'est déployé : les DNS de wisal.ma ne résolvent pas. `wisal-Deploy/versions.env` est inchangé

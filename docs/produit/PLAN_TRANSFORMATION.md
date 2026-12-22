@@ -19,9 +19,9 @@ Le P0 potentiel (la collision de migrations 0053) est traité comme une **condit
 
 | Lot | Priorité | Dépôts | Résultat utilisateur | Dépend de | État |
 |---|---|---|---|---|---|
-| L8 | P1 | backend, front | Une recherche avec faute ou sans accent trouve l'annonce, triée par pertinence, avec filtres actifs visibles et suggestions | — | PR en cours (agent), CI à vérifier |
+| L8 | P1 | backend, front | Une recherche avec faute ou sans accent trouve l'annonce, triée par pertinence, avec filtres actifs visibles et suggestions | — | **Fusionné** le 22/12 (backend #51, front #35), CI verte : 618 tests d'API |
 | L4 | P1 | backend | Un tunnel de demande cassé (lead, droits, favoris, publication, consentement) fait échouer la CI | — | PR en cours (agent) |
-| L-INTEG | P1 | backend, front, admin, Deploy | La mesure d'audience Umami, l'écran Statistiques et les pages juridiques arrivent sur main sans casser la base | L4 | À décider : migration à renuméroter, textes juridiques à faire valider par ALL MEDICAL |
+| L-INTEG | P1 | backend, front, admin, Deploy | La mesure d'audience Umami, l'écran Statistiques et les pages juridiques arrivent sur main sans casser la base | L4 | À décider : migration à renuméroter en 0055, 7 conflits backend à résoudre, textes juridiques à faire valider par ALL MEDICAL |
 | L-ETAPES | P1 | front, backend | Depuis une fiche immobilière ou de cession, le visiteur passe au financement, à l'aménagement ou à l'équipement en un clic, avec le contexte (ville, montant) prérempli sous son contrôle | L8 | À faire |
 | L-CONFIANCE | P1 | front, backend | Chaque badge dit ce qui a été vérifié : annonceur vérifié, professionnel vérifié, occasion contrôlée, annonce modérée, exemple | — | À faire (libellés et légende ; aucun nouveau statut) |
 | L-SANTE | P1 | backend, Deploy | La supervision détecte une base ou un Redis indisponible ; l'API dégrade proprement si Redis tombe | — | À faire (Gatus est fusionné, la sonde /sante a été validée avec Caddy) |
