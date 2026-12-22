@@ -1,0 +1,26 @@
+{
+  "id": "accueil-mobile-9x16",
+  "usage": "Déclinaison mobile de l'image d'accueil",
+  "statut": "proposee",
+  "origine": "ia",
+  "fournisseur": "sdcpp-local (stable-diffusion.cpp master-96eeca1, Vulkan, Intel Graphics)",
+  "modele": {
+    "diffusion": "flux1-schnell-Q4_0.gguf (city96/FLUX.1-schnell-gguf, Apache-2.0)",
+    "vae": "ae.safetensors (lodestones/Chroma, Apache-2.0)",
+    "clip_l": "clip_l.safetensors (comfyanonymous/flux_text_encoders, Apache-2.0)",
+    "t5": "t5-v1_1-xxl-encoder-Q4_K_M.gguf (city96, Apache-2.0)"
+  },
+  "prompt": "vertical view of the reception desk of a modern dental practice in Casablanca, Morocco, light oak counter, a navy blue armchair, a soft white zellige tile wall, a potted olive tree, tall window light from the left, nobody in the room, editorial photograph, realistic, natural soft side light from a window, warm neutral white balance, white plaster walls, light natural oak wood, navy blue textiles, small teal accents, lived-in but tidy, eye-level 35mm lens, subtle film grain, no text, no logo, no watermark",
+  "parametres": {
+    "steps": 4,
+    "cfg_scale": 1,
+    "sampler_name": "euler",
+    "width": 576,
+    "height": 1024,
+    "seed": 101
+  },
+  "octets": 858142,
+  "duree_s": 832,
+  "date": "2026-12-22T14:21:26.656Z",
+  "droits": "Illustration générée par IA, modèles sous Apache-2.0 ; à légender « Illustration » si le contexte peut laisser croire à une photo réelle ; jamais pour une annonce, un produit ou une réalisation réels"
+}

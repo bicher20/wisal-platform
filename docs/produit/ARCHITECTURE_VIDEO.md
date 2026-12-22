@@ -33,7 +33,7 @@ Le projet vidéo vit dans `video/` du dépôt central (privé), **jamais dans le
 ```
 video/
   index.html          composition 16:9 (1920×1080, 30 i/s)
-  vertical.html       même film en 9:16 (1080×1920), mêmes id
+  9x16/index.html     même film en 9:16 (1080×1920), mêmes id ; assets recopiés par sync-9x16.ps1 (une racine par dossier)
   assets/film.js      chronologie GSAP commune (aucune horloge, aucun aléa, aucun appel réseau)
   assets/fonts/       Lexend et Inter, copiées depuis wisal-front/src/fonts
   assets/ecrans/      captures réelles (outils-v5/capturer.mjs)
@@ -55,7 +55,7 @@ video/
 | 1 à 3 | **Objectif, script et storyboard** dans `SPEC.md` : une idée, des plans chiffrés, une liste d'interdits. |
 | 4 | **Visuels.** Captures réelles de l'interface, d'abord en local, puis en recette dès qu'elle existe. Les images générées passent par l'architecture média ; aucune image ne représente une annonce réelle. |
 | 5 et 6 | **Scènes et animation** : `index.html` et `vertical.html`, avec la règle d'un mouvement principal par plan. |
-| 7 et 8 | **Voix et sous-titres.** La voix doit être enregistrée par une personne de l'équipe, ou produite par une synthèse dont la licence est validée. Sous-titres via `hyperframes transcribe`. **Pas encore faits** : aucune source audio validée. |
+| 7 et 8 | **Voix et musique.** Voix : `hyperframes tts --voice ff_siwis` (Kokoro-82M en local, Apache-2.0 ; environnement Python `%LOCALAPPDATA%\wisal-ia\tts`, variable `HYPERFRAMES_PYTHON`). Contrôle : `hyperframes transcribe` (Parakeet en local) compare le texte reconnu au script, et les horodatages mot à mot calent les animations. Écrire les noms propres phonétiquement si besoin (« Ouissal »). Musique : piste CC0 ou CC BY (API Openverse) ; MusicGen est écarté (poids non commerciaux). **Une écoute humaine reste obligatoire avant publication.** Sous-titres : à produire depuis la même transcription pour les vidéos plus longues ; ici, les textes à l'écran portent déjà le message. |
 | 9 | **Prévisualisation** : `npx hyperframes preview --background`. |
 | 10 | **Rendu** : `npx hyperframes render --quality delivery -o renders/x.mp4` et `-c vertical.html`. |
 | 11 | **Contrôle qualité** : `node outils-v5/verifier-video.mjs` (dimensions, durée, codec, images extraites du début, du milieu et de la fin), puis inspection visuelle des planches. `REVIEW.md` est mis à jour. |

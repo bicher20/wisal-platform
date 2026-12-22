@@ -3,3 +3,7 @@ node_modules/
 reports/index.json
 reports/impact/*.json
 .unlazy/
+
+# Copie générée par video/sync-9x16.ps1
+video/9x16/assets/
+

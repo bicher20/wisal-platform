@@ -16,7 +16,7 @@
 ```ts
 // wisal-backend/src/modules/visuels/provider.ts (proposé)
 export interface ImageGenerationProvider {
-  readonly id: 'openai' | 'comfyui' | 'factice';
+  readonly id: 'factice' | 'sdcpp' | 'openai' | 'comfyui';
   generer(demande: {
     prompt: string;              // construit à partir d'un modèle de prompt versionné, jamais saisi librement côté site public
     format: '16:9' | '4:3' | '1:1' | '9:16';
@@ -30,7 +30,8 @@ export interface ImageGenerationProvider {
 | Fournisseur | Usage | Conditions |
 |---|---|---|
 | `factice` | CI et tests | Image déterministe générée par sharp (aplat + texte du format). **Aucune API payante en CI.** |
-| `openai` | Production, recommandé pour démarrer | Appel **côté serveur seulement**. Clé dans les secrets Dokploy (`OPENAI_API_KEY`), jamais dans le front ni dans les journaux. Modèles, prix et conditions à revérifier sur la documentation officielle **le jour de l'intégration**. Rien n'est supposé configuré. |
+| `sdcpp` | **Recommandé** : local et sans coût variable | Serveur stable-diffusion.cpp (MIT) avec FLUX.1-schnell Q4 (Apache-2.0), appelé en HTTP (`/sdapi/v1/txt2img`, jeton porteur). Tourne sans GPU NVIDIA : puce graphique Intel par Vulkan, ou processeur. Sur un poste de 16 Go chargé : environ 5 min (768×432) à 13 min (1024×576) par image. Une machine dédiée de 32 Go ou plus, ou un petit GPU, réduit fortement ce temps. **Validé sur ce poste le 22/12** : voir § 6. |
+| `openai` | Option payante, si la qualité ou le délai l'exigent | Appel **côté serveur seulement**. Clé dans les secrets Dokploy (`OPENAI_API_KEY`), jamais dans le front ni dans les journaux. Modèles, prix et conditions à revérifier sur la documentation officielle **le jour de l'intégration**. Rien n'est supposé configuré. |
 | `comfyui` | Option auto-hébergée | Seulement si un GPU NVIDIA est disponible. API HTTP locale vers un serveur séparé : ComfyUI est en GPL-3.0, on l'**appelle** sans l'embarquer ni le modifier, donc aucune obligation de redistribution pour Wisal. Chaque modèle a sa propre licence, à vérifier par modèle. |
 
 ## 3. Chaîne de traitement
@@ -95,24 +96,38 @@ sur un plateau et non flottants, les gants mis. Aucune anatomie montrée : aucun
 - Aucun patient, aucune donnée de santé dans un prompt.
 - Le prompt est construit à partir de modèles versionnés ; aucune donnée personnelle n'est envoyée au fournisseur.
 
-## 6. Démonstration demandée : blocage précis
+## 6. Démonstration : solution trouvée et lot généré (22/12/2026)
 
-Le lot de démonstration (accueil, rubrique, concept de cabinet, espace professionnel, déclinaison mobile) **n'a pas été généré**.
-Constats faits sur ce poste le 22/12/2026 :
+**Blocage initial.**
+- Aucune `OPENAI_API_KEY`.
+- GPU Intel intégré, sans CUDA.
+- Aucun droit administrateur.
+- Connecteurs de création non authentifiés.
 
-| Accès | Constat | Conséquence |
-|---|---|---|
-| API d'images OpenAI | `OPENAI_API_KEY` absente, au niveau utilisateur comme machine | Aucun appel possible ; aucune clé ne figure dans les dépôts, et il ne faut pas en chercher une ailleurs |
-| ComfyUI en local | GPU « Intel(R) Graphics », 4 Go de mémoire partagée, sans CUDA ; poste sans droits administrateur | Génération GPU impossible. En CPU : environ 7 Go de modèles par point de contrôle, temps de l'ordre de plusieurs minutes par image et qualité non garantie : non retenu |
-| Connecteurs de création (Adobe, Canva, Higgsfield, Magnific…) | Présents dans l'environnement de Claude mais **non authentifiés** | Exigeraient un compte de l'entreprise et ses conditions d'usage : décision à prendre par Wisal |
+**Solution, sans clé, sans coût et sans droits administrateur.**
+- Moteur : stable-diffusion.cpp (MIT), binaire Vulkan officiel dont l'empreinte SHA-256 a été vérifiée. Il tourne sur la puce graphique Intel.
+- Modèles, tous sous Apache-2.0, depuis des dépôts sans restriction d'accès, avec empreintes SHA-256 vérifiées par `outils-v5/ia/telecharger-modeles.ps1` :
+  - FLUX.1-schnell Q4_0 (hf.co/city96) ;
+  - T5 Q4_K_M (hf.co/city96) ;
+  - CLIP-L ;
+  - décodeur `ae.safetensors`, pris dans hf.co/lodestones/Chroma.
+- **Transparence sur le décodeur** : le dépôt officiel FLUX.1-schnell le place derrière une acceptation de conditions, qui demande un compte. Nous ne l'avons pas contournée. Le même fichier est publié sans restriction, sous Apache-2.0, dans le dépôt Chroma. Si Wisal préfère la source officielle, il suffit d'accepter les conditions avec un compte Hugging Face de l'entreprise.
 
-**Pour débloquer** (au choix) :
-1. Fournir une clé d'API OpenAI de l'organisation, avec un plafond de dépenses défini côté OpenAI. Elle sert d'abord en local pour le lot de démonstration, puis passe dans les secrets Dokploy.
-2. Mettre à disposition un serveur GPU NVIDIA (au moins 12 Go de VRAM) pour ComfyUI, avec un modèle dont la licence permet l'usage commercial.
+**Lot n° 1 généré.** Fichiers dans `wisal-visuels/lot-1/`, revue dans `REVUE.md`, contrôle par `node outils-v5/verifier-visuels.mjs` → VISUELS_OK.
 
-Le fournisseur `factice`, le module `visuels` et l'écran d'administration peuvent être développés et testés **dès maintenant**,
-sans clé : c'est le lot L-MEDIA, réalisable en CI.
+| Image | Dimensions | Durée | Statut |
+|---|---|---|---|
+| Accueil | 1024×576 | 797 s | Proposée |
+| Rubrique Laboratoires | 960×720 | 905 s | Proposée (un technicien flou est apparu) |
+| Concept de cabinet | 960×720 | 735 s | Proposée, comme « illustration de concept » seulement |
+| Salle de formation | 1024×576 | 683 s | Proposée |
+| Déclinaison mobile | 576×1024 | 832 s | Proposée (fragment de tête coupé au bord : P2) |
 
+**Limites mesurées.**
+- **Temps de génération.** De 11 à 15 min par image sur ce poste de 16 Go, chargé par des compilations en parallèle.
+- **Serveur résident.** `sd-server` (API compatible `/sdapi/v1/txt2img`, jeton porteur, écoute sur 127.0.0.1) fonctionne, mais saturait la mémoire. Le mode `sd-cli`, qui charge puis libère les modèles à chaque image, est retenu sur ce poste.
+- **Pour l'équipe.** Une machine dédiée de 32 Go, ou un petit GPU, fait tourner le serveur en continu : c'est le fournisseur `sdcpp` du module visuels (lot L-MEDIA).
+- **Alternative payante.** L'API OpenAI reste possible si la qualité ou le délai l'exigent : seule la configuration du fournisseur change.
 ## 7. Coûts connus
 
 | Poste | Coût |

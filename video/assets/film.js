@@ -21,17 +21,19 @@
 
   // Plan 3 — un trait relie cinq demandes réelles ; chaque page apparaît quand le trait l'atteint.
   tl.fromTo('#s3-titre', flouIn, { ...net, duration: 0.2 }, 7.6);
-  tl.fromTo('#s3-trait', { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 2.2, ease: 'power1.inOut', autoRound: false }, 7.9);
+  // Chaque page apparaît quand la voix nomme son étape (horodatages mot à mot de assets/voix/v3.wav, voix à 7,8 s).
+  const ETAPES = [8.04, 8.84, 9.4, 10.2, 11.08];
+  tl.fromTo('#s3-trait', { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 3.3, ease: 'power1.inOut', autoRound: false }, 7.9);
   for (let i = 0; i < 5; i++) {
-    const t = 7.95 + i * 0.45;
+    const t = ETAPES[i];
     tl.fromTo('#s3-c' + i, { opacity: 0, scale: 0.92, filter: 'blur(6px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.45, ease: 'expo.out' }, t);
     tl.fromTo('#s3-l' + i, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, t + 0.15);
   }
-  tl.to('#s3-inner', { x: -220, opacity: 0, filter: 'blur(10px)', duration: 0.22, ease: 'power3.in' }, 11.45);
+  tl.to('#s3-inner', { x: -220, opacity: 0, filter: 'blur(10px)', duration: 0.22, ease: 'power3.in' }, 13.35);
 
   // Plan 4 — la marque et la phrase finale, tenue jusqu'à la fin.
-  tl.fromTo('#s4-logo', flouIn, { ...net, duration: 0.2 }, 11.7);
-  tl.fromTo('#s4-phrase .w', flouIn, { ...net, stagger: 0.08 }, 11.95);
+  tl.fromTo('#s4-logo', flouIn, { ...net, duration: 0.2 }, 13.6);
+  tl.fromTo('#s4-phrase .w', flouIn, { ...net, stagger: 0.08 }, 13.85);
 
   window.__timelines['main'] = tl;
 })();

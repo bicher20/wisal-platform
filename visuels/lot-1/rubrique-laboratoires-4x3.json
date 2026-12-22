@@ -1,0 +1,26 @@
+{
+  "id": "rubrique-laboratoires-4x3",
+  "usage": "Image de la rubrique Laboratoires",
+  "statut": "proposee",
+  "origine": "ia",
+  "fournisseur": "sdcpp-local (stable-diffusion.cpp master-96eeca1, Vulkan, Intel Graphics)",
+  "modele": {
+    "diffusion": "flux1-schnell-Q4_0.gguf (city96/FLUX.1-schnell-gguf, Apache-2.0)",
+    "vae": "ae.safetensors (lodestones/Chroma, Apache-2.0)",
+    "clip_l": "clip_l.safetensors (comfyanonymous/flux_text_encoders, Apache-2.0)",
+    "t5": "t5-v1_1-xxl-encoder-Q4_K_M.gguf (city96, Apache-2.0)"
+  },
+  "prompt": "close-up of a dental prosthetics laboratory workbench, plaster dental models and a ceramic crown on a small stand, a magnifying lamp, fine brushes and a micromotor handpiece neatly arranged, technician out of frame, editorial photograph, realistic, natural soft side light from a window, warm neutral white balance, white plaster walls, light natural oak wood, navy blue textiles, small teal accents, lived-in but tidy, eye-level 35mm lens, subtle film grain, no text, no logo, no watermark",
+  "parametres": {
+    "steps": 4,
+    "cfg_scale": 1,
+    "sampler_name": "euler",
+    "width": 960,
+    "height": 720,
+    "seed": 202
+  },
+  "octets": 1086842,
+  "duree_s": 905,
+  "date": "2026-12-22T13:43:56.344Z",
+  "droits": "Illustration générée par IA, modèles sous Apache-2.0 ; à légender « Illustration » si le contexte peut laisser croire à une photo réelle ; jamais pour une annonce, un produit ou une réalisation réels"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "concept-cabinet-4x3",
+  "usage": "Concept d'aménagement d'un cabinet (illustration)",
+  "statut": "proposee",
+  "origine": "ia",
+  "fournisseur": "sdcpp-local (stable-diffusion.cpp master-96eeca1, Vulkan, Intel Graphics)",
+  "modele": {
+    "diffusion": "flux1-schnell-Q4_0.gguf (city96/FLUX.1-schnell-gguf, Apache-2.0)",
+    "vae": "ae.safetensors (lodestones/Chroma, Apache-2.0)",
+    "clip_l": "clip_l.safetensors (comfyanonymous/flux_text_encoders, Apache-2.0)",
+    "t5": "t5-v1_1-xxl-encoder-Q4_K_M.gguf (city96, Apache-2.0)"
+  },
+  "prompt": "architectural interior photograph of a modern dental treatment room, a white dental chair with an overhead operating light, oak cabinetry with a closed instrument tray, large window with sheer curtain, navy blue accent wall, clean and calm, nobody in the room, editorial photograph, realistic, natural soft side light from a window, warm neutral white balance, white plaster walls, light natural oak wood, navy blue textiles, small teal accents, lived-in but tidy, eye-level 35mm lens, subtle film grain, no text, no logo, no watermark",
+  "parametres": {
+    "steps": 4,
+    "cfg_scale": 1,
+    "sampler_name": "euler",
+    "width": 960,
+    "height": 720,
+    "seed": 303
+  },
+  "octets": 1199854,
+  "duree_s": 735,
+  "date": "2026-12-22T13:56:11.921Z",
+  "droits": "Illustration générée par IA, modèles sous Apache-2.0 ; à légender « Illustration » si le contexte peut laisser croire à une photo réelle ; jamais pour une annonce, un produit ou une réalisation réels"
+}
