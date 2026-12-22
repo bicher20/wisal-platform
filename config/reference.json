@@ -2,29 +2,29 @@
     "wisal-front": {
         "url": "https://github.com/bicher20/wisal-front",
         "branche": "main",
-        "sha": "f4c941566ee0995bd81a1fe6ac9ab76ac400322e",
-        "date": "2026-12-22T12:16:34Z",
-        "synchronisation": "main après fusion des PR #49 (backend), #30 (admin), #34 (front), #4 (Deploy) — vérifié le 2026-12-22"
+        "sha": "f8d8cc189ebdc2645627fc350bc6db1299065008",
+        "date": "2026-12-22T16:08:52Z",
+        "synchronisation": "main après les lots V5 fusionnés le 22/12/2026 (recherche, parcours, intégration 21/12, confiance, étapes, CRM délai, studio visuel, vidéo courte, variantes, santé)"
     },
     "wisal-backend": {
         "url": "https://github.com/bicher20/wisal-backend",
         "branche": "main",
-        "sha": "5d4c41c1d5594e24799205fe6e7b1e095e87f4c9",
-        "date": "2026-12-22T12:16:23Z",
-        "synchronisation": "main après fusion des PR #49 (backend), #30 (admin), #34 (front), #4 (Deploy) — vérifié le 2026-12-22"
+        "sha": "3a9efe04d568f236ecc50ad8111e6a6139fa548e",
+        "date": "2026-12-22T16:28:34Z",
+        "synchronisation": "main après les lots V5 fusionnés le 22/12/2026 (recherche, parcours, intégration 21/12, confiance, étapes, CRM délai, studio visuel, vidéo courte, variantes, santé)"
     },
     "wisal-admin": {
         "url": "https://github.com/bicher20/wisal-admin",
         "branche": "main",
-        "sha": "c3e63d53d0d6f04a351988386070c8be727394b4",
-        "date": "2026-12-22T12:16:29Z",
-        "synchronisation": "main après fusion des PR #49 (backend), #30 (admin), #34 (front), #4 (Deploy) — vérifié le 2026-12-22"
+        "sha": "ceb167ce3f3ff8731816418dd4c036cd95804bd0",
+        "date": "2026-12-22T15:52:55Z",
+        "synchronisation": "main après les lots V5 fusionnés le 22/12/2026 (recherche, parcours, intégration 21/12, confiance, étapes, CRM délai, studio visuel, vidéo courte, variantes, santé)"
     },
     "wisal-Deploy": {
         "url": "https://github.com/bicher20/wisal-Deploy",
         "branche": "main",
-        "sha": "ae5222757de0b28b2246f4c3d9c29de043d9d2e7",
-        "date": "2026-12-22T12:18:23Z",
-        "synchronisation": "main après fusion des PR #49 (backend), #30 (admin), #34 (front), #4 (Deploy) — vérifié le 2026-12-22"
+        "sha": "9da8f81083c73a0693a1400ba3f400555037d913",
+        "date": "2026-12-22T16:28:42Z",
+        "synchronisation": "main après les lots V5 fusionnés le 22/12/2026 (recherche, parcours, intégration 21/12, confiance, étapes, CRM délai, studio visuel, vidéo courte, variantes, santé)"
     }
 }

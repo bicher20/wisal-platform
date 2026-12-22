@@ -1,12 +1,12 @@
 # Domaine : Équipement
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/admin/equip` ; modules `equip`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 31 routes (15 d'administration), 2 tables propres, 8 pages du site, 4 écrans d'admin, 0 tâches, 18 fichiers de tests d'API/e2e.
+- 31 routes (15 d'administration), 2 tables propres, 8 pages du site, 4 écrans d'admin, 0 tâches, 19 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : lead_events, leads, notifications, outbox, lead_routing_rules, staff_notifications, products, audit_logs, product_photos, taxonomy_terms, content_trash.
 
 ## Pages du site
@@ -75,32 +75,32 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/ad
 
 ## Services backend (fonctions appelées par les routes)
 
-- categoryTree() — `wisal-backend/src/modules/equip/equip.service.ts:46`
+- categoryTree() — `wisal-backend/src/modules/equip/equip.service.ts:47`
 - refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
 - listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
-- searchCatalog() — `wisal-backend/src/modules/equip/equip.service.ts:120`
-- getProduct() — `wisal-backend/src/modules/equip/equip.service.ts:158`
+- searchCatalog() — `wisal-backend/src/modules/equip/equip.service.ts:121`
+- getProduct() — `wisal-backend/src/modules/equip/equip.service.ts:157`
 - check() — `wisal-backend/src/modules/authz/authz.service.ts:19`
-- compare() — `wisal-backend/src/modules/equip/equip.service.ts:188`
-- requestQuote() — `wisal-backend/src/modules/equip/equip.service.ts:210`
-- myResales() — `wisal-backend/src/modules/equip/equip.service.ts:285`
-- createProduct() — `wisal-backend/src/modules/equip/equip.service.ts:239`
-- addProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:270`
-- submitResale() — `wisal-backend/src/modules/equip/equip.service.ts:363`
-- resaleDetail() — `wisal-backend/src/modules/equip/equip.service.ts:302`
-- updateResale() — `wisal-backend/src/modules/equip/equip.service.ts:328`
-- deleteProductPhoto() — `wisal-backend/src/modules/equip/equip.service.ts:350`
-- reorderProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:357`
-- archiveProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:267`
-- republishProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:275`
-- deleteProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:216`
-- upsertCategory() — `wisal-backend/src/modules/equip/equip.service.ts:57`
-- adminListProducts() — `wisal-backend/src/modules/equip/equip.service.ts:393`
-- updateProduct() — `wisal-backend/src/modules/equip/equip.service.ts:251`
-- getProductOr404() — `wisal-backend/src/modules/equip/equip.service.ts:264`
+- compare() — `wisal-backend/src/modules/equip/equip.service.ts:187`
+- requestQuote() — `wisal-backend/src/modules/equip/equip.service.ts:209`
+- myResales() — `wisal-backend/src/modules/equip/equip.service.ts:284`
+- createProduct() — `wisal-backend/src/modules/equip/equip.service.ts:238`
+- addProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:269`
+- submitResale() — `wisal-backend/src/modules/equip/equip.service.ts:362`
+- resaleDetail() — `wisal-backend/src/modules/equip/equip.service.ts:301`
+- updateResale() — `wisal-backend/src/modules/equip/equip.service.ts:327`
+- deleteProductPhoto() — `wisal-backend/src/modules/equip/equip.service.ts:349`
+- reorderProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:356`
+- archiveProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:269`
+- republishProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:277`
+- deleteProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:218`
+- upsertCategory() — `wisal-backend/src/modules/equip/equip.service.ts:58`
+- adminListProducts() — `wisal-backend/src/modules/equip/equip.service.ts:392`
+- updateProduct() — `wisal-backend/src/modules/equip/equip.service.ts:250`
+- getProductOr404() — `wisal-backend/src/modules/equip/equip.service.ts:263`
 - templateCsv() — `wisal-backend/src/modules/equip/equip.import.ts:21`
 - importCatalog() — `wisal-backend/src/modules/equip/equip.import.ts:45`
-- verifyResale() — `wisal-backend/src/modules/equip/equip.service.ts:373`
+- verifyResale() — `wisal-backend/src/modules/equip/equip.service.ts:372`
 - createResaleForPractitioner() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:87`
 - submitResaleByStaff() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:104`
 - trashEquipProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:52`
@@ -108,8 +108,8 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/ad
 
 ## Tables et relations
 
-- products — `wisal-backend/src/db/schema.ts:720`
-- product_photos — `wisal-backend/src/db/schema.ts:763`
+- products — `wisal-backend/src/db/schema.ts:736`
+- product_photos — `wisal-backend/src/db/schema.ts:784`
 
 Clés étrangères :
 
@@ -127,7 +127,7 @@ Clés étrangères :
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:228`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:243`), PostgreSQL, Redis, OpenFGA.
 - Écritures suivies d'une revalidation du cache du site (`revalidateOnWrite`).
 - Fichiers : volume `storage`, service `statique` (médias publics), ClamAV pour les documents privés.
 
@@ -138,6 +138,7 @@ Clés étrangères :
 - API `wisal-backend/tests/demo-data.test.ts`
 - API `wisal-backend/tests/equip.test.ts`
 - API `wisal-backend/tests/espace-annonces.test.ts`
+- API `wisal-backend/tests/recherche.test.ts`
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
 - API `wisal-backend/tests/seo-categories.test.ts`

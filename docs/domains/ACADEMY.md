@@ -1,6 +1,6 @@
 # Domaine : Academy et formation
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/admin/academy` ; modules `academy`. Tout le reste est déduit du code.
 
@@ -90,7 +90,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/
 - updateCourse() — `wisal-backend/src/modules/academy/academy.service.ts:91`
 - submitCourse() — `wisal-backend/src/modules/academy/academy.service.ts:105`
 - archiveCourse() — `wisal-backend/src/modules/academy/academy.service.ts:124`
-- deleteCourse() — `wisal-backend/src/modules/listings/listings.delete.ts:233`
+- deleteCourse() — `wisal-backend/src/modules/listings/listings.delete.ts:235`
 - createSession() — `wisal-backend/src/modules/academy/academy.service.ts:181`
 - updateSession() — `wisal-backend/src/modules/academy/academy.service.ts:191`
 - cancelSession() — `wisal-backend/src/modules/academy/academy.service.ts:213`
@@ -120,12 +120,12 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `academy-reminders` (pattern: '5 * * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:69`
-- `payments-expire` (every: 10 * 60 * 1000) — `wisal-backend/src/worker.ts:76`
+- `academy-reminders` (pattern: '5 * * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:72`
+- `payments-expire` (every: 10 * 60 * 1000) — `wisal-backend/src/worker.ts:80`
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:228`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:243`), PostgreSQL, Redis, OpenFGA.
 - Écritures suivies d'une revalidation du cache du site (`revalidateOnWrite`).
 
 ## Tests

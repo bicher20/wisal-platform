@@ -1,8 +1,8 @@
 # Schéma de la base de données
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
 
-105 tables, 62 types énumérés, 54 migrations (Drizzle, PostgreSQL 16 + PostGIS). Pour chaque table : colonnes, clés étrangères, index, fonctions qui la lisent ou l'écrivent, routes qui l'atteignent, écrans qui consomment ces routes, tâches.
+107 tables, 64 types énumérés, 59 migrations (Drizzle, PostgreSQL 16 + PostGIS). Pour chaque table : colonnes, clés étrangères, index, fonctions qui la lisent ou l'écrivent, routes qui l'atteignent, écrans qui consomment ces routes, tâches.
 
 ## academy_courses
 
@@ -32,7 +32,7 @@ Source : `wisal-backend/src/db/schema/academy.ts:25` · constante Drizzle `acade
 
 Index et contraintes : uniqueIndex `academy_courses_slug_uq`, index `academy_courses_status_idx`, index `academy_courses_org_idx`
 
-- Écrite par : `wisal-backend/src/modules/academy/academy.service.ts:71` createCourse(), `wisal-backend/src/modules/academy/academy.service.ts:91` updateCourse(), `wisal-backend/src/modules/academy/academy.service.ts:105` submitCourse(), `wisal-backend/src/modules/academy/academy.service.ts:124` archiveCourse(), `wisal-backend/src/modules/academy/academy.service.ts:754` decide(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:504` createCourseForOrganization(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:522` updateCourseByStaff(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:539` setCourseStatus(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:569` trashCourse(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:581` restoreCourse(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:595` purgeCourse(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples() (+1)
+- Écrite par : `wisal-backend/src/modules/academy/academy.service.ts:71` createCourse(), `wisal-backend/src/modules/academy/academy.service.ts:91` updateCourse(), `wisal-backend/src/modules/academy/academy.service.ts:105` submitCourse(), `wisal-backend/src/modules/academy/academy.service.ts:124` archiveCourse(), `wisal-backend/src/modules/academy/academy.service.ts:754` decide(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:503` createCourseForOrganization(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:521` updateCourseByStaff(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:538` setCourseStatus(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:568` trashCourse(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:580` restoreCourse(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:594` purgeCourse(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples() (+1)
 - Lue par : `wisal-backend/src/modules/academy/academy.payments.ts:60` expireUnpaidRegistrations(), `wisal-backend/src/modules/academy/academy.service.ts:40` courseOr404(), `wisal-backend/src/modules/academy/academy.service.ts:53` managedSession(), `wisal-backend/src/modules/academy/academy.service.ts:132` myCourses(), `wisal-backend/src/modules/academy/academy.service.ts:244` PUBLIC_COURSE(), `wisal-backend/src/modules/academy/academy.service.ts:265` searchCourses(), `wisal-backend/src/modules/academy/academy.service.ts:322` upcomingCities(), `wisal-backend/src/modules/academy/academy.service.ts:335` getCourse(), `wisal-backend/src/modules/academy/academy.service.ts:409` sitemapEntries(), `wisal-backend/src/modules/academy/academy.service.ts:449` registerToSession(), `wisal-backend/src/modules/academy/academy.service.ts:516` payRegistration(), `wisal-backend/src/modules/academy/academy.service.ts:606` notifyPromoted() (+19)
 - Routes (profondeur ≤ 1) : `GET /api/admin/demo-data`, `POST /api/admin/demo-data/purge`, `GET /api/academy/meta`, `GET /api/academy/courses`, `GET /api/academy/courses/:slug`, `GET /api/academy/sitemap`, `POST /api/academy/sessions/:id/register`, `POST /api/academy/registrations/:id/pay`, `GET /api/academy/my-registrations`, `GET /api/academy/manage/courses`, `POST /api/academy/manage/courses`, `PATCH /api/academy/manage/courses/:id`, `POST /api/academy/manage/courses/:id/submit`, `POST /api/academy/manage/courses/:id/archive`, `DELETE /api/academy/manage/courses/:id` (+13)
 - Site : `wisal-front/src/lib/academy/client.ts`, `wisal-front/src/lib/academy/data.ts`, `wisal-front/src/components/academy/sessions-panel.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/app/espace/academy/page.tsx`, `wisal-front/src/app/espace/academy/organisateur/page.tsx`, `wisal-front/src/app/espace/academy/organisateur/[id]/page.tsx`, `wisal-front/src/app/espace/academy/organisateur/nouvelle/page.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/components/content/content-courses.tsx`, `wisal-admin/src/app/(admin)/academy/page.tsx`, `wisal-admin/src/components/content/shared.tsx`, `wisal-admin/src/components/ops/ops-tables.tsx`
@@ -60,7 +60,7 @@ Source : `wisal-backend/src/db/schema/academy.ts:69` · constante Drizzle `acade
 Index et contraintes : index `academy_sessions_course_idx`, index `academy_sessions_upcoming_idx`, check `academy_sessions_dates_ck`, check `academy_sessions_capacity_ck`, check `academy_sessions_price_ck`
 
 - Écrite par : `wisal-backend/src/modules/academy/academy.payments.ts:60` expireUnpaidRegistrations(), `wisal-backend/src/modules/academy/academy.service.ts:181` createSession(), `wisal-backend/src/modules/academy/academy.service.ts:191` updateSession(), `wisal-backend/src/modules/academy/academy.service.ts:213` cancelSession(), `wisal-backend/src/modules/academy/academy.service.ts:449` registerToSession(), `wisal-backend/src/modules/academy/academy.service.ts:579` promoteWaitlist(), `wisal-backend/src/modules/academy/academy.service.ts:625` setRegistrationStatus(), `wisal-backend/src/modules/academy/academy.service.ts:779` runReminders()
-- Lue par : `wisal-backend/src/modules/academy/academy.service.ts:53` managedSession(), `wisal-backend/src/modules/academy/academy.service.ts:105` submitCourse(), `wisal-backend/src/modules/academy/academy.service.ts:163` managedCourseDetail(), `wisal-backend/src/modules/academy/academy.service.ts:322` upcomingCities(), `wisal-backend/src/modules/academy/academy.service.ts:335` getCourse(), `wisal-backend/src/modules/academy/academy.service.ts:516` payRegistration(), `wisal-backend/src/modules/academy/academy.service.ts:606` notifyPromoted(), `wisal-backend/src/modules/academy/academy.service.ts:711` myRegistrations(), `wisal-backend/src/modules/academy/academy.service.ts:842` listSessionsForAdmin(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:435` courseIdOfSession(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:486` courseImpact(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:493` getCourseForStaff() (+5)
+- Lue par : `wisal-backend/src/modules/academy/academy.service.ts:53` managedSession(), `wisal-backend/src/modules/academy/academy.service.ts:105` submitCourse(), `wisal-backend/src/modules/academy/academy.service.ts:163` managedCourseDetail(), `wisal-backend/src/modules/academy/academy.service.ts:322` upcomingCities(), `wisal-backend/src/modules/academy/academy.service.ts:335` getCourse(), `wisal-backend/src/modules/academy/academy.service.ts:516` payRegistration(), `wisal-backend/src/modules/academy/academy.service.ts:606` notifyPromoted(), `wisal-backend/src/modules/academy/academy.service.ts:711` myRegistrations(), `wisal-backend/src/modules/academy/academy.service.ts:842` listSessionsForAdmin(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:434` courseIdOfSession(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:485` courseImpact(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:492` getCourseForStaff() (+5)
 - Routes (profondeur ≤ 1) : `GET /api/academy/meta`, `GET /api/academy/courses/:slug`, `POST /api/academy/sessions/:id/register`, `POST /api/academy/registrations/:id/pay`, `GET /api/academy/my-registrations`, `POST /api/academy/registrations/:id/cancel`, `GET /api/academy/manage/courses/:id`, `POST /api/academy/manage/courses/:id/submit`, `POST /api/academy/manage/courses/:id/sessions`, `PATCH /api/academy/manage/sessions/:id`, `POST /api/academy/manage/sessions/:id/cancel`, `POST /api/academy/manage/registrations/:id/status`, `GET /api/admin/academy/sessions`, `GET /api/admin/content/courses/:id`, `POST /api/admin/content/courses/:id/status` (+6)
 - Site : `wisal-front/src/lib/academy/client.ts`, `wisal-front/src/lib/academy/data.ts`, `wisal-front/src/components/academy/sessions-panel.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/app/espace/academy/page.tsx`, `wisal-front/src/app/espace/academy/organisateur/[id]/page.tsx` · Admin : `wisal-admin/src/components/content/content-courses.tsx`, `wisal-admin/src/app/(admin)/academy/page.tsx`, `wisal-admin/src/components/content/shared.tsx`, `wisal-admin/src/components/ops/ops-tables.tsx`
 - Tâches : `academy-reminders`, `payments-expire`
@@ -84,7 +84,7 @@ Source : `wisal-backend/src/db/schema/academy.ts:105` · constante Drizzle `acad
 Index et contraintes : uniqueIndex `academy_registrations_active_uq`, index `academy_registrations_session_idx`, index `academy_registrations_user_idx`, index `academy_registrations_due_idx`
 
 - Écrite par : `wisal-backend/src/modules/academy/academy.payments.ts:60` expireUnpaidRegistrations(), `wisal-backend/src/modules/academy/academy.service.ts:213` cancelSession(), `wisal-backend/src/modules/academy/academy.service.ts:449` registerToSession(), `wisal-backend/src/modules/academy/academy.service.ts:484` enrollElearning(), `wisal-backend/src/modules/academy/academy.service.ts:533` afterRegistration(), `wisal-backend/src/modules/academy/academy.service.ts:579` promoteWaitlist(), `wisal-backend/src/modules/academy/academy.service.ts:625` setRegistrationStatus()
-- Lue par : `wisal-backend/src/modules/academy/academy.service.ts:163` managedCourseDetail(), `wisal-backend/src/modules/academy/academy.service.ts:335` getCourse(), `wisal-backend/src/modules/academy/academy.service.ts:428` startRegistrationPayment(), `wisal-backend/src/modules/academy/academy.service.ts:516` payRegistration(), `wisal-backend/src/modules/academy/academy.service.ts:606` notifyPromoted(), `wisal-backend/src/modules/academy/academy.service.ts:675` sessionRegistrations(), `wisal-backend/src/modules/academy/academy.service.ts:711` myRegistrations(), `wisal-backend/src/modules/academy/academy.service.ts:779` runReminders(), `wisal-backend/src/modules/academy/academy.service.ts:842` listSessionsForAdmin(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:486` courseImpact(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:142` registrationsWhere(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:153` registrationSelect() (+4)
+- Lue par : `wisal-backend/src/modules/academy/academy.service.ts:163` managedCourseDetail(), `wisal-backend/src/modules/academy/academy.service.ts:335` getCourse(), `wisal-backend/src/modules/academy/academy.service.ts:428` startRegistrationPayment(), `wisal-backend/src/modules/academy/academy.service.ts:516` payRegistration(), `wisal-backend/src/modules/academy/academy.service.ts:606` notifyPromoted(), `wisal-backend/src/modules/academy/academy.service.ts:675` sessionRegistrations(), `wisal-backend/src/modules/academy/academy.service.ts:711` myRegistrations(), `wisal-backend/src/modules/academy/academy.service.ts:779` runReminders(), `wisal-backend/src/modules/academy/academy.service.ts:842` listSessionsForAdmin(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:485` courseImpact(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:142` registrationsWhere(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:153` registrationSelect() (+4)
 - Routes (profondeur ≤ 1) : `GET /api/academy/courses/:slug`, `POST /api/academy/sessions/:id/register`, `POST /api/academy/courses/:id/enroll`, `POST /api/academy/registrations/:id/pay`, `GET /api/academy/my-registrations`, `POST /api/academy/registrations/:id/cancel`, `GET /api/academy/manage/courses/:id`, `POST /api/academy/manage/sessions/:id/cancel`, `GET /api/academy/manage/sessions/:id/registrations`, `POST /api/academy/manage/registrations/:id/status`, `GET /api/admin/academy/sessions`, `POST /api/admin/content/sessions/:id/cancel`, `GET /api/admin/ops/academy-registrations`, `GET /api/admin/ops/academy-registrations/export.csv`, `POST /api/admin/ops/academy-registrations/bulk`
 - Site : `wisal-front/src/components/academy/sessions-panel.tsx`, `wisal-front/src/lib/academy/data.ts`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/app/espace/academy/page.tsx`, `wisal-front/src/app/espace/academy/organisateur/[id]/page.tsx` · Admin : `wisal-admin/src/app/(admin)/academy/page.tsx`, `wisal-admin/src/components/content/content-courses.tsx`, `wisal-admin/src/components/ops/ops-tables.tsx`
 - Tâches : `academy-reminders`, `payments-expire`
@@ -106,8 +106,8 @@ Source : `wisal-backend/src/db/schema/admin-content.ts:9` · constante Drizzle `
 
 Index et contraintes : uniqueIndex `content_trash_target_uq`, index `content_trash_purge_idx`
 
-- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:37` leaveTrash(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:72` purgeEquipProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:145` purgeSupplyProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:186` purgeCampusEvent(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:261` restorePro(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:275` purgePro(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:374` restoreListing(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:391` purgeListing(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:581` restoreCourse(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:595` purgeCourse(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:620` restorePage(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:634` purgePage() (+1)
-- Lue par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:106` listTrash(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:128` restoreFromTrash(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:139` purgeFromTrash(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:151` purgeExpiredTrash(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:442` isWisalTrashItem(), `wisal-backend/src/modules/admin-content/admin-content.trash.ts:15` trashOf()
+- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:37` leaveTrash(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:72` purgeEquipProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:145` purgeSupplyProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:186` purgeCampusEvent(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:261` restorePro(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:275` purgePro(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:375` restoreListing(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:392` purgeListing(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:580` restoreCourse(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:594` purgeCourse(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:619` restorePage(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:633` purgePage() (+1)
+- Lue par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:107` listTrash(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:129` restoreFromTrash(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:140` purgeFromTrash(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:152` purgeExpiredTrash(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:441` isWisalTrashItem(), `wisal-backend/src/modules/admin-content/admin-content.trash.ts:15` trashOf()
 - Routes (profondeur ≤ 1) : `POST /api/admin/content/listings/:id/restore`, `POST /api/admin/content/listings/bulk`, `POST /api/admin/content/courses/:id/restore`, `POST /api/admin/content/courses/bulk`, `POST /api/admin/content/pages/:id/restore`, `GET /api/admin/content/trash`, `POST /api/admin/content/trash/:id/restore`, `DELETE /api/admin/content/trash/:id`, `POST /api/admin/content/pros/:id/restore`, `POST /api/admin/content/pros/bulk`
 - Site : — · Admin : `wisal-admin/src/components/content/listing-editor.tsx`, `wisal-admin/src/components/content/content-listings.tsx`, `wisal-admin/src/components/content/content-courses.tsx`, `wisal-admin/src/app/(admin)/corbeille/page.tsx`, `wisal-admin/src/components/content/content-pros.tsx`
 - Tâches : `content-trash-purge`
@@ -131,7 +131,7 @@ Index et contraintes : check `automation_rules_channel_chk`
 - Routes (profondeur ≤ 1) : `PATCH /api/admin/automations/:key`, `DELETE /api/admin/automations/:key`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/automatisations/page.tsx`
 - Tâches : —
-- Migrations : 0041_automatisations.sql
+- Migrations : 0041_automatisations.sql, 0055_juridique_contact.sql
 
 ## automation_sends
 
@@ -151,8 +151,8 @@ Source : `wisal-backend/src/db/schema/automations.ts:43` · constante Drizzle `a
 
 Index et contraintes : uniqueIndex `automation_sends_rule_subject_uq`, index `automation_sends_rule_created_idx`, index `automation_sends_user_created_idx`, check `automation_sends_status_chk`
 
-- Écrite par : `wisal-backend/src/modules/automations/automations.engine.ts:126` claim(), `wisal-backend/src/modules/automations/automations.engine.ts:167` dispatch(), `wisal-backend/src/modules/automations/automations.engine.ts:246` sweepConversions(), `wisal-backend/src/modules/automations/automations.ops.ts:145` inactiveAccounts()
-- Lue par : `wisal-backend/src/modules/automations/automations.engine.ts:135` alreadyHandled(), `wisal-backend/src/modules/automations/automations.engine.ts:265` ruleStats(), `wisal-backend/src/modules/automations/automations.ops.ts:230` weekFigures(), `wisal-backend/src/modules/automations/automations.service.ts:136` getRule(), `wisal-backend/src/modules/automations/automations.service.ts:223` recentSends()
+- Écrite par : `wisal-backend/src/modules/automations/automations.engine.ts:126` claim(), `wisal-backend/src/modules/automations/automations.engine.ts:167` dispatch(), `wisal-backend/src/modules/automations/automations.engine.ts:246` sweepConversions(), `wisal-backend/src/modules/automations/automations.ops.ts:146` inactiveAccounts()
+- Lue par : `wisal-backend/src/modules/automations/automations.engine.ts:135` alreadyHandled(), `wisal-backend/src/modules/automations/automations.engine.ts:265` ruleStats(), `wisal-backend/src/modules/automations/automations.ops.ts:231` weekFigures(), `wisal-backend/src/modules/automations/automations.service.ts:136` getRule(), `wisal-backend/src/modules/automations/automations.service.ts:223` recentSends()
 - Routes (profondeur ≤ 1) : `GET /api/admin/automations/:key`, `GET /api/admin/automations/:key/sends`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/automatisations/page.tsx`
 - Tâches : —
@@ -205,8 +205,8 @@ Source : `wisal-backend/src/db/schema/automations.ts:96` · constante Drizzle `l
 
 Index et contraintes : index `listing_prescreens_score_idx`
 
-- Écrite par : `wisal-backend/src/modules/automations/automations.ops.ts:65` prescreenListing()
-- Lue par : `wisal-backend/src/modules/automations/automations.ops.ts:95` listingPrescreen(), `wisal-backend/src/modules/moderation/moderation.routes.ts:20` listQuery()
+- Écrite par : `wisal-backend/src/modules/automations/automations.ops.ts:66` prescreenListing()
+- Lue par : `wisal-backend/src/modules/automations/automations.ops.ts:96` listingPrescreen(), `wisal-backend/src/modules/moderation/moderation.routes.ts:20` listQuery()
 - Routes (profondeur ≤ 1) : `GET /api/admin/moderation/listings`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/career/page.tsx`, `wisal-admin/src/app/(admin)/transfer/page.tsx`, `wisal-admin/src/components/rubrics/listings-moderation.tsx`
 - Tâches : —
@@ -228,7 +228,7 @@ Source : `wisal-backend/src/db/schema/automations.ts:113` · constante Drizzle `
 
 Index et contraintes : uniqueIndex `newsletter_drafts_period_uq`, check `newsletter_drafts_status_chk`
 
-- Écrite par : `wisal-backend/src/modules/automations/automations.ops.ts:451` sendNewsletterDraft(), `wisal-backend/src/modules/automations/automations.ops.ts:467` newsletterMonthly(), `wisal-backend/src/modules/automations/automations.service.ts:248` updateNewsletterDraft(), `wisal-backend/src/modules/automations/automations.service.ts:256` decideNewsletterDraft()
+- Écrite par : `wisal-backend/src/modules/automations/automations.ops.ts:463` sendNewsletterDraft(), `wisal-backend/src/modules/automations/automations.ops.ts:479` newsletterMonthly(), `wisal-backend/src/modules/automations/automations.service.ts:248` updateNewsletterDraft(), `wisal-backend/src/modules/automations/automations.service.ts:256` decideNewsletterDraft()
 - Lue par : `wisal-backend/src/modules/automations/automations.service.ts:240` listNewsletterDrafts(), `wisal-backend/src/modules/automations/automations.service.ts:242` draftOr404()
 - Routes (profondeur ≤ 1) : `GET /api/admin/automations/newsletter`, `PUT /api/admin/automations/newsletter/:id`, `POST /api/admin/automations/newsletter/:id/:decision`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/automatisations/page.tsx`
@@ -287,7 +287,7 @@ Source : `wisal-backend/src/db/schema/career.ts:61` · constante Drizzle `jobApp
 Index et contraintes : uniqueIndex `job_applications_listing_candidate_uq`, index `job_applications_candidate_idx`, index `job_applications_listing_status_idx`
 
 - Écrite par : `wisal-backend/src/modules/career/career.service.ts:116` apply(), `wisal-backend/src/modules/career/career.service.ts:196` changeStatus(), `wisal-backend/src/modules/career/career.service.ts:563` runApplicationReminders(), `wisal-backend/src/modules/stockage/stockage.lifecycle.ts:81` expireApplications()
-- Lue par : `wisal-backend/src/modules/account/account.service.ts:179` exportData(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:223` listingImpact(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:221` applicationsWhere(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:233` applicationSelect(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:248` applicationsBase(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:257` listApplications(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:272` applicationsCsv(), `wisal-backend/src/modules/automations/automations.rules.ts:476` actedSince(), `wisal-backend/src/modules/career/career.matching.ts:89` jobsForCandidate(), `wisal-backend/src/modules/career/career.service.ts:90` cvUsedByApplication(), `wisal-backend/src/modules/career/career.service.ts:156` myApplications(), `wisal-backend/src/modules/career/career.service.ts:173` myApplicationFor() (+7)
+- Lue par : `wisal-backend/src/modules/account/account.service.ts:179` exportData(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:224` listingImpact(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:221` applicationsWhere(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:233` applicationSelect(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:248` applicationsBase(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:257` listApplications(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:272` applicationsCsv(), `wisal-backend/src/modules/automations/automations.rules.ts:476` actedSince(), `wisal-backend/src/modules/career/career.matching.ts:89` jobsForCandidate(), `wisal-backend/src/modules/career/career.service.ts:90` cvUsedByApplication(), `wisal-backend/src/modules/career/career.service.ts:156` myApplications(), `wisal-backend/src/modules/career/career.service.ts:173` myApplicationFor() (+7)
 - Routes (profondeur ≤ 1) : `GET /api/account/export`, `POST /api/career/jobs/:id/apply`, `GET /api/career/jobs/:id/my-application`, `GET /api/career/applications`, `POST /api/career/applications/:id/withdraw`, `GET /api/career/my-jobs`, `GET /api/career/my-jobs/:id/applications`, `GET /api/career/recommended-jobs`, `GET /api/admin/ops/job-applications`, `GET /api/admin/ops/job-applications/export.csv`
 - Site : `wisal-front/src/app/espace/profil/page.tsx`, `wisal-front/src/components/career/apply-panel.tsx`, `wisal-front/src/components/career/espace/hub.tsx`, `wisal-front/src/components/career/espace/my-applications.tsx`, `wisal-front/src/components/career/espace/recruiter.tsx`, `wisal-front/src/components/career/espace/matching.tsx` · Admin : `wisal-admin/src/components/ops/ops-tables.tsx`
 - Tâches : `career-reminders`
@@ -357,8 +357,8 @@ Source : `wisal-backend/src/db/schema/career.ts:129` · constante Drizzle `campu
 
 Index et contraintes : uniqueIndex `campus_events_slug_uq`, index `campus_events_upcoming_idx`, check `campus_events_dates_chk`
 
-- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:166` trashCampusEvent(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:176` restoreCampusEvent(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:186` purgeCampusEvent(), `wisal-backend/src/modules/career/career.routes.ts:349` adminCampusRouter(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:160` eventOr404(), `wisal-backend/src/modules/career/career.routes.ts:319` campusRouter(), `wisal-backend/src/modules/demo/demo.service.ts:68` exampleCounts()
+- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:166` trashCampusEvent(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:176` restoreCampusEvent(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:186` purgeCampusEvent(), `wisal-backend/src/modules/career/career.routes.ts:349` adminCampusRouter(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:160` eventOr404(), `wisal-backend/src/modules/career/career.routes.ts:319` campusRouter(), `wisal-backend/src/modules/demo/demo.service.ts:69` exampleCounts()
 - Routes (profondeur ≤ 1) : `GET /api/campus/events`, `GET /api/campus/events/:slug`, `GET /api/admin/campus/events`, `POST /api/admin/campus/events`, `PATCH /api/admin/campus/events/:id`, `DELETE /api/admin/campus/events/:id`, `POST /api/admin/campus/events/:id/restore`, `GET /api/admin/demo-data`, `POST /api/admin/demo-data/purge`
 - Site : `wisal-front/src/lib/career/data.ts`, `wisal-front/src/lib/seo/not-found-proxy.ts` · Admin : `wisal-admin/src/app/(admin)/career/page.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`
 - Tâches : —
@@ -415,8 +415,8 @@ Source : `wisal-backend/src/db/schema/contenu.ts:25` · constante Drizzle `conte
 
 Index et contraintes : uniqueIndex `content_versions_key_version_uq`, index `content_versions_key_idx`
 
-- Écrite par : `wisal-backend/src/modules/cms/cms.service.ts:282` setMenu(), `wisal-backend/src/modules/content/content.service.ts:240` write()
-- Lue par : `wisal-backend/src/modules/cms/cms.service.ts:307` listMenuVersions(), `wisal-backend/src/modules/cms/cms.service.ts:312` restoreMenuVersion(), `wisal-backend/src/modules/content/content.service.ts:271` listEntryVersions(), `wisal-backend/src/modules/content/content.service.ts:278` restoreEntryVersion()
+- Écrite par : `wisal-backend/src/modules/cms/cms.service.ts:287` setMenu(), `wisal-backend/src/modules/content/content.service.ts:240` write()
+- Lue par : `wisal-backend/src/modules/cms/cms.service.ts:312` listMenuVersions(), `wisal-backend/src/modules/cms/cms.service.ts:317` restoreMenuVersion(), `wisal-backend/src/modules/content/content.service.ts:271` listEntryVersions(), `wisal-backend/src/modules/content/content.service.ts:278` restoreEntryVersion()
 - Routes (profondeur ≤ 1) : `PUT /api/admin/cms/menus/:key`, `GET /api/admin/cms/menus/:key/versions`, `POST /api/admin/cms/menus/:key/versions/:version/restore`, `GET /api/admin/dictionary/entries/:key/versions`, `POST /api/admin/dictionary/entries/:key/versions/:version/restore`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/cms/menus/page.tsx`, `wisal-admin/src/app/(admin)/cms/libelles/page.tsx`
 - Tâches : —
@@ -424,7 +424,7 @@ Index et contraintes : uniqueIndex `content_versions_key_version_uq`, index `con
 
 ## media_assets
 
-Source : `wisal-backend/src/db/schema/contenu.ts:44` · constante Drizzle `mediaAssets`
+Source : `wisal-backend/src/db/schema/contenu.ts:46` · constante Drizzle `mediaAssets`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -438,16 +438,20 @@ Source : `wisal-backend/src/db/schema/contenu.ts:44` · constante Drizzle `media
 | height | integer |  |  |
 | bytes | integer | non nul, défaut |  |
 | duration_s | integer |  |  |
+| modele | text |  |  |
+| prompt | text |  |  |
+| parametres | jsonb |  |  |
+| droits | text |  |  |
 | created_by_id | uuid |  |  |
 
 Index et contraintes : uniqueIndex `media_assets_key_uq`, index `media_assets_created_idx`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:48` uploadAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:116` updateAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:125` replaceAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:139` deleteAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:153` cleanupUnused()
-- Lue par : `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:86` listAssets(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:97` getAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:168` mediaFor()
-- Routes (profondeur ≤ 1) : `GET /api/admin/cms/preview`, `POST /api/admin/demo-data/purge`, `GET /api/admin/mediatheque`, `POST /api/admin/mediatheque`, `POST /api/admin/mediatheque/cleanup`, `PATCH /api/admin/mediatheque/:id`, `POST /api/admin/mediatheque/:id/replace`, `DELETE /api/admin/mediatheque/:id`
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:64` uploadAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:132` updateAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:145` setCaptions(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:155` removeCaptions(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:166` replaceAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:180` deleteAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:194` cleanupUnused(), `wisal-backend/src/modules/uploads/variantes.reprise.ts:51` repriseVariantes()
+- Lue par : `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:46` storeFiles(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:102` listAssets(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:113` getAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:209` mediaFor()
+- Routes (profondeur ≤ 1) : `GET /api/admin/cms/preview`, `POST /api/admin/demo-data/purge`, `GET /api/admin/mediatheque`, `POST /api/admin/mediatheque`, `POST /api/admin/mediatheque/cleanup`, `PATCH /api/admin/mediatheque/:id`, `POST /api/admin/mediatheque/:id/replace`, `PUT /api/admin/mediatheque/:id/captions`, `DELETE /api/admin/mediatheque/:id/captions`, `DELETE /api/admin/mediatheque/:id`
 - Site : `wisal-front/src/app/apercu/page.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/components/cms/media-input.tsx`, `wisal-admin/src/components/cms/media-library.tsx`, `wisal-admin/src/app/(admin)/cms/medias/page.tsx`
 - Tâches : —
-- Migrations : 0038_contenu_editable.sql
+- Migrations : 0038_contenu_editable.sql, 0056_studio_visuel.sql, 0057_sous_titres_videos.sql, 0058_variantes_images.sql
 
 ## pro_profiles
 
@@ -474,8 +478,8 @@ Source : `wisal-backend/src/db/schema/designbuild.ts:30` · constante Drizzle `p
 
 Index et contraintes : uniqueIndex `pro_profiles_org_uq`, uniqueIndex `pro_profiles_slug_uq`, index `pro_profiles_status_idx`, check `pro_profiles_rubrics_ck`, check `pro_profiles_price_ck`
 
-- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.pros.ts:122` createProByStaff(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:165` updateProByStaff(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:179` setProStatus(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:248` trashPro(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:261` restorePro(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:275` purgePro(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:194` createProfile(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:233` updateProfile(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:252` submitProfile(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:693` moderateProfile()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-content.pros.ts:60` inTrashSql(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:62` proWhere(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:71` proSelect(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:81` listPros(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:90` proOr404(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:96` getPro(), `wisal-backend/src/modules/automations/automations.ops.ts:122` verificationReminder(), `wisal-backend/src/modules/demo/demo.service.ts:68` exampleCounts(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:85` searchPros(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:119` getPublicPro(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:142` profileForMember(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:154` myProfiles() (+8)
+- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.pros.ts:122` createProByStaff(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:165` updateProByStaff(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:179` setProStatus(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:248` trashPro(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:261` restorePro(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:275` purgePro(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:194` createProfile(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:233` updateProfile(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:252` submitProfile(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:693` moderateProfile()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-content.pros.ts:60` inTrashSql(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:62` proWhere(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:71` proSelect(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:81` listPros(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:90` proOr404(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:96` getPro(), `wisal-backend/src/modules/automations/automations.ops.ts:123` verificationReminder(), `wisal-backend/src/modules/demo/demo.service.ts:69` exampleCounts(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:85` searchPros(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:119` getPublicPro(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:142` profileForMember(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:154` myProfiles() (+8)
 - Routes (profondeur ≤ 1) : `GET /api/admin/demo-data`, `POST /api/admin/demo-data/purge`, `GET /api/pros`, `GET /api/pros/me/profiles`, `POST /api/pros/me/profiles`, `PATCH /api/pros/me/profiles/:id`, `POST /api/pros/me/profiles/:id/submit`, `GET /api/pros/me/requests`, `GET /api/pros/:slug`, `POST /api/projects`, `GET /api/projects/documents/:id/link`, `GET /api/inspirations/:slug`, `POST /api/admin/designbuild/projects/:id/forward`, `GET /api/admin/designbuild/profiles`, `GET /api/admin/designbuild/candidates` (+10)
 - Site : `wisal-front/src/lib/designbuild/data.ts`, `wisal-front/src/components/designbuild/espace/pro-space.tsx`, `wisal-front/src/components/designbuild/espace/pro-requests.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/components/designbuild/project-form.tsx`, `wisal-front/src/components/designbuild/espace/shared.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx`, `wisal-admin/src/app/(admin)/design-build/page.tsx`, `wisal-admin/src/components/content/content-pros.tsx`
 - Tâches : —
@@ -498,7 +502,7 @@ Source : `wisal-backend/src/db/schema/designbuild.ts:70` · constante Drizzle `p
 Index et contraintes : index `pro_photos_profile_idx`
 
 - Écrite par : `wisal-backend/src/modules/admin-content/admin-content.pros.ts:204` addProPhotosByStaff(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:223` deleteProPhotoByStaff(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:233` reorderProPhotos(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:260` addProPhotos(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:277` deleteProPhoto()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-content.pros.ts:96` getPro(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:275` purgePro(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:52` photosFor()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-content.pros.ts:96` getPro(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:275` purgePro(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:52` photosFor()
 - Routes (profondeur ≤ 1) : `POST /api/admin/demo-data/purge`, `POST /api/pros/me/profiles/:id/photos`, `DELETE /api/pros/me/profiles/:id/photos/:photoId`, `GET /api/admin/content/pros/:id`, `POST /api/admin/content/pros/:id/photos`, `DELETE /api/admin/content/pros/:id/photos/:photoId`, `POST /api/admin/content/pros/:id/photos/order`
 - Site : `wisal-front/src/components/designbuild/espace/pro-space.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/components/content/content-pros.tsx`
 - Tâches : —
@@ -565,7 +569,7 @@ Source : `wisal-backend/src/db/schema/designbuild.ts:132` · constante Drizzle `
 
 Index et contraintes : uniqueIndex `project_forwards_uq`, index `project_forwards_profile_idx`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:463` getProRequest(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:502` submitQuote(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:539` declineRequest(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:615` forwardProject()
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:463` getProRequest(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:502` submitQuote(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:539` declineRequest(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:615` forwardProject()
 - Lue par : `wisal-backend/src/modules/admin-content/admin-content.pros.ts:275` purgePro(), `wisal-backend/src/modules/automations/automations.rules.ts:170` quoteFollowupProject(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:335` quotesFor(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:427` forwardForMember(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:438` listProRequests(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:555` canReadProjectDocument()
 - Routes (profondeur ≤ 1) : `POST /api/admin/demo-data/purge`, `GET /api/pros/me/requests`, `GET /api/pros/me/requests/:id`, `POST /api/pros/me/requests/:id/quote`, `POST /api/pros/me/requests/:id/decline`, `GET /api/projects/documents/:id/link`, `POST /api/admin/designbuild/projects/:id/forward`
 - Site : `wisal-front/src/components/designbuild/espace/pro-requests.tsx`, `wisal-front/src/components/designbuild/espace/shared.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/design-build/page.tsx`
@@ -589,7 +593,7 @@ Source : `wisal-backend/src/db/schema/designbuild.ts:158` · constante Drizzle `
 
 Index et contraintes : uniqueIndex `project_quotes_forward_uq`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:502` submitQuote()
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:502` submitQuote()
 - Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:170` quoteFollowupProject(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:335` quotesFor(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:438` listProRequests(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:463` getProRequest()
 - Routes (profondeur ≤ 1) : `POST /api/admin/demo-data/purge`, `GET /api/pros/me/requests`, `GET /api/pros/me/requests/:id`, `POST /api/pros/me/requests/:id/quote`
 - Site : `wisal-front/src/components/designbuild/espace/pro-requests.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`
@@ -618,8 +622,8 @@ Source : `wisal-backend/src/db/schema/designbuild.ts:180` · constante Drizzle `
 
 Index et contraintes : uniqueIndex `inspirations_slug_uq`, index `inspirations_status_idx`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:754` createInspiration(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:767` updateInspiration(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:781` setInspirationImage(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:797` deleteInspiration()
-- Lue par : `wisal-backend/src/modules/demo/demo.service.ts:68` exampleCounts(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:710` publicInspiration(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:727` listInspirations(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:738` getInspiration(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:749` adminListInspirations(), `wisal-backend/src/modules/tags/tags.service.ts:38` PUBLIC_SOURCES(), `wisal-backend/src/modules/tags/tags.service.ts:225` previews(), `wisal-backend/src/modules/tags/tags.service.ts:520` syncLegacyColumns()
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:754` createInspiration(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:767` updateInspiration(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:781` setInspirationImage(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:797` deleteInspiration()
+- Lue par : `wisal-backend/src/modules/demo/demo.service.ts:69` exampleCounts(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:710` publicInspiration(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:727` listInspirations(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:738` getInspiration(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:749` adminListInspirations(), `wisal-backend/src/modules/tags/tags.service.ts:38` PUBLIC_SOURCES(), `wisal-backend/src/modules/tags/tags.service.ts:225` previews(), `wisal-backend/src/modules/tags/tags.service.ts:520` syncLegacyColumns()
 - Routes (profondeur ≤ 1) : `GET /api/admin/demo-data`, `POST /api/admin/demo-data/purge`, `GET /api/inspirations`, `GET /api/inspirations/:slug`, `GET /api/admin/designbuild/inspirations`, `POST /api/admin/designbuild/inspirations`, `PATCH /api/admin/designbuild/inspirations/:id`, `POST /api/admin/designbuild/inspirations/:id/image`, `DELETE /api/admin/designbuild/inspirations/:id`
 - Site : `wisal-front/src/lib/designbuild/data.ts` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx`, `wisal-admin/src/app/(admin)/design-build/page.tsx`
 - Tâches : —
@@ -708,8 +712,8 @@ Source : `wisal-backend/src/db/schema/lab.ts:17` · constante Drizzle `labProfil
 
 Index et contraintes : uniqueIndex `lab_profiles_slug_uq`, index `lab_profiles_published_idx`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/lab/lab.service.ts:159` upsertProfile()
-- Lue par : `wisal-backend/src/modules/demo/demo.service.ts:68` exampleCounts(), `wisal-backend/src/modules/lab/lab.service.ts:52` photosFor(), `wisal-backend/src/modules/lab/lab.service.ts:85` profileSelect(), `wisal-backend/src/modules/lab/lab.service.ts:109` directory(), `wisal-backend/src/modules/lab/lab.service.ts:135` labBySlug(), `wisal-backend/src/modules/lab/lab.service.ts:148` getMyProfile(), `wisal-backend/src/modules/lab/lab.service.ts:221` createOrder(), `wisal-backend/src/modules/lab/lab.service.ts:290` orderDetail()
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/lab/lab.service.ts:159` upsertProfile()
+- Lue par : `wisal-backend/src/modules/demo/demo.service.ts:69` exampleCounts(), `wisal-backend/src/modules/lab/lab.service.ts:52` photosFor(), `wisal-backend/src/modules/lab/lab.service.ts:85` profileSelect(), `wisal-backend/src/modules/lab/lab.service.ts:109` directory(), `wisal-backend/src/modules/lab/lab.service.ts:135` labBySlug(), `wisal-backend/src/modules/lab/lab.service.ts:148` getMyProfile(), `wisal-backend/src/modules/lab/lab.service.ts:221` createOrder(), `wisal-backend/src/modules/lab/lab.service.ts:290` orderDetail()
 - Routes (profondeur ≤ 1) : `GET /api/admin/demo-data`, `POST /api/admin/demo-data/purge`, `GET /api/lab/labs`, `GET /api/lab/labs/:slug`, `GET /api/lab/my-labs/:orgId/profile`, `PUT /api/lab/my-labs/:orgId/profile`, `POST /api/lab/orders`, `GET /api/lab/orders/:id`, `GET /api/lab/orders/:id/pdf`
 - Site : `wisal-front/src/components/lab/order-form.tsx`, `wisal-front/src/lib/lab/data.ts`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/components/lab/profile-editor.tsx`, `wisal-front/src/components/lab/order-detail.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/lab/page.tsx`, `wisal-admin/src/components/content/lab-profiles.tsx`
 - Tâches : —
@@ -731,7 +735,7 @@ Source : `wisal-backend/src/db/schema/lab.ts:41` · constante Drizzle `labProfil
 Index et contraintes : index `lab_profile_photos_org_idx`
 
 - Écrite par : `wisal-backend/src/modules/lab/lab.service.ts:179` addLabPhoto(), `wisal-backend/src/modules/lab/lab.service.ts:191` deleteLabPhoto()
-- Lue par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/lab/lab.service.ts:52` photosFor()
+- Lue par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/lab/lab.service.ts:52` photosFor()
 - Routes (profondeur ≤ 1) : `POST /api/admin/demo-data/purge`, `POST /api/lab/my-labs/:orgId/photos`, `DELETE /api/lab/my-labs/:orgId/photos/:photoId`
 - Site : `wisal-front/src/components/lab/profile-editor.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/components/content/lab-profiles.tsx`
 - Tâches : —
@@ -760,7 +764,7 @@ Source : `wisal-backend/src/db/schema/lab.ts:68` · constante Drizzle `labOrders
 
 Index et contraintes : uniqueIndex `lab_orders_reference_uq`, index `lab_orders_lab_idx`, index `lab_orders_dentist_idx`, check `lab_orders_patient_ref_len`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/lab/lab.service.ts:221` createOrder(), `wisal-backend/src/modules/lab/lab.service.ts:364` changeStatus(), `wisal-backend/src/modules/lab/lab.service.ts:395` cancelByDentist(), `wisal-backend/src/modules/lab/lab.service.ts:446` postMessage()
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/lab/lab.service.ts:221` createOrder(), `wisal-backend/src/modules/lab/lab.service.ts:364` changeStatus(), `wisal-backend/src/modules/lab/lab.service.ts:395` cancelByDentist(), `wisal-backend/src/modules/lab/lab.service.ts:446` postMessage()
 - Lue par : `wisal-backend/src/modules/lab/lab.service.ts:280` loadOrderFor(), `wisal-backend/src/modules/lab/lab.service.ts:306` publicOrder(), `wisal-backend/src/modules/lab/lab.service.ts:331` listOrders(), `wisal-backend/src/modules/lab/lab.service.ts:467` staffListOrders()
 - Routes (profondeur ≤ 1) : `POST /api/admin/demo-data/purge`, `POST /api/lab/orders`, `GET /api/lab/orders`, `POST /api/lab/orders/:id/status`, `POST /api/lab/orders/:id/cancel`, `POST /api/lab/orders/:id/messages`, `POST /api/lab/orders/:id/files`, `GET /api/lab/files/:docId/link`, `GET /api/admin/lab/orders`
 - Site : `wisal-front/src/components/lab/order-form.tsx`, `wisal-front/src/app/espace/lab/page.tsx`, `wisal-front/src/components/lab/order-detail.tsx`, `wisal-front/src/lib/lab/upload.ts` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/lab/page.tsx`
@@ -842,8 +846,8 @@ Source : `wisal-backend/src/db/schema/media.ts:24` · constante Drizzle `mediaAr
 
 Index et contraintes : index `media_meta_category_idx`, index `media_meta_tags_idx`
 
-- Écrite par : `wisal-backend/src/modules/media/media.service.ts:222` deleteCategory(), `wisal-backend/src/modules/media/media.service.ts:243` setMeta()
-- Lue par : `wisal-backend/src/modules/media/media.service.ts:44` cardColumns(), `wisal-backend/src/modules/media/media.service.ts:81` baseQuery(), `wisal-backend/src/modules/media/media.service.ts:85` listArticles(), `wisal-backend/src/modules/media/media.service.ts:105` getArticle(), `wisal-backend/src/modules/media/media.service.ts:145` relatedArticles(), `wisal-backend/src/modules/media/media.service.ts:154` listCategories(), `wisal-backend/src/modules/media/media.service.ts:237` getMeta()
+- Écrite par : `wisal-backend/src/modules/media/media.service.ts:224` deleteCategory(), `wisal-backend/src/modules/media/media.service.ts:245` setMeta()
+- Lue par : `wisal-backend/src/modules/media/media.service.ts:45` cardColumns(), `wisal-backend/src/modules/media/media.service.ts:82` baseQuery(), `wisal-backend/src/modules/media/media.service.ts:86` listArticles(), `wisal-backend/src/modules/media/media.service.ts:107` getArticle(), `wisal-backend/src/modules/media/media.service.ts:147` relatedArticles(), `wisal-backend/src/modules/media/media.service.ts:156` listCategories(), `wisal-backend/src/modules/media/media.service.ts:239` getMeta()
 - Routes (profondeur ≤ 1) : `GET /api/media/categories`, `GET /api/media/articles`, `GET /api/media/articles/:type/:slug`, `GET /api/admin/media/categories`, `DELETE /api/admin/media/categories/:id`, `GET /api/admin/media/articles/:id/meta`, `PUT /api/admin/media/articles/:id/meta`
 - Site : `wisal-front/src/lib/media/data.ts`, `wisal-front/src/lib/seo/not-found-proxy.ts` · Admin : `wisal-admin/src/app/(admin)/media/page.tsx`
 - Tâches : —
@@ -864,7 +868,7 @@ Source : `wisal-backend/src/db/schema/notif.ts:25` · constante Drizzle `staffNo
 
 Index et contraintes : index `staff_notifications_created_idx`, index `staff_notifications_category_idx`
 
-- Écrite par : `wisal-backend/src/modules/automations/automations.engine.ts:167` dispatch(), `wisal-backend/src/modules/automations/automations.ops.ts:467` newsletterMonthly(), `wisal-backend/src/modules/team-notifications/team-notifications.service.ts:100` notifyTeam()
+- Écrite par : `wisal-backend/src/modules/automations/automations.engine.ts:167` dispatch(), `wisal-backend/src/modules/automations/automations.ops.ts:479` newsletterMonthly(), `wisal-backend/src/modules/team-notifications/team-notifications.service.ts:100` notifyTeam()
 - Lue par : `wisal-backend/src/modules/team-notifications/team-notifications.service.ts:129` listFeed(), `wisal-backend/src/modules/team-notifications/team-notifications.service.ts:160` markRead()
 - Routes (profondeur ≤ 1) : `GET /api/admin/team-notifications/feed`, `POST /api/admin/team-notifications/feed/read`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/notifications/page.tsx`, `wisal-admin/src/components/admin-shell.tsx`
@@ -912,7 +916,7 @@ Source : `wisal-backend/src/db/schema/notif.ts:66` · constante Drizzle `emailDe
 Index et contraintes : index `email_deliveries_provider_idx`, index `email_deliveries_created_idx`, index `email_deliveries_status_idx`, index `email_deliveries_category_idx`
 
 - Écrite par : `wisal-backend/src/modules/account/account.service.ts:217` anonymizeAccount(), `wisal-backend/src/modules/automations/automations.engine.ts:146` queueEmail(), `wisal-backend/src/modules/emails/emails.service.ts:253` resendDelivery(), `wisal-backend/src/modules/emails/emails.service.ts:285` purgeOldPayloads(), `wisal-backend/src/modules/emails/emails.service.ts:298` purgeExpiredDeliveries(), `wisal-backend/src/modules/emails/emails.service.ts:327` handleResendEvent(), `wisal-backend/src/modules/team-notifications/team-notifications.service.ts:71` sendLogged()
-- Lue par : `wisal-backend/src/modules/automations/automations.engine.ts:265` ruleStats(), `wisal-backend/src/modules/automations/automations.ops.ts:230` weekFigures(), `wisal-backend/src/modules/emails/emails.service.ts:128` usageReport(), `wisal-backend/src/modules/emails/emails.service.ts:200` listAllDeliveries(), `wisal-backend/src/modules/emails/emails.service.ts:245` deliveryContent(), `wisal-backend/src/modules/team-notifications/team-notifications.service.ts:114` sendTestEmail(), `wisal-backend/src/modules/team-notifications/team-notifications.service.ts:174` listDeliveries()
+- Lue par : `wisal-backend/src/modules/automations/automations.engine.ts:265` ruleStats(), `wisal-backend/src/modules/automations/automations.ops.ts:231` weekFigures(), `wisal-backend/src/modules/emails/emails.service.ts:128` usageReport(), `wisal-backend/src/modules/emails/emails.service.ts:200` listAllDeliveries(), `wisal-backend/src/modules/emails/emails.service.ts:245` deliveryContent(), `wisal-backend/src/modules/team-notifications/team-notifications.service.ts:114` sendTestEmail(), `wisal-backend/src/modules/team-notifications/team-notifications.service.ts:174` listDeliveries()
 - Routes (profondeur ≤ 1) : `POST /api/webhooks/resend`, `POST /api/admin/team-notifications/settings/:category/test`, `GET /api/admin/team-notifications/deliveries`, `GET /api/admin/emails/usage`, `PUT /api/admin/emails/quota`, `GET /api/admin/emails/deliveries`, `GET /api/admin/emails/deliveries/:id/content`, `POST /api/admin/emails/deliveries/:id/resend`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/notifications/page.tsx`, `wisal-admin/src/app/(admin)/emails/page.tsx`
 - Tâches : `emails-maintenance`
@@ -935,8 +939,8 @@ Source : `wisal-backend/src/db/schema/notif.ts:107` · constante Drizzle `listin
 
 Index et contraintes : index `listing_promotions_listing_idx`, index `listing_promotions_live_idx`, check `listing_promotions_priority_check`, check `listing_promotions_dates_check`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/promotions/promotions.payments.ts:67` myPromotionOrders(), `wisal-backend/src/modules/promotions/promotions.service.ts:79` createPromotion(), `wisal-backend/src/modules/promotions/promotions.service.ts:98` updatePromotion(), `wisal-backend/src/modules/promotions/promotions.service.ts:126` deletePromotion(), `wisal-backend/src/modules/promotions/promotions.service.ts:188` featureFromModeration(), `wisal-backend/src/modules/promotions/promotions.service.ts:236` endStalePromotions()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:223` listingImpact(), `wisal-backend/src/modules/automations/automations.rules.ts:327` promotionEnding(), `wisal-backend/src/modules/demo/demo.service.ts:68` exampleCounts(), `wisal-backend/src/modules/listings/listings.delete.ts:67` listingDeletability(), `wisal-backend/src/modules/promotions/promotions.payments.ts:30` nextStart(), `wisal-backend/src/modules/promotions/promotions.service.ts:19` isPromotionLive(), `wisal-backend/src/modules/promotions/promotions.service.ts:55` pickFeatured(), `wisal-backend/src/modules/promotions/promotions.service.ts:92` getPromotionOr404(), `wisal-backend/src/modules/promotions/promotions.service.ts:133` listPromotions(), `wisal-backend/src/modules/promotions/promotions.service.ts:210` recordExposures()
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/promotions/promotions.payments.ts:67` myPromotionOrders(), `wisal-backend/src/modules/promotions/promotions.service.ts:79` createPromotion(), `wisal-backend/src/modules/promotions/promotions.service.ts:98` updatePromotion(), `wisal-backend/src/modules/promotions/promotions.service.ts:126` deletePromotion(), `wisal-backend/src/modules/promotions/promotions.service.ts:188` featureFromModeration(), `wisal-backend/src/modules/promotions/promotions.service.ts:236` endStalePromotions()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:224` listingImpact(), `wisal-backend/src/modules/automations/automations.rules.ts:327` promotionEnding(), `wisal-backend/src/modules/demo/demo.service.ts:69` exampleCounts(), `wisal-backend/src/modules/listings/listings.delete.ts:68` listingDeletability(), `wisal-backend/src/modules/promotions/promotions.payments.ts:30` nextStart(), `wisal-backend/src/modules/promotions/promotions.service.ts:19` isPromotionLive(), `wisal-backend/src/modules/promotions/promotions.service.ts:55` pickFeatured(), `wisal-backend/src/modules/promotions/promotions.service.ts:92` getPromotionOr404(), `wisal-backend/src/modules/promotions/promotions.service.ts:133` listPromotions(), `wisal-backend/src/modules/promotions/promotions.service.ts:210` recordExposures()
 - Routes (profondeur ≤ 1) : `POST /api/promotions/events`, `POST /api/admin/moderation/listings/:id/feature`, `GET /api/admin/promotions`, `POST /api/admin/promotions`, `PATCH /api/admin/promotions/:id`, `DELETE /api/admin/promotions/:id`, `GET /api/promotions/mine`, `GET /api/admin/demo-data`, `POST /api/admin/demo-data/purge`
 - Site : `wisal-front/src/components/immo/featured-beacons.tsx`, `wisal-front/src/components/promotions/feature-listing.tsx` · Admin : `wisal-admin/src/components/rubrics/listings-moderation.tsx`, `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`
 - Tâches : `promotions-expire`
@@ -978,8 +982,8 @@ Source : `wisal-backend/src/db/schema/notif.ts:156` · constante Drizzle `promot
 
 Index et contraintes : index `promotion_orders_user_idx`, index `promotion_orders_listing_idx`, check `promotion_orders_price_pos`, check `promotion_orders_days_pos`
 
-- Écrite par : `wisal-backend/src/modules/listings/listings.delete.ts:137` cancelUnpaidPromotionOrders(), `wisal-backend/src/modules/promotions/promotions.payments.ts:39` buyPromotion(), `wisal-backend/src/modules/promotions/promotions.payments.ts:67` myPromotionOrders()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:223` listingImpact(), `wisal-backend/src/modules/automations/automations.rules.ts:231` paymentFailed(), `wisal-backend/src/modules/automations/automations.rules.ts:327` promotionEnding(), `wisal-backend/src/modules/listings/listings.delete.ts:67` listingDeletability()
+- Écrite par : `wisal-backend/src/modules/listings/listings.delete.ts:138` cancelUnpaidPromotionOrders(), `wisal-backend/src/modules/promotions/promotions.payments.ts:39` buyPromotion(), `wisal-backend/src/modules/promotions/promotions.payments.ts:67` myPromotionOrders()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:224` listingImpact(), `wisal-backend/src/modules/automations/automations.rules.ts:231` paymentFailed(), `wisal-backend/src/modules/automations/automations.rules.ts:327` promotionEnding(), `wisal-backend/src/modules/listings/listings.delete.ts:68` listingDeletability()
 - Routes (profondeur ≤ 1) : `GET /api/promotions/mine`, `POST /api/promotions/listings/:id/buy`
 - Site : `wisal-front/src/components/promotions/feature-listing.tsx` · Admin : —
 - Tâches : —
@@ -1011,8 +1015,8 @@ Source : `wisal-backend/src/db/schema/payments.ts:26` · constante Drizzle `paym
 
 Index et contraintes : uniqueIndex `payments_reference_uq`, index `payments_payable_idx`, index `payments_status_expires_idx`, check `payments_amount_positive`
 
-- Écrite par : `wisal-backend/src/modules/payments/payments.service.ts:56` createPayment(), `wisal-backend/src/modules/payments/payments.service.ts:105` handleCallback(), `wisal-backend/src/modules/payments/payments.service.ts:182` handleReturn(), `wisal-backend/src/modules/payments/payments.service.ts:220` expireAbandonedPayments(), `wisal-backend/src/modules/payments/payments.service.ts:237` markRefunded(), `wisal-backend/src/modules/payments/payments.service.ts:279` cancelPendingPayments()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-ops.service.ts:291` paymentsCsv(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:329` RESTRICTED_PREFIXES(), `wisal-backend/src/modules/automations/automations.ops.ts:230` weekFigures(), `wisal-backend/src/modules/automations/automations.rules.ts:231` paymentFailed(), `wisal-backend/src/modules/listings/listings.delete.ts:47` BLOCKER_TEXT(), `wisal-backend/src/modules/listings/listings.delete.ts:67` listingDeletability(), `wisal-backend/src/modules/listings/listings.delete.ts:110` courseDeletability(), `wisal-backend/src/modules/payments/payments.service.ts:198` findForViewer(), `wisal-backend/src/modules/payments/payments.service.ts:253` listPayments(), `wisal-backend/src/modules/payments/payments.service.ts:266` hasLivePayment(), `wisal-backend/src/modules/payments/payments.service.ts:290` paidPaymentsFor()
+- Écrite par : `wisal-backend/src/modules/payments/payments.service.ts:57` createPayment(), `wisal-backend/src/modules/payments/payments.service.ts:106` handleCallback(), `wisal-backend/src/modules/payments/payments.service.ts:191` handleReturn(), `wisal-backend/src/modules/payments/payments.service.ts:232` expireAbandonedPayments(), `wisal-backend/src/modules/payments/payments.service.ts:249` markRefunded(), `wisal-backend/src/modules/payments/payments.service.ts:291` cancelPendingPayments()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-ops.service.ts:291` paymentsCsv(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:329` RESTRICTED_PREFIXES(), `wisal-backend/src/modules/automations/automations.ops.ts:231` weekFigures(), `wisal-backend/src/modules/automations/automations.rules.ts:231` paymentFailed(), `wisal-backend/src/modules/listings/listings.delete.ts:48` BLOCKER_TEXT(), `wisal-backend/src/modules/listings/listings.delete.ts:68` listingDeletability(), `wisal-backend/src/modules/listings/listings.delete.ts:111` courseDeletability(), `wisal-backend/src/modules/payments/payments.service.ts:210` findForViewer(), `wisal-backend/src/modules/payments/payments.service.ts:265` listPayments(), `wisal-backend/src/modules/payments/payments.service.ts:278` hasLivePayment(), `wisal-backend/src/modules/payments/payments.service.ts:302` paidPaymentsFor()
 - Routes (profondeur ≤ 1) : `POST /api/payments/cmi/callback`, `GET /api/admin/payments`, `POST /api/admin/payments/:id/refund`, `GET /api/admin/ops/payments/export.csv`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/paiements/page.tsx`
 - Tâches : `payments-expire`
@@ -1033,8 +1037,8 @@ Source : `wisal-backend/src/db/schema/payments.ts:62` · constante Drizzle `paym
 
 Index et contraintes : index `payment_events_payment_idx`
 
-- Écrite par : `wisal-backend/src/modules/payments/payments.service.ts:56` createPayment(), `wisal-backend/src/modules/payments/payments.service.ts:90` logEvent(), `wisal-backend/src/modules/payments/payments.service.ts:279` cancelPendingPayments()
-- Lue par : `wisal-backend/src/modules/payments/payments.service.ts:298` paymentEventsFor()
+- Écrite par : `wisal-backend/src/modules/payments/payments.service.ts:57` createPayment(), `wisal-backend/src/modules/payments/payments.service.ts:91` logEvent(), `wisal-backend/src/modules/payments/payments.service.ts:291` cancelPendingPayments()
+- Lue par : `wisal-backend/src/modules/payments/payments.service.ts:310` paymentEventsFor()
 - Routes (profondeur ≤ 1) : `GET /api/admin/payments/:id/events`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/paiements/page.tsx`
 - Tâches : `payments-expire`
@@ -1065,7 +1069,7 @@ Index et contraintes : index `credit_pack_orders_user_idx`
 
 ## supply_products
 
-Source : `wisal-backend/src/db/schema/supply.ts:31` · constante Drizzle `supplyProducts`
+Source : `wisal-backend/src/db/schema/supply.ts:32` · constante Drizzle `supplyProducts`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1077,18 +1081,18 @@ Source : `wisal-backend/src/db/schema/supply.ts:31` · constante Drizzle `supply
 | status | enum supply_product_status | non nul, défaut |  |
 | featured | boolean | non nul, défaut |  |
 
-Index et contraintes : uniqueIndex `supply_products_slug_uq`, index `supply_products_cat_status_idx`, check `supply_products_vat_rate`
+Index et contraintes : uniqueIndex `supply_products_slug_uq`, index `supply_products_cat_status_idx`, index `supply_products_search_text_trgm`, check `supply_products_vat_rate`
 
-- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:124` trashSupplyProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:135` restoreSupplyProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:145` purgeSupplyProduct(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/supply/supply.admin.ts:62` createProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:86` updateProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:212` deleteProduct()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:118` supplyOr404(), `wisal-backend/src/modules/demo/demo.service.ts:68` exampleCounts(), `wisal-backend/src/modules/supply/supply.admin.ts:46` deleteCategory(), `wisal-backend/src/modules/supply/supply.admin.ts:133` adminListProducts(), `wisal-backend/src/modules/supply/supply.admin.ts:152` adminGetProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:176` addImages(), `wisal-backend/src/modules/supply/supply.admin.ts:277` upsertFlashSale(), `wisal-backend/src/modules/supply/supply.admin.ts:321` adminListReviews(), `wisal-backend/src/modules/supply/supply.service.ts:97` shopMeta(), `wisal-backend/src/modules/supply/supply.service.ts:159` searchCatalog(), `wisal-backend/src/modules/supply/supply.service.ts:211` getProduct(), `wisal-backend/src/modules/supply/supply.service.ts:282` linesFor() (+5)
+- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:124` trashSupplyProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:135` restoreSupplyProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:145` purgeSupplyProduct(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/supply/supply.admin.ts:62` createProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:86` updateProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:212` deleteProduct()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:118` supplyOr404(), `wisal-backend/src/modules/demo/demo.service.ts:69` exampleCounts(), `wisal-backend/src/modules/supply/supply.admin.ts:46` deleteCategory(), `wisal-backend/src/modules/supply/supply.admin.ts:133` adminListProducts(), `wisal-backend/src/modules/supply/supply.admin.ts:152` adminGetProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:176` addImages(), `wisal-backend/src/modules/supply/supply.admin.ts:277` upsertFlashSale(), `wisal-backend/src/modules/supply/supply.admin.ts:321` adminListReviews(), `wisal-backend/src/modules/supply/supply.service.ts:99` shopMeta(), `wisal-backend/src/modules/supply/supply.service.ts:161` searchCatalog(), `wisal-backend/src/modules/supply/supply.service.ts:215` getProduct(), `wisal-backend/src/modules/supply/supply.service.ts:286` linesFor() (+5)
 - Routes (profondeur ≤ 1) : `GET /api/admin/demo-data`, `POST /api/admin/demo-data/purge`, `GET /api/supply/meta`, `GET /api/supply/products`, `GET /api/supply/products/:slug`, `POST /api/supply/products/:slug/reviews`, `POST /api/supply/cart/items`, `GET /api/supply/wishlist`, `POST /api/supply/wishlist/:productId`, `DELETE /api/supply/wishlist/:productId`, `DELETE /api/admin/supply/categories/:id`, `GET /api/admin/supply/products`, `POST /api/admin/supply/products`, `GET /api/admin/supply/products/:id`, `PATCH /api/admin/supply/products/:id` (+6)
-- Site : `wisal-front/src/lib/supply/data.ts`, `wisal-front/src/components/supply/buy-box.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/components/supply/reviews.tsx`, `wisal-front/src/components/supply/cart-context.tsx`, `wisal-front/src/app/espace/commandes/page.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/supply/categories/page.tsx`, `wisal-admin/src/app/(admin)/supply/produits/page.tsx`, `wisal-admin/src/app/(admin)/supply/promotions/page.tsx`, `wisal-admin/src/app/(admin)/supply/avis/page.tsx`
+- Site : `wisal-front/src/lib/supply/data.ts`, `wisal-front/src/components/supply/buy-box.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/components/supply/reviews.tsx`, `wisal-front/src/components/supply/cart-context.tsx`, `wisal-front/src/lib/stats/auto.ts`, `wisal-front/src/app/espace/commandes/page.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/supply/categories/page.tsx`, `wisal-admin/src/app/(admin)/supply/produits/page.tsx`, `wisal-admin/src/app/(admin)/supply/promotions/page.tsx`, `wisal-admin/src/app/(admin)/supply/avis/page.tsx`
 - Tâches : —
-- Migrations : 0026_supply_payments.sql, 0029_backlog_final.sql, 0040_donnees_exemple.sql, 0042_rien_en_dur_2.sql
+- Migrations : 0026_supply_payments.sql, 0029_backlog_final.sql, 0040_donnees_exemple.sql, 0042_rien_en_dur_2.sql, 0054_recherche_postgres.sql
 
 ## supply_product_images
 
-Source : `wisal-backend/src/db/schema/supply.ts:56` · constante Drizzle `supplyProductImages`
+Source : `wisal-backend/src/db/schema/supply.ts:60` · constante Drizzle `supplyProductImages`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1102,7 +1106,7 @@ Source : `wisal-backend/src/db/schema/supply.ts:56` · constante Drizzle `supply
 Index et contraintes : index `supply_product_images_product_idx`
 
 - Écrite par : `wisal-backend/src/modules/supply/supply.admin.ts:176` addImages(), `wisal-backend/src/modules/supply/supply.admin.ts:195` deleteImage(), `wisal-backend/src/modules/supply/supply.admin.ts:203` reorderImages()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:145` purgeSupplyProduct(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/supply/supply.admin.ts:152` adminGetProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:212` deleteProduct(), `wisal-backend/src/modules/supply/supply.service.ts:57` imagesFor()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:145` purgeSupplyProduct(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/supply/supply.admin.ts:152` adminGetProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:212` deleteProduct(), `wisal-backend/src/modules/supply/supply.service.ts:59` imagesFor()
 - Routes (profondeur ≤ 1) : `POST /api/admin/demo-data/purge`, `GET /api/admin/supply/products/:id`, `POST /api/admin/supply/products/:id/images`, `PUT /api/admin/supply/products/:id/images/order`, `DELETE /api/admin/supply/products/:id/images/:imageId`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/supply/produits/page.tsx`
 - Tâches : —
@@ -1110,7 +1114,7 @@ Index et contraintes : index `supply_product_images_product_idx`
 
 ## supply_variants
 
-Source : `wisal-backend/src/db/schema/supply.ts:73` · constante Drizzle `supplyVariants`
+Source : `wisal-backend/src/db/schema/supply.ts:77` · constante Drizzle `supplyVariants`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1124,18 +1128,18 @@ Source : `wisal-backend/src/db/schema/supply.ts:73` · constante Drizzle `supply
 | active | boolean | non nul, défaut |  |
 | position | integer | non nul, défaut |  |
 
-Index et contraintes : uniqueIndex `supply_variants_sku_uq`, index `supply_variants_product_idx`, check `supply_variants_stock_nonneg`, check `supply_variants_price_pos`
+Index et contraintes : uniqueIndex `supply_variants_sku_uq`, index `supply_variants_product_idx`, index `supply_variants_sku_trgm`, check `supply_variants_stock_nonneg`, check `supply_variants_price_pos`
 
-- Écrite par : `wisal-backend/src/modules/supply/supply.admin.ts:62` createProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:101` addVariant(), `wisal-backend/src/modules/supply/supply.admin.ts:120` updateVariant(), `wisal-backend/src/modules/supply/supply.service.ts:458` placeOrder(), `wisal-backend/src/modules/supply/supply.service.ts:630` releaseStock()
-- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:203` cartAbandoned(), `wisal-backend/src/modules/supply/supply.admin.ts:133` adminListProducts(), `wisal-backend/src/modules/supply/supply.admin.ts:152` adminGetProduct(), `wisal-backend/src/modules/supply/supply.service.ts:118` cardCtx(), `wisal-backend/src/modules/supply/supply.service.ts:159` searchCatalog(), `wisal-backend/src/modules/supply/supply.service.ts:211` getProduct(), `wisal-backend/src/modules/supply/supply.service.ts:282` linesFor(), `wisal-backend/src/modules/supply/supply.service.ts:360` setCartItem(), `wisal-backend/src/modules/supply/supply.service.ts:379` mergeCart()
+- Écrite par : `wisal-backend/src/modules/supply/supply.admin.ts:62` createProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:101` addVariant(), `wisal-backend/src/modules/supply/supply.admin.ts:120` updateVariant(), `wisal-backend/src/modules/supply/supply.service.ts:462` placeOrder(), `wisal-backend/src/modules/supply/supply.service.ts:634` releaseStock()
+- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:203` cartAbandoned(), `wisal-backend/src/modules/supply/supply.admin.ts:133` adminListProducts(), `wisal-backend/src/modules/supply/supply.admin.ts:152` adminGetProduct(), `wisal-backend/src/modules/supply/supply.service.ts:120` cardCtx(), `wisal-backend/src/modules/supply/supply.service.ts:161` searchCatalog(), `wisal-backend/src/modules/supply/supply.service.ts:215` getProduct(), `wisal-backend/src/modules/supply/supply.service.ts:286` linesFor(), `wisal-backend/src/modules/supply/supply.service.ts:364` setCartItem(), `wisal-backend/src/modules/supply/supply.service.ts:383` mergeCart()
 - Routes (profondeur ≤ 1) : `GET /api/supply/products`, `GET /api/supply/products/:slug`, `POST /api/supply/cart/items`, `POST /api/supply/cart/merge`, `POST /api/supply/checkout`, `GET /api/admin/supply/products`, `POST /api/admin/supply/products`, `GET /api/admin/supply/products/:id`, `POST /api/admin/supply/products/:id/variants`, `PATCH /api/admin/supply/variants/:id`
-- Site : `wisal-front/src/lib/supply/data.ts`, `wisal-front/src/components/supply/buy-box.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/components/supply/cart-context.tsx`, `wisal-front/src/components/supply/checkout.tsx` · Admin : `wisal-admin/src/app/(admin)/supply/produits/page.tsx`, `wisal-admin/src/app/(admin)/supply/promotions/page.tsx`
+- Site : `wisal-front/src/lib/supply/data.ts`, `wisal-front/src/components/supply/buy-box.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/components/supply/cart-context.tsx`, `wisal-front/src/lib/stats/auto.ts`, `wisal-front/src/components/supply/checkout.tsx` · Admin : `wisal-admin/src/app/(admin)/supply/produits/page.tsx`, `wisal-admin/src/app/(admin)/supply/promotions/page.tsx`
 - Tâches : —
-- Migrations : 0026_supply_payments.sql
+- Migrations : 0026_supply_payments.sql, 0054_recherche_postgres.sql
 
 ## supply_price_tiers
 
-Source : `wisal-backend/src/db/schema/supply.ts:99` · constante Drizzle `supplyPriceTiers`
+Source : `wisal-backend/src/db/schema/supply.ts:105` · constante Drizzle `supplyPriceTiers`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1146,7 +1150,7 @@ Source : `wisal-backend/src/db/schema/supply.ts:99` · constante Drizzle `supply
 Index et contraintes : check `supply_tiers_min_qty`, check `supply_tiers_price_pos`
 
 - Écrite par : `wisal-backend/src/modules/supply/supply.admin.ts:54` writeTiers()
-- Lue par : `wisal-backend/src/modules/supply/supply.admin.ts:152` adminGetProduct(), `wisal-backend/src/modules/supply/supply.service.ts:83` tiersFor()
+- Lue par : `wisal-backend/src/modules/supply/supply.admin.ts:152` adminGetProduct(), `wisal-backend/src/modules/supply/supply.service.ts:85` tiersFor()
 - Routes (profondeur ≤ 1) : `GET /api/admin/supply/products/:id`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/supply/produits/page.tsx`
 - Tâches : —
@@ -1154,7 +1158,7 @@ Index et contraintes : check `supply_tiers_min_qty`, check `supply_tiers_price_p
 
 ## supply_promo_codes
 
-Source : `wisal-backend/src/db/schema/supply.ts:113` · constante Drizzle `supplyPromoCodes`
+Source : `wisal-backend/src/db/schema/supply.ts:119` · constante Drizzle `supplyPromoCodes`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1170,8 +1174,8 @@ Source : `wisal-backend/src/db/schema/supply.ts:113` · constante Drizzle `suppl
 
 Index et contraintes : uniqueIndex `supply_promo_codes_code_uq`, check `supply_promo_used_le_max`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/supply/supply.admin.ts:235` upsertPromo(), `wisal-backend/src/modules/supply/supply.service.ts:458` placeOrder(), `wisal-backend/src/modules/supply/supply.service.ts:630` releaseStock()
-- Lue par : `wisal-backend/src/modules/demo/demo.service.ts:68` exampleCounts(), `wisal-backend/src/modules/supply/supply.admin.ts:231` listPromos(), `wisal-backend/src/modules/supply/supply.service.ts:399` cityFee(), `wisal-backend/src/modules/supply/supply.service.ts:411` checkPromo()
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/supply/supply.admin.ts:235` upsertPromo(), `wisal-backend/src/modules/supply/supply.service.ts:462` placeOrder(), `wisal-backend/src/modules/supply/supply.service.ts:634` releaseStock()
+- Lue par : `wisal-backend/src/modules/demo/demo.service.ts:69` exampleCounts(), `wisal-backend/src/modules/supply/supply.admin.ts:231` listPromos(), `wisal-backend/src/modules/supply/supply.service.ts:403` cityFee(), `wisal-backend/src/modules/supply/supply.service.ts:415` checkPromo()
 - Routes (profondeur ≤ 1) : `GET /api/admin/demo-data`, `POST /api/admin/demo-data/purge`, `POST /api/supply/checkout`, `GET /api/admin/supply/promos`, `POST /api/admin/supply/promos`, `PUT /api/admin/supply/promos/:id`
 - Site : `wisal-front/src/components/supply/checkout.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/supply/promotions/page.tsx`
 - Tâches : —
@@ -1179,7 +1183,7 @@ Index et contraintes : uniqueIndex `supply_promo_codes_code_uq`, check `supply_p
 
 ## supply_flash_sales
 
-Source : `wisal-backend/src/db/schema/supply.ts:136` · constante Drizzle `supplyFlashSales`
+Source : `wisal-backend/src/db/schema/supply.ts:142` · constante Drizzle `supplyFlashSales`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1190,8 +1194,8 @@ Source : `wisal-backend/src/db/schema/supply.ts:136` · constante Drizzle `suppl
 | ends_at | timestamp | non nul |  |
 | active | boolean | non nul, défaut |  |
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/supply/supply.admin.ts:277` upsertFlashSale()
-- Lue par : `wisal-backend/src/modules/supply/supply.admin.ts:261` listFlashSales(), `wisal-backend/src/modules/supply/supply.service.ts:70` activeFlash(), `wisal-backend/src/modules/supply/supply.service.ts:159` searchCatalog()
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/supply/supply.admin.ts:277` upsertFlashSale()
+- Lue par : `wisal-backend/src/modules/supply/supply.admin.ts:261` listFlashSales(), `wisal-backend/src/modules/supply/supply.service.ts:72` activeFlash(), `wisal-backend/src/modules/supply/supply.service.ts:161` searchCatalog()
 - Routes (profondeur ≤ 1) : `POST /api/admin/demo-data/purge`, `GET /api/supply/products`, `GET /api/admin/supply/flash-sales`, `POST /api/admin/supply/flash-sales`, `PUT /api/admin/supply/flash-sales/:id`
 - Site : `wisal-front/src/lib/supply/data.ts` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/supply/promotions/page.tsx`
 - Tâches : —
@@ -1199,7 +1203,7 @@ Source : `wisal-backend/src/db/schema/supply.ts:136` · constante Drizzle `suppl
 
 ## supply_flash_sale_products
 
-Source : `wisal-backend/src/db/schema/supply.ts:148` · constante Drizzle `supplyFlashSaleProducts`
+Source : `wisal-backend/src/db/schema/supply.ts:154` · constante Drizzle `supplyFlashSaleProducts`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1207,7 +1211,7 @@ Source : `wisal-backend/src/db/schema/supply.ts:148` · constante Drizzle `suppl
 | product_id | uuid | non nul | supply_products.id (onDelete cascade) |
 
 - Écrite par : `wisal-backend/src/modules/supply/supply.admin.ts:277` upsertFlashSale()
-- Lue par : `wisal-backend/src/modules/supply/supply.admin.ts:261` listFlashSales(), `wisal-backend/src/modules/supply/supply.service.ts:70` activeFlash(), `wisal-backend/src/modules/supply/supply.service.ts:159` searchCatalog()
+- Lue par : `wisal-backend/src/modules/supply/supply.admin.ts:261` listFlashSales(), `wisal-backend/src/modules/supply/supply.service.ts:72` activeFlash(), `wisal-backend/src/modules/supply/supply.service.ts:161` searchCatalog()
 - Routes (profondeur ≤ 1) : `GET /api/supply/products`, `GET /api/admin/supply/flash-sales`, `POST /api/admin/supply/flash-sales`, `PUT /api/admin/supply/flash-sales/:id`
 - Site : `wisal-front/src/lib/supply/data.ts` · Admin : `wisal-admin/src/app/(admin)/supply/promotions/page.tsx`
 - Tâches : —
@@ -1215,7 +1219,7 @@ Source : `wisal-backend/src/db/schema/supply.ts:148` · constante Drizzle `suppl
 
 ## supply_shipping_cities
 
-Source : `wisal-backend/src/db/schema/supply.ts:162` · constante Drizzle `supplyShippingCities`
+Source : `wisal-backend/src/db/schema/supply.ts:168` · constante Drizzle `supplyShippingCities`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1227,7 +1231,7 @@ Source : `wisal-backend/src/db/schema/supply.ts:162` · constante Drizzle `suppl
 Index et contraintes : uniqueIndex `supply_shipping_cities_city_uq`
 
 - Écrite par : `wisal-backend/src/modules/supply/supply.admin.ts:296` upsertShippingCity(), `wisal-backend/src/modules/supply/supply.admin.ts:309` deleteShippingCity()
-- Lue par : `wisal-backend/src/modules/supply/supply.admin.ts:292` listShippingCities(), `wisal-backend/src/modules/supply/supply.service.ts:97` shopMeta(), `wisal-backend/src/modules/supply/supply.service.ts:399` cityFee()
+- Lue par : `wisal-backend/src/modules/supply/supply.admin.ts:292` listShippingCities(), `wisal-backend/src/modules/supply/supply.service.ts:99` shopMeta(), `wisal-backend/src/modules/supply/supply.service.ts:403` cityFee()
 - Routes (profondeur ≤ 1) : `GET /api/supply/meta`, `GET /api/admin/supply/shipping-cities`, `POST /api/admin/supply/shipping-cities`, `PUT /api/admin/supply/shipping-cities/:id`, `DELETE /api/admin/supply/shipping-cities/:id`
 - Site : `wisal-front/src/lib/supply/data.ts` · Admin : `wisal-admin/src/app/(admin)/supply/reglages/page.tsx`
 - Tâches : —
@@ -1235,7 +1239,7 @@ Index et contraintes : uniqueIndex `supply_shipping_cities_city_uq`
 
 ## supply_carts
 
-Source : `wisal-backend/src/db/schema/supply.ts:174` · constante Drizzle `supplyCarts`
+Source : `wisal-backend/src/db/schema/supply.ts:180` · constante Drizzle `supplyCarts`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1245,16 +1249,16 @@ Source : `wisal-backend/src/db/schema/supply.ts:174` · constante Drizzle `suppl
 
 Index et contraintes : uniqueIndex `supply_carts_user_uq`, uniqueIndex `supply_carts_token_uq`
 
-- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:266` ensureCart(), `wisal-backend/src/modules/supply/supply.service.ts:360` setCartItem(), `wisal-backend/src/modules/supply/supply.service.ts:379` mergeCart()
-- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:203` cartAbandoned(), `wisal-backend/src/modules/supply/supply.service.ts:260` findCart()
+- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:270` ensureCart(), `wisal-backend/src/modules/supply/supply.service.ts:364` setCartItem(), `wisal-backend/src/modules/supply/supply.service.ts:383` mergeCart()
+- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:203` cartAbandoned(), `wisal-backend/src/modules/supply/supply.service.ts:264` findCart()
 - Routes (profondeur ≤ 1) : `POST /api/supply/cart/items`, `POST /api/supply/cart/merge`
-- Site : `wisal-front/src/components/supply/cart-context.tsx` · Admin : —
+- Site : `wisal-front/src/components/supply/cart-context.tsx`, `wisal-front/src/lib/stats/auto.ts` · Admin : —
 - Tâches : —
 - Migrations : 0026_supply_payments.sql
 
 ## supply_cart_items
 
-Source : `wisal-backend/src/db/schema/supply.ts:186` · constante Drizzle `supplyCartItems`
+Source : `wisal-backend/src/db/schema/supply.ts:192` · constante Drizzle `supplyCartItems`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1264,16 +1268,16 @@ Source : `wisal-backend/src/db/schema/supply.ts:186` · constante Drizzle `suppl
 
 Index et contraintes : check `supply_cart_qty`
 
-- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:360` setCartItem(), `wisal-backend/src/modules/supply/supply.service.ts:379` mergeCart(), `wisal-backend/src/modules/supply/supply.service.ts:458` placeOrder()
-- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:203` cartAbandoned(), `wisal-backend/src/modules/supply/supply.service.ts:326` cartView()
+- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:364` setCartItem(), `wisal-backend/src/modules/supply/supply.service.ts:383` mergeCart(), `wisal-backend/src/modules/supply/supply.service.ts:462` placeOrder()
+- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:203` cartAbandoned(), `wisal-backend/src/modules/supply/supply.service.ts:330` cartView()
 - Routes (profondeur ≤ 1) : `POST /api/supply/cart/items`, `POST /api/supply/cart/merge`, `POST /api/supply/checkout`
-- Site : `wisal-front/src/components/supply/cart-context.tsx`, `wisal-front/src/components/supply/checkout.tsx` · Admin : —
+- Site : `wisal-front/src/components/supply/cart-context.tsx`, `wisal-front/src/lib/stats/auto.ts`, `wisal-front/src/components/supply/checkout.tsx` · Admin : —
 - Tâches : —
 - Migrations : 0026_supply_payments.sql
 
 ## supply_orders
 
-Source : `wisal-backend/src/db/schema/supply.ts:205` · constante Drizzle `supplyOrders`
+Source : `wisal-backend/src/db/schema/supply.ts:211` · constante Drizzle `supplyOrders`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1303,8 +1307,8 @@ Source : `wisal-backend/src/db/schema/supply.ts:205` · constante Drizzle `suppl
 
 Index et contraintes : uniqueIndex `supply_orders_code_uq`, index `supply_orders_user_idx`, index `supply_orders_status_idx`, check `supply_orders_total`
 
-- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:458` placeOrder(), `wisal-backend/src/modules/supply/supply.service.ts:630` releaseStock(), `wisal-backend/src/modules/supply/supply.service.ts:642` cancelByCustomer(), `wisal-backend/src/modules/supply/supply.service.ts:657` payAgain(), `wisal-backend/src/modules/supply/supply.service.ts:753` adminSetStatus()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-ops.service.ts:102` ordersCsv(), `wisal-backend/src/modules/automations/automations.ops.ts:230` weekFigures(), `wisal-backend/src/modules/automations/automations.rules.ts:136` quoteFollowupSupply(), `wisal-backend/src/modules/automations/automations.rules.ts:203` cartAbandoned(), `wisal-backend/src/modules/automations/automations.rules.ts:231` paymentFailed(), `wisal-backend/src/modules/automations/automations.rules.ts:476` actedSince(), `wisal-backend/src/modules/automations/automations.rules.ts:508` reviewRequest(), `wisal-backend/src/modules/supply/supply.service.ts:604` findOrderForViewer(), `wisal-backend/src/modules/supply/supply.service.ts:611` myOrders(), `wisal-backend/src/modules/supply/supply.service.ts:722` adminListOrders(), `wisal-backend/src/modules/supply/supply.service.ts:742` adminGetOrder(), `wisal-backend/src/modules/supply/supply.service.ts:776` hasDeliveredProduct()
+- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:462` placeOrder(), `wisal-backend/src/modules/supply/supply.service.ts:634` releaseStock(), `wisal-backend/src/modules/supply/supply.service.ts:646` cancelByCustomer(), `wisal-backend/src/modules/supply/supply.service.ts:661` payAgain(), `wisal-backend/src/modules/supply/supply.service.ts:757` adminSetStatus()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-ops.service.ts:102` ordersCsv(), `wisal-backend/src/modules/automations/automations.ops.ts:231` weekFigures(), `wisal-backend/src/modules/automations/automations.rules.ts:136` quoteFollowupSupply(), `wisal-backend/src/modules/automations/automations.rules.ts:203` cartAbandoned(), `wisal-backend/src/modules/automations/automations.rules.ts:231` paymentFailed(), `wisal-backend/src/modules/automations/automations.rules.ts:476` actedSince(), `wisal-backend/src/modules/automations/automations.rules.ts:508` reviewRequest(), `wisal-backend/src/modules/stats/stats.service.ts:177` dbFunnel(), `wisal-backend/src/modules/supply/supply.service.ts:608` findOrderForViewer(), `wisal-backend/src/modules/supply/supply.service.ts:615` myOrders(), `wisal-backend/src/modules/supply/supply.service.ts:726` adminListOrders(), `wisal-backend/src/modules/supply/supply.service.ts:746` adminGetOrder() (+1)
 - Routes (profondeur ≤ 1) : `POST /api/supply/checkout`, `GET /api/supply/orders`, `GET /api/supply/orders/:code`, `POST /api/supply/orders/:code/cancel`, `POST /api/supply/orders/:code/pay`, `GET /api/supply/orders/:code/recu.pdf`, `GET /api/admin/supply/orders`, `GET /api/admin/supply/orders/:code`, `POST /api/admin/supply/orders/:code/status`, `GET /api/admin/ops/supply-orders/export.csv`, `POST /api/admin/ops/supply-orders/bulk`
 - Site : `wisal-front/src/components/supply/checkout.tsx`, `wisal-front/src/app/espace/commandes/page.tsx`, `wisal-front/src/components/supply/order-view.tsx` · Admin : `wisal-admin/src/app/(admin)/supply/commandes/page.tsx`
 - Tâches : —
@@ -1312,7 +1316,7 @@ Index et contraintes : uniqueIndex `supply_orders_code_uq`, index `supply_orders
 
 ## supply_order_items
 
-Source : `wisal-backend/src/db/schema/supply.ts:244` · constante Drizzle `supplyOrderItems`
+Source : `wisal-backend/src/db/schema/supply.ts:250` · constante Drizzle `supplyOrderItems`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1329,8 +1333,8 @@ Source : `wisal-backend/src/db/schema/supply.ts:244` · constante Drizzle `suppl
 
 Index et contraintes : index `supply_order_items_order_idx`
 
-- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:458` placeOrder()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:124` trashSupplyProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:145` purgeSupplyProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:212` deleteProduct(), `wisal-backend/src/modules/supply/supply.service.ts:573` orderItems(), `wisal-backend/src/modules/supply/supply.service.ts:611` myOrders(), `wisal-backend/src/modules/supply/supply.service.ts:776` hasDeliveredProduct()
+- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:462` placeOrder()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:124` trashSupplyProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:145` purgeSupplyProduct(), `wisal-backend/src/modules/supply/supply.admin.ts:212` deleteProduct(), `wisal-backend/src/modules/supply/supply.service.ts:577` orderItems(), `wisal-backend/src/modules/supply/supply.service.ts:615` myOrders(), `wisal-backend/src/modules/supply/supply.service.ts:780` hasDeliveredProduct()
 - Routes (profondeur ≤ 1) : `POST /api/supply/checkout`, `GET /api/supply/orders`, `DELETE /api/admin/supply/products/:id`
 - Site : `wisal-front/src/components/supply/checkout.tsx`, `wisal-front/src/app/espace/commandes/page.tsx` · Admin : `wisal-admin/src/app/(admin)/supply/produits/page.tsx`
 - Tâches : —
@@ -1338,7 +1342,7 @@ Index et contraintes : index `supply_order_items_order_idx`
 
 ## supply_order_events
 
-Source : `wisal-backend/src/db/schema/supply.ts:265` · constante Drizzle `supplyOrderEvents`
+Source : `wisal-backend/src/db/schema/supply.ts:271` · constante Drizzle `supplyOrderEvents`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1351,8 +1355,8 @@ Source : `wisal-backend/src/db/schema/supply.ts:265` · constante Drizzle `suppl
 
 Index et contraintes : index `supply_order_events_order_idx`
 
-- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:458` placeOrder(), `wisal-backend/src/modules/supply/supply.service.ts:642` cancelByCustomer(), `wisal-backend/src/modules/supply/supply.service.ts:657` payAgain(), `wisal-backend/src/modules/supply/supply.service.ts:753` adminSetStatus()
-- Lue par : `wisal-backend/src/modules/supply/supply.service.ts:577` orderView()
+- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:462` placeOrder(), `wisal-backend/src/modules/supply/supply.service.ts:646` cancelByCustomer(), `wisal-backend/src/modules/supply/supply.service.ts:661` payAgain(), `wisal-backend/src/modules/supply/supply.service.ts:757` adminSetStatus()
+- Lue par : `wisal-backend/src/modules/supply/supply.service.ts:581` orderView()
 - Routes (profondeur ≤ 1) : `POST /api/supply/checkout`, `GET /api/supply/orders/:code`, `POST /api/supply/orders/:code/cancel`, `POST /api/supply/orders/:code/pay`, `GET /api/supply/orders/:code/recu.pdf`, `POST /api/admin/supply/orders/:code/status`, `POST /api/admin/ops/supply-orders/bulk`
 - Site : `wisal-front/src/components/supply/checkout.tsx`, `wisal-front/src/components/supply/order-view.tsx` · Admin : `wisal-admin/src/app/(admin)/supply/commandes/page.tsx`
 - Tâches : —
@@ -1360,15 +1364,15 @@ Index et contraintes : index `supply_order_events_order_idx`
 
 ## supply_promo_usages
 
-Source : `wisal-backend/src/db/schema/supply.ts:284` · constante Drizzle `supplyPromoUsages`
+Source : `wisal-backend/src/db/schema/supply.ts:290` · constante Drizzle `supplyPromoUsages`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
 | promo_code_id | uuid | non nul | supply_promo_codes.id (onDelete cascade) |
 | customer_key | text | non nul |  |
 
-- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:458` placeOrder(), `wisal-backend/src/modules/supply/supply.service.ts:630` releaseStock()
-- Lue par : `wisal-backend/src/modules/supply/supply.service.ts:411` checkPromo()
+- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:462` placeOrder(), `wisal-backend/src/modules/supply/supply.service.ts:634` releaseStock()
+- Lue par : `wisal-backend/src/modules/supply/supply.service.ts:415` checkPromo()
 - Routes (profondeur ≤ 1) : `POST /api/supply/checkout`
 - Site : `wisal-front/src/components/supply/checkout.tsx` · Admin : —
 - Tâches : —
@@ -1376,7 +1380,7 @@ Source : `wisal-backend/src/db/schema/supply.ts:284` · constante Drizzle `suppl
 
 ## supply_reviews
 
-Source : `wisal-backend/src/db/schema/supply.ts:300` · constante Drizzle `supplyReviews`
+Source : `wisal-backend/src/db/schema/supply.ts:306` · constante Drizzle `supplyReviews`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1389,8 +1393,8 @@ Source : `wisal-backend/src/db/schema/supply.ts:300` · constante Drizzle `suppl
 
 Index et contraintes : uniqueIndex `supply_reviews_user_product_uq`, check `supply_reviews_rating`
 
-- Écrite par : `wisal-backend/src/modules/supply/supply.admin.ts:314` hideReview(), `wisal-backend/src/modules/supply/supply.service.ts:786` addReview()
-- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:508` reviewRequest(), `wisal-backend/src/modules/supply/supply.admin.ts:321` adminListReviews(), `wisal-backend/src/modules/supply/supply.service.ts:118` cardCtx(), `wisal-backend/src/modules/supply/supply.service.ts:159` searchCatalog(), `wisal-backend/src/modules/supply/supply.service.ts:211` getProduct()
+- Écrite par : `wisal-backend/src/modules/supply/supply.admin.ts:314` hideReview(), `wisal-backend/src/modules/supply/supply.service.ts:790` addReview()
+- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:508` reviewRequest(), `wisal-backend/src/modules/supply/supply.admin.ts:321` adminListReviews(), `wisal-backend/src/modules/supply/supply.service.ts:120` cardCtx(), `wisal-backend/src/modules/supply/supply.service.ts:161` searchCatalog(), `wisal-backend/src/modules/supply/supply.service.ts:215` getProduct()
 - Routes (profondeur ≤ 1) : `GET /api/supply/products`, `GET /api/supply/products/:slug`, `POST /api/supply/products/:slug/reviews`, `GET /api/admin/supply/reviews`, `PATCH /api/admin/supply/reviews/:id`
 - Site : `wisal-front/src/lib/supply/data.ts`, `wisal-front/src/components/supply/buy-box.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/components/supply/reviews.tsx` · Admin : `wisal-admin/src/app/(admin)/supply/avis/page.tsx`
 - Tâches : —
@@ -1398,15 +1402,15 @@ Index et contraintes : uniqueIndex `supply_reviews_user_product_uq`, check `supp
 
 ## supply_wishlist
 
-Source : `wisal-backend/src/db/schema/supply.ts:318` · constante Drizzle `supplyWishlist`
+Source : `wisal-backend/src/db/schema/supply.ts:324` · constante Drizzle `supplyWishlist`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
 | user_id | uuid | non nul | users.id (onDelete cascade) |
 | product_id | uuid | non nul | supply_products.id (onDelete cascade) |
 
-- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:809` toggleWish()
-- Lue par : `wisal-backend/src/modules/supply/supply.service.ts:211` getProduct(), `wisal-backend/src/modules/supply/supply.service.ts:795` wishlist()
+- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:813` toggleWish()
+- Lue par : `wisal-backend/src/modules/supply/supply.service.ts:215` getProduct(), `wisal-backend/src/modules/supply/supply.service.ts:799` wishlist()
 - Routes (profondeur ≤ 1) : `GET /api/supply/products/:slug`, `GET /api/supply/wishlist`, `POST /api/supply/wishlist/:productId`, `DELETE /api/supply/wishlist/:productId`
 - Site : `wisal-front/src/components/supply/buy-box.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/lib/supply/data.ts`, `wisal-front/src/app/espace/commandes/page.tsx` · Admin : —
 - Tâches : —
@@ -1414,7 +1418,7 @@ Source : `wisal-backend/src/db/schema/supply.ts:318` · constante Drizzle `suppl
 
 ## supply_quotes
 
-Source : `wisal-backend/src/db/schema/supply.ts:336` · constante Drizzle `supplyQuotes`
+Source : `wisal-backend/src/db/schema/supply.ts:342` · constante Drizzle `supplyQuotes`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1427,8 +1431,8 @@ Source : `wisal-backend/src/db/schema/supply.ts:336` · constante Drizzle `suppl
 
 Index et contraintes : uniqueIndex `supply_quotes_number_uq`, index `supply_quotes_user_idx`, index `supply_quotes_created_idx`
 
-- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:819` createQuote()
-- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:136` quoteFollowupSupply(), `wisal-backend/src/modules/supply/supply.service.ts:834` getQuote(), `wisal-backend/src/modules/supply/supply.service.ts:841` adminListQuotes(), `wisal-backend/src/modules/supply/supply.service.ts:881` adminGetQuote(), `wisal-backend/src/modules/supply/supply.service.ts:887` myQuotes()
+- Écrite par : `wisal-backend/src/modules/supply/supply.service.ts:823` createQuote()
+- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:136` quoteFollowupSupply(), `wisal-backend/src/modules/supply/supply.service.ts:838` getQuote(), `wisal-backend/src/modules/supply/supply.service.ts:845` adminListQuotes(), `wisal-backend/src/modules/supply/supply.service.ts:885` adminGetQuote(), `wisal-backend/src/modules/supply/supply.service.ts:891` myQuotes()
 - Routes (profondeur ≤ 1) : `GET /api/supply/quotes`, `POST /api/supply/quotes`, `GET /api/supply/quotes/:id/pdf`, `GET /api/admin/supply/quotes`, `GET /api/admin/supply/quotes/:id`, `GET /api/admin/supply/quotes/:id/pdf`
 - Site : `wisal-front/src/app/espace/commandes/page.tsx`, `wisal-front/src/components/supply/checkout.tsx`, `wisal-front/src/components/supply/quote.ts` · Admin : `wisal-admin/src/app/(admin)/supply/devis/page.tsx`
 - Tâches : —
@@ -1550,16 +1554,65 @@ Source : `wisal-backend/src/db/schema/taxonomy.ts:12` · constante Drizzle `taxo
 
 Index et contraintes : uniqueIndex `taxonomy_scheme_code_uq`, uniqueIndex `taxonomy_scheme_slug_uq`, index `taxonomy_scheme_parent_idx`, check `taxonomy_code_format`, check `taxonomy_not_own_parent`, check `taxonomy_label_not_empty`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/taxonomy/catalog.ts:40` createCatalogCategory(), `wisal-backend/src/modules/taxonomy/catalog.ts:61` updateCatalogCategory(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:191` createTerm(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:230` updateTerm(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:246` reorder(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:262` move(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:280` setStatus(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:291` deleteTerm(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:338` merge()
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/taxonomy/catalog.ts:40` createCatalogCategory(), `wisal-backend/src/modules/taxonomy/catalog.ts:61` updateCatalogCategory(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:191` createTerm(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:230` updateTerm(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:246` reorder(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:262` move(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:280` setStatus(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:291` deleteTerm(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:338` merge()
 - Lue par : `wisal-backend/src/modules/seo/seo.categories.ts:76` categoryPages(), `wisal-backend/src/modules/seo/seo.categories.ts:116` categoryRedirects(), `wisal-backend/src/modules/taxonomy/catalog.ts:18` term(), `wisal-backend/src/modules/taxonomy/catalog.ts:24` slugTaken(), `wisal-backend/src/modules/taxonomy/catalog.ts:92` resolveCatalogSlug(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:26` ordered(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:141` termOr404(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:148` uniqueSlug(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:158` checkParent(), `wisal-backend/src/modules/taxonomy/taxonomy.service.ts:325` mergePreview()
 - Routes (profondeur ≤ 1) : `POST /api/admin/demo-data/purge`, `GET /api/seo/categories`, `POST /api/admin/taxonomy/schemes/:scheme/terms`, `POST /api/admin/taxonomy/schemes/:scheme/reorder`, `PATCH /api/admin/taxonomy/terms/:id`, `POST /api/admin/taxonomy/terms/:id/move`, `POST /api/admin/taxonomy/terms/:id/archive`, `POST /api/admin/taxonomy/terms/:id/restore`, `GET /api/admin/taxonomy/terms/:id/merge-preview`, `POST /api/admin/taxonomy/terms/:id/merge`, `DELETE /api/admin/taxonomy/terms/:id`
 - Site : `wisal-front/src/lib/seo/categories.ts`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/proxy.ts` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/cms/referencement/page.tsx`, `wisal-admin/src/app/(admin)/cms/categories/page.tsx`
 - Tâches : —
 - Migrations : 0034_taxonomy.sql, 0035_taxonomy_reprise.sql, 0042_rien_en_dur_2.sql, 0043_rien_en_dur_2_contenu.sql
 
+## visuel_generations
+
+Source : `wisal-backend/src/db/schema/visuels.ts:18` · constante Drizzle `visuelGenerations`
+
+| Colonne | Type | Contraintes | Référence |
+|---|---|---|---|
+| id | uuid | PK, défaut |  |
+| demandeur_id | uuid |  | users.id (onDelete set null) |
+| fournisseur | text | non nul |  |
+| prompt_final | text | non nul |  |
+| parametres | jsonb |  |  |
+| format | text | non nul |  |
+| nb_variantes | integer | non nul |  |
+| statut | enum visuel_statut | non nul, défaut |  |
+| cout_estime | doublePrecision |  |  |
+| variante_validee | integer |  |  |
+
+Index et contraintes : index `visuel_generations_created_idx`, index `visuel_generations_statut_idx`
+
+- Écrite par : `wisal-backend/src/modules/visuels/visuels.service.ts:123` lancerGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:213` executerGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:279` validerGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:310` rejeterGeneration()
+- Lue par : `wisal-backend/src/modules/visuels/visuels.service.ts:64` getGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:80` listerGenerations(), `wisal-backend/src/modules/visuels/visuels.service.ts:93` budgetDuMois()
+- Routes (profondeur ≤ 1) : `GET /api/admin/visuels`, `POST /api/admin/visuels`, `POST /api/admin/visuels/:id/valider`, `POST /api/admin/visuels/:id/rejeter`
+- Site : — · Admin : `wisal-admin/src/components/cms/studio-visuel.tsx`
+- Tâches : —
+- Migrations : 0056_studio_visuel.sql
+
+## visuel_variantes
+
+Source : `wisal-backend/src/db/schema/visuels.ts:46` · constante Drizzle `visuelVariantes`
+
+| Colonne | Type | Contraintes | Référence |
+|---|---|---|---|
+| id | uuid | PK, défaut |  |
+| generation_id | uuid | non nul | visuel_generations.id (onDelete cascade) |
+| numero | integer | non nul |  |
+| cle_stockage | text | non nul |  |
+| largeur | integer | non nul |  |
+| hauteur | integer | non nul |  |
+| octets | integer | non nul |  |
+
+Index et contraintes : uniqueIndex `visuel_variantes_gen_numero_uq`
+
+- Écrite par : `wisal-backend/src/modules/visuels/visuels.service.ts:213` executerGeneration()
+- Lue par : `wisal-backend/src/modules/visuels/visuels.service.ts:70` variantesDe(), `wisal-backend/src/modules/visuels/visuels.service.ts:262` getVariante()
+- Routes (profondeur ≤ 1) : —
+- Site : — · Admin : —
+- Tâches : —
+- Migrations : 0056_studio_visuel.sql
+
 ## users
 
-Source : `wisal-backend/src/db/schema.ts:52` · constante Drizzle `users`
+Source : `wisal-backend/src/db/schema.ts:53` · constante Drizzle `users`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1593,7 +1646,7 @@ Index et contraintes : uniqueIndex `users_email_uq`, uniqueIndex `users_referral
 
 ## sessions
 
-Source : `wisal-backend/src/db/schema.ts:95` · constante Drizzle `sessions`
+Source : `wisal-backend/src/db/schema.ts:96` · constante Drizzle `sessions`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1619,7 +1672,7 @@ Index et contraintes : uniqueIndex `sessions_refresh_hash_uq`, index `sessions_u
 
 ## trusted_devices
 
-Source : `wisal-backend/src/db/schema.ts:122` · constante Drizzle `trustedDevices`
+Source : `wisal-backend/src/db/schema.ts:123` · constante Drizzle `trustedDevices`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1641,7 +1694,7 @@ Index et contraintes : uniqueIndex `trusted_devices_token_uq`, index `trusted_de
 
 ## recovery_codes
 
-Source : `wisal-backend/src/db/schema.ts:139` · constante Drizzle `recoveryCodes`
+Source : `wisal-backend/src/db/schema.ts:140` · constante Drizzle `recoveryCodes`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1661,7 +1714,7 @@ Index et contraintes : index `recovery_codes_user_idx`
 
 ## otp_codes
 
-Source : `wisal-backend/src/db/schema.ts:155` · constante Drizzle `otpCodes`
+Source : `wisal-backend/src/db/schema.ts:156` · constante Drizzle `otpCodes`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1684,7 +1737,7 @@ Index et contraintes : index `otp_user_purpose_idx`
 
 ## organizations
 
-Source : `wisal-backend/src/db/schema.ts:186` · constante Drizzle `organizations`
+Source : `wisal-backend/src/db/schema.ts:187` · constante Drizzle `organizations`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1699,7 +1752,7 @@ Source : `wisal-backend/src/db/schema.ts:186` · constante Drizzle `organization
 
 Index et contraintes : index `organizations_verification_idx`
 
-- Écrite par : `wisal-backend/src/modules/account/account.service.ts:88` createOrganization(), `wisal-backend/src/modules/account/account.service.ts:105` updateOrganization(), `wisal-backend/src/modules/account/account.service.ts:217` anonymizeAccount(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:186` createUser(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:327` createOrg(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:344` updateOrg(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:122` createProByStaff(), `wisal-backend/src/modules/auth/auth.service.ts:61` insertUserWithOrg(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:194` createProfile(), `wisal-backend/src/modules/organizations/organizations.service.ts:20` decide()
+- Écrite par : `wisal-backend/src/modules/account/account.service.ts:88` createOrganization(), `wisal-backend/src/modules/account/account.service.ts:105` updateOrganization(), `wisal-backend/src/modules/account/account.service.ts:217` anonymizeAccount(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:186` createUser(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:327` createOrg(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:344` updateOrg(), `wisal-backend/src/modules/admin-content/admin-content.pros.ts:122` createProByStaff(), `wisal-backend/src/modules/auth/auth.service.ts:61` insertUserWithOrg(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:194` createProfile(), `wisal-backend/src/modules/organizations/organizations.service.ts:20` decide()
 - Lue par : `wisal-backend/src/modules/academy/academy.service.ts:60` myTrainingOrganizations(), `wisal-backend/src/modules/academy/academy.service.ts:71` createCourse(), `wisal-backend/src/modules/academy/academy.service.ts:132` myCourses(), `wisal-backend/src/modules/academy/academy.service.ts:265` searchCourses(), `wisal-backend/src/modules/academy/academy.service.ts:335` getCourse(), `wisal-backend/src/modules/academy/academy.service.ts:711` myRegistrations(), `wisal-backend/src/modules/academy/academy.service.ts:740` listForReview(), `wisal-backend/src/modules/academy/academy.service.ts:842` listSessionsForAdmin(), `wisal-backend/src/modules/account/account.service.ts:179` exportData(), `wisal-backend/src/modules/admin/admin.service.ts:214` overview(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:116` userColumns(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:151` getUser() (+59)
 - Routes (profondeur ≤ 1) : `GET /api/admin/organizations`, `POST /api/admin/organizations/:id/decision`, `GET /api/immo/listings`, `GET /api/immo/listings/:slug`, `GET /api/transfer/listings`, `GET /api/transfer/listings/:slug`, `POST /api/account/organizations`, `PATCH /api/account/organizations/:id`, `GET /api/account/export`, `GET /api/career/jobs`, `GET /api/career/jobs/:slug`, `GET /api/career/profile/unlocks`, `GET /api/career/applications`, `GET /api/career/my-jobs/:id`, `GET /api/career/recommended-jobs` (+53)
 - Site : `wisal-front/src/lib/immo/data.ts`, `wisal-front/src/components/publish/publish-wizard.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/lib/transfer/data.ts`, `wisal-front/src/app/espace/cessions/[id]/page.tsx`, `wisal-front/src/app/espace/profil/page.tsx`, `wisal-front/src/lib/career/data.ts`, `wisal-front/src/components/career/espace/profile-editor.tsx` · Admin : `wisal-admin/src/app/(admin)/lab/page.tsx`, `wisal-admin/src/app/(admin)/verifications/page.tsx`, `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx`, `wisal-admin/src/app/(admin)/career/page.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/academy/page.tsx`, `wisal-admin/src/app/(admin)/design-build/page.tsx`, `wisal-admin/src/components/tags/crm-label-select.tsx`
@@ -1708,7 +1761,7 @@ Index et contraintes : index `organizations_verification_idx`
 
 ## memberships
 
-Source : `wisal-backend/src/db/schema.ts:205` · constante Drizzle `memberships`
+Source : `wisal-backend/src/db/schema.ts:206` · constante Drizzle `memberships`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1725,7 +1778,7 @@ Source : `wisal-backend/src/db/schema.ts:205` · constante Drizzle `memberships`
 
 ## credit_transactions
 
-Source : `wisal-backend/src/db/schema.ts:232` · constante Drizzle `creditTransactions`
+Source : `wisal-backend/src/db/schema.ts:233` · constante Drizzle `creditTransactions`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1748,7 +1801,7 @@ Index et contraintes : index `credit_tx_user_idx`, uniqueIndex `credit_tx_idempo
 
 ## settings
 
-Source : `wisal-backend/src/db/schema.ts:260` · constante Drizzle `settings`
+Source : `wisal-backend/src/db/schema.ts:261` · constante Drizzle `settings`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1756,16 +1809,16 @@ Source : `wisal-backend/src/db/schema.ts:260` · constante Drizzle `settings`
 | value | jsonb | non nul |  |
 | updated_by_id | uuid |  |  |
 
-- Écrite par : `wisal-backend/src/modules/settings/settings.service.ts:355` setSetting()
-- Lue par : `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:62` usagesOf(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:73` usageCounts(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:109` revalidateUsers(), `wisal-backend/src/modules/settings/settings.service.ts:347` getSetting(), `wisal-backend/src/modules/settings/settings.service.ts:370` isSettingStored()
-- Routes (profondeur ≤ 1) : `GET /api/admin/settings`, `PUT /api/admin/settings/:key`, `GET /api/transfer/pricing`, `GET /api/finance/meta`, `GET /api/finance/documents-checklist`, `POST /api/finance/simulate`, `POST /api/finance/capacity`, `GET /api/credits`, `POST /api/credits/request`, `POST /api/admin/credits/:id`, `GET /api/career/meta`, `GET /api/admin/geo/usage`, `PUT /api/admin/geo/settings`, `GET /api/supply/orders/:code/recu.pdf`, `PUT /api/admin/seo/rubrics` (+2)
-- Site : `wisal-front/src/lib/finance/data.ts`, `wisal-front/src/components/finance/request-flow.tsx`, `wisal-front/src/app/espace/credits/page.tsx`, `wisal-front/src/components/career/espace/use-meta.ts`, `wisal-front/src/lib/career/data.ts`, `wisal-front/src/components/supply/order-view.tsx`, `wisal-front/src/lib/upload/limits.ts` · Admin : `wisal-admin/src/app/(admin)/credits/page.tsx`, `wisal-admin/src/app/(admin)/design-build/page.tsx`, `wisal-admin/src/app/(admin)/equip/categories/page.tsx`, `wisal-admin/src/app/(admin)/parametres/page.tsx`, `wisal-admin/src/app/(admin)/supply/reglages/page.tsx`, `wisal-admin/src/app/(admin)/cms/referencement/page.tsx`, `wisal-admin/src/components/ops/stockage-tab.tsx`, `wisal-admin/src/app/(admin)/emails/page.tsx`
-- Tâches : `career-reminders`
-- Migrations : 0000_init.sql, 0015_notif_featured_data.sql
+- Écrite par : `wisal-backend/src/modules/settings/settings.service.ts:555` setSetting()
+- Lue par : `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:78` usagesOf(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:89` usageCounts(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:125` revalidateUsers(), `wisal-backend/src/modules/settings/settings.service.ts:547` getSetting(), `wisal-backend/src/modules/settings/settings.service.ts:570` isSettingStored()
+- Routes (profondeur ≤ 1) : `GET /api/admin/settings`, `PUT /api/admin/settings/:key`, `GET /api/transfer/pricing`, `GET /api/finance/meta`, `GET /api/finance/documents-checklist`, `POST /api/finance/simulate`, `POST /api/finance/capacity`, `GET /api/credits`, `POST /api/credits/request`, `POST /api/admin/credits/:id`, `GET /api/career/meta`, `GET /api/admin/geo/usage`, `PUT /api/admin/geo/settings`, `GET /api/supply/orders/:code/recu.pdf`, `PUT /api/admin/seo/rubrics` (+3)
+- Site : `wisal-front/src/lib/finance/data.ts`, `wisal-front/src/components/finance/request-flow.tsx`, `wisal-front/src/app/espace/credits/page.tsx`, `wisal-front/src/components/career/espace/use-meta.ts`, `wisal-front/src/lib/career/data.ts`, `wisal-front/src/components/supply/order-view.tsx`, `wisal-front/src/lib/upload/limits.ts` · Admin : `wisal-admin/src/app/(admin)/credits/page.tsx`, `wisal-admin/src/app/(admin)/design-build/page.tsx`, `wisal-admin/src/app/(admin)/equip/categories/page.tsx`, `wisal-admin/src/app/(admin)/parametres/page.tsx`, `wisal-admin/src/app/(admin)/supply/reglages/page.tsx`, `wisal-admin/src/app/(admin)/cms/referencement/page.tsx`, `wisal-admin/src/components/ops/stockage-tab.tsx`, `wisal-admin/src/components/settings/societe-tab.tsx`
+- Tâches : `career-reminders`, `stats-retention`
+- Migrations : 0000_init.sql, 0015_notif_featured_data.sql, 0055_juridique_contact.sql
 
 ## audit_logs
 
-Source : `wisal-backend/src/db/schema.ts:267` · constante Drizzle `auditLogs`
+Source : `wisal-backend/src/db/schema.ts:268` · constante Drizzle `auditLogs`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1780,15 +1833,15 @@ Source : `wisal-backend/src/db/schema.ts:267` · constante Drizzle `auditLogs`
 Index et contraintes : index `audit_actor_idx`, index `audit_target_idx`, index `audit_created_idx`
 
 - Écrite par : `wisal-backend/src/modules/audit/audit.service.ts:14` audit()
-- Lue par : `wisal-backend/src/modules/admin/admin.service.ts:195` searchAudit(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:263` userHistory(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:168` history(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:357` journal(), `wisal-backend/src/modules/mfa/mfa.service.ts:29` verifySecondFactor()
-- Routes (profondeur ≤ 1) : `POST /api/emails/unsubscribe`, `PUT /api/admin/settings/:key`, `POST /api/admin/moderation/reports/:id`, `POST /api/admin/credits/:id`, `POST /api/admin/ads`, `PATCH /api/admin/ads/:id`, `POST /api/admin/campus/events`, `PATCH /api/admin/campus/events/:id`, `PUT /api/admin/geo/settings`, `PUT /api/admin/seo/rubrics`, `GET /api/admin/content/history`, `PUT /api/admin/emails/quota`, `GET /api/admin/accounts/users/:id/history`, `GET /api/admin/journal`, `GET /api/admin/audit` (+4)
-- Site : — · Admin : `wisal-admin/src/app/(admin)/cms/referencement/page.tsx`, `wisal-admin/src/app/(admin)/parametres/page.tsx`, `wisal-admin/src/app/(admin)/supply/reglages/page.tsx`, `wisal-admin/src/components/ops/stockage-tab.tsx`, `wisal-admin/src/app/(admin)/moderation/signalements/page.tsx`, `wisal-admin/src/app/(admin)/credits/page.tsx`, `wisal-admin/src/app/(admin)/publicites/page.tsx`, `wisal-admin/src/app/(admin)/career/page.tsx`
+- Lue par : `wisal-backend/src/modules/admin/admin.service.ts:195` searchAudit(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:263` userHistory(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:169` history(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:357` journal(), `wisal-backend/src/modules/mfa/mfa.service.ts:29` verifySecondFactor()
+- Routes (profondeur ≤ 1) : `POST /api/emails/unsubscribe`, `PUT /api/admin/settings/:key`, `POST /api/admin/moderation/reports/:id`, `POST /api/admin/credits/:id`, `POST /api/admin/ads`, `PATCH /api/admin/ads/:id`, `POST /api/admin/campus/events`, `PATCH /api/admin/campus/events/:id`, `PUT /api/admin/geo/settings`, `PUT /api/admin/seo/rubrics`, `GET /api/admin/content/history`, `PUT /api/admin/emails/quota`, `GET /api/admin/accounts/users/:id/history`, `GET /api/admin/journal`, `GET /api/admin/stats/export` (+6)
+- Site : — · Admin : `wisal-admin/src/app/(admin)/cms/referencement/page.tsx`, `wisal-admin/src/app/(admin)/parametres/page.tsx`, `wisal-admin/src/app/(admin)/supply/reglages/page.tsx`, `wisal-admin/src/components/ops/stockage-tab.tsx`, `wisal-admin/src/components/settings/societe-tab.tsx`, `wisal-admin/src/app/(admin)/moderation/signalements/page.tsx`, `wisal-admin/src/app/(admin)/credits/page.tsx`, `wisal-admin/src/app/(admin)/publicites/page.tsx`
 - Tâches : `audit-retention`
 - Migrations : 0000_init.sql, 0050_audit_append_only.sql
 
 ## outbox
 
-Source : `wisal-backend/src/db/schema.ts:289` · constante Drizzle `outbox`
+Source : `wisal-backend/src/db/schema.ts:290` · constante Drizzle `outbox`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1804,7 +1857,7 @@ Source : `wisal-backend/src/db/schema.ts:289` · constante Drizzle `outbox`
 Index et contraintes : index `outbox_pending_idx`
 
 - Écrite par : `wisal-backend/src/modules/authz/authz.service.ts:51` enqueueTuples(), `wisal-backend/src/modules/outbox/outbox.processor.ts:23` processOutboxBatch()
-- Lue par : `wisal-backend/src/modules/authz/authz.service.ts:41` staffWithoutMfa()
+- Lue par : `wisal-backend/src/modules/authz/authz.service.ts:41` staffWithoutMfa(), `wisal-backend/src/modules/health/health.service.ts:29` defaultProbes(), `wisal-backend/src/modules/health/health.service.ts:68` runOutbox(), `wisal-backend/src/modules/health/health.service.ts:83` checkHealth()
 - Routes (profondeur ≤ 1) : —
 - Site : — · Admin : —
 - Tâches : `outbox (droits OpenFGA)`
@@ -1812,7 +1865,7 @@ Index et contraintes : index `outbox_pending_idx`
 
 ## lead_stages
 
-Source : `wisal-backend/src/db/schema.ts:330` · constante Drizzle `leadStages`
+Source : `wisal-backend/src/db/schema.ts:331` · constante Drizzle `leadStages`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1827,15 +1880,15 @@ Source : `wisal-backend/src/db/schema.ts:330` · constante Drizzle `leadStages`
 Index et contraintes : uniqueIndex `lead_stages_key_uq`
 
 - Écrite par : `wisal-backend/src/modules/leads/leads.routes.ts:131` config()
-- Lue par : `wisal-backend/src/modules/admin/admin.service.ts:214` overview(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:49` leadsCsv(), `wisal-backend/src/modules/automations/automations.ops.ts:230` weekFigures(), `wisal-backend/src/modules/automations/automations.rules.ts:105` quoteFollowupCrm(), `wisal-backend/src/modules/credits/credits.routes.ts:19` creditsRouter(), `wisal-backend/src/modules/leads/leads.jobs.ts:58` sendDailyDigest(), `wisal-backend/src/modules/leads/leads.service.ts:30` stageByKey(), `wisal-backend/src/modules/leads/leads.service.ts:310` leadColumns(), `wisal-backend/src/modules/leads/leads.service.ts:334` listLeads(), `wisal-backend/src/modules/leads/leads.service.ts:372` getLead(), `wisal-backend/src/modules/leads/leads.service.ts:408` listMyLeads(), `wisal-backend/src/modules/leads/leads.service.ts:428` getMyLead() (+3)
+- Lue par : `wisal-backend/src/modules/admin/admin.service.ts:214` overview(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:49` leadsCsv(), `wisal-backend/src/modules/automations/automations.ops.ts:231` weekFigures(), `wisal-backend/src/modules/automations/automations.rules.ts:105` quoteFollowupCrm(), `wisal-backend/src/modules/credits/credits.routes.ts:19` creditsRouter(), `wisal-backend/src/modules/leads/leads.jobs.ts:58` sendDailyDigest(), `wisal-backend/src/modules/leads/leads.service.ts:32` stageByKey(), `wisal-backend/src/modules/leads/leads.service.ts:314` leadColumns(), `wisal-backend/src/modules/leads/leads.service.ts:354` listLeads(), `wisal-backend/src/modules/leads/leads.service.ts:400` getLead(), `wisal-backend/src/modules/leads/leads.service.ts:448` listMyLeads(), `wisal-backend/src/modules/leads/leads.service.ts:468` getMyLead() (+4)
 - Routes (profondeur ≤ 1) : `GET /api/leads/mine`, `GET /api/leads/mine/:id`, `GET /api/admin/crm/leads`, `GET /api/admin/crm/leads/:id`, `GET /api/admin/crm/stats`, `POST /api/credits/request`, `GET /api/admin/ops/leads/export.csv`, `GET /api/admin/overview`, `GET /api/admin/crm/config/stages`, `POST /api/admin/crm/config/stages`
-- Site : `wisal-front/src/app/espace/demandes/page.tsx`, `wisal-front/src/app/espace/page.tsx`, `wisal-front/src/app/espace/demandes/[id]/page.tsx`, `wisal-front/src/app/espace/credits/page.tsx` · Admin : `wisal-admin/src/app/(admin)/crm/liste/page.tsx`, `wisal-admin/src/app/(admin)/crm/page.tsx`, `wisal-admin/src/app/(admin)/finance/page.tsx`, `wisal-admin/src/app/(admin)/crm/[id]/page.tsx`, `wisal-admin/src/app/(admin)/page.tsx`, `wisal-admin/src/components/crm/use-crm.ts`, `wisal-admin/src/app/(admin)/crm/configuration/page.tsx`
+- Site : `wisal-front/src/app/espace/demandes/page.tsx`, `wisal-front/src/app/espace/page.tsx`, `wisal-front/src/app/espace/demandes/[id]/page.tsx`, `wisal-front/src/app/espace/credits/page.tsx` · Admin : `wisal-admin/src/app/(admin)/crm/liste/page.tsx`, `wisal-admin/src/app/(admin)/crm/page.tsx`, `wisal-admin/src/app/(admin)/finance/page.tsx`, `wisal-admin/src/app/(admin)/crm/[id]/page.tsx`, `wisal-admin/src/app/(admin)/page.tsx`, `wisal-admin/src/components/crm/first-response.tsx`, `wisal-admin/src/components/crm/use-crm.ts`, `wisal-admin/src/app/(admin)/crm/configuration/page.tsx`
 - Tâches : `leads-recontact`, `daily-digest`
 - Migrations : 0001_leads_crm.sql, 0002_leads_crm_defaults.sql
 
 ## lead_lost_reasons
 
-Source : `wisal-backend/src/db/schema.ts:348` · constante Drizzle `leadLostReasons`
+Source : `wisal-backend/src/db/schema.ts:349` · constante Drizzle `leadLostReasons`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1848,15 +1901,15 @@ Source : `wisal-backend/src/db/schema.ts:348` · constante Drizzle `leadLostReas
 Index et contraintes : uniqueIndex `lead_lost_reasons_key_uq`
 
 - Écrite par : `wisal-backend/src/modules/leads/leads.routes.ts:131` config()
-- Lue par : `wisal-backend/src/modules/leads/leads.service.ts:198` changeStage(), `wisal-backend/src/modules/leads/leads.service.ts:458` leadStats(), `wisal-backend/src/modules/leads/leads.service.ts:546` recontactLead()
+- Lue par : `wisal-backend/src/modules/leads/leads.service.ts:202` changeStage(), `wisal-backend/src/modules/leads/leads.service.ts:498` leadStats(), `wisal-backend/src/modules/leads/leads.service.ts:622` recontactLead()
 - Routes (profondeur ≤ 1) : `POST /api/admin/crm/leads/:id/stage`, `GET /api/admin/crm/stats`, `POST /api/admin/ops/leads/bulk`, `GET /api/admin/crm/config/lost-reasons`, `POST /api/admin/crm/config/lost-reasons`
-- Site : — · Admin : `wisal-admin/src/app/(admin)/crm/page.tsx`, `wisal-admin/src/app/(admin)/crm/[id]/page.tsx`, `wisal-admin/src/app/(admin)/page.tsx`, `wisal-admin/src/app/(admin)/crm/liste/page.tsx`, `wisal-admin/src/components/crm/use-crm.ts`, `wisal-admin/src/app/(admin)/crm/configuration/page.tsx`
+- Site : — · Admin : `wisal-admin/src/app/(admin)/crm/page.tsx`, `wisal-admin/src/app/(admin)/crm/[id]/page.tsx`, `wisal-admin/src/app/(admin)/page.tsx`, `wisal-admin/src/components/crm/first-response.tsx`, `wisal-admin/src/app/(admin)/crm/liste/page.tsx`, `wisal-admin/src/components/crm/use-crm.ts`, `wisal-admin/src/app/(admin)/crm/configuration/page.tsx`
 - Tâches : `leads-recontact`
 - Migrations : 0001_leads_crm.sql, 0002_leads_crm_defaults.sql
 
 ## lead_routing_rules
 
-Source : `wisal-backend/src/db/schema.ts:366` · constante Drizzle `leadRoutingRules`
+Source : `wisal-backend/src/db/schema.ts:367` · constante Drizzle `leadRoutingRules`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1868,8 +1921,8 @@ Source : `wisal-backend/src/db/schema.ts:366` · constante Drizzle `leadRoutingR
 | priority | integer | non nul, défaut |  |
 | active | boolean | non nul, défaut |  |
 
-- Écrite par : `wisal-backend/src/modules/leads/leads.routes.ts:131` config(), `wisal-backend/src/modules/leads/leads.service.ts:37` routeAssignee()
-- Lue par : `wisal-backend/src/modules/leads/leads.service.ts:638` assertRoutingRule()
+- Écrite par : `wisal-backend/src/modules/leads/leads.routes.ts:131` config(), `wisal-backend/src/modules/leads/leads.service.ts:39` routeAssignee()
+- Lue par : `wisal-backend/src/modules/leads/leads.service.ts:714` assertRoutingRule()
 - Routes (profondeur ≤ 1) : `GET /api/admin/crm/config/routing-rules`, `POST /api/admin/crm/config/routing-rules`, `PATCH /api/admin/crm/config/routing-rules/:id`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/crm/configuration/page.tsx`
 - Tâches : —
@@ -1877,7 +1930,7 @@ Source : `wisal-backend/src/db/schema.ts:366` · constante Drizzle `leadRoutingR
 
 ## leads
 
-Source : `wisal-backend/src/db/schema.ts:378` · constante Drizzle `leads`
+Source : `wisal-backend/src/db/schema.ts:379` · constante Drizzle `leads`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1904,16 +1957,16 @@ Source : `wisal-backend/src/db/schema.ts:378` · constante Drizzle `leads`
 
 Index et contraintes : index `leads_recontact_idx`, uniqueIndex `leads_reference_uq`, index `leads_stage_idx`, index `leads_assignee_idx`, index `leads_requester_idx`, index `leads_guest_email_idx`, check `leads_requester_or_guest_ck`, index `leads_rubric_created_idx`, index `leads_sla_idx`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:292` createProject(), `wisal-backend/src/modules/leads/leads.service.ts:70` createLead(), `wisal-backend/src/modules/leads/leads.service.ts:178` attachGuestLeads(), `wisal-backend/src/modules/leads/leads.service.ts:198` changeStage(), `wisal-backend/src/modules/leads/leads.service.ts:240` assignLead(), `wisal-backend/src/modules/leads/leads.service.ts:268` autoAssignLead(), `wisal-backend/src/modules/leads/leads.service.ts:283` addActivity(), `wisal-backend/src/modules/leads/leads.service.ts:298` markInvoiced(), `wisal-backend/src/modules/leads/leads.service.ts:510` checkSla(), `wisal-backend/src/modules/leads/leads.service.ts:546` recontactLead()
-- Lue par : `wisal-backend/src/modules/account/account.service.ts:179` exportData(), `wisal-backend/src/modules/admin/admin.service.ts:214` overview(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:35` cents(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:49` leadsCsv(), `wisal-backend/src/modules/automations/automations.ops.ts:230` weekFigures(), `wisal-backend/src/modules/automations/automations.ops.ts:262` weeklyReport(), `wisal-backend/src/modules/automations/automations.reactivation.ts:28` newsFor(), `wisal-backend/src/modules/automations/automations.rules.ts:63` leadUnhandled(), `wisal-backend/src/modules/automations/automations.rules.ts:87` leadRouting(), `wisal-backend/src/modules/automations/automations.rules.ts:105` quoteFollowupCrm(), `wisal-backend/src/modules/automations/automations.rules.ts:170` quoteFollowupProject(), `wisal-backend/src/modules/automations/automations.rules.ts:476` actedSince() (+25)
-- Routes (profondeur ≤ 1) : `POST /api/leads`, `GET /api/leads/mine`, `GET /api/leads/mine/:id`, `GET /api/admin/crm/leads`, `GET /api/admin/crm/leads/:id`, `POST /api/admin/crm/leads/:id/stage`, `POST /api/admin/crm/leads/:id/activities`, `POST /api/admin/crm/leads/:id/assign`, `POST /api/admin/crm/leads/:id/invoiced`, `GET /api/admin/crm/stats`, `POST /api/finance/requests`, `GET /api/account/export`, `POST /api/credits/request`, `POST /api/chat`, `POST /api/career/assist` (+10)
-- Site : `wisal-front/src/components/transfer/sell-form.tsx`, `wisal-front/src/app/espace/demandes/page.tsx`, `wisal-front/src/app/espace/page.tsx`, `wisal-front/src/app/espace/demandes/[id]/page.tsx`, `wisal-front/src/components/finance/request-flow.tsx`, `wisal-front/src/app/espace/profil/page.tsx`, `wisal-front/src/app/espace/credits/page.tsx`, `wisal-front/src/app/espace/messages/page.tsx` · Admin : `wisal-admin/src/app/(admin)/crm/liste/page.tsx`, `wisal-admin/src/app/(admin)/crm/page.tsx`, `wisal-admin/src/app/(admin)/finance/page.tsx`, `wisal-admin/src/app/(admin)/crm/[id]/page.tsx`, `wisal-admin/src/app/(admin)/page.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/design-build/page.tsx`, `wisal-admin/src/components/tags/crm-label-select.tsx`
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:292` createProject(), `wisal-backend/src/modules/leads/leads.service.ts:72` createLead(), `wisal-backend/src/modules/leads/leads.service.ts:182` attachGuestLeads(), `wisal-backend/src/modules/leads/leads.service.ts:202` changeStage(), `wisal-backend/src/modules/leads/leads.service.ts:244` assignLead(), `wisal-backend/src/modules/leads/leads.service.ts:272` autoAssignLead(), `wisal-backend/src/modules/leads/leads.service.ts:287` addActivity(), `wisal-backend/src/modules/leads/leads.service.ts:302` markInvoiced(), `wisal-backend/src/modules/leads/leads.service.ts:586` checkSla(), `wisal-backend/src/modules/leads/leads.service.ts:622` recontactLead()
+- Lue par : `wisal-backend/src/modules/account/account.service.ts:179` exportData(), `wisal-backend/src/modules/admin/admin.service.ts:214` overview(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:35` cents(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:49` leadsCsv(), `wisal-backend/src/modules/automations/automations.ops.ts:231` weekFigures(), `wisal-backend/src/modules/automations/automations.ops.ts:263` weeklyReport(), `wisal-backend/src/modules/automations/automations.reactivation.ts:28` newsFor(), `wisal-backend/src/modules/automations/automations.rules.ts:63` leadUnhandled(), `wisal-backend/src/modules/automations/automations.rules.ts:87` leadRouting(), `wisal-backend/src/modules/automations/automations.rules.ts:105` quoteFollowupCrm(), `wisal-backend/src/modules/automations/automations.rules.ts:170` quoteFollowupProject(), `wisal-backend/src/modules/automations/automations.rules.ts:476` actedSince() (+30)
+- Routes (profondeur ≤ 1) : `POST /api/leads`, `GET /api/leads/mine`, `GET /api/leads/mine/:id`, `GET /api/admin/crm/leads`, `GET /api/admin/crm/leads/:id`, `POST /api/admin/crm/leads/:id/stage`, `POST /api/admin/crm/leads/:id/activities`, `POST /api/admin/crm/leads/:id/assign`, `POST /api/admin/crm/leads/:id/invoiced`, `GET /api/admin/crm/stats`, `POST /api/finance/requests`, `GET /api/account/export`, `POST /api/credits/request`, `POST /api/chat`, `POST /api/career/assist` (+12)
+- Site : `wisal-front/src/components/transfer/sell-form.tsx`, `wisal-front/src/app/espace/demandes/page.tsx`, `wisal-front/src/app/espace/page.tsx`, `wisal-front/src/app/espace/demandes/[id]/page.tsx`, `wisal-front/src/components/finance/request-flow.tsx`, `wisal-front/src/app/espace/profil/page.tsx`, `wisal-front/src/app/espace/credits/page.tsx`, `wisal-front/src/app/espace/messages/page.tsx` · Admin : `wisal-admin/src/app/(admin)/crm/liste/page.tsx`, `wisal-admin/src/app/(admin)/crm/page.tsx`, `wisal-admin/src/app/(admin)/finance/page.tsx`, `wisal-admin/src/app/(admin)/crm/[id]/page.tsx`, `wisal-admin/src/app/(admin)/page.tsx`, `wisal-admin/src/components/crm/first-response.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/design-build/page.tsx`
 - Tâches : `sla-check`, `sla-sweep`, `leads-recontact`, `daily-digest`
 - Migrations : 0001_leads_crm.sql, 0013_guest_leads.sql, 0031_lead_rubric_account.sql, 0040_donnees_exemple.sql, 0053_crm_relances.sql
 
 ## lead_events
 
-Source : `wisal-backend/src/db/schema.ts:448` · constante Drizzle `leadEvents`
+Source : `wisal-backend/src/db/schema.ts:449` · constante Drizzle `leadEvents`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1926,8 +1979,8 @@ Source : `wisal-backend/src/db/schema.ts:448` · constante Drizzle `leadEvents`
 
 Index et contraintes : index `lead_events_lead_idx`
 
-- Écrite par : `wisal-backend/src/modules/designbuild/designbuild.service.ts:502` submitQuote(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:539` declineRequest(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:615` forwardProject(), `wisal-backend/src/modules/leads/leads.service.ts:70` createLead(), `wisal-backend/src/modules/leads/leads.service.ts:198` changeStage(), `wisal-backend/src/modules/leads/leads.service.ts:240` assignLead(), `wisal-backend/src/modules/leads/leads.service.ts:268` autoAssignLead(), `wisal-backend/src/modules/leads/leads.service.ts:283` addActivity(), `wisal-backend/src/modules/leads/leads.service.ts:298` markInvoiced(), `wisal-backend/src/modules/leads/leads.service.ts:510` checkSla(), `wisal-backend/src/modules/leads/leads.service.ts:546` recontactLead()
-- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:105` quoteFollowupCrm(), `wisal-backend/src/modules/leads/leads.service.ts:372` getLead()
+- Écrite par : `wisal-backend/src/modules/designbuild/designbuild.service.ts:502` submitQuote(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:539` declineRequest(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:615` forwardProject(), `wisal-backend/src/modules/leads/leads.service.ts:72` createLead(), `wisal-backend/src/modules/leads/leads.service.ts:202` changeStage(), `wisal-backend/src/modules/leads/leads.service.ts:244` assignLead(), `wisal-backend/src/modules/leads/leads.service.ts:272` autoAssignLead(), `wisal-backend/src/modules/leads/leads.service.ts:287` addActivity(), `wisal-backend/src/modules/leads/leads.service.ts:302` markInvoiced(), `wisal-backend/src/modules/leads/leads.service.ts:586` checkSla(), `wisal-backend/src/modules/leads/leads.service.ts:622` recontactLead()
+- Lue par : `wisal-backend/src/modules/automations/automations.rules.ts:105` quoteFollowupCrm(), `wisal-backend/src/modules/leads/leads.response.ts:27` firstResponses(), `wisal-backend/src/modules/leads/leads.service.ts:400` getLead()
 - Routes (profondeur ≤ 1) : `POST /api/leads`, `GET /api/admin/crm/leads/:id`, `POST /api/admin/crm/leads/:id/stage`, `POST /api/admin/crm/leads/:id/activities`, `POST /api/admin/crm/leads/:id/assign`, `POST /api/admin/crm/leads/:id/invoiced`, `POST /api/finance/requests`, `POST /api/credits/request`, `POST /api/career/assist`, `POST /api/pros/me/requests/:id/quote`, `POST /api/pros/me/requests/:id/decline`, `POST /api/admin/designbuild/projects/:id/forward`, `POST /api/admin/ops/leads/bulk`
 - Site : `wisal-front/src/components/transfer/sell-form.tsx`, `wisal-front/src/components/finance/request-flow.tsx`, `wisal-front/src/app/espace/credits/page.tsx`, `wisal-front/src/components/designbuild/espace/pro-requests.tsx` · Admin : `wisal-admin/src/app/(admin)/crm/[id]/page.tsx`, `wisal-admin/src/app/(admin)/crm/page.tsx`, `wisal-admin/src/app/(admin)/design-build/page.tsx`, `wisal-admin/src/app/(admin)/crm/liste/page.tsx`
 - Tâches : `sla-check`, `sla-sweep`, `leads-recontact`
@@ -1935,7 +1988,7 @@ Index et contraintes : index `lead_events_lead_idx`
 
 ## notifications
 
-Source : `wisal-backend/src/db/schema.ts:466` · constante Drizzle `notifications`
+Source : `wisal-backend/src/db/schema.ts:467` · constante Drizzle `notifications`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1958,7 +2011,7 @@ Index et contraintes : index `notifications_user_idx`
 
 ## listings
 
-Source : `wisal-backend/src/db/schema.ts:494` · constante Drizzle `listings`
+Source : `wisal-backend/src/db/schema.ts:495` · constante Drizzle `listings`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -1988,19 +2041,20 @@ Source : `wisal-backend/src/db/schema.ts:494` · constante Drizzle `listings`
 | moderated_by_id | uuid |  |  |
 | views_count | integer | non nul, défaut |  |
 | contacts_count | integer | non nul, défaut |  |
+| search_text | searchText |  |  |
 
-Index et contraintes : uniqueIndex `listings_slug_uq`, index `listings_search_idx`, index `listings_owner_idx`, index `listings_published_idx`, index `listings_price_idx`, index `listings_location_gist`, index `listings_location_public_gist`, index `listings_neighborhood_idx`
+Index et contraintes : uniqueIndex `listings_slug_uq`, index `listings_search_vector_gin`, index `listings_search_text_trgm`, index `listings_search_idx`, index `listings_owner_idx`, index `listings_published_idx`, index `listings_price_idx`, index `listings_location_gist`, index `listings_location_public_gist`, index `listings_neighborhood_idx`
 
-- Écrite par : `wisal-backend/src/modules/account/account.service.ts:217` anonymizeAccount(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:269` createListingForOwner(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:299` updateListingByStaff(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:333` setListingStatus(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:362` trashListing(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:374` restoreListing(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:391` purgeListing(), `wisal-backend/src/modules/automations/automations.rules.ts:299` listingExpiring(), `wisal-backend/src/modules/career/career.service.ts:116` apply(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/listings/listings.delete.ts:165` deleteListing(), `wisal-backend/src/modules/listings/listings.delete.ts:258` republishListing() (+10)
-- Lue par : `wisal-backend/src/modules/account/account.service.ts:179` exportData(), `wisal-backend/src/modules/admin/admin.service.ts:214` overview(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:116` userColumns(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:151` getUser(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:180` listingWhere(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:197` listingSelect(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:206` listListings(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:216` listingOr404(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:235` getListing(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:221` applicationsWhere(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:233` applicationSelect(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:248` applicationsBase() (+52)
-- Routes (profondeur ≤ 1) : `GET /api/admin/moderation/listings`, `POST /api/admin/moderation/listings/:id/contact-mode`, `GET /api/immo/listings`, `GET /api/immo/barometer`, `GET /api/immo/listings/:slug`, `POST /api/immo/listings/:id/contact`, `GET /api/immo/my-listings`, `POST /api/immo/my-listings`, `PATCH /api/immo/my-listings/:id`, `POST /api/immo/my-listings/:id/photos`, `POST /api/immo/my-listings/:id/submit`, `POST /api/immo/my-listings/:id/renew`, `POST /api/immo/my-listings/:id/archive`, `POST /api/immo/my-listings/:id/republish`, `DELETE /api/immo/my-listings/:id` (+64)
-- Site : `wisal-front/src/lib/immo/data.ts`, `wisal-front/src/components/publish/publish-wizard.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/components/immo/contact-panel.tsx`, `wisal-front/src/app/espace/annonces/page.tsx`, `wisal-front/src/components/publish/photo-manager.tsx`, `wisal-front/src/app/espace/favoris/page.tsx`, `wisal-front/src/app/espace/page.tsx` · Admin : `wisal-admin/src/app/(admin)/career/page.tsx`, `wisal-admin/src/app/(admin)/transfer/page.tsx`, `wisal-admin/src/components/rubrics/listings-moderation.tsx`, `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/quartiers/page.tsx`, `wisal-admin/src/components/content/content-listings.tsx`, `wisal-admin/src/components/content/listing-editor.tsx`
+- Écrite par : `wisal-backend/src/modules/account/account.service.ts:217` anonymizeAccount(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:270` createListingForOwner(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:300` updateListingByStaff(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:334` setListingStatus(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:363` trashListing(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:375` restoreListing(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:392` purgeListing(), `wisal-backend/src/modules/automations/automations.rules.ts:299` listingExpiring(), `wisal-backend/src/modules/career/career.service.ts:116` apply(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/listings/listings.delete.ts:166` deleteListing(), `wisal-backend/src/modules/listings/listings.delete.ts:260` republishListing() (+10)
+- Lue par : `wisal-backend/src/modules/account/account.service.ts:179` exportData(), `wisal-backend/src/modules/admin/admin.service.ts:214` overview(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:116` userColumns(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:151` getUser(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:181` listingWhere(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:198` listingSelect(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:207` listListings(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:217` listingOr404(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:236` getListing(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:221` applicationsWhere(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:233` applicationSelect(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:248` applicationsBase() (+54)
+- Routes (profondeur ≤ 1) : `GET /api/admin/moderation/listings`, `POST /api/admin/moderation/listings/:id/contact-mode`, `GET /api/immo/listings`, `GET /api/immo/barometer`, `GET /api/immo/listings/:slug`, `POST /api/immo/listings/:id/contact`, `GET /api/immo/my-listings`, `POST /api/immo/my-listings`, `PATCH /api/immo/my-listings/:id`, `POST /api/immo/my-listings/:id/photos`, `POST /api/immo/my-listings/:id/submit`, `POST /api/immo/my-listings/:id/renew`, `POST /api/immo/my-listings/:id/archive`, `POST /api/immo/my-listings/:id/republish`, `DELETE /api/immo/my-listings/:id` (+65)
+- Site : `wisal-front/src/lib/immo/data.ts`, `wisal-front/src/components/publish/publish-wizard.tsx`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/components/immo/contact-panel.tsx`, `wisal-front/src/app/espace/annonces/page.tsx`, `wisal-front/src/components/publish/photo-manager.tsx`, `wisal-front/src/lib/search/suggest.ts`, `wisal-front/src/app/espace/favoris/page.tsx` · Admin : `wisal-admin/src/app/(admin)/career/page.tsx`, `wisal-admin/src/app/(admin)/transfer/page.tsx`, `wisal-admin/src/components/rubrics/listings-moderation.tsx`, `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/quartiers/page.tsx`, `wisal-admin/src/components/content/content-listings.tsx`, `wisal-admin/src/components/content/listing-editor.tsx`
 - Tâches : `listing-lifecycle`, `search-alerts`, `promotions-expire`, `career-reminders`, `geo-reassign`
-- Migrations : 0003_listings.sql, 0022_postgis.sql, 0023_postgis_neighborhood_trigger.sql, 0024_postgis_neighborhood_sync.sql, 0027_maps.sql, 0031_lead_rubric_account.sql, 0040_donnees_exemple.sql, 0043_rien_en_dur_2_contenu.sql
+- Migrations : 0003_listings.sql, 0022_postgis.sql, 0023_postgis_neighborhood_trigger.sql, 0024_postgis_neighborhood_sync.sql, 0027_maps.sql, 0031_lead_rubric_account.sql, 0040_donnees_exemple.sql, 0043_rien_en_dur_2_contenu.sql, 0054_recherche_postgres.sql
 
 ## listing_photos
 
-Source : `wisal-backend/src/db/schema.ts:567` · constante Drizzle `listingPhotos`
+Source : `wisal-backend/src/db/schema.ts:578` · constante Drizzle `listingPhotos`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2012,24 +2066,24 @@ Source : `wisal-backend/src/db/schema.ts:567` · constante Drizzle `listingPhoto
 
 Index et contraintes : index `listing_photos_listing_idx`
 
-- Écrite par : `wisal-backend/src/modules/listings/listings.service.ts:235` addPhotos(), `wisal-backend/src/modules/listings/listings.service.ts:250` deletePhoto(), `wisal-backend/src/modules/listings/listings.service.ts:257` reorderPhotos()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:223` listingImpact(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:235` getListing(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:333` setListingStatus(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:391` purgeListing(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/listings/listings.delete.ts:165` deleteListing(), `wisal-backend/src/modules/listings/listings.service.ts:171` submitListing(), `wisal-backend/src/modules/listings/listings.service.ts:265` photosFor()
+- Écrite par : `wisal-backend/src/modules/listings/listings.service.ts:236` addPhotos(), `wisal-backend/src/modules/listings/listings.service.ts:250` deletePhoto(), `wisal-backend/src/modules/listings/listings.service.ts:257` reorderPhotos(), `wisal-backend/src/modules/uploads/variantes.reprise.ts:51` repriseVariantes()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:224` listingImpact(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:236` getListing(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:334` setListingStatus(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:392` purgeListing(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/listings/listings.delete.ts:166` deleteListing(), `wisal-backend/src/modules/listings/listings.service.ts:172` submitListing(), `wisal-backend/src/modules/listings/listings.service.ts:267` photosFor()
 - Routes (profondeur ≤ 1) : `POST /api/immo/my-listings/:id/photos`, `DELETE /api/immo/my-listings/:id/photos/:photoId`, `POST /api/immo/my-listings/:id/photos/order`, `POST /api/immo/my-listings/:id/submit`, `POST /api/immo/my-listings/:id/republish`, `DELETE /api/immo/my-listings/:id`, `POST /api/transfer/my-listings/:id/photos`, `POST /api/transfer/my-listings/:id/submit`, `DELETE /api/transfer/my-listings/:id/photos/:photoId`, `POST /api/transfer/my-listings/:id/photos/order`, `POST /api/transfer/my-listings/:id/republish`, `DELETE /api/transfer/my-listings/:id`, `POST /api/career/my-jobs/:id/submit`, `POST /api/career/my-jobs/:id/republish`, `DELETE /api/career/my-jobs/:id` (+7)
 - Site : `wisal-front/src/components/publish/publish-wizard.tsx`, `wisal-front/src/components/publish/photo-manager.tsx`, `wisal-front/src/app/espace/cessions/[id]/page.tsx`, `wisal-front/src/components/career/espace/job-form.tsx`, `wisal-front/src/components/career/espace/recruiter.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/components/content/listing-editor.tsx`, `wisal-admin/src/components/content/content-listings.tsx`
 - Tâches : —
-- Migrations : 0003_listings.sql
+- Migrations : 0003_listings.sql, 0058_variantes_images.sql
 
 ## favorites
 
-Source : `wisal-backend/src/db/schema.ts:584` · constante Drizzle `favorites`
+Source : `wisal-backend/src/db/schema.ts:600` · constante Drizzle `favorites`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
 | user_id | uuid | non nul | users.id (onDelete cascade) |
 | listing_id | uuid | non nul | listings.id (onDelete cascade) |
 
-- Écrite par : `wisal-backend/src/modules/account/account.service.ts:217` anonymizeAccount(), `wisal-backend/src/modules/listings/listings.service.ts:530` toggleFavorite()
-- Lue par : `wisal-backend/src/modules/account/account.service.ts:179` exportData(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:223` listingImpact(), `wisal-backend/src/modules/listings/listings.service.ts:536` listFavorites()
+- Écrite par : `wisal-backend/src/modules/account/account.service.ts:217` anonymizeAccount(), `wisal-backend/src/modules/listings/listings.service.ts:543` toggleFavorite()
+- Lue par : `wisal-backend/src/modules/account/account.service.ts:179` exportData(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:224` listingImpact(), `wisal-backend/src/modules/listings/listings.service.ts:552` listFavorites()
 - Routes (profondeur ≤ 1) : `POST /api/immo/listings/:id/favorite`, `DELETE /api/immo/listings/:id/favorite`, `GET /api/favorites`, `GET /api/account/export`
 - Site : `wisal-front/src/components/immo/contact-panel.tsx`, `wisal-front/src/app/espace/favoris/page.tsx`, `wisal-front/src/app/espace/page.tsx`, `wisal-front/src/app/espace/profil/page.tsx` · Admin : —
 - Tâches : —
@@ -2037,7 +2091,7 @@ Source : `wisal-backend/src/db/schema.ts:584` · constante Drizzle `favorites`
 
 ## reports
 
-Source : `wisal-backend/src/db/schema.ts:601` · constante Drizzle `reports`
+Source : `wisal-backend/src/db/schema.ts:617` · constante Drizzle `reports`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2052,7 +2106,7 @@ Source : `wisal-backend/src/db/schema.ts:601` · constante Drizzle `reports`
 
 Index et contraintes : index `reports_status_idx`
 
-- Écrite par : `wisal-backend/src/modules/listings/listings.service.ts:547` reportListing(), `wisal-backend/src/modules/moderation/moderation.routes.ts:20` listQuery()
+- Écrite par : `wisal-backend/src/modules/listings/listings.service.ts:563` reportListing(), `wisal-backend/src/modules/moderation/moderation.routes.ts:20` listQuery()
 - Lue par : `wisal-backend/src/modules/admin/admin.service.ts:214` overview()
 - Routes (profondeur ≤ 1) : `GET /api/admin/moderation/reports`, `POST /api/admin/moderation/reports/:id`, `POST /api/immo/listings/:id/report`, `GET /api/admin/overview`
 - Site : `wisal-front/src/components/immo/contact-panel.tsx`, `wisal-front/src/components/immo/report-button.tsx` · Admin : `wisal-admin/src/app/(admin)/moderation/signalements/page.tsx`, `wisal-admin/src/app/(admin)/page.tsx`
@@ -2061,7 +2115,7 @@ Index et contraintes : index `reports_status_idx`
 
 ## access_requests
 
-Source : `wisal-backend/src/db/schema.ts:624` · constante Drizzle `accessRequests`
+Source : `wisal-backend/src/db/schema.ts:640` · constante Drizzle `accessRequests`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2080,8 +2134,8 @@ Source : `wisal-backend/src/db/schema.ts:624` · constante Drizzle `accessReques
 
 Index et contraintes : uniqueIndex `access_requests_listing_buyer_uq`, index `access_requests_status_idx`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/transfer/transfer.service.ts:23` requestAccess(), `wisal-backend/src/modules/transfer/transfer.service.ts:63` staffReview(), `wisal-backend/src/modules/transfer/transfer.service.ts:80` sellerDecide()
-- Lue par : `wisal-backend/src/modules/admin/admin.service.ts:214` overview(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:223` listingImpact(), `wisal-backend/src/modules/listings/listings.delete.ts:67` listingDeletability(), `wisal-backend/src/modules/transfer/transfer.service.ts:103` assertRoomAccess(), `wisal-backend/src/modules/transfer/transfer.service.ts:115` myRequests(), `wisal-backend/src/modules/transfer/transfer.service.ts:133` listRequests()
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/transfer/transfer.service.ts:23` requestAccess(), `wisal-backend/src/modules/transfer/transfer.service.ts:63` staffReview(), `wisal-backend/src/modules/transfer/transfer.service.ts:80` sellerDecide()
+- Lue par : `wisal-backend/src/modules/admin/admin.service.ts:214` overview(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:224` listingImpact(), `wisal-backend/src/modules/listings/listings.delete.ts:68` listingDeletability(), `wisal-backend/src/modules/transfer/transfer.service.ts:103` assertRoomAccess(), `wisal-backend/src/modules/transfer/transfer.service.ts:115` myRequests(), `wisal-backend/src/modules/transfer/transfer.service.ts:133` listRequests()
 - Routes (profondeur ≤ 1) : `GET /api/transfer/my-requests`, `POST /api/transfer/listings/:id/access`, `GET /api/transfer/listings/:id/documents`, `GET /api/transfer/documents/:id/link`, `GET /api/transfer/my-access-requests`, `GET /api/transfer/my-listings/:id/access-requests`, `POST /api/transfer/my-listings/:id/access-requests/:requestId`, `GET /api/admin/transfer/access-requests`, `POST /api/admin/transfer/access-requests/:id`, `POST /api/admin/demo-data/purge`, `GET /api/admin/overview`
 - Site : `wisal-front/src/app/espace/demandes/page.tsx`, `wisal-front/src/components/transfer/request-panel.tsx`, `wisal-front/src/components/transfer/data-room.tsx`, `wisal-front/src/app/espace/cessions/demandes/page.tsx`, `wisal-front/src/app/espace/cessions/page.tsx` · Admin : `wisal-admin/src/app/(admin)/transfer/page.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/page.tsx`
 - Tâches : —
@@ -2089,7 +2143,7 @@ Index et contraintes : uniqueIndex `access_requests_listing_buyer_uq`, index `ac
 
 ## documents
 
-Source : `wisal-backend/src/db/schema.ts:652` · constante Drizzle `documents`
+Source : `wisal-backend/src/db/schema.ts:668` · constante Drizzle `documents`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2104,7 +2158,7 @@ Source : `wisal-backend/src/db/schema.ts:652` · constante Drizzle `documents`
 
 Index et contraintes : index `documents_context_idx`, index `documents_sha256_idx`, index `documents_storage_key_idx`
 
-- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:391` purgeListing(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/documents/documents.service.ts:78` storeDocument(), `wisal-backend/src/modules/documents/documents.service.ts:159` deleteDocument(), `wisal-backend/src/modules/listings/listings.delete.ts:165` deleteListing(), `wisal-backend/src/modules/stockage/stockage.lifecycle.ts:51` discardDocuments(), `wisal-backend/src/modules/stockage/stockage.lifecycle.ts:81` expireApplications(), `wisal-backend/src/modules/stockage/stockage.reprise.ts:62` reprise()
+- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:392` purgeListing(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/documents/documents.service.ts:78` storeDocument(), `wisal-backend/src/modules/documents/documents.service.ts:159` deleteDocument(), `wisal-backend/src/modules/listings/listings.delete.ts:166` deleteListing(), `wisal-backend/src/modules/stockage/stockage.lifecycle.ts:51` discardDocuments(), `wisal-backend/src/modules/stockage/stockage.lifecycle.ts:81` expireApplications(), `wisal-backend/src/modules/stockage/stockage.reprise.ts:62` reprise()
 - Lue par : `wisal-backend/src/modules/designbuild/designbuild.service.ts:382` getMyProject(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:463` getProRequest(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:539` declineRequest(), `wisal-backend/src/modules/designbuild/designbuild.service.ts:604` adminGetProject(), `wisal-backend/src/modules/documents/documents.service.ts:72` findDuplicate(), `wisal-backend/src/modules/documents/documents.service.ts:145` listDocuments(), `wisal-backend/src/modules/documents/documents.service.ts:153` getDocument(), `wisal-backend/src/modules/documents/documents.service.ts:168` releaseDocumentFiles(), `wisal-backend/src/modules/documents/documents.service.ts:182` readDocument(), `wisal-backend/src/modules/lab/lab.routes.ts:55` labWorkMeta(), `wisal-backend/src/modules/stockage/stockage.lifecycle.ts:28` REFERENCE_ONLY(), `wisal-backend/src/modules/stockage/stockage.lifecycle.ts:33` orphanDocuments() (+1)
 - Routes (profondeur ≤ 1) : `DELETE /api/immo/my-listings/:id`, `GET /api/transfer/listings/:id/documents`, `GET /api/transfer/documents/:id/link`, `DELETE /api/transfer/my-listings/:id`, `POST /api/transfer/my-listings/:id/documents`, `DELETE /api/transfer/my-listings/:id/documents/:docId`, `GET /api/files/:token`, `POST /api/finance/requests/:id/documents`, `GET /api/finance/requests/:id/documents`, `GET /api/finance/documents/:docId/link`, `DELETE /api/career/my-jobs/:id`, `POST /api/admin/demo-data/purge`, `GET /api/lab/orders/:id`, `POST /api/lab/orders/:id/files`, `GET /api/lab/files/:docId/link` (+7)
 - Site : `wisal-front/src/components/publish/photo-manager.tsx`, `wisal-front/src/components/transfer/data-room.tsx`, `wisal-front/src/components/transfer/request-panel.tsx`, `wisal-front/src/app/espace/cessions/[id]/page.tsx`, `wisal-front/src/app/espace/demandes/[id]/page.tsx`, `wisal-front/src/lib/finance/upload.ts`, `wisal-front/src/components/career/espace/recruiter.tsx`, `wisal-front/src/components/lab/order-detail.tsx` · Admin : `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx`, `wisal-admin/src/components/documents-list.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/lab/page.tsx`, `wisal-admin/src/app/(admin)/design-build/page.tsx`
@@ -2113,7 +2167,7 @@ Index et contraintes : index `documents_context_idx`, index `documents_sha256_id
 
 ## document_access_logs
 
-Source : `wisal-backend/src/db/schema.ts:679` · constante Drizzle `documentAccessLogs`
+Source : `wisal-backend/src/db/schema.ts:695` · constante Drizzle `documentAccessLogs`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2133,7 +2187,7 @@ Index et contraintes : index `document_access_document_idx`
 
 ## products
 
-Source : `wisal-backend/src/db/schema.ts:720` · constante Drizzle `products`
+Source : `wisal-backend/src/db/schema.ts:736` · constante Drizzle `products`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2159,18 +2213,18 @@ Source : `wisal-backend/src/db/schema.ts:720` · constante Drizzle `products`
 | external_id | text |  |  |
 | featured | boolean | non nul, défaut |  |
 
-Index et contraintes : uniqueIndex `products_slug_uq`, uniqueIndex `products_sku_uq`, index `products_catalog_idx`, index `products_seller_idx`
+Index et contraintes : uniqueIndex `products_slug_uq`, index `products_search_text_trgm`, uniqueIndex `products_sku_uq`, index `products_catalog_idx`, index `products_seller_idx`
 
-- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:52` trashEquipProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:62` restoreEquipProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:72` purgeEquipProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:104` submitResaleByStaff(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/equip/equip.import.ts:45` importCatalog(), `wisal-backend/src/modules/equip/equip.service.ts:239` createProduct(), `wisal-backend/src/modules/equip/equip.service.ts:251` updateProduct(), `wisal-backend/src/modules/equip/equip.service.ts:328` updateResale(), `wisal-backend/src/modules/equip/equip.service.ts:363` submitResale(), `wisal-backend/src/modules/equip/equip.service.ts:373` verifyResale(), `wisal-backend/src/modules/listings/listings.delete.ts:216` deleteProduct() (+2)
-- Lue par : `wisal-backend/src/modules/admin/admin.service.ts:214` overview(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:37` leaveTrash(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:46` equipOr404(), `wisal-backend/src/modules/cms/cms.service.ts:340` sitemapEntries(), `wisal-backend/src/modules/demo/demo.service.ts:57` productCond(), `wisal-backend/src/modules/demo/demo.service.ts:68` exampleCounts(), `wisal-backend/src/modules/demo/demo.service.ts:97` TRASH_TABLES(), `wisal-backend/src/modules/equip/equip.service.ts:115` sourceFilter(), `wisal-backend/src/modules/equip/equip.service.ts:120` searchCatalog(), `wisal-backend/src/modules/equip/equip.service.ts:158` getProduct(), `wisal-backend/src/modules/equip/equip.service.ts:188` compare(), `wisal-backend/src/modules/equip/equip.service.ts:210` requestQuote() (+7)
+- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:52` trashEquipProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:62` restoreEquipProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:72` purgeEquipProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:104` submitResaleByStaff(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/equip/equip.import.ts:45` importCatalog(), `wisal-backend/src/modules/equip/equip.service.ts:238` createProduct(), `wisal-backend/src/modules/equip/equip.service.ts:250` updateProduct(), `wisal-backend/src/modules/equip/equip.service.ts:327` updateResale(), `wisal-backend/src/modules/equip/equip.service.ts:362` submitResale(), `wisal-backend/src/modules/equip/equip.service.ts:372` verifyResale(), `wisal-backend/src/modules/listings/listings.delete.ts:218` deleteProduct() (+2)
+- Lue par : `wisal-backend/src/modules/admin/admin.service.ts:214` overview(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:37` leaveTrash(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:46` equipOr404(), `wisal-backend/src/modules/cms/cms.service.ts:345` sitemapEntries(), `wisal-backend/src/modules/demo/demo.service.ts:58` productCond(), `wisal-backend/src/modules/demo/demo.service.ts:69` exampleCounts(), `wisal-backend/src/modules/demo/demo.service.ts:98` TRASH_TABLES(), `wisal-backend/src/modules/equip/equip.service.ts:116` sourceFilter(), `wisal-backend/src/modules/equip/equip.service.ts:121` searchCatalog(), `wisal-backend/src/modules/equip/equip.service.ts:157` getProduct(), `wisal-backend/src/modules/equip/equip.service.ts:187` compare(), `wisal-backend/src/modules/equip/equip.service.ts:209` requestQuote() (+7)
 - Routes (profondeur ≤ 1) : `GET /api/equip/products`, `GET /api/equip/products/:slug`, `POST /api/equip/compare`, `POST /api/equip/requests`, `GET /api/equip/my-resales`, `POST /api/equip/my-resales`, `POST /api/equip/my-resales/:id/photos`, `POST /api/equip/my-resales/:id/submit`, `PATCH /api/equip/my-resales/:id`, `POST /api/equip/my-resales/:id/archive`, `POST /api/equip/my-resales/:id/republish`, `DELETE /api/equip/my-resales/:id`, `GET /api/admin/equip/products`, `POST /api/admin/equip/products`, `PATCH /api/admin/equip/products/:id` (+13)
 - Site : `wisal-front/src/lib/equip/data.ts`, `wisal-front/src/lib/seo/not-found-proxy.ts`, `wisal-front/src/components/equip/compare-view.tsx`, `wisal-front/src/components/equip/quote-form.tsx`, `wisal-front/src/app/espace/reventes/page.tsx`, `wisal-front/src/components/espace/resale-form.tsx`, `wisal-front/src/lib/seo/sitemap.ts`, `wisal-front/src/lib/content/counts.ts` · Admin : `wisal-admin/src/components/equip/product-form.tsx`, `wisal-admin/src/app/(admin)/equip/produits/page.tsx`, `wisal-admin/src/components/equip/resale-form.tsx`, `wisal-admin/src/app/(admin)/equip/import/page.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/page.tsx`
 - Tâches : —
-- Migrations : 0005_equip.sql, 0040_donnees_exemple.sql, 0042_rien_en_dur_2.sql
+- Migrations : 0005_equip.sql, 0040_donnees_exemple.sql, 0042_rien_en_dur_2.sql, 0054_recherche_postgres.sql
 
 ## product_photos
 
-Source : `wisal-backend/src/db/schema.ts:763` · constante Drizzle `productPhotos`
+Source : `wisal-backend/src/db/schema.ts:784` · constante Drizzle `productPhotos`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2183,8 +2237,8 @@ Source : `wisal-backend/src/db/schema.ts:763` · constante Drizzle `productPhoto
 
 Index et contraintes : index `product_photos_product_idx`
 
-- Écrite par : `wisal-backend/src/modules/equip/equip.service.ts:270` addProductPhotos(), `wisal-backend/src/modules/equip/equip.service.ts:350` deleteProductPhoto(), `wisal-backend/src/modules/equip/equip.service.ts:357` reorderProductPhotos()
-- Lue par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:72` purgeEquipProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:104` submitResaleByStaff(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples(), `wisal-backend/src/modules/equip/equip.service.ts:73` photosFor(), `wisal-backend/src/modules/equip/equip.service.ts:363` submitResale(), `wisal-backend/src/modules/listings/listings.delete.ts:216` deleteProduct()
+- Écrite par : `wisal-backend/src/modules/equip/equip.service.ts:269` addProductPhotos(), `wisal-backend/src/modules/equip/equip.service.ts:349` deleteProductPhoto(), `wisal-backend/src/modules/equip/equip.service.ts:356` reorderProductPhotos()
+- Lue par : `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:72` purgeEquipProduct(), `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:104` submitResaleByStaff(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/equip/equip.service.ts:74` photosFor(), `wisal-backend/src/modules/equip/equip.service.ts:362` submitResale(), `wisal-backend/src/modules/listings/listings.delete.ts:218` deleteProduct()
 - Routes (profondeur ≤ 1) : `POST /api/equip/my-resales/:id/photos`, `POST /api/equip/my-resales/:id/submit`, `DELETE /api/equip/my-resales/:id/photos/:photoId`, `POST /api/equip/my-resales/:id/photos/order`, `POST /api/equip/my-resales/:id/republish`, `DELETE /api/equip/my-resales/:id`, `POST /api/admin/equip/products/:id/photos`, `POST /api/admin/equip/resales/:id/submit`, `POST /api/admin/demo-data/purge`
 - Site : `wisal-front/src/components/espace/resale-form.tsx` · Admin : `wisal-admin/src/components/equip/product-form.tsx`, `wisal-admin/src/components/equip/resale-form.tsx`, `wisal-admin/src/app/(admin)/equip/produits/page.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`
 - Tâches : —
@@ -2192,7 +2246,7 @@ Index et contraintes : index `product_photos_product_idx`
 
 ## cms_pages
 
-Source : `wisal-backend/src/db/schema.ts:789` · constante Drizzle `cmsPages`
+Source : `wisal-backend/src/db/schema.ts:810` · constante Drizzle `cmsPages`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2215,19 +2269,20 @@ Source : `wisal-backend/src/db/schema.ts:789` · constante Drizzle `cmsPages`
 | draft_updated_by_id | uuid |  |  |
 | author_id | uuid |  |  |
 | updated_by_id | uuid |  |  |
+| search_text | searchText |  |  |
 
-Index et contraintes : uniqueIndex `cms_pages_type_slug_locale_uq`, index `cms_pages_status_idx`
+Index et contraintes : uniqueIndex `cms_pages_type_slug_locale_uq`, index `cms_pages_status_idx`, index `cms_pages_search_vector_gin`, index `cms_pages_search_text_trgm`
 
-- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:607` trashPage(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:620` restorePage(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:634` purgePage(), `wisal-backend/src/modules/cms/cms.service.ts:41` createPage(), `wisal-backend/src/modules/cms/cms.service.ts:53` updatePage(), `wisal-backend/src/modules/cms/cms.service.ts:100` saveDraft(), `wisal-backend/src/modules/cms/cms.service.ts:120` publishDraft(), `wisal-backend/src/modules/cms/cms.service.ts:132` discardDraft(), `wisal-backend/src/modules/cms/cms.service.ts:146` setPublication(), `wisal-backend/src/modules/cms/cms.service.ts:163` publishScheduled(), `wisal-backend/src/modules/cms/legal/seed.ts:32` seedLegalDrafts(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples()
-- Lue par : `wisal-backend/src/modules/auth/terms.ts:14` currentTermsVersion(), `wisal-backend/src/modules/automations/automations.ops.ts:417` buildNewsletterDraft(), `wisal-backend/src/modules/cms/cms.service.ts:12` MAX_VERSIONS(), `wisal-backend/src/modules/cms/cms.service.ts:202` getPublishedPage(), `wisal-backend/src/modules/cms/cms.service.ts:218` listPublished(), `wisal-backend/src/modules/cms/cms.service.ts:226` adminListPages(), `wisal-backend/src/modules/cms/cms.service.ts:233` getPageForAdmin(), `wisal-backend/src/modules/cms/cms.service.ts:340` sitemapEntries(), `wisal-backend/src/modules/demo/demo.service.ts:68` exampleCounts(), `wisal-backend/src/modules/media/media.service.ts:42` isPublished(), `wisal-backend/src/modules/media/media.service.ts:44` cardColumns(), `wisal-backend/src/modules/media/media.service.ts:81` baseQuery() (+11)
+- Écrite par : `wisal-backend/src/modules/admin-content/admin-content.service.ts:606` trashPage(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:619` restorePage(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:633` purgePage(), `wisal-backend/src/modules/cms/cms.service.ts:42` createPage(), `wisal-backend/src/modules/cms/cms.service.ts:54` updatePage(), `wisal-backend/src/modules/cms/cms.service.ts:101` saveDraft(), `wisal-backend/src/modules/cms/cms.service.ts:121` publishDraft(), `wisal-backend/src/modules/cms/cms.service.ts:133` discardDraft(), `wisal-backend/src/modules/cms/cms.service.ts:147` setPublication(), `wisal-backend/src/modules/cms/cms.service.ts:164` publishScheduled(), `wisal-backend/src/modules/cms/legal/seed.ts:41` seedLegalDrafts(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples()
+- Lue par : `wisal-backend/src/modules/auth/terms.ts:14` currentTermsVersion(), `wisal-backend/src/modules/automations/automations.ops.ts:429` buildNewsletterDraft(), `wisal-backend/src/modules/cms/cms.service.ts:13` MAX_VERSIONS(), `wisal-backend/src/modules/cms/cms.service.ts:203` getPublishedPage(), `wisal-backend/src/modules/cms/cms.service.ts:223` listPublished(), `wisal-backend/src/modules/cms/cms.service.ts:231` adminListPages(), `wisal-backend/src/modules/cms/cms.service.ts:238` getPageForAdmin(), `wisal-backend/src/modules/cms/cms.service.ts:345` sitemapEntries(), `wisal-backend/src/modules/demo/demo.service.ts:69` exampleCounts(), `wisal-backend/src/modules/media/media.service.ts:43` isPublished(), `wisal-backend/src/modules/media/media.service.ts:45` cardColumns(), `wisal-backend/src/modules/media/media.service.ts:82` baseQuery() (+11)
 - Routes (profondeur ≤ 1) : `GET /api/cms/pages/:type`, `GET /api/cms/pages/:type/*slug`, `GET /api/cms/sitemap`, `GET /api/admin/cms/pages`, `GET /api/admin/cms/pages/:id`, `POST /api/admin/cms/pages`, `PATCH /api/admin/cms/pages/:id`, `POST /api/admin/cms/pages/:id/publication`, `PUT /api/admin/cms/pages/:id/draft`, `POST /api/admin/cms/pages/:id/draft/publish`, `DELETE /api/admin/cms/pages/:id/draft`, `GET /api/media/categories`, `GET /api/media/articles`, `GET /api/media/articles/:type/:slug`, `GET /api/media/sitemap` (+6)
 - Site : `wisal-front/src/lib/career/data.ts`, `wisal-front/src/lib/content/pages.ts`, `wisal-front/src/lib/legal/data.ts`, `wisal-front/src/lib/seo/cities.ts`, `wisal-front/src/lib/seo/sitemap.ts`, `wisal-front/src/lib/media/data.ts`, `wisal-front/src/lib/seo/not-found-proxy.ts` · Admin : `wisal-admin/src/app/(admin)/cms/blocs/page.tsx`, `wisal-admin/src/app/(admin)/cms/pages/page.tsx`, `wisal-admin/src/app/(admin)/media/page.tsx`, `wisal-admin/src/app/(admin)/cms/pages/[id]/page.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/app/(admin)/cms/referencement/page.tsx`
 - Tâches : `cms-publish`
-- Migrations : 0008_cms.sql, 0017_cms_locale.sql, 0031_lead_rubric_account.sql, 0039_contenu_seed.sql, 0040_donnees_exemple.sql, 0042_rien_en_dur_2.sql, 0043_rien_en_dur_2_contenu.sql, 0052_refonte_accueil.sql
+- Migrations : 0008_cms.sql, 0017_cms_locale.sql, 0031_lead_rubric_account.sql, 0039_contenu_seed.sql, 0040_donnees_exemple.sql, 0042_rien_en_dur_2.sql, 0043_rien_en_dur_2_contenu.sql, 0052_refonte_accueil.sql, 0054_recherche_postgres.sql
 
 ## cms_page_versions
 
-Source : `wisal-backend/src/db/schema.ts:822` · constante Drizzle `cmsPageVersions`
+Source : `wisal-backend/src/db/schema.ts:856` · constante Drizzle `cmsPageVersions`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2239,8 +2294,8 @@ Source : `wisal-backend/src/db/schema.ts:822` · constante Drizzle `cmsPageVersi
 
 Index et contraintes : uniqueIndex `cms_versions_page_version_uq`
 
-- Écrite par : `wisal-backend/src/modules/cms/cms.service.ts:19` saveVersion(), `wisal-backend/src/modules/cms/legal/seed.ts:32` seedLegalDrafts()
-- Lue par : `wisal-backend/src/modules/cms/cms.service.ts:26` nextVersion(), `wisal-backend/src/modules/cms/cms.service.ts:72` listVersions(), `wisal-backend/src/modules/cms/cms.service.ts:84` restoreVersion()
+- Écrite par : `wisal-backend/src/modules/cms/cms.service.ts:20` saveVersion(), `wisal-backend/src/modules/cms/legal/seed.ts:41` seedLegalDrafts()
+- Lue par : `wisal-backend/src/modules/cms/cms.service.ts:27` nextVersion(), `wisal-backend/src/modules/cms/cms.service.ts:73` listVersions(), `wisal-backend/src/modules/cms/cms.service.ts:85` restoreVersion()
 - Routes (profondeur ≤ 1) : `GET /api/admin/cms/pages/:id/versions`, `POST /api/admin/cms/pages/:id/versions/:version/restore`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/cms/pages/[id]/page.tsx`
 - Tâches : —
@@ -2248,7 +2303,7 @@ Index et contraintes : uniqueIndex `cms_versions_page_version_uq`
 
 ## cms_menus
 
-Source : `wisal-backend/src/db/schema.ts:840` · constante Drizzle `cmsMenus`
+Source : `wisal-backend/src/db/schema.ts:874` · constante Drizzle `cmsMenus`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2258,8 +2313,8 @@ Source : `wisal-backend/src/db/schema.ts:840` · constante Drizzle `cmsMenus`
 | draft_updated_by_id | uuid |  |  |
 | updated_by_id | uuid |  |  |
 
-- Écrite par : `wisal-backend/src/modules/cms/cms.service.ts:255` saveMenuDraft(), `wisal-backend/src/modules/cms/cms.service.ts:265` publishMenuDraft(), `wisal-backend/src/modules/cms/cms.service.ts:273` discardMenuDraft(), `wisal-backend/src/modules/cms/cms.service.ts:282` setMenu(), `wisal-backend/src/modules/cms/cms.service.ts:297` resetMenu()
-- Lue par : `wisal-backend/src/modules/cms/cms.service.ts:242` getMenu(), `wisal-backend/src/modules/cms/cms.service.ts:249` getMenuForAdmin()
+- Écrite par : `wisal-backend/src/modules/cms/cms.service.ts:260` saveMenuDraft(), `wisal-backend/src/modules/cms/cms.service.ts:270` publishMenuDraft(), `wisal-backend/src/modules/cms/cms.service.ts:278` discardMenuDraft(), `wisal-backend/src/modules/cms/cms.service.ts:287` setMenu(), `wisal-backend/src/modules/cms/cms.service.ts:302` resetMenu()
+- Lue par : `wisal-backend/src/modules/cms/cms.service.ts:247` getMenu(), `wisal-backend/src/modules/cms/cms.service.ts:254` getMenuForAdmin()
 - Routes (profondeur ≤ 1) : `GET /api/cms/menus/:key`, `GET /api/admin/cms/menus/:key`, `PUT /api/admin/cms/menus/:key/draft`, `POST /api/admin/cms/menus/:key/draft/publish`, `DELETE /api/admin/cms/menus/:key/draft`, `PUT /api/admin/cms/menus/:key`, `DELETE /api/admin/cms/menus/:key`
 - Site : `wisal-front/src/lib/content/menus.ts` · Admin : `wisal-admin/src/app/(admin)/cms/menus/page.tsx`
 - Tâches : —
@@ -2267,7 +2322,7 @@ Source : `wisal-backend/src/db/schema.ts:840` · constante Drizzle `cmsMenus`
 
 ## email_templates
 
-Source : `wisal-backend/src/db/schema.ts:853` · constante Drizzle `emailTemplates`
+Source : `wisal-backend/src/db/schema.ts:887` · constante Drizzle `emailTemplates`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2285,7 +2340,7 @@ Source : `wisal-backend/src/db/schema.ts:853` · constante Drizzle `emailTemplat
 
 ## staff_roles
 
-Source : `wisal-backend/src/db/schema.ts:868` · constante Drizzle `staffRoles`
+Source : `wisal-backend/src/db/schema.ts:902` · constante Drizzle `staffRoles`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2307,7 +2362,7 @@ Index et contraintes : uniqueIndex `staff_roles_key_uq`
 
 ## staff_role_members
 
-Source : `wisal-backend/src/db/schema.ts:883` · constante Drizzle `staffRoleMembers`
+Source : `wisal-backend/src/db/schema.ts:917` · constante Drizzle `staffRoleMembers`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2323,7 +2378,7 @@ Source : `wisal-backend/src/db/schema.ts:883` · constante Drizzle `staffRoleMem
 
 ## staff_grants
 
-Source : `wisal-backend/src/db/schema.ts:898` · constante Drizzle `staffGrants`
+Source : `wisal-backend/src/db/schema.ts:932` · constante Drizzle `staffGrants`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2331,7 +2386,7 @@ Source : `wisal-backend/src/db/schema.ts:898` · constante Drizzle `staffGrants`
 | relation | text | non nul |  |
 
 - Écrite par : `wisal-backend/src/modules/admin/admin.service.ts:72` setGrants()
-- Lue par : `wisal-backend/src/modules/admin/admin.service.ts:111` listStaff(), `wisal-backend/src/modules/leads/leads.service.ts:624` salesAssignees()
+- Lue par : `wisal-backend/src/modules/admin/admin.service.ts:111` listStaff(), `wisal-backend/src/modules/leads/leads.service.ts:700` salesAssignees()
 - Routes (profondeur ≤ 1) : `GET /api/admin/crm/assignees`, `GET /api/admin/staff`
 - Site : — · Admin : `wisal-admin/src/lib/staff.ts`, `wisal-admin/src/app/(admin)/equipe/page.tsx`
 - Tâches : —
@@ -2339,7 +2394,7 @@ Source : `wisal-backend/src/db/schema.ts:898` · constante Drizzle `staffGrants`
 
 ## conversations
 
-Source : `wisal-backend/src/db/schema.ts:914` · constante Drizzle `conversations`
+Source : `wisal-backend/src/db/schema.ts:948` · constante Drizzle `conversations`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2355,7 +2410,7 @@ Source : `wisal-backend/src/db/schema.ts:914` · constante Drizzle `conversation
 
 Index et contraintes : index `conversations_user_idx`, index `conversations_staff_idx`
 
-- Écrite par : `wisal-backend/src/modules/chat/chat.service.ts:42` startConversation(), `wisal-backend/src/modules/chat/chat.service.ts:60` postMessage(), `wisal-backend/src/modules/chat/chat.service.ts:88` readConversation(), `wisal-backend/src/modules/chat/chat.service.ts:121` assignConversation(), `wisal-backend/src/modules/chat/chat.service.ts:130` closeConversation(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples()
+- Écrite par : `wisal-backend/src/modules/chat/chat.service.ts:42` startConversation(), `wisal-backend/src/modules/chat/chat.service.ts:60` postMessage(), `wisal-backend/src/modules/chat/chat.service.ts:88` readConversation(), `wisal-backend/src/modules/chat/chat.service.ts:121` assignConversation(), `wisal-backend/src/modules/chat/chat.service.ts:130` closeConversation(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples()
 - Lue par : `wisal-backend/src/modules/chat/chat.service.ts:14` getOr404(), `wisal-backend/src/modules/chat/chat.service.ts:96` listForUser(), `wisal-backend/src/modules/chat/chat.service.ts:100` unreadForUser(), `wisal-backend/src/modules/chat/chat.service.ts:105` listForStaff()
 - Routes (profondeur ≤ 1) : `GET /api/chat`, `GET /api/chat/unread`, `POST /api/chat`, `GET /api/chat/:id`, `POST /api/chat/:id/messages`, `GET /api/admin/chat`, `GET /api/admin/chat/:id`, `POST /api/admin/chat/:id/messages`, `POST /api/admin/chat/:id/assign`, `POST /api/admin/chat/:id/close`, `POST /api/admin/demo-data/purge`
 - Site : `wisal-front/src/app/espace/messages/page.tsx`, `wisal-front/src/app/espace/messages/[id]/thread.tsx`, `wisal-front/src/app/espace/page.tsx`, `wisal-front/src/components/account/account-shell.tsx` · Admin : `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx`, `wisal-admin/src/app/(admin)/chat/page.tsx`, `wisal-admin/src/components/admin-shell.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`
@@ -2364,7 +2419,7 @@ Index et contraintes : index `conversations_user_idx`, index `conversations_staf
 
 ## messages
 
-Source : `wisal-backend/src/db/schema.ts:933` · constante Drizzle `messages`
+Source : `wisal-backend/src/db/schema.ts:967` · constante Drizzle `messages`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2385,7 +2440,7 @@ Index et contraintes : index `messages_conversation_idx`
 
 ## saved_searches
 
-Source : `wisal-backend/src/db/schema.ts:953` · constante Drizzle `savedSearches`
+Source : `wisal-backend/src/db/schema.ts:987` · constante Drizzle `savedSearches`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2409,7 +2464,7 @@ Index et contraintes : index `saved_searches_user_idx`
 
 ## newsletter_subscribers
 
-Source : `wisal-backend/src/db/schema.ts:974` · constante Drizzle `newsletterSubscribers`
+Source : `wisal-backend/src/db/schema.ts:1008` · constante Drizzle `newsletterSubscribers`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2424,7 +2479,7 @@ Source : `wisal-backend/src/db/schema.ts:974` · constante Drizzle `newsletterSu
 Index et contraintes : uniqueIndex `newsletter_email_uq`
 
 - Écrite par : `wisal-backend/src/modules/account/account.service.ts:217` anonymizeAccount(), `wisal-backend/src/modules/automations/automations.service.ts:304` setPreferences(), `wisal-backend/src/modules/newsletter/newsletter.routes.ts:22` unsubscribeLink()
-- Lue par : `wisal-backend/src/modules/automations/automations.ops.ts:451` sendNewsletterDraft(), `wisal-backend/src/modules/automations/automations.service.ts:282` getPreferences()
+- Lue par : `wisal-backend/src/modules/automations/automations.ops.ts:463` sendNewsletterDraft(), `wisal-backend/src/modules/automations/automations.service.ts:282` getPreferences()
 - Routes (profondeur ≤ 1) : `GET /api/account/notification-preferences`, `PUT /api/account/notification-preferences`, `POST /api/newsletter/subscribe`, `POST /api/newsletter/confirm`, `POST /api/newsletter/unsubscribe`
 - Site : `wisal-front/src/components/account/notification-preferences.tsx`, `wisal-front/src/components/media/newsletter-box.tsx` · Admin : —
 - Tâches : —
@@ -2432,7 +2487,7 @@ Index et contraintes : uniqueIndex `newsletter_email_uq`
 
 ## ad_campaigns
 
-Source : `wisal-backend/src/db/schema.ts:990` · constante Drizzle `adCampaigns`
+Source : `wisal-backend/src/db/schema.ts:1024` · constante Drizzle `adCampaigns`
 
 | Colonne | Type | Contraintes | Référence |
 |---|---|---|---|
@@ -2455,7 +2510,7 @@ Source : `wisal-backend/src/db/schema.ts:990` · constante Drizzle `adCampaigns`
 
 Index et contraintes : index `ad_campaigns_serving_idx`
 
-- Écrite par : `wisal-backend/src/modules/ads/ads.routes.ts:26` adsRouter(), `wisal-backend/src/modules/ads/ads.routes.ts:82` createCampaign(), `wisal-backend/src/modules/demo/demo.service.ts:131` purgeExamples()
+- Écrite par : `wisal-backend/src/modules/ads/ads.routes.ts:26` adsRouter(), `wisal-backend/src/modules/ads/ads.routes.ts:82` createCampaign(), `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples()
 - Lue par : —
 - Routes (profondeur ≤ 1) : `GET /api/ads`, `GET /api/ads/:id/click`, `GET /api/admin/ads`, `POST /api/admin/ads`, `PATCH /api/admin/ads/:id`, `POST /api/admin/demo-data/purge`
 - Site : — · Admin : `wisal-admin/src/app/(admin)/publicites/page.tsx`, `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`
@@ -2472,6 +2527,7 @@ Index et contraintes : index `ad_campaigns_serving_idx`
 - `application_status` : submitted, viewed, shortlisted, interview, offer, hired, rejected, withdrawn — `wisal-backend/src/db/schema/career.ts:25`
 - `campus_event_status` : draft, published, archived — `wisal-backend/src/db/schema/career.ts:126`
 - `media_kind` : image, video — `wisal-backend/src/db/schema/contenu.ts:43`
+- `media_origine` : televerse, ia, capture — `wisal-backend/src/db/schema/contenu.ts:45`
 - `pro_rubric` : design, build — `wisal-backend/src/db/schema/designbuild.ts:19`
 - `pro_profile_status` : draft, pending, published, rejected, suspended — `wisal-backend/src/db/schema/designbuild.ts:21`
 - `pro_price_unit` : per_m2, per_project, per_day — `wisal-backend/src/db/schema/designbuild.ts:23`
@@ -2487,17 +2543,18 @@ Index et contraintes : index `ad_campaigns_serving_idx`
 - `payment_provider` : cmi — `wisal-backend/src/db/schema/payments.ts:17`
 - `payable_type` : supply_order, credit_pack, promotion, academy_registration — `wisal-backend/src/db/schema/payments.ts:18`
 - `payment_status` : created, paid, failed, expired, cancelled, refunded — `wisal-backend/src/db/schema/payments.ts:24`
-- `supply_product_status` : draft, active, archived — `wisal-backend/src/db/schema/supply.ts:29`
-- `supply_promo_kind` : percent, fixed — `wisal-backend/src/db/schema/supply.ts:111`
-- `supply_order_status` : pending, confirmed, shipped, delivered, cancelled — `wisal-backend/src/db/schema/supply.ts:201`
-- `supply_payment_method` : cod, cmi — `wisal-backend/src/db/schema/supply.ts:202`
-- `supply_payment_state` : unpaid, pending, paid, failed, refunded — `wisal-backend/src/db/schema/supply.ts:203`
+- `supply_product_status` : draft, active, archived — `wisal-backend/src/db/schema/supply.ts:30`
+- `supply_promo_kind` : percent, fixed — `wisal-backend/src/db/schema/supply.ts:117`
+- `supply_order_status` : pending, confirmed, shipped, delivered, cancelled — `wisal-backend/src/db/schema/supply.ts:207`
+- `supply_payment_method` : cod, cmi — `wisal-backend/src/db/schema/supply.ts:208`
+- `supply_payment_state` : unpaid, pending, paid, failed, refunded — `wisal-backend/src/db/schema/supply.ts:209`
 - `tag_facet` : specialty, skill, theme, clinical_use, space — `wisal-backend/src/db/schema/tags.ts:21`
 - `tag_status` : active, archived — `wisal-backend/src/db/schema/tags.ts:22`
 - `tag_target` : listing, candidate, course, page, product, inspiration — `wisal-backend/src/db/schema/tags.ts:24`
 - `tag_link_origin` : manual, derived — `wisal-backend/src/db/schema/tags.ts:26`
 - `crm_label_color` : blue, green, orange, red, purple, gray — `wisal-backend/src/db/schema/tags.ts:100`
 - `taxonomy_status` : active, archived — `wisal-backend/src/db/schema/taxonomy.ts:10`
+- `visuel_statut` : en_attente, en_cours, proposee, validee, rejetee, echec — `wisal-backend/src/db/schema/visuels.ts:15`
 - `account_type` : practitioner, agency, owner, un local
   , , // repreneur
   , , // fournisseur
@@ -2506,31 +2563,31 @@ Index et contraintes : index `ad_campaigns_serving_idx`
   , , // annonceur
   , , // candidat (Career)
   , , // étudiant (Campus)
-  , , // architecte / entreprise de travaux (Aménagement, Travaux) : profil pro créé après l — `wisal-backend/src/db/schema.ts:34`
-- `verification_status` : pending, approved, rejected — `wisal-backend/src/db/schema.ts:48`
-- `user_kind` : customer, staff — `wisal-backend/src/db/schema.ts:49`
-- `user_status` : pending_email, active, disabled — `wisal-backend/src/db/schema.ts:50`
-- `otp_purpose` : verify_email, reset_password, login, login_code — `wisal-backend/src/db/schema.ts:153`
-- `organization_type` : cabinet, agency, supplier, lab, training_org, advertiser, design_firm, contractor — `wisal-backend/src/db/schema.ts:174`
-- `member_role` : owner, admin, member — `wisal-backend/src/db/schema.ts:184`
-- `credit_reason` : welcome, referral_sponsor, referral_referee, purchase, admin_adjustment, spend — `wisal-backend/src/db/schema.ts:222`
-- `outbox_status` : pending, done, failed — `wisal-backend/src/db/schema.ts:286`
-- `rubric` : immo, transfer, finance, equip, career, academy, design, build, supply, campus, lab, media, account — `wisal-backend/src/db/schema.ts:310`
-- `stage_kind` : open, won, lost — `wisal-backend/src/db/schema.ts:327`
-- `lead_event_type` : created, stage_changed, assigned, note, call, email, whatsapp, transferred_to_partner, sla_escalated, invoiced, un lead perdu arrivée à échéance : le lead revient à l, recontact_due — `wisal-backend/src/db/schema.ts:432`
-- `listing_status` : draft, pending_review, published, rejected, expired, archived — `wisal-backend/src/db/schema.ts:487`
-- `contact_mode` : wisal, direct — `wisal-backend/src/db/schema.ts:488`
-- `report_status` : open, resolved, dismissed — `wisal-backend/src/db/schema.ts:598`
-- `access_request_status` : requested, prequalified, approved, declined — `wisal-backend/src/db/schema.ts:621`
-- `scan_status` : pending, clean, infected, skipped — `wisal-backend/src/db/schema.ts:649`
-- `product_condition` : new, demo, refurbished, used — `wisal-backend/src/db/schema.ts:714`
-- `price_mode` : shown, from, quote — `wisal-backend/src/db/schema.ts:715`
-- `product_status` : draft, pending_review, published, rejected, archived — `wisal-backend/src/db/schema.ts:716`
-- `seller_type` : wisal, practitioner — `wisal-backend/src/db/schema.ts:717`
-- `product_source` : wisal, all_medical_dental — `wisal-backend/src/db/schema.ts:718`
-- `cms_page_type` : page, article, guide, faq, city, legal — `wisal-backend/src/db/schema.ts:783`
-- `cms_status` : draft, scheduled, published, archived — `wisal-backend/src/db/schema.ts:784`
-- `cms_locale` : fr, ar, en — `wisal-backend/src/db/schema.ts:786`
-- `conversation_status` : open, closed — `wisal-backend/src/db/schema.ts:912`
-- `alert_frequency` : daily, weekly — `wisal-backend/src/db/schema.ts:950`
-- `subscriber_status` : pending, confirmed, unsubscribed — `wisal-backend/src/db/schema.ts:971`
+  , , // architecte / entreprise de travaux (Aménagement, Travaux) : profil pro créé après l — `wisal-backend/src/db/schema.ts:35`
+- `verification_status` : pending, approved, rejected — `wisal-backend/src/db/schema.ts:49`
+- `user_kind` : customer, staff — `wisal-backend/src/db/schema.ts:50`
+- `user_status` : pending_email, active, disabled — `wisal-backend/src/db/schema.ts:51`
+- `otp_purpose` : verify_email, reset_password, login, login_code — `wisal-backend/src/db/schema.ts:154`
+- `organization_type` : cabinet, agency, supplier, lab, training_org, advertiser, design_firm, contractor — `wisal-backend/src/db/schema.ts:175`
+- `member_role` : owner, admin, member — `wisal-backend/src/db/schema.ts:185`
+- `credit_reason` : welcome, referral_sponsor, referral_referee, purchase, admin_adjustment, spend — `wisal-backend/src/db/schema.ts:223`
+- `outbox_status` : pending, done, failed — `wisal-backend/src/db/schema.ts:287`
+- `rubric` : immo, transfer, finance, equip, career, academy, design, build, supply, campus, lab, media, account — `wisal-backend/src/db/schema.ts:311`
+- `stage_kind` : open, won, lost — `wisal-backend/src/db/schema.ts:328`
+- `lead_event_type` : created, stage_changed, assigned, note, call, email, whatsapp, transferred_to_partner, sla_escalated, invoiced, un lead perdu arrivée à échéance : le lead revient à l, recontact_due — `wisal-backend/src/db/schema.ts:433`
+- `listing_status` : draft, pending_review, published, rejected, expired, archived — `wisal-backend/src/db/schema.ts:488`
+- `contact_mode` : wisal, direct — `wisal-backend/src/db/schema.ts:489`
+- `report_status` : open, resolved, dismissed — `wisal-backend/src/db/schema.ts:614`
+- `access_request_status` : requested, prequalified, approved, declined — `wisal-backend/src/db/schema.ts:637`
+- `scan_status` : pending, clean, infected, skipped — `wisal-backend/src/db/schema.ts:665`
+- `product_condition` : new, demo, refurbished, used — `wisal-backend/src/db/schema.ts:730`
+- `price_mode` : shown, from, quote — `wisal-backend/src/db/schema.ts:731`
+- `product_status` : draft, pending_review, published, rejected, archived — `wisal-backend/src/db/schema.ts:732`
+- `seller_type` : wisal, practitioner — `wisal-backend/src/db/schema.ts:733`
+- `product_source` : wisal, all_medical_dental — `wisal-backend/src/db/schema.ts:734`
+- `cms_page_type` : page, article, guide, faq, city, legal — `wisal-backend/src/db/schema.ts:804`
+- `cms_status` : draft, scheduled, published, archived — `wisal-backend/src/db/schema.ts:805`
+- `cms_locale` : fr, ar, en — `wisal-backend/src/db/schema.ts:807`
+- `conversation_status` : open, closed — `wisal-backend/src/db/schema.ts:946`
+- `alert_frequency` : daily, weekly — `wisal-backend/src/db/schema.ts:984`
+- `subscriber_status` : pending, confirmed, unsubscribed — `wisal-backend/src/db/schema.ts:1005`

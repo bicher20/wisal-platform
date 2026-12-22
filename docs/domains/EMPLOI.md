@@ -1,12 +1,12 @@
 # Domaine : Emploi
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/admin/career` ; modules `career`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 39 routes (2 d'administration), 6 tables propres, 15 pages du site, 1 écrans d'admin, 5 tâches, 51 fichiers de tests d'API/e2e.
+- 39 routes (2 d'administration), 6 tables propres, 15 pages du site, 1 écrans d'admin, 5 tâches, 60 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : candidate_profiles, tag_links, audit_logs, documents, job_application_events, job_applications, listings, notifications, outbox, payment_events, cv_unlocks, organization_recruiters, lead_events, leads, lead_routing_rules, staff_notifications, email_deliveries.
 
 ## Pages du site
@@ -94,10 +94,10 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/a
 - refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
 - termLabels() — `wisal-backend/src/modules/taxonomy/taxonomy.cache.ts:25`
 - listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
-- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:347`
-- searchListings() — `wisal-backend/src/modules/listings/listings.service.ts:392`
+- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:547`
+- searchListings() — `wisal-backend/src/modules/listings/listings.service.ts:402`
 - suggestFor() — `wisal-backend/src/modules/tags/tags.service.ts:278`
-- getListingBySlug() — `wisal-backend/src/modules/listings/listings.service.ts:440`
+- getListingBySlug() — `wisal-backend/src/modules/listings/listings.service.ts:453`
 - tagsOfOne() — `wisal-backend/src/modules/tags/tags.service.ts:70`
 - isExistenceProbe() — `wisal-backend/src/shared/middlewares/probe.ts:7`
 - getProfile() — `wisal-backend/src/modules/career/career.service.ts:58`
@@ -116,14 +116,14 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/a
 - withdraw() — `wisal-backend/src/modules/career/career.service.ts:189`
 - manageableJobs() — `wisal-backend/src/modules/career/career.service.ts:477`
 - assertRecruiter() — `wisal-backend/src/modules/career/career.service.ts:48`
-- createListing() — `wisal-backend/src/modules/listings/listings.service.ts:95`
-- updateListing() — `wisal-backend/src/modules/listings/listings.service.ts:155`
-- submitListing() — `wisal-backend/src/modules/listings/listings.service.ts:171`
-- renewListing() — `wisal-backend/src/modules/listings/listings.service.ts:218`
-- archiveListing() — `wisal-backend/src/modules/listings/listings.service.ts:226`
-- republishListing() — `wisal-backend/src/modules/listings/listings.delete.ts:258`
-- getListingOr404() — `wisal-backend/src/modules/listings/listings.service.ts:47`
-- deleteListing() — `wisal-backend/src/modules/listings/listings.delete.ts:165`
+- createListing() — `wisal-backend/src/modules/listings/listings.service.ts:96`
+- updateListing() — `wisal-backend/src/modules/listings/listings.service.ts:156`
+- submitListing() — `wisal-backend/src/modules/listings/listings.service.ts:172`
+- renewListing() — `wisal-backend/src/modules/listings/listings.service.ts:219`
+- archiveListing() — `wisal-backend/src/modules/listings/listings.service.ts:227`
+- republishListing() — `wisal-backend/src/modules/listings/listings.delete.ts:260`
+- getListingOr404() — `wisal-backend/src/modules/listings/listings.service.ts:48`
+- deleteListing() — `wisal-backend/src/modules/listings/listings.delete.ts:166`
 - jobApplicationsFor() — `wisal-backend/src/modules/career/career.service.ts:215`
 - matchingCandidates() — `wisal-backend/src/modules/career/career.matching.ts:53`
 - jobsForCandidate() — `wisal-backend/src/modules/career/career.matching.ts:89`
@@ -139,7 +139,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/a
 - job_application_events — `wisal-backend/src/db/schema/career.ts:90`
 - cv_unlocks — `wisal-backend/src/db/schema/career.ts:109`
 - organization_recruiters — `wisal-backend/src/db/schema/career.ts:158`
-- listings — `wisal-backend/src/db/schema.ts:494`
+- listings — `wisal-backend/src/db/schema.ts:495`
 
 Clés étrangères :
 
@@ -161,15 +161,15 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `listing-lifecycle` (pattern: '0 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:64`
-- `search-alerts` (pattern: '0 7 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:66`
-- `promotions-expire` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.ts:67`
-- `career-reminders` (pattern: '0 9 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:68`
-- `geo-reassign` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:70`
+- `listing-lifecycle` (pattern: '0 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:67`
+- `search-alerts` (pattern: '0 7 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:69`
+- `promotions-expire` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.ts:70`
+- `career-reminders` (pattern: '0 9 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:71`
+- `geo-reassign` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:73`
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:228`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:243`), PostgreSQL, Redis, OpenFGA.
 - Fichiers : volume `storage`, service `statique` (médias publics), ClamAV pour les documents privés.
 
 ## Tests
@@ -189,9 +189,14 @@ Clés étrangères :
 - API `wisal-backend/tests/espace-annonces.test.ts`
 - API `wisal-backend/tests/geo.test.ts`
 - API `wisal-backend/tests/guest-contact.test.ts`
+- API `wisal-backend/tests/images-variantes.test.ts`
 - API `wisal-backend/tests/immo.test.ts`
 - API `wisal-backend/tests/maps.test.ts`
 - API `wisal-backend/tests/notif-featured.test.ts`
+- API `wisal-backend/tests/parcours/favoris.test.ts`
+- API `wisal-backend/tests/parcours/lead-immo.test.ts`
+- API `wisal-backend/tests/parcours/publication-annonce.test.ts`
+- API `wisal-backend/tests/recherche.test.ts`
 - API `wisal-backend/tests/refonte-visuelle.test.ts`
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
@@ -205,6 +210,7 @@ Clés étrangères :
 - API `wisal-backend/tests/taxonomy.test.ts`
 - API `wisal-backend/tests/transfer.test.ts`
 - API `wisal-backend/tests/unit.test.ts`
+- e2e `wisal-backend/e2e/audit-axe-juridique.mjs`
 - e2e `wisal-backend/e2e/check-demo-seed.mjs`
 - e2e `wisal-backend/e2e/e2e-admin-crud.mjs`
 - e2e `wisal-backend/e2e/e2e-admin-rubriques.mjs`
@@ -216,12 +222,15 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/e2e-crud-all.mjs`
 - e2e `wisal-backend/e2e/e2e-espace-annonces.mjs`
 - e2e `wisal-backend/e2e/e2e-featured.mjs`
+- e2e `wisal-backend/e2e/e2e-juridique.mjs`
 - e2e `wisal-backend/e2e/e2e-maps.mjs`
 - e2e `wisal-backend/e2e/e2e-reliquats-4-admin.mjs`
 - e2e `wisal-backend/e2e/e2e-reliquats-4.mjs`
+- e2e `wisal-backend/e2e/e2e-statistiques.mjs`
 - e2e `wisal-backend/e2e/e2e-stockage.mjs`
 - e2e `wisal-backend/e2e/e2e-tags.mjs`
 - e2e `wisal-backend/e2e/e2e-transfer.mjs`
+- e2e `wisal-backend/e2e/lcp-statistiques.mjs`
 - e2e `wisal-backend/e2e/lib-audit.mjs`
 - e2e `wisal-backend/e2e/seed-e2e.mjs`
 - e2e `wisal-backend/e2e/seed-transfer.mjs`

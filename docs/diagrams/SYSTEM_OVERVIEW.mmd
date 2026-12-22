@@ -1,9 +1,9 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227
+%% Généré par tools/graph.mjs depuis wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81
 flowchart LR
   visiteur(["Professionnel / visiteur"]) --> front["wisal-front site public Next.js"]
   equipe(["Équipe Wisal"]) --> admin["wisal-admin back-office et CRM"]
-  front -- "306 appels /api" --> api["API Express wisal-backend"]
-  admin -- "374 appels /api" --> api
+  front -- "319 appels /api" --> api["API Express wisal-backend"]
+  admin -- "389 appels /api" --> api
   api --> postgres[("postgres")]
   api --> redis[("redis")]
   api --> openfga[("openfga")]
@@ -15,6 +15,3 @@ flowchart LR
   api --> vstorage
   sauvegarde["sauvegarde restic"] --> postgres
   sauvegarde --> vstorage
-  api --> resend{{"Resend e-mails"}}
-  api --> cmi{{"Banque CMI paiements"}}
-  api --> google{{"Google Maps, Places, connexion"}}

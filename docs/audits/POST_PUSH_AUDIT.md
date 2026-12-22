@@ -54,7 +54,7 @@ Analyse Knip (lecture seule, à vérifier avant toute action) :
 |---|---|
 | Branche `integration-2026-12-21` (Umami, juridique et contact, déploiement séparé) dans les trois applications | **non fusionnée** ; contrôlée sans régression (audit § 6.3) |
 | PR #34 galerie plein écran (site), #49 + #30 relances CRM (backend + admin), #4 supervision Gatus (Deploy) | **ouvertes, CI verte, non fusionnées** : volontairement gelées pendant cette cartographie |
-| Doublon `wisal-backend/deploy/` | toujours présent : le même correctif a dû être appliqué deux fois aujourd'hui (`wisal-backend/deploy/dokploy/tests/tester-runner.sh:43` et `wisal-Deploy/tests/tester-runner.sh:48`) |
+| Doublon wisal-backend/deploy/ (résolu depuis) | toujours présent : le même correctif a dû être appliqué deux fois aujourd'hui (wisal-backend/deploy/dokploy/tests/tester-runner.sh et `wisal-Deploy/tests/tester-runner.sh` ; dossier du backend supprimé depuis, le 22/12, par l'intégration #52) |
 | `env.schema.json` du backend | absent de `main` ; contrôle croisé de `wisal-Deploy` en mode de repli |
 
 ## 8. Tests réellement exécutés aujourd'hui
@@ -70,7 +70,7 @@ Analyse Knip (lecture seule, à vérifier avant toute action) :
 
 | Risque | Constat |
 |---|---|
-| Doublons fonctionnels | aucun nouveau ; doublon existant `wisal-backend/deploy/` ↔ `wisal-Deploy` (déjà connu) |
+| Doublons fonctionnels | aucun nouveau ; doublon existant wisal-backend/deploy/ ↔ wisal-Deploy (déjà connu ; résolu le 22/12 par #52) |
 | Incohérences frontend/backend | aucune : 307 appels du site et 375 de l'admin rattachés à une route, 0 inconnu |
 | Contrats API incompatibles | aucun changement de contrat sur `main` |
 | Modèles de données redondants | aucun changement ; tables partagées connues (`listings`, `leads`, `pro_profiles`) |

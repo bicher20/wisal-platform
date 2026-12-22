@@ -1,8 +1,8 @@
 # Contrats d'API (registre complet)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
 
-617 routes montées. Colonnes : authentification (aucune / facultative / obligatoire), droits OpenFGA au montage (`requireRelation`) et dans le handler (`check`), validation Zod, tables atteintes (lecture/écriture, par les appels du handler), consommateurs. Spécification OpenAPI : **aucune n'existe** dans les dépôts ; voir `docs/integrations/API_CONSUMERS.md` pour la conformité des appels.
+639 routes montées. Colonnes : authentification (aucune / facultative / obligatoire), droits OpenFGA au montage (`requireRelation`) et dans le handler (`check`), validation Zod, tables atteintes (lecture/écriture, par les appels du handler), consommateurs. Spécification OpenAPI : **aucune n'existe** dans les dépôts ; voir `docs/integrations/API_CONSUMERS.md` pour la conformité des appels.
 
 ## Module academy (26)
 
@@ -174,14 +174,14 @@
 | POST | `/api/auth/register` | aucune |  | body: registerSchema |  | 1 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:13` |
 | POST | `/api/auth/verify-email` | aucune |  | body: verifyEmailSchema |  | 2 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:14` |
 | POST | `/api/auth/resend-verification` | aucune |  | body: resendSchema |  | 3 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:15` |
-| POST | `/api/auth/login` | aucune |  | body: loginSchema |  | 1 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:16` |
-| POST | `/api/auth/login/verify` | aucune |  | body: secondStepSchema |  | 1 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:17` |
+| POST | `/api/auth/login` | aucune |  | body: loginSchema |  | 3 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:16` |
+| POST | `/api/auth/login/verify` | aucune |  | body: secondStepSchema |  | 2 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:17` |
 | POST | `/api/auth/login/resend` | aucune |  |  |  | 1 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:18` |
-| POST | `/api/auth/login/code` | aucune |  | body: loginCodeRequestSchema |  | 2 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:20` |
-| POST | `/api/auth/login/code/verify` | aucune |  | body: loginCodeVerifySchema |  | 1 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:21` |
+| POST | `/api/auth/login/code` | aucune |  | body: loginCodeRequestSchema |  | 3 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:20` |
+| POST | `/api/auth/login/code/verify` | aucune |  | body: loginCodeVerifySchema |  | 2 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:21` |
 | POST | `/api/auth/mfa/setup` | obligatoire |  |  |  | 0 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:22` |
 | POST | `/api/auth/mfa/enable` | obligatoire |  | body: secondStepSchema |  | 0 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:23` |
-| POST | `/api/auth/google` | aucune |  | body: googleSchema |  | 2 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:24` |
+| POST | `/api/auth/google` | aucune |  | body: googleSchema |  | 4 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:24` |
 | POST | `/api/auth/google/complete` | aucune |  | body: googleCompleteSchema |  | 1 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:25` |
 | POST | `/api/auth/refresh` | aucune |  |  |  | 3 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:26` |
 | POST | `/api/auth/logout` | aucune |  |  |  | 3 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:27` |
@@ -480,13 +480,6 @@
 | DELETE | `/api/admin/geo/neighborhoods/:id` | obligatoire | can_edit_content | params: idParams | neighborhoods (écrit), audit_logs (écrit), listings (référence) | 0 | 1 | `wisal-backend/src/modules/geo/geo.routes.ts:47` |
 | POST | `/api/admin/geo/neighborhoods/reassign` | obligatoire | can_edit_content |  | listings (référence) | 0 | 1 | `wisal-backend/src/modules/geo/geo.routes.ts:52` |
 
-## Module health (2)
-
-| Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
-|---|---|---|---|---|---|---|---|---|
-| GET | `/health/live` | aucune |  |  |  | 0 | 0 | `wisal-backend/src/modules/health/health.routes.ts:9` |
-| GET | `/health` | aucune |  |  |  | 0 | 0 | `wisal-backend/src/modules/health/health.routes.ts:14` |
-
 ## Module immo (20)
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
@@ -543,14 +536,14 @@
 | POST | `/api/leads` | facultative |  | body: req.auth ? createLeadSchema : guestLeadSchema | lead_events (écrit), leads (écrit), users (lit), settings (lit), notifications (écrit), outbox (écrit) | 1 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:38` |
 | GET | `/api/leads/mine` | obligatoire |  |  | leads (lit), lead_stages (lit) | 2 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:61` |
 | GET | `/api/leads/mine/:id` | obligatoire |  | params: idParams | leads (lit), lead_stages (lit), documents (lit) | 1 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:66` |
-| GET | `/api/admin/crm/leads` | obligatoire | can_access_admin, can_manage_leads* | query: adminListQuery | leads (lit), lead_stages (lit), users (lit), crm_label_links (lit), crm_labels (lit) | 0 | 3 | `wisal-backend/src/modules/leads/leads.routes.ts:82` |
+| GET | `/api/admin/crm/leads` | obligatoire | can_access_admin, can_manage_leads* | query: adminListQuery | leads (lit), lead_stages (lit), users (lit), crm_label_links (lit), crm_labels (lit), settings (lit) | 0 | 3 | `wisal-backend/src/modules/leads/leads.routes.ts:82` |
 | GET | `/api/admin/crm/leads/:id` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams | lead_events (lit), leads (lit), lead_stages (lit), users (lit), crm_label_links (lit), crm_labels (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:93` |
 | POST | `/api/admin/crm/leads/:id/stage` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: stageChangeSchema | lead_events (écrit), lead_lost_reasons (lit), leads (écrit/lit), lead_stages (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:98` |
 | POST | `/api/admin/crm/leads/:id/activities` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: activitySchema | lead_events (écrit), leads (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:103` |
 | POST | `/api/admin/crm/leads/:id/assign` | obligatoire | can_access_admin, can_manage_leads* | params: idParams, body: assignSchema | lead_events (écrit), leads (écrit/lit), users (lit), outbox (écrit), notifications (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:108` |
 | POST | `/api/admin/crm/leads/:id/invoiced` | obligatoire | can_access_admin, can_manage_leads* | params: idParams | lead_events (écrit), leads (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:113` |
 | GET | `/api/admin/crm/assignees` | obligatoire | can_access_admin, can_manage_leads |  | staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:119` |
-| GET | `/api/admin/crm/stats` | obligatoire | can_access_admin, can_manage_leads | query: statsQuery | lead_lost_reasons (lit), leads (lit), lead_stages (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:123` |
+| GET | `/api/admin/crm/stats` | obligatoire | can_access_admin, can_manage_leads | query: statsQuery | lead_lost_reasons (lit), leads (lit), lead_stages (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:123` |
 | GET | `/api/admin/crm/config/stages` | obligatoire | can_manage_leads, can_access_admin |  | lead_stages (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:134` |
 | POST | `/api/admin/crm/config/stages` | obligatoire | can_manage_leads, can_access_admin | body: stageUpsertSchema | audit_logs (écrit), lead_stages (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:137` |
 | GET | `/api/admin/crm/config/lost-reasons` | obligatoire | can_manage_leads, can_access_admin |  | lead_lost_reasons (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:148` |
@@ -581,17 +574,19 @@
 | GET | `/api/admin/media/articles/:id/meta` | obligatoire | can_edit_content | params: idParams | media_article_meta (lit), tags (référence), cms_pages (lit) | 0 | 1 | `wisal-backend/src/modules/media/media.routes.ts:59` |
 | PUT | `/api/admin/media/articles/:id/meta` | obligatoire | can_edit_content | params: idParams, body: metaInput | media_article_meta (écrit), tags (lit), tag_links (écrit), audit_logs (écrit), cms_pages (lit) | 0 | 1 | `wisal-backend/src/modules/media/media.routes.ts:62` |
 
-## Module mediatheque (7)
+## Module mediatheque (9)
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
 |---|---|---|---|---|---|---|---|---|
-| GET | `/api/admin/mediatheque` | obligatoire | can_edit_content | query: z.object({ key: z.string().regex(/^cms\/[a-z0-9-]+$/).optional(), q: z.st | media_assets (lit), cms_pages (lit), settings (lit) | 0 | 2 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:29` |
-| POST | `/api/admin/mediatheque` | obligatoire | can_edit_content |  | media_assets (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:38` |
-| POST | `/api/admin/mediatheque/cleanup` | obligatoire | can_edit_content | body: z.strictObject({ dryRun: z.boolean().default(true) | media_assets (écrit/lit), audit_logs (écrit), cms_pages (lit), settings (lit) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:44` |
-| GET | `/api/admin/mediatheque/:id` | obligatoire | can_edit_content | params: idParams | cms_pages (lit), settings (lit), media_assets (lit) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:48` |
-| PATCH | `/api/admin/mediatheque/:id` | obligatoire | can_edit_content | params: idParams, body: z.strictObject({ title: text(120).optional(), alt: text( | media_assets (écrit), audit_logs (écrit), settings (référence) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:52` |
-| POST | `/api/admin/mediatheque/:id/replace` | obligatoire | can_edit_content | params: idParams | media_assets (écrit), cms_pages (lit), settings (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:61` |
-| DELETE | `/api/admin/mediatheque/:id` | obligatoire | can_edit_content | params: idParams | media_assets (écrit), audit_logs (écrit), cms_pages (lit), settings (lit) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:68` |
+| GET | `/api/admin/mediatheque` | obligatoire | can_edit_content | query: z.object({ key: z.string().regex(/^cms\/[a-z0-9-]+$/).optional(), q: z.st | media_assets (lit), cms_pages (lit), settings (lit) | 0 | 2 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:32` |
+| POST | `/api/admin/mediatheque` | obligatoire | can_edit_content |  | media_assets (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:41` |
+| POST | `/api/admin/mediatheque/cleanup` | obligatoire | can_edit_content | body: z.strictObject({ dryRun: z.boolean().default(true) | media_assets (écrit/lit), audit_logs (écrit), cms_pages (lit), settings (lit) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:47` |
+| GET | `/api/admin/mediatheque/:id` | obligatoire | can_edit_content | params: idParams | cms_pages (lit), settings (lit), media_assets (lit) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:51` |
+| PATCH | `/api/admin/mediatheque/:id` | obligatoire | can_edit_content | params: idParams, body: z.strictObject({ title: text(120).optional(), alt: text( | media_assets (écrit), audit_logs (écrit), settings (référence) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:55` |
+| POST | `/api/admin/mediatheque/:id/replace` | obligatoire | can_edit_content | params: idParams | media_assets (écrit), cms_pages (lit), settings (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:64` |
+| PUT | `/api/admin/mediatheque/:id/captions` | obligatoire | can_edit_content | params: idParams | media_assets (écrit), audit_logs (écrit), settings (référence) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:72` |
+| DELETE | `/api/admin/mediatheque/:id/captions` | obligatoire | can_edit_content | params: idParams | media_assets (écrit), audit_logs (écrit), settings (référence) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:77` |
+| DELETE | `/api/admin/mediatheque/:id` | obligatoire | can_edit_content | params: idParams | media_assets (écrit), audit_logs (écrit), cms_pages (lit), settings (lit) | 0 | 1 | `wisal-backend/src/modules/mediatheque/mediatheque.routes.ts:81` |
 
 ## Module moderation (6)
 
@@ -653,6 +648,12 @@
 | GET | `/api/promotions/mine` | obligatoire |  |  | listing_promotions (écrit/lit), listings (lit), promotion_orders (écrit/lit), audit_logs (écrit), notifications (écrit), payments (lit) | 1 | 0 | `wisal-backend/src/modules/promotions/promotions.routes.ts:20` |
 | POST | `/api/promotions/listings/:id/buy` | obligatoire |  | params: z.object({ id: z.uuid() | listings (lit), promotion_orders (écrit), users (lit), settings (lit), payment_events (écrit), payments (écrit) | 1 | 0 | `wisal-backend/src/modules/promotions/promotions.routes.ts:23` |
 
+## Module search (1)
+
+| Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
+|---|---|---|---|---|---|---|---|---|
+| GET | `/api/search/suggest` | aucune |  | query: suggestQuery | listings (lit) | 1 | 0 | `wisal-backend/src/modules/search/search.routes.ts:14` |
+
 ## Module seo (9)
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
@@ -671,9 +672,33 @@
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
 |---|---|---|---|---|---|---|---|---|
-| GET | `/api/admin/settings` | obligatoire | can_manage_settings |  | settings (lit) | 0 | 5 | `wisal-backend/src/modules/settings/settings.routes.ts:18` |
-| GET | `/api/admin/settings/schema` | obligatoire | can_manage_settings |  |  | 0 | 0 | `wisal-backend/src/modules/settings/settings.routes.ts:36` |
-| PUT | `/api/admin/settings/:key` | obligatoire | can_manage_settings | params: keyParams, body: z.strictObject({ value: z.unknown() | settings (écrit), audit_logs (écrit), email_usage (lit) | 0 | 4 | `wisal-backend/src/modules/settings/settings.routes.ts:44` |
+| GET | `/api/admin/settings` | obligatoire | can_manage_settings |  | settings (lit) | 0 | 5 | `wisal-backend/src/modules/settings/settings.routes.ts:20` |
+| GET | `/api/admin/settings/schema` | obligatoire | can_manage_settings |  |  | 0 | 0 | `wisal-backend/src/modules/settings/settings.routes.ts:38` |
+| PUT | `/api/admin/settings/:key` | obligatoire | can_manage_settings | params: keyParams, body: z.strictObject({ value: z.unknown() | settings (écrit), audit_logs (écrit), email_usage (lit) | 0 | 5 | `wisal-backend/src/modules/settings/settings.routes.ts:46` |
+
+## Module site (1)
+
+| Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
+|---|---|---|---|---|---|---|---|---|
+| GET | `/api/site/info` | aucune |  |  |  | 1 | 0 | `wisal-backend/src/modules/site/site.routes.ts:8` |
+
+## Module stats (13)
+
+| Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
+|---|---|---|---|---|---|---|---|---|
+| GET | `/api/stats/config` | aucune |  |  |  | 1 | 0 | `wisal-backend/src/modules/stats/stats.routes.ts:35` |
+| POST | `/api/stats/collect` | aucune |  |  | sessions (lit), users (lit) | 1 | 0 | `wisal-backend/src/modules/stats/stats.routes.ts:40` |
+| GET | `/api/admin/stats/status` | obligatoire | can_view_stats |  |  | 0 | 2 | `wisal-backend/src/modules/stats/stats.routes.ts:77` |
+| GET | `/api/admin/stats/overview` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:80` |
+| GET | `/api/admin/stats/events` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:83` |
+| GET | `/api/admin/stats/funnels` | obligatoire | can_view_stats |  | leads (référence), lead_stages (lit), supply_orders (lit) | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:86` |
+| GET | `/api/admin/stats/content` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:89` |
+| GET | `/api/admin/stats/search` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:92` |
+| GET | `/api/admin/stats/vitals` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:95` |
+| GET | `/api/admin/stats/search-console` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:98` |
+| GET | `/api/admin/stats/export` | obligatoire | can_view_stats | query: exportQuery | leads (référence), audit_logs (écrit) | 0 | 2 | `wisal-backend/src/modules/stats/stats.routes.ts:103` |
+| POST | `/api/admin/stats/refresh` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:117` |
+| PUT | `/api/admin/stats/settings` | obligatoire | can_view_stats, can_manage_settings* | body: z.strictObject({ value: z.unknown() | settings (écrit), audit_logs (écrit), outbox (référence) | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:129` |
 
 ## Module stockage (2)
 
@@ -686,59 +711,59 @@
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
 |---|---|---|---|---|---|---|---|---|
-| GET | `/api/supply/meta` | aucune |  |  | supply_products (lit), supply_shipping_cities (lit), settings (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:71` |
-| GET | `/api/supply/products` | aucune |  | query: catalogQuery | supply_flash_sale_products (référence), supply_flash_sales (référence), supply_products (lit), supply_reviews (référence), supply_variants (référence), taxonomy_terms (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:75` |
-| GET | `/api/supply/products/:slug` | facultative | can_manage_catalog* | params: productSlug | supply_products (lit), supply_reviews (lit), supply_variants (lit), supply_wishlist (lit), users (lit), tags (référence) | 3 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:80` |
-| POST | `/api/supply/products/:slug/reviews` | obligatoire |  | params: productSlug, body: reviewSchema | supply_products (lit), supply_reviews (écrit), supply_order_items (lit), supply_orders (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:86` |
-| GET | `/api/supply/cart` | facultative |  |  | supply_carts (lit), supply_cart_items (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:91` |
-| POST | `/api/supply/cart/items` | facultative |  | body: cartItemSchema | supply_cart_items (écrit), supply_carts (écrit), supply_products (lit), supply_variants (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:94` |
-| POST | `/api/supply/cart/merge` | obligatoire |  | body: mergeSchema | supply_cart_items (écrit/lit), supply_carts (écrit), supply_variants (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:97` |
-| POST | `/api/supply/checkout/totals` | facultative |  | body: quoteTotalsSchema | settings (lit), supply_carts (lit), supply_cart_items (lit), supply_promo_codes (référence), supply_shipping_cities (lit), supply_promo_usages (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:101` |
-| POST | `/api/supply/checkout` | facultative |  | body: checkoutSchema | supply_cart_items (écrit/lit), supply_order_events (écrit), supply_order_items (écrit), supply_orders (écrit), supply_promo_codes (écrit), supply_promo_usages (écrit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:105` |
-| GET | `/api/supply/orders` | obligatoire |  |  | supply_order_items (lit), supply_orders (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:111` |
-| GET | `/api/supply/orders/:code` | facultative |  | params: code, query: orderAccessQuery | supply_orders (lit), supply_order_events (lit), settings (lit), supply_order_items (lit) | 2 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:114` |
-| POST | `/api/supply/orders/:code/cancel` | facultative |  | params: code, body: cancelSchema | supply_order_events (écrit), supply_orders (écrit/lit), supply_promo_codes (écrit), supply_promo_usages (écrit), supply_variants (écrit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:119` |
-| POST | `/api/supply/orders/:code/pay` | facultative |  | params: code, body: payAgainSchema | supply_order_events (écrit), supply_orders (écrit/lit), payment_events (écrit), payments (écrit), supply_promo_codes (écrit), supply_promo_usages (écrit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:122` |
-| GET | `/api/supply/orders/:code/recu.pdf` | facultative |  | params: code, query: orderAccessQuery | supply_orders (lit), supply_order_events (lit), settings (lit), supply_order_items (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:125` |
-| GET | `/api/supply/wishlist` | obligatoire |  |  | supply_products (lit), supply_wishlist (lit), supply_reviews (lit), supply_variants (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:149` |
-| POST | `/api/supply/wishlist/:productId` | obligatoire |  | params: z.object({ productId: z.uuid() | supply_products (lit), supply_wishlist (écrit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:152` |
-| DELETE | `/api/supply/wishlist/:productId` | obligatoire |  | params: z.object({ productId: z.uuid() | supply_products (lit), supply_wishlist (écrit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:155` |
-| GET | `/api/supply/quotes` | obligatoire |  |  | supply_quotes (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:160` |
-| POST | `/api/supply/quotes` | obligatoire |  |  | supply_quotes (écrit), settings (lit), supply_carts (écrit), supply_cart_items (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:163` |
-| GET | `/api/supply/quotes/:id/pdf` | obligatoire |  | params: z.object({ id: z.uuid() | supply_quotes (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:167` |
-| GET | `/api/admin/supply/categories` | obligatoire | can_manage_catalog |  |  | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:200` |
-| POST | `/api/admin/supply/categories` | obligatoire | can_manage_catalog | body: categoryInput | taxonomy_terms (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:203` |
-| PATCH | `/api/admin/supply/categories/:id` | obligatoire | can_manage_catalog | params: id, body: categoryInput.partial() | taxonomy_terms (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:206` |
-| DELETE | `/api/admin/supply/categories/:id` | obligatoire | can_manage_catalog | params: id | supply_products (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:209` |
-| GET | `/api/admin/supply/products` | obligatoire | can_manage_catalog | query: z.object({ page: z.coerce.number().int().min(1).max(1000).default(1), tra | supply_products (lit), supply_variants (lit) | 0 | 2 | `wisal-backend/src/modules/supply/supply.routes.ts:214` |
-| POST | `/api/admin/supply/products` | obligatoire | can_manage_catalog | body: productInput | tags (lit), supply_products (écrit), supply_variants (écrit), tag_links (écrit), settings (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:218` |
-| GET | `/api/admin/supply/products/:id` | obligatoire | can_manage_catalog | params: id | supply_price_tiers (lit), supply_product_images (lit), supply_products (lit), supply_variants (lit), tags (référence), tag_links (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:225` |
-| PATCH | `/api/admin/supply/products/:id` | obligatoire | can_manage_catalog | params: id, body: productUpdate | tags (lit), supply_products (écrit), tag_links (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:228` |
-| DELETE | `/api/admin/supply/products/:id` | obligatoire | can_manage_catalog | params: id, body: z.strictObject({ reason: z.string().trim().min(3).max(500).opt | supply_order_items (lit), supply_products (écrit), content_trash (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:236` |
-| POST | `/api/admin/supply/products/:id/restore` | obligatoire | can_manage_catalog | params: id | supply_products (écrit), content_trash (écrit), products (référence) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:240` |
-| POST | `/api/admin/supply/products/:id/variants` | obligatoire | can_manage_catalog | params: id, body: variantInput | supply_variants (écrit/lit), audit_logs (écrit), supply_price_tiers (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:244` |
-| PATCH | `/api/admin/supply/variants/:id` | obligatoire | can_manage_catalog | params: id, body: variantUpdate | supply_variants (écrit/lit), audit_logs (écrit), supply_price_tiers (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:247` |
-| POST | `/api/admin/supply/products/:id/images` | obligatoire | can_manage_catalog | params: id | supply_product_images (écrit/lit), supply_products (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:250` |
-| PUT | `/api/admin/supply/products/:id/images/order` | obligatoire | can_manage_catalog | params: id, body: z.strictObject({ ids: z.array(z.uuid()).max(10) | supply_product_images (écrit/lit) | 0 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:255` |
-| DELETE | `/api/admin/supply/products/:id/images/:imageId` | obligatoire | can_manage_catalog | params: z.object({ id: z.uuid(), imageId: z.uuid() | supply_product_images (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:259` |
-| GET | `/api/admin/supply/promos` | obligatoire | can_manage_catalog |  | supply_promo_codes (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:264` |
-| POST | `/api/admin/supply/promos` | obligatoire | can_manage_catalog | body: promoInput | supply_promo_codes (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:267` |
-| PUT | `/api/admin/supply/promos/:id` | obligatoire | can_manage_catalog | params: id, body: promoInput | supply_promo_codes (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:270` |
-| GET | `/api/admin/supply/flash-sales` | obligatoire | can_manage_catalog |  | supply_flash_sale_products (lit), supply_flash_sales (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:273` |
-| POST | `/api/admin/supply/flash-sales` | obligatoire | can_manage_catalog | body: flashInput | supply_flash_sale_products (écrit), supply_flash_sales (écrit), supply_products (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:276` |
-| PUT | `/api/admin/supply/flash-sales/:id` | obligatoire | can_manage_catalog | params: id, body: flashInput | supply_flash_sale_products (écrit), supply_flash_sales (écrit), supply_products (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:279` |
-| GET | `/api/admin/supply/shipping-cities` | obligatoire | can_manage_catalog |  | supply_shipping_cities (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:282` |
-| POST | `/api/admin/supply/shipping-cities` | obligatoire | can_manage_catalog | body: shippingCityInput | supply_shipping_cities (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:285` |
-| PUT | `/api/admin/supply/shipping-cities/:id` | obligatoire | can_manage_catalog | params: id, body: shippingCityInput | supply_shipping_cities (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:288` |
-| DELETE | `/api/admin/supply/shipping-cities/:id` | obligatoire | can_manage_catalog | params: id | supply_shipping_cities (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:291` |
-| GET | `/api/admin/supply/reviews` | obligatoire | can_manage_catalog |  | supply_products (lit), supply_reviews (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:295` |
-| PATCH | `/api/admin/supply/reviews/:id` | obligatoire | can_manage_catalog | params: id, body: z.strictObject({ hidden: z.boolean() | supply_reviews (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:298` |
-| GET | `/api/admin/supply/quotes` | obligatoire | can_manage_orders | query: adminQuotesQuery | supply_quotes (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:310` |
-| GET | `/api/admin/supply/quotes/:id` | obligatoire | can_manage_orders | params: id | supply_quotes (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:313` |
-| GET | `/api/admin/supply/quotes/:id/pdf` | obligatoire | can_manage_orders | params: id | supply_quotes (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:316` |
-| GET | `/api/admin/supply/orders` | obligatoire | can_manage_orders | query: adminOrdersQuery | supply_orders (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:321` |
-| GET | `/api/admin/supply/orders/:code` | obligatoire | can_manage_orders | params: code | supply_orders (lit), supply_order_events (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:324` |
-| POST | `/api/admin/supply/orders/:code/status` | obligatoire | can_manage_orders | params: code, body: orderStatusInput | supply_order_events (écrit), supply_orders (écrit/lit), supply_promo_codes (écrit), supply_promo_usages (écrit), supply_variants (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:327` |
+| GET | `/api/supply/meta` | aucune |  |  | supply_products (lit), supply_shipping_cities (lit), settings (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:72` |
+| GET | `/api/supply/products` | aucune |  | query: catalogQuery | supply_flash_sale_products (référence), supply_flash_sales (référence), supply_products (lit), supply_reviews (référence), supply_variants (référence), taxonomy_terms (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:76` |
+| GET | `/api/supply/products/:slug` | facultative | can_manage_catalog* | params: productSlug | supply_products (lit), supply_reviews (lit), supply_variants (lit), supply_wishlist (lit), users (lit), tags (référence) | 3 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:81` |
+| POST | `/api/supply/products/:slug/reviews` | obligatoire |  | params: productSlug, body: reviewSchema | supply_products (lit), supply_reviews (écrit), supply_order_items (lit), supply_orders (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:87` |
+| GET | `/api/supply/cart` | facultative |  |  | supply_carts (lit), supply_cart_items (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:92` |
+| POST | `/api/supply/cart/items` | facultative |  | body: cartItemSchema | supply_cart_items (écrit), supply_carts (écrit), supply_products (lit), supply_variants (lit) | 2 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:95` |
+| POST | `/api/supply/cart/merge` | obligatoire |  | body: mergeSchema | supply_cart_items (écrit/lit), supply_carts (écrit), supply_variants (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:98` |
+| POST | `/api/supply/checkout/totals` | facultative |  | body: quoteTotalsSchema | settings (lit), supply_carts (lit), supply_cart_items (lit), supply_promo_codes (référence), supply_shipping_cities (lit), supply_promo_usages (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:102` |
+| POST | `/api/supply/checkout` | facultative |  | body: checkoutSchema | supply_cart_items (écrit/lit), supply_order_events (écrit), supply_order_items (écrit), supply_orders (écrit), supply_promo_codes (écrit), supply_promo_usages (écrit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:106` |
+| GET | `/api/supply/orders` | obligatoire |  |  | supply_order_items (lit), supply_orders (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:112` |
+| GET | `/api/supply/orders/:code` | facultative |  | params: code, query: orderAccessQuery | supply_orders (lit), supply_order_events (lit), settings (lit), supply_order_items (lit) | 2 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:115` |
+| POST | `/api/supply/orders/:code/cancel` | facultative |  | params: code, body: cancelSchema | supply_order_events (écrit), supply_orders (écrit/lit), supply_promo_codes (écrit), supply_promo_usages (écrit), supply_variants (écrit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:120` |
+| POST | `/api/supply/orders/:code/pay` | facultative |  | params: code, body: payAgainSchema | supply_order_events (écrit), supply_orders (écrit/lit), payment_events (écrit), payments (écrit), supply_promo_codes (écrit), supply_promo_usages (écrit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:123` |
+| GET | `/api/supply/orders/:code/recu.pdf` | facultative |  | params: code, query: orderAccessQuery | supply_orders (lit), supply_order_events (lit), settings (lit), supply_order_items (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:126` |
+| GET | `/api/supply/wishlist` | obligatoire |  |  | supply_products (lit), supply_wishlist (lit), supply_reviews (lit), supply_variants (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:150` |
+| POST | `/api/supply/wishlist/:productId` | obligatoire |  | params: z.object({ productId: z.uuid() | supply_products (lit), supply_wishlist (écrit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:153` |
+| DELETE | `/api/supply/wishlist/:productId` | obligatoire |  | params: z.object({ productId: z.uuid() | supply_products (lit), supply_wishlist (écrit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:156` |
+| GET | `/api/supply/quotes` | obligatoire |  |  | supply_quotes (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:161` |
+| POST | `/api/supply/quotes` | obligatoire |  |  | supply_quotes (écrit), settings (lit), supply_carts (écrit), supply_cart_items (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:164` |
+| GET | `/api/supply/quotes/:id/pdf` | obligatoire |  | params: z.object({ id: z.uuid() | supply_quotes (lit) | 1 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:168` |
+| GET | `/api/admin/supply/categories` | obligatoire | can_manage_catalog |  |  | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:201` |
+| POST | `/api/admin/supply/categories` | obligatoire | can_manage_catalog | body: categoryInput | taxonomy_terms (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:204` |
+| PATCH | `/api/admin/supply/categories/:id` | obligatoire | can_manage_catalog | params: id, body: categoryInput.partial() | taxonomy_terms (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:207` |
+| DELETE | `/api/admin/supply/categories/:id` | obligatoire | can_manage_catalog | params: id | supply_products (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:210` |
+| GET | `/api/admin/supply/products` | obligatoire | can_manage_catalog | query: z.object({ page: z.coerce.number().int().min(1).max(1000).default(1), tra | supply_products (lit), supply_variants (lit) | 0 | 2 | `wisal-backend/src/modules/supply/supply.routes.ts:215` |
+| POST | `/api/admin/supply/products` | obligatoire | can_manage_catalog | body: productInput | tags (lit), supply_products (écrit), supply_variants (écrit), tag_links (écrit), settings (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:219` |
+| GET | `/api/admin/supply/products/:id` | obligatoire | can_manage_catalog | params: id | supply_price_tiers (lit), supply_product_images (lit), supply_products (lit), supply_variants (lit), tags (référence), tag_links (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:226` |
+| PATCH | `/api/admin/supply/products/:id` | obligatoire | can_manage_catalog | params: id, body: productUpdate | tags (lit), supply_products (écrit), tag_links (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:229` |
+| DELETE | `/api/admin/supply/products/:id` | obligatoire | can_manage_catalog | params: id, body: z.strictObject({ reason: z.string().trim().min(3).max(500).opt | supply_order_items (lit), supply_products (écrit), content_trash (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:237` |
+| POST | `/api/admin/supply/products/:id/restore` | obligatoire | can_manage_catalog | params: id | supply_products (écrit), content_trash (écrit), products (référence) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:241` |
+| POST | `/api/admin/supply/products/:id/variants` | obligatoire | can_manage_catalog | params: id, body: variantInput | supply_variants (écrit/lit), audit_logs (écrit), supply_price_tiers (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:245` |
+| PATCH | `/api/admin/supply/variants/:id` | obligatoire | can_manage_catalog | params: id, body: variantUpdate | supply_variants (écrit/lit), audit_logs (écrit), supply_price_tiers (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:248` |
+| POST | `/api/admin/supply/products/:id/images` | obligatoire | can_manage_catalog | params: id | supply_product_images (écrit/lit), supply_products (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:251` |
+| PUT | `/api/admin/supply/products/:id/images/order` | obligatoire | can_manage_catalog | params: id, body: z.strictObject({ ids: z.array(z.uuid()).max(10) | supply_product_images (écrit/lit) | 0 | 0 | `wisal-backend/src/modules/supply/supply.routes.ts:256` |
+| DELETE | `/api/admin/supply/products/:id/images/:imageId` | obligatoire | can_manage_catalog | params: z.object({ id: z.uuid(), imageId: z.uuid() | supply_product_images (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:260` |
+| GET | `/api/admin/supply/promos` | obligatoire | can_manage_catalog |  | supply_promo_codes (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:265` |
+| POST | `/api/admin/supply/promos` | obligatoire | can_manage_catalog | body: promoInput | supply_promo_codes (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:268` |
+| PUT | `/api/admin/supply/promos/:id` | obligatoire | can_manage_catalog | params: id, body: promoInput | supply_promo_codes (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:271` |
+| GET | `/api/admin/supply/flash-sales` | obligatoire | can_manage_catalog |  | supply_flash_sale_products (lit), supply_flash_sales (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:274` |
+| POST | `/api/admin/supply/flash-sales` | obligatoire | can_manage_catalog | body: flashInput | supply_flash_sale_products (écrit), supply_flash_sales (écrit), supply_products (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:277` |
+| PUT | `/api/admin/supply/flash-sales/:id` | obligatoire | can_manage_catalog | params: id, body: flashInput | supply_flash_sale_products (écrit), supply_flash_sales (écrit), supply_products (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:280` |
+| GET | `/api/admin/supply/shipping-cities` | obligatoire | can_manage_catalog |  | supply_shipping_cities (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:283` |
+| POST | `/api/admin/supply/shipping-cities` | obligatoire | can_manage_catalog | body: shippingCityInput | supply_shipping_cities (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:286` |
+| PUT | `/api/admin/supply/shipping-cities/:id` | obligatoire | can_manage_catalog | params: id, body: shippingCityInput | supply_shipping_cities (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:289` |
+| DELETE | `/api/admin/supply/shipping-cities/:id` | obligatoire | can_manage_catalog | params: id | supply_shipping_cities (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:292` |
+| GET | `/api/admin/supply/reviews` | obligatoire | can_manage_catalog |  | supply_products (lit), supply_reviews (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:296` |
+| PATCH | `/api/admin/supply/reviews/:id` | obligatoire | can_manage_catalog | params: id, body: z.strictObject({ hidden: z.boolean() | supply_reviews (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:299` |
+| GET | `/api/admin/supply/quotes` | obligatoire | can_manage_orders | query: adminQuotesQuery | supply_quotes (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:311` |
+| GET | `/api/admin/supply/quotes/:id` | obligatoire | can_manage_orders | params: id | supply_quotes (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:314` |
+| GET | `/api/admin/supply/quotes/:id/pdf` | obligatoire | can_manage_orders | params: id | supply_quotes (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:317` |
+| GET | `/api/admin/supply/orders` | obligatoire | can_manage_orders | query: adminOrdersQuery | supply_orders (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:322` |
+| GET | `/api/admin/supply/orders/:code` | obligatoire | can_manage_orders | params: code | supply_orders (lit), supply_order_events (lit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:325` |
+| POST | `/api/admin/supply/orders/:code/status` | obligatoire | can_manage_orders | params: code, body: orderStatusInput | supply_order_events (écrit), supply_orders (écrit/lit), supply_promo_codes (écrit), supply_promo_usages (écrit), supply_variants (écrit) | 0 | 1 | `wisal-backend/src/modules/supply/supply.routes.ts:328` |
 
 ## Module tags (19)
 
@@ -799,7 +824,7 @@
 | GET | `/api/transfer/meta` | aucune |  |  | content_entries (lit) | 3 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:46` |
 | GET | `/api/transfer/nda` | aucune |  |  |  | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:51` |
 | GET | `/api/transfer/pricing` | aucune |  |  | settings (lit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:55` |
-| POST | `/api/transfer/valuation` | aucune |  | body: valuationSchema | settings (lit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:60` |
+| POST | `/api/transfer/valuation` | aucune |  | body: valuationSchema | settings (lit) | 2 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:60` |
 | GET | `/api/transfer/listings` | aucune |  | query: searchTransferQuery | listings (lit), organizations (lit), listing_promotions (lit), settings (lit), listing_photos (lit) | 1 | 1 | `wisal-backend/src/modules/transfer/transfer.routes.ts:64` |
 | GET | `/api/transfer/listings/:slug` | facultative |  | params: z.object({ slug: z.string().regex(/^[a-z0-9-]{3,120 | listings (écrit/lit), organizations (lit), listing_photos (lit) | 3 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:70` |
 | GET | `/api/transfer/my-requests` | obligatoire |  |  | access_requests (lit), listings (lit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:75` |
@@ -825,5 +850,17 @@
 | DELETE | `/api/transfer/my-listings/:id/documents/:docId` | obligatoire |  | params: z.object({ id: z.uuid(), docId: z.uuid() | documents (lit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:210` |
 | GET | `/api/admin/transfer/access-requests` | obligatoire | can_manage_leads | query: z.object({ status: z.enum(['requested', 'prequalified', 'approved', 'decl | access_requests (lit), listings (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/transfer/transfer.routes.ts:222` |
 | POST | `/api/admin/transfer/access-requests/:id` | obligatoire | can_manage_leads | params: idParams, body: z.strictObject({ decision: z.enum(['prequalify', 'declin | access_requests (écrit/lit), listings (lit), notifications (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/transfer/transfer.routes.ts:227` |
+
+## Module visuels (7)
+
+| Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
+|---|---|---|---|---|---|---|---|---|
+| GET | `/api/admin/visuels/modeles` | obligatoire | can_edit_content |  | visuel_generations (lit) | 0 | 2 | `wisal-backend/src/modules/visuels/visuels.routes.ts:23` |
+| GET | `/api/admin/visuels` | obligatoire | can_edit_content | query: z.object({ statut: z.enum(statuts).optional(), page: z.coerce.number().in | visuel_generations (lit), visuel_variantes (lit) | 0 | 1 | `wisal-backend/src/modules/visuels/visuels.routes.ts:27` |
+| POST | `/api/admin/visuels` | obligatoire | can_edit_content | body: z.strictObject({ modele: z.enum(MODELE_IDS), format: z.enum(FORMATS), vari | visuel_generations (écrit), settings (lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/visuels/visuels.routes.ts:35` |
+| GET | `/api/admin/visuels/:id` | obligatoire | can_edit_content | params: idParams | visuel_generations (lit), visuel_variantes (lit) | 0 | 1 | `wisal-backend/src/modules/visuels/visuels.routes.ts:51` |
+| GET | `/api/admin/visuels/:id/variantes/:numero/apercu` | obligatoire | can_edit_content | params: z.object({ id: z.uuid(), numero: z.coerce.number().int().min(1).max(svc. | visuel_variantes (lit) | 0 | 0 | `wisal-backend/src/modules/visuels/visuels.routes.ts:56` |
+| POST | `/api/admin/visuels/:id/valider` | obligatoire | can_edit_content | params: idParams, body: z.strictObject({ numero: z.number().int().min(1).max(svc | visuel_generations (écrit), media_assets (écrit), audit_logs (écrit), visuel_variantes (lit) | 0 | 1 | `wisal-backend/src/modules/visuels/visuels.routes.ts:66` |
+| POST | `/api/admin/visuels/:id/rejeter` | obligatoire | can_edit_content | params: idParams, body: z.strictObject({ motif: z.string().trim().min(3).max(300 | visuel_generations (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/visuels/visuels.routes.ts:74` |
 
 `*` : contrôle fait dans le handler ou une fonction locale appelée par lui. Tables : profondeur d'appel ≤ 2.

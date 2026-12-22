@@ -1,4 +1,4 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227
+%% Généré par tools/graph.mjs depuis wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81
 flowchart TB
   traefik{{"Traefik Dokploy HTTPS"}}
   s_postgres["postgres 1536M"]
@@ -10,6 +10,9 @@ flowchart TB
   s_worker["worker 512M"]
   s_statique["statique 128M"]
   s_photon["photon ${PHOTON_MEMORY_LIMIT:-2G} profil secours"]
+  s_umami_init["umami-init"]
+  s_umami["umami 512M"]
+  s_umami_admin["umami-admin"]
   s_sauvegarde["sauvegarde 512M"]
   s_supervision["supervision 128M"]
   app_front["Application Dokploy wisal-front"]
@@ -23,8 +26,12 @@ flowchart TB
   s_api --> s_clamav
   s_worker --> s_api
   s_statique --> s_api
+  s_umami_init --> s_postgres
+  s_umami --> s_umami_init
+  s_umami_admin --> s_umami
   s_sauvegarde --> s_postgres
   s_sauvegarde --> s_api
+  s_sauvegarde --> s_umami_init
   v_pgdata[("volume pgdata")]
   s_postgres -.- v_pgdata
   v_redisdata[("volume redisdata")]

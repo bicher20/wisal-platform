@@ -1,12 +1,12 @@
 # Domaine : Actualités et guides
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/admin/media`, `/api/cms`, `/api/admin/cms`, `/api/newsletter` ; modules `media`, `cms`, `newsletter`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 43 routes (30 d'administration), 5 tables propres, 30 pages du site, 12 écrans d'admin, 1 tâches, 21 fichiers de tests d'API/e2e.
+- 43 routes (30 d'administration), 5 tables propres, 30 pages du site, 12 écrans d'admin, 1 tâches, 25 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : cms_pages, audit_logs, cms_page_versions, cms_menus, content_entry_versions, media_assets, email_templates, taxonomy_terms, media_article_meta, tag_links, newsletter_subscribers.
 
 ## Pages du site
@@ -121,53 +121,53 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 
 ## Services backend (fonctions appelées par les routes)
 
-- listPublished() — `wisal-backend/src/modules/cms/cms.service.ts:218`
-- getPublishedPage() — `wisal-backend/src/modules/cms/cms.service.ts:202`
+- listPublished() — `wisal-backend/src/modules/cms/cms.service.ts:223`
+- getPublishedPage() — `wisal-backend/src/modules/cms/cms.service.ts:203`
 - check() — `wisal-backend/src/modules/authz/authz.service.ts:19`
-- getMenu() — `wisal-backend/src/modules/cms/cms.service.ts:242`
-- cityPages() — `wisal-backend/src/modules/cms/cms.service.ts:329`
-- sitemapEntries() — `wisal-backend/src/modules/cms/cms.service.ts:340`
-- adminListPages() — `wisal-backend/src/modules/cms/cms.service.ts:226`
-- getPageForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:233`
-- createPage() — `wisal-backend/src/modules/cms/cms.service.ts:41`
-- updatePage() — `wisal-backend/src/modules/cms/cms.service.ts:53`
-- setPublication() — `wisal-backend/src/modules/cms/cms.service.ts:146`
-- listVersions() — `wisal-backend/src/modules/cms/cms.service.ts:72`
-- restoreVersion() — `wisal-backend/src/modules/cms/cms.service.ts:84`
-- saveDraft() — `wisal-backend/src/modules/cms/cms.service.ts:100`
-- publishDraft() — `wisal-backend/src/modules/cms/cms.service.ts:120`
-- discardDraft() — `wisal-backend/src/modules/cms/cms.service.ts:132`
-- draftPreview() — `wisal-backend/src/modules/cms/cms.service.ts:140`
-- mediaFor() — `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:168`
-- getMenuForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:249`
-- saveMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:255`
-- publishMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:265`
-- discardMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:273`
-- setMenu() — `wisal-backend/src/modules/cms/cms.service.ts:282`
-- resetMenu() — `wisal-backend/src/modules/cms/cms.service.ts:297`
-- listMenuVersions() — `wisal-backend/src/modules/cms/cms.service.ts:307`
-- restoreMenuVersion() — `wisal-backend/src/modules/cms/cms.service.ts:312`
-- uploadMedia() — `wisal-backend/src/modules/cms/cms.service.ts:319`
+- getMenu() — `wisal-backend/src/modules/cms/cms.service.ts:247`
+- cityPages() — `wisal-backend/src/modules/cms/cms.service.ts:334`
+- sitemapEntries() — `wisal-backend/src/modules/cms/cms.service.ts:345`
+- adminListPages() — `wisal-backend/src/modules/cms/cms.service.ts:231`
+- getPageForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:238`
+- createPage() — `wisal-backend/src/modules/cms/cms.service.ts:42`
+- updatePage() — `wisal-backend/src/modules/cms/cms.service.ts:54`
+- setPublication() — `wisal-backend/src/modules/cms/cms.service.ts:147`
+- listVersions() — `wisal-backend/src/modules/cms/cms.service.ts:73`
+- restoreVersion() — `wisal-backend/src/modules/cms/cms.service.ts:85`
+- saveDraft() — `wisal-backend/src/modules/cms/cms.service.ts:101`
+- publishDraft() — `wisal-backend/src/modules/cms/cms.service.ts:121`
+- discardDraft() — `wisal-backend/src/modules/cms/cms.service.ts:133`
+- draftPreview() — `wisal-backend/src/modules/cms/cms.service.ts:141`
+- mediaFor() — `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:209`
+- getMenuForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:254`
+- saveMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:260`
+- publishMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:270`
+- discardMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:278`
+- setMenu() — `wisal-backend/src/modules/cms/cms.service.ts:287`
+- resetMenu() — `wisal-backend/src/modules/cms/cms.service.ts:302`
+- listMenuVersions() — `wisal-backend/src/modules/cms/cms.service.ts:312`
+- restoreMenuVersion() — `wisal-backend/src/modules/cms/cms.service.ts:317`
+- uploadMedia() — `wisal-backend/src/modules/cms/cms.service.ts:324`
 - adminTemplates() — `wisal-backend/src/modules/emails/emails.templates.ts:103`
 - saveTemplate() — `wisal-backend/src/modules/emails/emails.templates.ts:67`
 - resetTemplate() — `wisal-backend/src/modules/emails/emails.templates.ts:79`
-- listCategories() — `wisal-backend/src/modules/media/media.service.ts:154`
-- getCategory() — `wisal-backend/src/modules/media/media.service.ts:177`
-- listArticles() — `wisal-backend/src/modules/media/media.service.ts:85`
-- getArticle() — `wisal-backend/src/modules/media/media.service.ts:105`
-- sitemap() — `wisal-backend/src/modules/media/media.service.ts:185`
-- createCategory() — `wisal-backend/src/modules/media/media.service.ts:200`
-- updateCategory() — `wisal-backend/src/modules/media/media.service.ts:206`
-- deleteCategory() — `wisal-backend/src/modules/media/media.service.ts:222`
-- getMeta() — `wisal-backend/src/modules/media/media.service.ts:237`
-- setMeta() — `wisal-backend/src/modules/media/media.service.ts:243`
+- listCategories() — `wisal-backend/src/modules/media/media.service.ts:156`
+- getCategory() — `wisal-backend/src/modules/media/media.service.ts:179`
+- listArticles() — `wisal-backend/src/modules/media/media.service.ts:86`
+- getArticle() — `wisal-backend/src/modules/media/media.service.ts:107`
+- sitemap() — `wisal-backend/src/modules/media/media.service.ts:187`
+- createCategory() — `wisal-backend/src/modules/media/media.service.ts:202`
+- updateCategory() — `wisal-backend/src/modules/media/media.service.ts:208`
+- deleteCategory() — `wisal-backend/src/modules/media/media.service.ts:224`
+- getMeta() — `wisal-backend/src/modules/media/media.service.ts:239`
+- setMeta() — `wisal-backend/src/modules/media/media.service.ts:245`
 
 ## Tables et relations
 
-- cms_pages — `wisal-backend/src/db/schema.ts:789`
-- cms_page_versions — `wisal-backend/src/db/schema.ts:822`
+- cms_pages — `wisal-backend/src/db/schema.ts:810`
+- cms_page_versions — `wisal-backend/src/db/schema.ts:856`
 - media_article_meta — `wisal-backend/src/db/schema/media.ts:24`
-- newsletter_subscribers — `wisal-backend/src/db/schema.ts:974`
+- newsletter_subscribers — `wisal-backend/src/db/schema.ts:1008`
 - newsletter_drafts — `wisal-backend/src/db/schema/automations.ts:113`
 
 Clés étrangères :
@@ -183,11 +183,11 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `cms-publish` (every: 5 * 60 * 1000) — `wisal-backend/src/worker.ts:65`
+- `cms-publish` (every: 5 * 60 * 1000) — `wisal-backend/src/worker.ts:68`
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:228`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:243`), PostgreSQL, Redis, OpenFGA.
 
 ## Tests
 
@@ -200,20 +200,26 @@ Clés étrangères :
 - API `wisal-backend/tests/correctifs-a.test.ts`
 - API `wisal-backend/tests/demo-data.test.ts`
 - API `wisal-backend/tests/emails.test.ts`
+- API `wisal-backend/tests/images-variantes.test.ts`
+- API `wisal-backend/tests/juridique-contact.test.ts`
 - API `wisal-backend/tests/login-code.test.ts`
 - API `wisal-backend/tests/media.test.ts`
 - API `wisal-backend/tests/mediatheque.test.ts`
+- API `wisal-backend/tests/recherche.test.ts`
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
 - API `wisal-backend/tests/rien-en-dur-3.test.ts`
 - API `wisal-backend/tests/securite.test.ts`
 - API `wisal-backend/tests/seo.test.ts`
 - API `wisal-backend/tests/tags.test.ts`
+- API `wisal-backend/tests/visuels.test.ts`
 - e2e `wisal-backend/e2e/e2e-contenu.mjs`
 - e2e `wisal-backend/e2e/e2e-crud-all.mjs`
 - e2e `wisal-backend/e2e/e2e-rien-en-dur-2.mjs`
 - e2e `wisal-backend/e2e/e2e-rien-en-dur-3.mjs`
+- site `wisal-front/src/lib/content/__tests__/video-courte.test.ts`
 - site `wisal-front/src/lib/media/__tests__/gallery.test.ts`
 - site `wisal-front/src/lib/media/__tests__/rss.test.ts`
+- site `wisal-front/src/lib/media/__tests__/variants.test.ts`
 - site `wisal-front/src/lib/__tests__/content.test.ts`
 - site `wisal-front/src/lib/__tests__/example-noindex.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`

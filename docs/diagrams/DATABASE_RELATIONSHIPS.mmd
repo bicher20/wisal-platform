@@ -1,4 +1,4 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227
+%% Généré par tools/graph.mjs depuis wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81
 erDiagram
   academy_courses {
     uuid id PK
@@ -479,6 +479,22 @@ erDiagram
     text label_ar
     text description
   }
+  visuel_generations {
+    uuid id PK
+    uuid demandeur_id FK
+    text fournisseur
+    text prompt_final
+    jsonb parametres
+    text format
+  }
+  visuel_variantes {
+    uuid id PK
+    uuid generation_id FK
+    integer numero
+    text cle_stockage
+    integer largeur
+    integer hauteur
+  }
   users {
     uuid id PK
     text email
@@ -841,6 +857,8 @@ erDiagram
   taxonomy_terms ||--o{ taxonomy_terms : "parent_id"
   taxonomy_terms ||--o{ taxonomy_terms : "merged_into_id"
   users ||--o{ taxonomy_terms : "created_by_id"
+  users ||--o{ visuel_generations : "demandeur_id"
+  visuel_generations ||--o{ visuel_variantes : "generation_id"
   users ||--o{ sessions : "user_id"
   users ||--o{ trusted_devices : "user_id"
   users ||--o{ recovery_codes : "user_id"

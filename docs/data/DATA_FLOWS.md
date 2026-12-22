@@ -1,6 +1,6 @@
 # Flux de données (parcours métier)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque parcours part d'une route réelle et suit l'index : appel du site → route (contrôles) → fonctions → tables écrites → tâches qui relisent ces tables → écrans de l'admin qui consomment des routes lisant ces tables. Seules les relations trouvées dans le code sont dessinées.
 
@@ -169,7 +169,7 @@ Professionnel
 Site : src/components/supply/checkout.tsx
       │
       ▼
-API POST /api/supply/checkout  (src/modules/supply/supply.routes.ts:105)
+API POST /api/supply/checkout  (src/modules/supply/supply.routes.ts:106)
       ├── authentification : facultative
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -195,7 +195,7 @@ Professionnel
 Site : src/components/supply/checkout.tsx
       │
       ▼
-API POST /api/supply/quotes  (src/modules/supply/supply.routes.ts:163)
+API POST /api/supply/quotes  (src/modules/supply/supply.routes.ts:164)
       ├── authentification : obligatoire
       ├── validation : aucune déclarée au montage
       ├── droits : aucun

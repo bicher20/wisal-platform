@@ -28,8 +28,8 @@ Exceptions montées hors du routeur `/api` (sans limite globale ni CSRF) : webho
 |---|---|---|
 | Resend | e-mails transactionnels, webhook de délivrance | `wisal-backend/src/shared/email/mailer.ts:1` |
 | CMI | paiements (signature SHA-512) | `wisal-backend/src/modules/payments/cmi.ts:44` |
-| Google | Maps, Places, géocodage (`GOOGLE_MAPS_BROWSER_KEY`), connexion (`GOOGLE_CLIENT_ID`) | `wisal-backend/src/config/env.ts:86`, `wisal-backend/src/config/env.ts:62` |
-| Photon | géocodage de secours auto-hébergé (`PHOTON_URL`) | `wisal-backend/src/config/env.ts:72` |
+| Google | Maps, Places, géocodage (`GOOGLE_MAPS_BROWSER_KEY`), connexion (`GOOGLE_CLIENT_ID`) | `wisal-backend/src/config/env.schema.ts:90`, `wisal-backend/src/config/env.schema.ts:62` |
+| Photon | géocodage de secours auto-hébergé (`PHOTON_URL`) | `wisal-backend/src/config/env.schema.ts:72` |
 | ClamAV | antivirus des documents privés | `wisal-backend/src/modules/documents/antivirus.ts:12` |
 | OpenFGA | autorisations | `wisal-backend/src/modules/authz/authz.service.ts:19` |
 
