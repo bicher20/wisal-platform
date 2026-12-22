@@ -1,0 +1,105 @@
+<!doctype html>
+<html
+  lang="fr"
+  data-composition-variables='[
+    {"id":"s2a","type":"string","label":"Plan 2, ligne 1","default":"Une recherche."},
+    {"id":"s2b","type":"string","label":"Plan 2, ligne 2","default":"Douze rubriques."},
+    {"id":"l0","type":"string","label":"Étape 1","default":"Local"},
+    {"id":"l1","type":"string","label":"Étape 2","default":"Financement"},
+    {"id":"l2","type":"string","label":"Étape 3","default":"Aménagement"},
+    {"id":"l3","type":"string","label":"Étape 4","default":"Équipement"},
+    {"id":"l4","type":"string","label":"Étape 5","default":"Recrutement"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Lexend'; src: url('assets/fonts/lexend-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+      @font-face { font-family: 'InterWisal'; src: url('assets/fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+      :root { --navy: #02315f; --teal: #067c77; --teal-clair: #06a8a2; --ombre: 0 24px 60px rgba(2, 49, 95, 0.14); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+      #root { width: 100%; height: 100%; background: #fff; font-family: 'Lexend', sans-serif; color: var(--navy); }
+      .scene { position: absolute; inset: 0; }
+      .inner { position: absolute; inset: 0; }
+      .accent { color: var(--teal); }
+      .w { display: inline-block; }
+      .cadre { position: absolute; overflow: hidden; border-radius: 24px; box-shadow: var(--ombre); background: #fff; border: 1px solid #e6edf3; }
+      .cadre img { display: block; width: 100%; height: auto; }
+
+      /* Plan 1 */
+      #s1-inner { display: flex; flex-direction: column; justify-content: center; padding-left: 160px; }
+      .titre { font-weight: 700; font-size: 104px; line-height: 1.12; letter-spacing: -0.02em; }
+
+      /* Plan 2 */
+      #s2-txt { position: absolute; left: 160px; top: 400px; width: 560px; font-weight: 600; font-size: 64px; line-height: 1.2; letter-spacing: -0.02em; }
+      #s2-shot { left: 780px; top: 150px; width: 1100px; height: 688px; }
+      #s2-zoom { transform-origin: -23px 385px; } /* garde la barre de recherche entière après ×1,6 (85→150 px, 573→930 px) */
+
+      /* Plan 3 */
+      #s3-titre { position: absolute; left: 160px; top: 110px; font-weight: 600; font-size: 64px; letter-spacing: -0.02em; }
+      #s3-svg { position: absolute; inset: 0; }
+      #s3-trait { fill: none; stroke: var(--teal-clair); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+      .carte { width: 460px; height: 288px; }
+
+      .lib { position: absolute; font-family: 'InterWisal', sans-serif; font-weight: 600; font-size: 30px; color: var(--navy); }
+      #s3-c0 { left: 150px; top: 300px; }   #s3-l0 { left: 150px; top: 602px; }
+      #s3-c1 { left: 450px; top: 375px; }   #s3-l1 { left: 450px; top: 677px; }
+      #s3-c2 { left: 750px; top: 450px; }   #s3-l2 { left: 750px; top: 752px; }
+      #s3-c3 { left: 1050px; top: 525px; }  #s3-l3 { left: 1050px; top: 827px; }
+      #s3-c4 { left: 1350px; top: 600px; }  #s3-l4 { left: 1350px; top: 902px; }
+      #s3-svg { z-index: 2; }
+
+      /* Plan 4 */
+      #s4-inner { display: flex; flex-direction: column; justify-content: center; padding-left: 160px; gap: 56px; }
+      #s4-logo { width: 470px; height: auto; display: block; }
+      #s4-phrase { font-weight: 700; font-size: 88px; line-height: 1.15; letter-spacing: -0.02em; max-width: 1500px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14.8" data-width="1920" data-height="1080" data-fps="30">
+      <section id="s1" class="scene clip" data-start="0" data-duration="3.2" data-track-index="0" data-track-kind="graphics">
+        <div id="s1-inner" class="inner">
+          <div id="s1-l1" class="titre"><span class="w">Ouvrir</span> <span class="w">un</span> <span class="w accent">cabinet,</span></div>
+          <div id="s1-l2" class="titre"><span class="w">par</span> <span class="w">où</span> <span class="w">commencer&nbsp;?</span></div>
+        </div>
+      </section>
+
+      <section id="s2" class="scene clip" data-start="3.2" data-duration="4.4" data-track-index="0" data-track-kind="graphics">
+        <div id="s2-inner" class="inner" data-layout-allow-overflow>
+          <div id="s2-txt"><div id="s2-t1" data-var-text="s2a">Une recherche.</div><div id="s2-t2" class="accent" data-var-text="s2b">Douze rubriques.</div></div>
+          <div id="s2-shot" class="cadre"><div id="s2-zoom"><img src="assets/ecrans/accueil-d.png" alt="" /></div></div>
+        </div>
+      </section>
+
+      <section id="s3" class="scene clip" data-start="7.5" data-duration="4.2" data-track-index="0" data-track-kind="graphics">
+        <div id="s3-inner" class="inner" data-layout-allow-overflow>
+          <div id="s3-titre">Un projet, <span class="accent">cinq demandes</span> reliées.</div>
+          <div id="s3-c0" class="cadre carte"><img src="assets/ecrans/immo-d.png" alt="" /></div>
+          <div id="s3-c1" class="cadre carte"><img src="assets/ecrans/finance-d.png" alt="" /></div>
+          <div id="s3-c2" class="cadre carte"><img src="assets/ecrans/design-d.png" alt="" /></div>
+          <div id="s3-c3" class="cadre carte"><img src="assets/ecrans/equip-d.png" alt="" /></div>
+          <div id="s3-c4" class="cadre carte"><img src="assets/ecrans/career-d.png" alt="" /></div>
+          <svg id="s3-svg" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore>
+            <path id="s3-trait" pathLength="100" d="M 150 276 H 450 V 351 H 750 V 426 H 1050 V 501 H 1350 V 576 H 1810" />
+          </svg>
+          <div id="s3-l0" class="lib" data-var-text="l0">Local</div>
+          <div id="s3-l1" class="lib" data-var-text="l1">Financement</div>
+          <div id="s3-l2" class="lib" data-var-text="l2">Aménagement</div>
+          <div id="s3-l3" class="lib" data-var-text="l3">Équipement</div>
+          <div id="s3-l4" class="lib" data-var-text="l4">Recrutement</div>
+        </div>
+      </section>
+
+      <section id="s4" class="scene clip" data-start="11.6" data-duration="3.2" data-track-index="0" data-track-kind="graphics">
+        <div id="s4-inner" class="inner">
+          <img id="s4-logo" src="assets/wisal-logo-compact.svg" alt="Wisal.ma" />
+          <div id="s4-phrase"><span class="w">Tout</span> <span class="w">le</span> <span class="w">projet</span> <span class="w">de</span> <span class="w">cabinet,</span><br /><span class="w">au</span> <span class="w accent">même</span> <span class="w accent">endroit.</span></div>
+        </div>
+      </section>
+    </div>
+    <script src="assets/film.js"></script>
+  </body>
+</html>

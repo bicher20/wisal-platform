@@ -1,0 +1,490 @@
+[
+  {
+    "page": "accueil",
+    "chemin": "/",
+    "vue": "d",
+    "statut": 200,
+    "ms": 3131,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Tout le dentaire, connecté.",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "accueil",
+    "chemin": "/",
+    "vue": "m",
+    "statut": 200,
+    "ms": 3207,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Tout le dentaire, connecté.",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "immo",
+    "chemin": "/immo",
+    "vue": "d",
+    "statut": 200,
+    "ms": 2872,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Locaux pour cabinet dentaire au Maroc",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "immo",
+    "chemin": "/immo",
+    "vue": "m",
+    "statut": 200,
+    "ms": 3260,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Locaux pour cabinet dentaire au Maroc",
+    "larges": [
+      "li.w-[82%].shrink-0",
+      "p.mb-1.5.flex",
+      "span.rounded-full.px-2.5",
+      "span.text-subtle-2",
+      "article.group.relative"
+    ],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "annonce",
+    "chemin": "/immo/annonce/local-nu-de-70-m-a-hay-dakhla-proche-de-la-faculte-agadir-6juqaa",
+    "vue": "d",
+    "statut": 200,
+    "ms": 4950,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Local nu de 70 m² à Hay Dakhla, proche de la faculté",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "annonce",
+    "chemin": "/immo/annonce/local-nu-de-70-m-a-hay-dakhla-proche-de-la-faculte-agadir-6juqaa",
+    "vue": "m",
+    "statut": 200,
+    "ms": 3558,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Local nu de 70 m² à Hay Dakhla, proche de la faculté",
+    "larges": [
+      "div.relative.aspect-[4/3]",
+      "img.object-cover",
+      "div.relative.aspect-[4/3]",
+      "img.object-cover"
+    ],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "transfer",
+    "chemin": "/transfer",
+    "vue": "d",
+    "statut": 200,
+    "ms": 3149,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Cabinets dentaires à reprendre au Maroc",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "transfer",
+    "chemin": "/transfer",
+    "vue": "m",
+    "statut": 200,
+    "ms": 3344,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Cabinets dentaires à reprendre au Maroc",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "finance",
+    "chemin": "/finance",
+    "vue": "d",
+    "statut": 200,
+    "ms": 4341,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Financez votre cabinet dentaire",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "finance",
+    "chemin": "/finance",
+    "vue": "m",
+    "statut": 200,
+    "ms": 3996,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Financez votre cabinet dentaire",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "equip",
+    "chemin": "/equip",
+    "vue": "d",
+    "statut": 200,
+    "ms": 3250,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Équipement dentaire",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "equip",
+    "chemin": "/equip",
+    "vue": "m",
+    "statut": 200,
+    "ms": 3330,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Équipement dentaire",
+    "larges": [
+      "li.shrink-0",
+      "a.flex.h-10",
+      "li.shrink-0",
+      "a.flex.h-10",
+      "li.shrink-0"
+    ],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "career",
+    "chemin": "/career",
+    "vue": "d",
+    "statut": 200,
+    "ms": 4256,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Emplois dentaires au Maroc",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "career",
+    "chemin": "/career",
+    "vue": "m",
+    "statut": 200,
+    "ms": 3382,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Emplois dentaires au Maroc",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "academy",
+    "chemin": "/academy",
+    "vue": "d",
+    "statut": 200,
+    "ms": 4638,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Formations continues",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "academy",
+    "chemin": "/academy",
+    "vue": "m",
+    "statut": 200,
+    "ms": 4492,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Formations continues",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "design",
+    "chemin": "/design",
+    "vue": "d",
+    "statut": 200,
+    "ms": 3622,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Concevez votre cabinet dentaire avec des architectes qui connaissent le métier",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "design",
+    "chemin": "/design",
+    "vue": "m",
+    "statut": 200,
+    "ms": 2627,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Concevez votre cabinet dentaire avec des architectes qui connaissent le métier",
+    "larges": [
+      "li.w-72.shrink-0",
+      "figure.overflow-hidden.rounded-[var(--radius)]",
+      "div.relative.aspect-[4/3]",
+      "img.object-cover",
+      "figcaption.flex.flex-col"
+    ],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "build",
+    "chemin": "/build",
+    "vue": "d",
+    "statut": 200,
+    "ms": 3576,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Vos travaux de cabinet dentaire, par des entreprises habituées aux contraintes du dentaire",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "build",
+    "chemin": "/build",
+    "vue": "m",
+    "statut": 200,
+    "ms": 2493,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Vos travaux de cabinet dentaire, par des entreprises habituées aux contraintes du dentaire",
+    "larges": [
+      "label.",
+      "select.",
+      "li.w-72.shrink-0",
+      "figure.overflow-hidden.rounded-[var(--radius)]",
+      "div.relative.aspect-[4/3]"
+    ],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "supply",
+    "chemin": "/supply",
+    "vue": "d",
+    "statut": 200,
+    "ms": 4101,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Consommables dentaires",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "supply",
+    "chemin": "/supply",
+    "vue": "m",
+    "statut": 200,
+    "ms": 3224,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Consommables dentaires",
+    "larges": [
+      "li.shrink-0",
+      "a.flex.h-10",
+      "li.shrink-0",
+      "a.flex.h-10"
+    ],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "campus",
+    "chemin": "/campus",
+    "vue": "d",
+    "statut": 200,
+    "ms": 3287,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Votre premier pas dans le dentaire.",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "campus",
+    "chemin": "/campus",
+    "vue": "m",
+    "statut": 200,
+    "ms": 2979,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Votre premier pas dans le dentaire.",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "lab",
+    "chemin": "/lab",
+    "vue": "d",
+    "statut": 200,
+    "ms": 2725,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Laboratoires de prothèse dentaire",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "lab",
+    "chemin": "/lab",
+    "vue": "m",
+    "statut": 200,
+    "ms": 3151,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Laboratoires de prothèse dentaire",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "media",
+    "chemin": "/media",
+    "vue": "d",
+    "statut": 200,
+    "ms": 2459,
+    "debordement": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "h1": "Actualités",
+    "larges": [],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "page": "media",
+    "chemin": "/media",
+    "vue": "m",
+    "statut": 200,
+    "ms": 2123,
+    "debordement": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "h1": "Actualités",
+    "larges": [
+      "li.shrink-0",
+      "a.inline-flex.h-10",
+      "li.shrink-0",
+      "a.inline-flex.h-10",
+      "li.shrink-0"
+    ],
+    "erreurs": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  }
+]
