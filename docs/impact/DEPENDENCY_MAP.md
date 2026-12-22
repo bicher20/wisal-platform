@@ -1,6 +1,6 @@
 # Carte des dépendances
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
 
 Dépendances entre modules du backend (imports statiques), puis dossiers du site et de l'admin vers les modules d'API qu'ils appellent. Une flèche « A → B » signifie : modifier B peut casser A.
 
@@ -141,11 +141,12 @@ Dépendances entre modules du backend (imports statiques), puis dossiers du site
 | statique | ./statique | api | dokploy-network | storage:/srv/storage:ro, ${TILES_HOST_DIR:-/srv/wisal/maps/public}:/srv/maps |
 | photon | ../photon |  | default | photondata:/photon |
 | sauvegarde | ./sauvegarde | postgres, api | default, backend | storage:/donnees/storage:ro, sauvegardes:/sauvegardes, ${BACKUP_NFS_HOST_DIR:-/srv/wisal/externe}:/externe |
+| supervision | ./supervision |  | default | supervision:/data |
 
 ## Configuration partagée du Compose
 
-- `x-logging` (&logging) : postgres, redis, openfga-migrate, openfga, clamav, api, worker, statique, photon, sauvegarde — `wisal-Deploy/dokploy/docker-compose.yml:26`
+- `x-logging` (&logging) : postgres, redis, openfga-migrate, openfga, clamav, api, worker, statique, photon, sauvegarde, supervision — `wisal-Deploy/dokploy/docker-compose.yml:26`
 - `x-hardening` (&hardening) : postgres, redis, openfga-migrate, openfga, clamav, photon — `wisal-Deploy/dokploy/docker-compose.yml:33`
-- `x-sans-capacites` (&sans-capacites) : api, worker, statique, sauvegarde — `wisal-Deploy/dokploy/docker-compose.yml:38`
+- `x-sans-capacites` (&sans-capacites) : api, worker, statique, sauvegarde, supervision — `wisal-Deploy/dokploy/docker-compose.yml:38`
 - `x-backend-env` (&backend-env) : api, worker — `wisal-Deploy/dokploy/docker-compose.yml:46`
 - `services.api` (&construction-api) : api, worker — `wisal-Deploy/dokploy/docker-compose.yml:231`

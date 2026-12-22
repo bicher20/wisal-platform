@@ -1,6 +1,6 @@
 # Contrats d'API (registre complet)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
 
 617 routes montées. Colonnes : authentification (aucune / facultative / obligatoire), droits OpenFGA au montage (`requireRelation`) et dans le handler (`check`), validation Zod, tables atteintes (lecture/écriture, par les appels du handler), consommateurs. Spécification OpenAPI : **aucune n'existe** dans les dépôts ; voir `docs/integrations/API_CONSUMERS.md` pour la conformité des appels.
 
@@ -544,20 +544,20 @@
 | GET | `/api/leads/mine` | obligatoire |  |  | leads (lit), lead_stages (lit) | 2 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:61` |
 | GET | `/api/leads/mine/:id` | obligatoire |  | params: idParams | leads (lit), lead_stages (lit), documents (lit) | 1 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:66` |
 | GET | `/api/admin/crm/leads` | obligatoire | can_access_admin, can_manage_leads* | query: adminListQuery | leads (lit), lead_stages (lit), users (lit), crm_label_links (lit), crm_labels (lit) | 0 | 3 | `wisal-backend/src/modules/leads/leads.routes.ts:82` |
-| GET | `/api/admin/crm/leads/:id` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams | lead_events (lit), leads (lit), lead_stages (lit), users (lit), crm_label_links (lit), crm_labels (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:92` |
-| POST | `/api/admin/crm/leads/:id/stage` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: stageChangeSchema | lead_events (écrit), lead_lost_reasons (lit), leads (écrit/lit), lead_stages (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:97` |
-| POST | `/api/admin/crm/leads/:id/activities` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: activitySchema | lead_events (écrit), leads (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:102` |
-| POST | `/api/admin/crm/leads/:id/assign` | obligatoire | can_access_admin, can_manage_leads* | params: idParams, body: assignSchema | lead_events (écrit), leads (écrit/lit), users (lit), outbox (écrit), notifications (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:107` |
-| POST | `/api/admin/crm/leads/:id/invoiced` | obligatoire | can_access_admin, can_manage_leads* | params: idParams | lead_events (écrit), leads (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:112` |
-| GET | `/api/admin/crm/assignees` | obligatoire | can_access_admin, can_manage_leads |  | staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:118` |
-| GET | `/api/admin/crm/stats` | obligatoire | can_access_admin, can_manage_leads | query: statsQuery | lead_lost_reasons (lit), leads (lit), lead_stages (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:122` |
-| GET | `/api/admin/crm/config/stages` | obligatoire | can_manage_leads, can_access_admin |  | lead_stages (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:133` |
-| POST | `/api/admin/crm/config/stages` | obligatoire | can_manage_leads, can_access_admin | body: stageUpsertSchema | audit_logs (écrit), lead_stages (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:136` |
-| GET | `/api/admin/crm/config/lost-reasons` | obligatoire | can_manage_leads, can_access_admin |  | lead_lost_reasons (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:147` |
-| POST | `/api/admin/crm/config/lost-reasons` | obligatoire | can_manage_leads, can_access_admin | body: lostReasonUpsertSchema | audit_logs (écrit), lead_lost_reasons (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:150` |
-| GET | `/api/admin/crm/config/routing-rules` | obligatoire | can_manage_leads, can_access_admin |  | lead_routing_rules (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:160` |
-| POST | `/api/admin/crm/config/routing-rules` | obligatoire | can_manage_leads, can_access_admin | body: routingRuleSchema | lead_routing_rules (écrit), audit_logs (écrit), staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:163` |
-| PATCH | `/api/admin/crm/config/routing-rules/:id` | obligatoire | can_manage_leads, can_access_admin | params: idParams, body: routingRulePatchSchema | lead_routing_rules (écrit/lit), audit_logs (écrit), staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:169` |
+| GET | `/api/admin/crm/leads/:id` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams | lead_events (lit), leads (lit), lead_stages (lit), users (lit), crm_label_links (lit), crm_labels (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:93` |
+| POST | `/api/admin/crm/leads/:id/stage` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: stageChangeSchema | lead_events (écrit), lead_lost_reasons (lit), leads (écrit/lit), lead_stages (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:98` |
+| POST | `/api/admin/crm/leads/:id/activities` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: activitySchema | lead_events (écrit), leads (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:103` |
+| POST | `/api/admin/crm/leads/:id/assign` | obligatoire | can_access_admin, can_manage_leads* | params: idParams, body: assignSchema | lead_events (écrit), leads (écrit/lit), users (lit), outbox (écrit), notifications (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:108` |
+| POST | `/api/admin/crm/leads/:id/invoiced` | obligatoire | can_access_admin, can_manage_leads* | params: idParams | lead_events (écrit), leads (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:113` |
+| GET | `/api/admin/crm/assignees` | obligatoire | can_access_admin, can_manage_leads |  | staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:119` |
+| GET | `/api/admin/crm/stats` | obligatoire | can_access_admin, can_manage_leads | query: statsQuery | lead_lost_reasons (lit), leads (lit), lead_stages (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:123` |
+| GET | `/api/admin/crm/config/stages` | obligatoire | can_manage_leads, can_access_admin |  | lead_stages (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:134` |
+| POST | `/api/admin/crm/config/stages` | obligatoire | can_manage_leads, can_access_admin | body: stageUpsertSchema | audit_logs (écrit), lead_stages (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:137` |
+| GET | `/api/admin/crm/config/lost-reasons` | obligatoire | can_manage_leads, can_access_admin |  | lead_lost_reasons (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:148` |
+| POST | `/api/admin/crm/config/lost-reasons` | obligatoire | can_manage_leads, can_access_admin | body: lostReasonUpsertSchema | audit_logs (écrit), lead_lost_reasons (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:151` |
+| GET | `/api/admin/crm/config/routing-rules` | obligatoire | can_manage_leads, can_access_admin |  | lead_routing_rules (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:161` |
+| POST | `/api/admin/crm/config/routing-rules` | obligatoire | can_manage_leads, can_access_admin | body: routingRuleSchema | lead_routing_rules (écrit), audit_logs (écrit), staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:164` |
+| PATCH | `/api/admin/crm/config/routing-rules/:id` | obligatoire | can_manage_leads, can_access_admin | params: idParams, body: routingRulePatchSchema | lead_routing_rules (écrit/lit), audit_logs (écrit), staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:170` |
 
 ## Module listings (1)
 

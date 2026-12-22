@@ -1,6 +1,6 @@
 # Domaine : Équipement
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/admin/equip` ; modules `equip`. Tout le reste est déduit du code.
 
@@ -108,8 +108,8 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/ad
 
 ## Tables et relations
 
-- products — `wisal-backend/src/db/schema.ts:712`
-- product_photos — `wisal-backend/src/db/schema.ts:755`
+- products — `wisal-backend/src/db/schema.ts:720`
+- product_photos — `wisal-backend/src/db/schema.ts:763`
 
 Clés étrangères :
 

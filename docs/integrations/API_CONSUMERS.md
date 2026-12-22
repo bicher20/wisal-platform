@@ -1,6 +1,6 @@
 # Consommateurs de l'API (site et admin)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité du rattachement (VERIFIED : chemin littéral et méthode connue, route choisie selon l'ordre d'Express ; INFERRED : chemin calculé ou méthode dynamique ; NON_APPEL : simple mention).
 
@@ -435,11 +435,11 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | POST | `/api/admin/crm/config/routing-rules` | POST /api/admin/crm/config/routing-rules | `wisal-admin/src/app/(admin)/crm/configuration/page.tsx:67` |
 | VERIFIED | GET | `/api/admin/crm/config/routing-rules` | GET /api/admin/crm/config/routing-rules | `wisal-admin/src/app/(admin)/crm/configuration/page.tsx:96` |
 | VERIFIED | GET | `/api/admin/crm/leads` | GET /api/admin/crm/leads | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:111` |
-| INFERRED | ? | `/api/admin/ops/leads/export.csv` | GET /api/admin/ops/leads/export.csv | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:124` |
-| INFERRED | ? | `/api/admin/ops/leads/bulk` | POST /api/admin/ops/leads/bulk | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:131` |
-| INFERRED | ? | `/api/admin/ops/leads/bulk` | POST /api/admin/ops/leads/bulk | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:138` |
-| VERIFIED | GET | `/api/admin/crm/leads` | GET /api/admin/crm/leads | `wisal-admin/src/app/(admin)/crm/page.tsx:89` |
-| VERIFIED | POST | `/api/admin/crm/leads/:p/stage` | POST /api/admin/crm/leads/:id/stage | `wisal-admin/src/app/(admin)/crm/page.tsx:92` |
+| INFERRED | ? | `/api/admin/ops/leads/export.csv` | GET /api/admin/ops/leads/export.csv | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:123` |
+| INFERRED | ? | `/api/admin/ops/leads/bulk` | POST /api/admin/ops/leads/bulk | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:130` |
+| INFERRED | ? | `/api/admin/ops/leads/bulk` | POST /api/admin/ops/leads/bulk | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:137` |
+| VERIFIED | GET | `/api/admin/crm/leads` | GET /api/admin/crm/leads | `wisal-admin/src/app/(admin)/crm/page.tsx:98` |
+| VERIFIED | POST | `/api/admin/crm/leads/:p/stage` | POST /api/admin/crm/leads/:id/stage | `wisal-admin/src/app/(admin)/crm/page.tsx:103` |
 | VERIFIED | GET | `/api/admin/crm/leads/:p` | GET /api/admin/crm/leads/:id | `wisal-admin/src/app/(admin)/crm/[id]/page.tsx:30` |
 | VERIFIED | POST | `/api/admin/crm/leads/:p/stage` | POST /api/admin/crm/leads/:id/stage | `wisal-admin/src/app/(admin)/crm/[id]/page.tsx:34` |
 | VERIFIED | POST | `/api/admin/crm/leads/:p/activities` | POST /api/admin/crm/leads/:id/activities | `wisal-admin/src/app/(admin)/crm/[id]/page.tsx:35` |

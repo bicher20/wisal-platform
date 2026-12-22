@@ -1,13 +1,13 @@
 # Audit automatique
 
-Commits : wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c · 2026-12-22T11:54:18.291Z
+Commits : wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227 · 2026-12-22T12:41:00.504Z
 
 | Indicateur | Valeur |
 |---|---|
 | Routes montées | 617 (routeurs non montés : 0) |
 | Routes /api/admin sans contrôle de droit identifié | 0 |
-| Tables / types énumérés / migrations | 105 / 62 / 53 |
-| Tâches du worker | 22 |
+| Tables / types énumérés / migrations | 105 / 62 / 54 |
+| Tâches du worker | 23 |
 | Appels /api front (VERIFIED / INFERRED / UNKNOWN) | 243 / 63 / 0 |
 | Appels /api admin (VERIFIED / INFERRED / UNKNOWN) | 342 / 32 / 0 |
 | Routes sans consommateur dans le site ni l'admin | 64 |

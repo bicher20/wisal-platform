@@ -1,6 +1,6 @@
 # Flux de données (parcours métier)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque parcours part d'une route réelle et suit l'index : appel du site → route (contrôles) → fonctions → tables écrites → tâches qui relisent ces tables → écrans de l'admin qui consomment des routes lisant ces tables. Seules les relations trouvées dans le code sont dessinées.
 
@@ -25,7 +25,7 @@ Fonctions : contactListing()
 PostgreSQL (écrit) : listings, lead_events, leads
       ├── effets transverses : notifications
       │
-      ├── tâches qui relisent ces données : sla-check, sla-sweep, daily-digest, listing-lifecycle, promotions-expire, career-reminders, geo-reassign
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest, listing-lifecycle, promotions-expire, career-reminders, geo-reassign
       ▼
 Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
 ```
@@ -51,7 +51,7 @@ Fonctions : createLead()
 PostgreSQL (écrit) : lead_events, leads, lead_routing_rules
       ├── effets transverses : notifications, outbox
       │
-      ├── tâches qui relisent ces données : sla-check, sla-sweep, daily-digest
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest
       ▼
 Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
 ```
@@ -77,7 +77,7 @@ Fonctions : createLead()
 PostgreSQL (écrit) : lead_events, leads, lead_routing_rules
       ├── effets transverses : notifications, outbox
       │
-      ├── tâches qui relisent ces données : sla-check, sla-sweep, daily-digest
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest
       ▼
 Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
 ```
@@ -155,7 +155,7 @@ Fonctions : createProject()
 PostgreSQL (écrit) : leads, project_requests, lead_events, project_events
       ├── effets transverses : —
       │
-      ├── tâches qui relisent ces données : sla-check, sla-sweep, daily-digest
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest
       ▼
 Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
 ```

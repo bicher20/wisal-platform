@@ -1,6 +1,6 @@
 # Domaine : Cession et reprise
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/transfer`, `/api/admin/transfer`, `/api/files` ; modules `transfer`, `listings`, `documents`, `moderation`. Tout le reste est déduit du code.
 
@@ -123,11 +123,11 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/transfer`, `/api
 
 ## Tables et relations
 
-- listings — `wisal-backend/src/db/schema.ts:486`
-- listing_photos — `wisal-backend/src/db/schema.ts:559`
-- access_requests — `wisal-backend/src/db/schema.ts:616`
-- documents — `wisal-backend/src/db/schema.ts:644`
-- document_access_logs — `wisal-backend/src/db/schema.ts:671`
+- listings — `wisal-backend/src/db/schema.ts:494`
+- listing_photos — `wisal-backend/src/db/schema.ts:567`
+- access_requests — `wisal-backend/src/db/schema.ts:624`
+- documents — `wisal-backend/src/db/schema.ts:652`
+- document_access_logs — `wisal-backend/src/db/schema.ts:679`
 
 Clés étrangères :
 
@@ -145,11 +145,11 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `listing-lifecycle` (pattern: '0 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:63`
-- `search-alerts` (pattern: '0 7 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:65`
-- `promotions-expire` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.ts:66`
-- `career-reminders` (pattern: '0 9 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:67`
-- `geo-reassign` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:69`
+- `listing-lifecycle` (pattern: '0 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:64`
+- `search-alerts` (pattern: '0 7 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:66`
+- `promotions-expire` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.ts:67`
+- `career-reminders` (pattern: '0 9 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:68`
+- `geo-reassign` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:70`
 
 ## Infrastructure
 

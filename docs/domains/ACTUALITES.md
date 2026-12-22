@@ -1,6 +1,6 @@
 # Domaine : Actualités et guides
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/admin/media`, `/api/cms`, `/api/admin/cms`, `/api/newsletter` ; modules `media`, `cms`, `newsletter`. Tout le reste est déduit du code.
 
@@ -164,10 +164,10 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 
 ## Tables et relations
 
-- cms_pages — `wisal-backend/src/db/schema.ts:781`
-- cms_page_versions — `wisal-backend/src/db/schema.ts:814`
+- cms_pages — `wisal-backend/src/db/schema.ts:789`
+- cms_page_versions — `wisal-backend/src/db/schema.ts:822`
 - media_article_meta — `wisal-backend/src/db/schema/media.ts:24`
-- newsletter_subscribers — `wisal-backend/src/db/schema.ts:966`
+- newsletter_subscribers — `wisal-backend/src/db/schema.ts:974`
 - newsletter_drafts — `wisal-backend/src/db/schema/automations.ts:113`
 
 Clés étrangères :
@@ -183,7 +183,7 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `cms-publish` (every: 5 * 60 * 1000) — `wisal-backend/src/worker.ts:64`
+- `cms-publish` (every: 5 * 60 * 1000) — `wisal-backend/src/worker.ts:65`
 
 ## Infrastructure
 
@@ -212,6 +212,7 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/e2e-crud-all.mjs`
 - e2e `wisal-backend/e2e/e2e-rien-en-dur-2.mjs`
 - e2e `wisal-backend/e2e/e2e-rien-en-dur-3.mjs`
+- site `wisal-front/src/lib/media/__tests__/gallery.test.ts`
 - site `wisal-front/src/lib/media/__tests__/rss.test.ts`
 - site `wisal-front/src/lib/__tests__/content.test.ts`
 - site `wisal-front/src/lib/__tests__/example-noindex.test.ts`

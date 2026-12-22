@@ -1,6 +1,6 @@
 # Domaine : Immobilier dentaire
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/immo`, `/api/favorites`, `/api/account/listings`, `/api/admin/moderation`, `/api/promotions`, `/api/admin/promotions` ; modules `immo`, `listings`, `moderation`, `promotions`, `geo`. Tout le reste est déduit du code.
 
@@ -148,11 +148,11 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/immo`, `/api/fav
 
 ## Tables et relations
 
-- listings — `wisal-backend/src/db/schema.ts:486`
-- listing_photos — `wisal-backend/src/db/schema.ts:559`
-- favorites — `wisal-backend/src/db/schema.ts:576`
-- reports — `wisal-backend/src/db/schema.ts:593`
-- saved_searches — `wisal-backend/src/db/schema.ts:945`
+- listings — `wisal-backend/src/db/schema.ts:494`
+- listing_photos — `wisal-backend/src/db/schema.ts:567`
+- favorites — `wisal-backend/src/db/schema.ts:584`
+- reports — `wisal-backend/src/db/schema.ts:601`
+- saved_searches — `wisal-backend/src/db/schema.ts:953`
 - listing_promotions — `wisal-backend/src/db/schema/notif.ts:107`
 - promotion_exposures — `wisal-backend/src/db/schema/notif.ts:138`
 - promotion_orders — `wisal-backend/src/db/schema/notif.ts:156`
@@ -181,11 +181,11 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `listing-lifecycle` (pattern: '0 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:63`
-- `search-alerts` (pattern: '0 7 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:65`
-- `promotions-expire` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.ts:66`
-- `career-reminders` (pattern: '0 9 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:67`
-- `geo-reassign` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:69`
+- `listing-lifecycle` (pattern: '0 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:64`
+- `search-alerts` (pattern: '0 7 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:66`
+- `promotions-expire` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.ts:67`
+- `career-reminders` (pattern: '0 9 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:68`
+- `geo-reassign` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:70`
 
 ## Infrastructure
 

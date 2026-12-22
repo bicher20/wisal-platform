@@ -1,4 +1,4 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c
+%% Généré par tools/graph.mjs depuis wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227
 flowchart TB
   traefik{{"Traefik Dokploy HTTPS"}}
   s_postgres["postgres 1536M"]
@@ -11,6 +11,7 @@ flowchart TB
   s_statique["statique 128M"]
   s_photon["photon ${PHOTON_MEMORY_LIMIT:-2G} profil secours"]
   s_sauvegarde["sauvegarde 512M"]
+  s_supervision["supervision 128M"]
   app_front["Application Dokploy wisal-front"]
   app_admin["Application Dokploy wisal-admin"]
   s_openfga_migrate --> s_postgres
@@ -40,6 +41,8 @@ flowchart TB
   v_sauvegardes[("volume sauvegardes")]
   s_worker -.- v_sauvegardes
   s_sauvegarde -.- v_sauvegardes
+  v_supervision[("volume supervision")]
+  s_supervision -.- v_supervision
   traefik -- "wisal.ma" --> app_front
   traefik -- "wisal.ma Path /api/revalidate PathPrefix /api/revalidate/" --> app_front
   traefik -- "api.wisal.ma" --> s_api

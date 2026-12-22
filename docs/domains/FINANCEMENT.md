@@ -1,12 +1,12 @@
 # Domaine : Financement
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3eb5739, wisal-front@362709f, wisal-admin@cde8fbb, wisal-Deploy@293b23c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@5d4c41c, wisal-front@f4c9415, wisal-admin@c3e63d5, wisal-Deploy@ae52227). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modules `finance`, `leads`, `documents`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 8 routes (0 d'administration), 3 tables propres, 3 pages du site, 2 écrans d'admin, 3 tâches, 36 fichiers de tests d'API/e2e.
+- 8 routes (0 d'administration), 3 tables propres, 3 pages du site, 2 écrans d'admin, 4 tâches, 37 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : lead_events, leads, notifications, outbox, lead_routing_rules, staff_notifications, email_deliveries, documents.
 
 ## Pages du site
@@ -57,8 +57,8 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modul
 ## Tables et relations
 
 - leads — `wisal-backend/src/db/schema.ts:378`
-- lead_events — `wisal-backend/src/db/schema.ts:440`
-- documents — `wisal-backend/src/db/schema.ts:644`
+- lead_events — `wisal-backend/src/db/schema.ts:448`
+- documents — `wisal-backend/src/db/schema.ts:652`
 
 Clés étrangères :
 
@@ -75,7 +75,8 @@ Clés étrangères :
 
 - `sla-check` (à la demande) — `wisal-backend/src/worker.ts:57`
 - `sla-sweep` (every: 15 * 60 * 1000) — `wisal-backend/src/worker.ts:58`
-- `daily-digest` (pattern: '0 8 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:62`
+- `leads-recontact` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.ts:62`
+- `daily-digest` (pattern: '0 8 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:63`
 
 ## Infrastructure
 
@@ -91,6 +92,7 @@ Clés étrangères :
 - API `wisal-backend/tests/chat-google.test.ts`
 - API `wisal-backend/tests/cms.test.ts`
 - API `wisal-backend/tests/correctifs-a.test.ts`
+- API `wisal-backend/tests/crm-relances.test.ts`
 - API `wisal-backend/tests/design-build.test.ts`
 - API `wisal-backend/tests/equip.test.ts`
 - API `wisal-backend/tests/espace-annonces.test.ts`
