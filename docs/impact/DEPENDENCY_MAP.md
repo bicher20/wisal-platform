@@ -1,6 +1,6 @@
 # Carte des dépendances
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf). Ne pas modifier à la main : relancer `wisal graph`.
 
 Dépendances entre modules du backend (imports statiques), puis dossiers du site et de l'admin vers les modules d'API qu'ils appellent. Une flèche « A → B » signifie : modifier B peut casser A.
 
@@ -161,4 +161,4 @@ Dépendances entre modules du backend (imports statiques), puis dossiers du site
 - `x-hardening` (&hardening) : postgres, redis, openfga-migrate, openfga, clamav, photon — `wisal-Deploy/dokploy/docker-compose.yml:33`
 - `x-sans-capacites` (&sans-capacites) : api, worker, statique, umami-init, umami, umami-admin, sauvegarde, supervision — `wisal-Deploy/dokploy/docker-compose.yml:38`
 - `x-backend-env` (&backend-env) : api, worker — `wisal-Deploy/dokploy/docker-compose.yml:46`
-- `services.api` (&construction-api) : api, worker — `wisal-Deploy/dokploy/docker-compose.yml:246`
+- `services.api` (&construction-api) : api, worker — `wisal-Deploy/dokploy/docker-compose.yml:256`

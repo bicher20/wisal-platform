@@ -1,6 +1,6 @@
 # Contrats d'API (registre complet)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf). Ne pas modifier à la main : relancer `wisal graph`.
 
 639 routes montées. Colonnes : authentification (aucune / facultative / obligatoire), droits OpenFGA au montage (`requireRelation`) et dans le handler (`check`), validation Zod, tables atteintes (lecture/écriture, par les appels du handler), consommateurs. Spécification OpenAPI : **aucune n'existe** dans les dépôts ; voir `docs/integrations/API_CONSUMERS.md` pour la conformité des appels.
 

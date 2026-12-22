@@ -1,6 +1,6 @@
 # Droits et autorisations
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf). Ne pas modifier à la main : relancer `wisal graph`.
 
 Modèle OpenFGA : `wisal-backend/authz/model.fga`. Les droits sont toujours contrôlés par l'API ; l'admin masque seulement les écrans (SECTION_PERMISSIONS).
 

@@ -1,6 +1,6 @@
 # Domaine : Actualités et guides
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/admin/media`, `/api/cms`, `/api/admin/cms`, `/api/newsletter` ; modules `media`, `cms`, `newsletter`. Tout le reste est déduit du code.
 
@@ -138,7 +138,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 - publishDraft() — `wisal-backend/src/modules/cms/cms.service.ts:121`
 - discardDraft() — `wisal-backend/src/modules/cms/cms.service.ts:133`
 - draftPreview() — `wisal-backend/src/modules/cms/cms.service.ts:141`
-- mediaFor() — `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:209`
+- mediaFor() — `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:212`
 - getMenuForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:254`
 - saveMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:260`
 - publishMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:270`
@@ -187,7 +187,7 @@ Clés étrangères :
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:243`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:253`), PostgreSQL, Redis, OpenFGA.
 
 ## Tests
 

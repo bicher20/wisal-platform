@@ -1,6 +1,6 @@
 # Schéma de la base de données
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf). Ne pas modifier à la main : relancer `wisal graph`.
 
 107 tables, 64 types énumérés, 59 migrations (Drizzle, PostgreSQL 16 + PostGIS). Pour chaque table : colonnes, clés étrangères, index, fonctions qui la lisent ou l'écrivent, routes qui l'atteignent, écrans qui consomment ces routes, tâches.
 
@@ -446,8 +446,8 @@ Source : `wisal-backend/src/db/schema/contenu.ts:46` · constante Drizzle `media
 
 Index et contraintes : uniqueIndex `media_assets_key_uq`, index `media_assets_created_idx`
 
-- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:64` uploadAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:132` updateAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:145` setCaptions(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:155` removeCaptions(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:166` replaceAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:180` deleteAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:194` cleanupUnused(), `wisal-backend/src/modules/uploads/variantes.reprise.ts:51` repriseVariantes()
-- Lue par : `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:46` storeFiles(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:102` listAssets(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:113` getAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:209` mediaFor()
+- Écrite par : `wisal-backend/src/modules/demo/demo.service.ts:132` purgeExamples(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:64` uploadAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:132` updateAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:148` setCaptions(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:158` removeCaptions(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:169` replaceAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:183` deleteAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:197` cleanupUnused(), `wisal-backend/src/modules/uploads/variantes.reprise.ts:51` repriseVariantes()
+- Lue par : `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:46` storeFiles(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:102` listAssets(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:113` getAsset(), `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:212` mediaFor()
 - Routes (profondeur ≤ 1) : `GET /api/admin/cms/preview`, `POST /api/admin/demo-data/purge`, `GET /api/admin/mediatheque`, `POST /api/admin/mediatheque`, `POST /api/admin/mediatheque/cleanup`, `PATCH /api/admin/mediatheque/:id`, `POST /api/admin/mediatheque/:id/replace`, `PUT /api/admin/mediatheque/:id/captions`, `DELETE /api/admin/mediatheque/:id/captions`, `DELETE /api/admin/mediatheque/:id`
 - Site : `wisal-front/src/app/apercu/page.tsx` · Admin : `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx`, `wisal-admin/src/components/cms/media-input.tsx`, `wisal-admin/src/components/cms/media-library.tsx`, `wisal-admin/src/app/(admin)/cms/medias/page.tsx`
 - Tâches : —
@@ -1580,7 +1580,7 @@ Source : `wisal-backend/src/db/schema/visuels.ts:18` · constante Drizzle `visue
 
 Index et contraintes : index `visuel_generations_created_idx`, index `visuel_generations_statut_idx`
 
-- Écrite par : `wisal-backend/src/modules/visuels/visuels.service.ts:123` lancerGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:213` executerGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:279` validerGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:310` rejeterGeneration()
+- Écrite par : `wisal-backend/src/modules/visuels/visuels.service.ts:123` lancerGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:213` executerGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:279` validerGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:312` rejeterGeneration()
 - Lue par : `wisal-backend/src/modules/visuels/visuels.service.ts:64` getGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:80` listerGenerations(), `wisal-backend/src/modules/visuels/visuels.service.ts:93` budgetDuMois()
 - Routes (profondeur ≤ 1) : `GET /api/admin/visuels`, `POST /api/admin/visuels`, `POST /api/admin/visuels/:id/valider`, `POST /api/admin/visuels/:id/rejeter`
 - Site : — · Admin : `wisal-admin/src/components/cms/studio-visuel.tsx`

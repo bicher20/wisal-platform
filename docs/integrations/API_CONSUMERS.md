@@ -1,6 +1,6 @@
 # Consommateurs de l'API (site et admin)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@3a9efe0, wisal-front@f8d8cc1, wisal-admin@ceb167c, wisal-Deploy@9da8f81). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité du rattachement (VERIFIED : chemin littéral et méthode connue, route choisie selon l'ordre d'Express ; INFERRED : chemin calculé ou méthode dynamique ; NON_APPEL : simple mention).
 
@@ -160,7 +160,7 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | POST | `/api/pros/me/profiles` | POST /api/pros/me/profiles | `wisal-front/src/components/designbuild/espace/pro-space.tsx:163` |
 | VERIFIED | GET | `/api/pros/meta` | GET /api/pros/meta | `wisal-front/src/components/designbuild/espace/shared.tsx:14` |
 | VERIFIED | GET | `/api/projects/documents/:p/link` | GET /api/projects/documents/:id/link | `wisal-front/src/components/designbuild/espace/shared.tsx:49` |
-| VERIFIED | POST | `/api/projects` | POST /api/projects | `wisal-front/src/components/designbuild/project-form.tsx:59` |
+| VERIFIED | POST | `/api/projects` | POST /api/projects | `wisal-front/src/components/designbuild/project-form.tsx:63` |
 | VERIFIED | POST | `/api/equip/compare` | POST /api/equip/compare | `wisal-front/src/components/equip/compare-view.tsx:28` |
 | VERIFIED | POST | `/api/equip/requests` | POST /api/equip/requests | `wisal-front/src/components/equip/quote-form.tsx:45` |
 | VERIFIED | GET | `/api/equip/meta` | GET /api/equip/meta | `wisal-front/src/components/espace/resale-form.tsx:59` |
@@ -301,8 +301,8 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/seo/sitemap/:p` | GET /api/seo/sitemap/:section | `wisal-front/src/lib/seo/sitemap.ts:47` |
 | VERIFIED | GET | `/api/cms/sitemap` | GET /api/cms/sitemap | `wisal-front/src/lib/seo/sitemap.ts:59` |
 | VERIFIED | GET | `/api/auth/me` | GET /api/auth/me | `wisal-front/src/lib/session.ts:47` |
-| INFERRED | ? | `/api/auth/logout-all` | POST /api/auth/logout-all | `wisal-front/src/lib/session.ts:80` |
-| INFERRED | ? | `/api/auth/logout` | POST /api/auth/logout | `wisal-front/src/lib/session.ts:80` |
+| INFERRED | ? | `/api/auth/logout-all` | POST /api/auth/logout-all | `wisal-front/src/lib/session.ts:88` |
+| INFERRED | ? | `/api/auth/logout` | POST /api/auth/logout | `wisal-front/src/lib/session.ts:88` |
 | VERIFIED | GET | `/api/site/info` | GET /api/site/info | `wisal-front/src/lib/site/info.ts:17` |
 | INFERRED | ? | `/api/supply/cart/items` | POST /api/supply/cart/items | `wisal-front/src/lib/stats/auto.ts:120` |
 | INFERRED | ? | `/api/transfer/valuation` | POST /api/transfer/valuation | `wisal-front/src/lib/stats/auto.ts:121` |
@@ -624,12 +624,12 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/admin/mediatheque` | GET /api/admin/mediatheque | `wisal-admin/src/components/cms/media-input.tsx:21` |
 | VERIFIED | POST | `/api/admin/mediatheque` | POST /api/admin/mediatheque | `wisal-admin/src/components/cms/media-library.tsx:43` |
 | VERIFIED | GET | `/api/admin/mediatheque` | GET /api/admin/mediatheque | `wisal-admin/src/components/cms/media-library.tsx:49` |
-| VERIFIED | GET | `/api/admin/visuels/modeles` | GET /api/admin/visuels/modeles | `wisal-admin/src/components/cms/studio-visuel.tsx:66` |
-| VERIFIED | GET | `/api/admin/visuels` | GET /api/admin/visuels | `wisal-admin/src/components/cms/studio-visuel.tsx:69` |
-| VERIFIED | POST | `/api/admin/visuels` | POST /api/admin/visuels | `wisal-admin/src/components/cms/studio-visuel.tsx:148` |
-| INFERRED | GET | `/api/admin/visuels/:p` | GET /api/admin/visuels/modeles, GET /api/admin/visuels/:id | `wisal-admin/src/components/cms/studio-visuel.tsx:192` |
-| VERIFIED | POST | `/api/admin/visuels/:p/valider` | POST /api/admin/visuels/:id/valider | `wisal-admin/src/components/cms/studio-visuel.tsx:197` |
-| VERIFIED | POST | `/api/admin/visuels/:p/rejeter` | POST /api/admin/visuels/:id/rejeter | `wisal-admin/src/components/cms/studio-visuel.tsx:201` |
+| VERIFIED | GET | `/api/admin/visuels/modeles` | GET /api/admin/visuels/modeles | `wisal-admin/src/components/cms/studio-visuel.tsx:68` |
+| VERIFIED | GET | `/api/admin/visuels` | GET /api/admin/visuels | `wisal-admin/src/components/cms/studio-visuel.tsx:71` |
+| VERIFIED | POST | `/api/admin/visuels` | POST /api/admin/visuels | `wisal-admin/src/components/cms/studio-visuel.tsx:162` |
+| INFERRED | GET | `/api/admin/visuels/:p` | GET /api/admin/visuels/modeles, GET /api/admin/visuels/:id | `wisal-admin/src/components/cms/studio-visuel.tsx:206` |
+| VERIFIED | POST | `/api/admin/visuels/:p/valider` | POST /api/admin/visuels/:id/valider | `wisal-admin/src/components/cms/studio-visuel.tsx:211` |
+| VERIFIED | POST | `/api/admin/visuels/:p/rejeter` | POST /api/admin/visuels/:id/rejeter | `wisal-admin/src/components/cms/studio-visuel.tsx:215` |
 | VERIFIED | GET | `/api/academy/meta` | GET /api/academy/meta | `wisal-admin/src/components/content/content-courses.tsx:53` |
 | VERIFIED | GET | `/api/admin/content/organizations` | GET /api/admin/content/organizations | `wisal-admin/src/components/content/content-courses.tsx:73` |
 | VERIFIED | PATCH | `/api/admin/content/sessions/:p` | PATCH /api/admin/content/sessions/:id | `wisal-admin/src/components/content/content-courses.tsx:149` |
