@@ -28,13 +28,11 @@ test('fraîcheur : un seul caractère changé, un fichier absent ou en trop sont
   assert.deepEqual(ecarts(attendus, lire, Object.keys(disque)), ['plus produit par les outils, à supprimer : docs/domains/ANCIEN.md']);
 });
 
-test('références : fichier absent, casse différente, ligne vide ou hors du fichier, lien cassé', () => {
+test('références : fichier absent, casse différente, lien cassé', () => {
   const connus = new Set(['README.md', 'docs', 'docs/a.md', 'repos/wisal-front/src/x.ts']);
-  const lire = () => 'un\n\ntrois';
-  const fausses = (t, doc = 'docs/b.md') => referencesFausses(doc, t, connus, lire).erreurs.length;
+  const fausses = (t) => referencesFausses('docs/b.md', t, connus).erreurs.length;
   assert.equal(fausses('`wisal-front/src/x.ts:1` `wisal-front/src/x.ts` [a](a.md#titre) [b](../README.md) [c](https://exemple.ma)'), 0);
-  for (const t of ['`wisal-front/src/y.ts`', '`wisal-front/src/X.ts:1`', '`wisal-front/src/x.ts:2`', '`wisal-front/src/x.ts:9`', '[a](absent.md)']) assert.equal(fausses(t), 1, t);
-  assert.equal(fausses('`wisal-front/src/x.ts:2`', 'docs/audits/x.md'), 0, 'document daté');
+  for (const t of ['`wisal-front/src/y.ts`', '`wisal-front/src/X.ts:1`', '[a](absent.md)']) assert.equal(fausses(t), 1, t);
 });
 
 test('chiffres recopiés : refusés dans un document manuel, admis dans un document généré ou daté', () => {
@@ -42,7 +40,9 @@ test('chiffres recopiés : refusés dans un document manuel, admis dans un docum
   assert.equal(chiffresRecopies('docs/overview/X.md', t).length, 3);
   assert.equal(chiffresRecopies('docs/audits/X.md', t).length, 0);
   assert.equal(chiffresRecopies('docs/data/X.md', `# X\n\n> Généré par \`tools/docs.mjs\`\n${t}`).length, 0);
-  assert.equal(chiffresRecopies('docs/overview/X.md', 'PostgreSQL 16, douze domaines, 5 essais').length, 0);
+  const nb = (x) => chiffresRecopies('docs/overview/X.md', x).length;
+  for (const x of ['107 **tables**', '**107** tables', 'tables : 107', '**Tables** : 107.', '| Tables | 107 |', '| **Tables** | **107** |', '19 des 22 tâches']) assert.equal(nb(x), 1, x);
+  for (const x of ['PostgreSQL 16, douze domaines, 5 essais', '3 écrans à créer', 'PostgreSQL 16 tables partitionnées', 'tâches : 15 min', 'Next.js 16.12 pages', '| Routes | 3 |']) assert.equal(nb(x), 0, x);
 });
 
 test('config/domaines.json correspond au code ; une table, un module, une route ou un dossier inconnus sont signalés', () => {

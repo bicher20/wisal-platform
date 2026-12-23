@@ -1,15 +1,19 @@
 // Commande « wisal » : point d'entrée unique (lanceurs ./wisal, wisal.ps1, wisal.cmd).
-//   wisal status | repos | sync-check | audit | graph | impact "<changement>" | validate | fraicheur
+//   wisal status | repos | sync-check | audit | graph | impact "<changement>" | validate | fraicheur | references
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { PLATFORM, REPOS, extract } from './extract.mjs';
-import { chiffresRecopies, cheminsSuivis, documentsGeneres, domainesFaux, ecarts, rapportAudit, referencesFausses } from './controles.mjs';
+import { DATES, chiffresRecopies, cheminsSuivis, documentsGeneres, estGenere, domainesFaux, ecarts, rapportAudit, referencesFausses } from './controles.mjs';
+import { recaler, referencesDecalees } from './references.mjs';
 
 const DEPOTS = ['wisal-front', 'wisal-backend', 'wisal-admin', 'wisal-Deploy'];
 const git = (dir, ...a) => { try { return execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim(); } catch (e) { return null; } };
 const reference = () => JSON.parse(readFileSync(join(PLATFORM, 'config', 'reference.json'), 'utf8'));
 const lire = (p) => { try { return readFileSync(join(PLATFORM, p), 'utf8'); } catch { return null; } };
+const extraitsCites = () => JSON.parse(lire('config/references.json') ?? '{}');
+const documents = (suivis) => [...suivis].filter((p) => /^(?:docs\/.+|README|CLAUDE)\.md$/.test(p) && existsSync(join(PLATFORM, p))).sort();
+const aLaMain = (p, texte) => !DATES.test(p) && !estGenere(texte);
 const node = (script, args = []) => spawnSync(process.execPath, [join(PLATFORM, 'tools', script), ...args], { stdio: 'inherit' }).status ?? 1;
 
 function etat(r) {
@@ -88,13 +92,13 @@ const commandes = {
     if (DEPOTS.some((r) => !etat(r).present)) { console.log(`VALIDATE_ECHEC (${erreurs})`); return 1; }
     // Références citées, chiffres recopiés à la main
     const suivis = cheminsSuivis(DEPOTS);
-    const docs = [...suivis].filter((p) => /^(?:docs\/.+|README|CLAUDE)\.md$/.test(p) && existsSync(join(PLATFORM, p))).sort();
+    const docs = documents(suivis), extraits = extraitsCites();
     let cites = 0;
     for (const p of docs) {
       const texte = lire(p);
-      const refs = referencesFausses(p, texte, suivis, lire);
+      const refs = referencesFausses(p, texte, suivis);
       cites += refs.cites;
-      [...refs.erreurs, ...chiffresRecopies(p, texte)].forEach(ko);
+      [...refs.erreurs, ...(aLaMain(p, texte) ? referencesDecalees(p, texte, extraits, lire) : []), ...chiffresRecopies(p, texte)].forEach(ko);
     }
     // Index à jour
     const idxPath = join(PLATFORM, 'reports', 'index.json');
@@ -116,11 +120,24 @@ const commandes = {
     console.log(erreurs.length ? `FRAICHEUR_ECHEC (${erreurs.length}) : lancer wisal audit puis wisal graph, et committer` : `FRAICHEUR_OK (${Object.keys(attendus).length} documents)`);
     return erreurs.length ? 1 : 0;
   },
+  /** Suit le code cité : corrige les numéros de ligne déplacés ; « references <dépôt/chemin:ligne> … » accepte un code relu. */
+  references(args) {
+    const suivis = cheminsSuivis(DEPOTS);
+    const textes = Object.fromEntries(documents(suivis).map((p) => [p, lire(p)]).filter(([p, t]) => aLaMain(p, t)));
+    const r = recaler(textes, extraitsCites(), lire, new Set(args));
+    for (const [p, t] of Object.entries(r.docs)) if (t !== textes[p]) writeFileSync(join(PLATFORM, p), t);
+    writeFileSync(join(PLATFORM, 'config', 'references.json'), `${JSON.stringify(r.extraits, null, 1)}\n`);
+    for (const d of r.deplacees) console.log(`↻ ${d}`);
+    for (const a of r.arelire) console.log(`✘ ${a}`);
+    if (r.arelire.length) console.log('Relire le document et corriger la ligne citée ; si elle reste juste : wisal references <dépôt/chemin:ligne>');
+    console.log(r.arelire.length ? `REFERENCES_A_RELIRE (${r.arelire.length})` : `REFERENCES_OK (${Object.keys(r.extraits).length} citations, ${r.deplacees.length} déplacées)`);
+    return r.arelire.length ? 1 : 0;
+  },
 };
 
 const [cmd, ...rest] = process.argv.slice(2);
 if (!commandes[cmd]) {
-  console.log('Usage : wisal <status | repos | sync-check | audit | graph | impact "<changement>" | validate | fraicheur>');
+  console.log('Usage : wisal <status | repos | sync-check | audit | graph | impact "<changement>" | validate | fraicheur | references>');
   process.exit(cmd ? 2 : 0);
 }
 process.exit(commandes[cmd](rest));

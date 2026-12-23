@@ -72,20 +72,15 @@ export function cheminsSuivis(depots) {
 }
 
 // Documents datés : leurs chiffres et leurs numéros de ligne décrivent l'état d'un jour donné
-const DATES = /^docs\/(?:audits|produit)\/|^docs\/impact\/VALIDATION_IMPACT\.md$/;
+export const DATES = /^docs\/(?:audits|produit)\/|^docs\/impact\/VALIDATION_IMPACT\.md$/;
 
-/** Références fausses d'un document : « `dépôt/chemin:ligne` » et liens Markdown relatifs. */
-export function referencesFausses(doc, texte, suivis, lire) {
+/** Fichiers cités et liens Markdown relatifs qui n'existent pas. Les numéros de ligne sont contrôlés par references.mjs. */
+export function referencesFausses(doc, texte, suivis) {
   const erreurs = [];
   let cites = 0;
-  for (const [, chemin, ligne] of texte.matchAll(/`(wisal-(?:front|backend|admin|Deploy)\/[^`:]+?)(?::(\d+))?`/g)) {
+  for (const [, chemin] of texte.matchAll(/`(wisal-(?:front|backend|admin|Deploy)\/[^`:]+?)(?::\d+)?`/g)) {
     cites++;
-    const p = `repos/${chemin.replace(/\/$/, '')}`;
-    if (!suivis.has(p)) { erreurs.push(`${doc} cite un fichier absent : ${chemin}`); continue; }
-    if (!ligne) continue;
-    const l = lire(p)?.split('\n')[Number(ligne) - 1];
-    if (l === undefined) erreurs.push(`${doc} : ligne ${ligne} hors de ${chemin}`);
-    else if (!l.trim() && !DATES.test(doc)) erreurs.push(`${doc} : ligne ${ligne} vide dans ${chemin} (référence décalée)`);
+    if (!suivis.has(`repos/${chemin.replace(/\/$/, '')}`)) erreurs.push(`${doc} cite un fichier absent : ${chemin}`);
   }
   for (const [, cible] of texte.matchAll(/\]\(([^)\s]+)\)/g)) {
     if (/^(?:[a-z]+:|#)/i.test(cible)) continue;
@@ -95,11 +90,15 @@ export function referencesFausses(doc, texte, suivis, lire) {
   return { erreurs, cites };
 }
 
-/** Volumes recopiés à la main (« 105 tables ») : ils se périment ; seule la valeur produite par l'outil est à jour. */
+const NOMS = 'routes|tables|migrations|types énumérés|`?pgEnum`?|tâches|pages|écrans|appels|modules|services Docker|fichiers (?:de tests?|vitest|de scripts)';
+// « 105 tables », « **105** tables », « 19 des 22 tâches » ; pas une version (« PostgreSQL 16 tables »)
+const AVANT = new RegExp(`(?<!(?:PostgreSQL|PostGIS|Redis|Node(?:\\.js)?|Next\\.js|React|Express|Compose|version)\\s)(?<![\\d.])\\d{2,}\\*{0,2}\\s+(?:des\\s+\\*{0,2}\\d+\\*{0,2}\\s+)?\\*{0,2}(?:${NOMS})(?!\\p{L})`, 'giu');
+// « tables : 105 », « | Tables | 105 | » ; pas une durée ni une taille (« tâches : 15 min »)
+const APRES = new RegExp(`(?<!\\p{L})(?:${NOMS})\\*{0,2}\\s*[:|]\\s*\\*{0,2}\\d{2,}\\*{0,2}(?=\\s*(?:$|[|,;/)]|\\.(?!\\d)))`, 'gimu');
+/** Volumes recopiés à la main (à partir de deux chiffres) : ils se périment ; seule la valeur produite par l'outil est à jour. */
 export function chiffresRecopies(doc, texte) {
   if (DATES.test(doc) || estGenere(texte)) return [];
-  const re = /\d+\s+(?:des\s+\d+\s+)?(?:routes|tables|migrations|types énumérés|`?pgEnum|tâches|pages|écrans|appels|modules|services Docker|fichiers (?:de tests?|vitest|de scripts))(?![\p{L}])/giu;
-  return [...texte.matchAll(re)].map((m) => `${doc} : chiffre recopié « ${m[0]} » (renvoyer à reports/AUDIT.md ou au document généré)`);
+  return [...texte.matchAll(AVANT), ...texte.matchAll(APRES)].map((m) => `${doc} : chiffre recopié « ${m[0]} » (renvoyer à reports/AUDIT.md ou au document généré)`);
 }
 
 /** Points d'entrée de config/domaines.json absents du code : le moteur d'impact les ignorerait sans rien dire. */
