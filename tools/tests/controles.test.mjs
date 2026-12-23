@@ -41,8 +41,8 @@ test('chiffres recopiés : refusés dans un document manuel, admis dans un docum
   assert.equal(chiffresRecopies('docs/audits/X.md', t).length, 0);
   assert.equal(chiffresRecopies('docs/data/X.md', `# X\n\n> Généré par \`tools/docs.mjs\`\n${t}`).length, 0);
   const nb = (x) => chiffresRecopies('docs/overview/X.md', x).length;
-  for (const x of ['107 **tables**', '**107** tables', 'tables : 107', '**Tables** : 107.', '| Tables | 107 |', '| **Tables** | **107** |', '19 des 22 tâches']) assert.equal(nb(x), 1, x);
-  for (const x of ['PostgreSQL 16, douze domaines, 5 essais', '3 écrans à créer', 'PostgreSQL 16 tables partitionnées', 'tâches : 15 min', 'Next.js 16.12 pages', '| Routes | 3 |']) assert.equal(nb(x), 0, x);
+  for (const x of ['107 **tables**', '**107** tables', 'tables : 107', '**Tables** : 107.', '| Tables | 107 |', '| **Tables** | **107** |', '19 des 22 tâches', 'routes (639)']) assert.equal(nb(x), 1, x);
+  for (const x of ['PostgreSQL 16, douze domaines, 5 essais', '3 écrans à créer', 'PostgreSQL 16 tables partitionnées', 'tâches : 15 min', 'Next.js 16.12 pages', 'erreur 404 pages', 'tâches (15 min)', '| Routes | 3 |']) assert.equal(nb(x), 0, x);
 });
 
 test('config/domaines.json correspond au code ; une table, un module, une route ou un dossier inconnus sont signalés', () => {

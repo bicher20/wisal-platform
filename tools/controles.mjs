@@ -91,10 +91,10 @@ export function referencesFausses(doc, texte, suivis) {
 }
 
 const NOMS = 'routes|tables|migrations|types énumérés|`?pgEnum`?|tâches|pages|écrans|appels|modules|services Docker|fichiers (?:de tests?|vitest|de scripts)';
-// « 105 tables », « **105** tables », « 19 des 22 tâches » ; pas une version (« PostgreSQL 16 tables »)
-const AVANT = new RegExp(`(?<!(?:PostgreSQL|PostGIS|Redis|Node(?:\\.js)?|Next\\.js|React|Express|Compose|version)\\s)(?<![\\d.])\\d{2,}\\*{0,2}\\s+(?:des\\s+\\*{0,2}\\d+\\*{0,2}\\s+)?\\*{0,2}(?:${NOMS})(?!\\p{L})`, 'giu');
-// « tables : 105 », « | Tables | 105 | » ; pas une durée ni une taille (« tâches : 15 min »)
-const APRES = new RegExp(`(?<!\\p{L})(?:${NOMS})\\*{0,2}\\s*[:|]\\s*\\*{0,2}\\d{2,}\\*{0,2}(?=\\s*(?:$|[|,;/)]|\\.(?!\\d)))`, 'gimu');
+// « 105 tables », « **105** tables », « 19 des 22 tâches » ; pas une version ni un code d'erreur (« PostgreSQL 16 tables », « erreur 404 pages »)
+const AVANT = new RegExp(`(?<!(?:PostgreSQL|PostGIS|Redis|Node(?:\\.js)?|Next\\.js|React|Express|Compose|version|erreur)\\s)(?<![\\d.])\\d{2,}\\*{0,2}\\s+(?:des\\s+\\*{0,2}\\d+\\*{0,2}\\s+)?\\*{0,2}(?:${NOMS})(?!\\p{L})`, 'giu');
+// « tables : 105 », « | Tables | 105 | », « routes (639) » ; pas une durée ni une taille (« tâches : 15 min »)
+const APRES = new RegExp(`(?<!\\p{L})(?:${NOMS})\\*{0,2}\\s*[:|(]\\s*\\*{0,2}\\d{2,}\\*{0,2}(?=\\s*(?:$|[|,;/)]|\\.(?!\\d)))`, 'gimu');
 /** Volumes recopiés à la main (à partir de deux chiffres) : ils se périment ; seule la valeur produite par l'outil est à jour. */
 export function chiffresRecopies(doc, texte) {
   if (DATES.test(doc) || estGenere(texte)) return [];

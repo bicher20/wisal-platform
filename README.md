@@ -33,7 +33,7 @@ Prérequis : Git, Node.js 20 ou plus, un accès à GitHub (les cinq dépôts son
 | `wisal graph` | régénère les diagrammes (`docs/diagrams/*.mmd`) et la documentation dérivée du code |
 | `wisal impact "<changement>"` | rapport d'impact Markdown + JSON dans `reports/impact/` |
 | `wisal validate` | sous-modules = référence, fichiers, lignes et liens cités valables, aucun volume recopié à la main |
-| `wisal references` | après une mise à jour : corrige les numéros de ligne cités qui ont bougé, liste ceux dont le code a changé (`config/references.json`) |
+| `wisal references` | après une mise à jour : corrige les numéros de ligne cités qui ont bougé, liste ceux à relire (`config/references.json`) ; `wisal references <document> <dépôt/chemin>` accepte les numéros relus |
 | `wisal fraicheur` | recalcule les documents générés sans rien écrire et échoue s'ils diffèrent du dépôt |
 
 La CI (`.github/workflows/`) rejoue ces contrôles à chaque PR : `plateforme` (sous-modules, outils, documents), `secrets` (gitleaks) et `dependances` (osv-scanner).

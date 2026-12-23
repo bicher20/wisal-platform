@@ -98,7 +98,7 @@ const commandes = {
       const texte = lire(p);
       const refs = referencesFausses(p, texte, suivis);
       cites += refs.cites;
-      [...refs.erreurs, ...(aLaMain(p, texte) ? referencesDecalees(p, texte, extraits, lire) : []), ...chiffresRecopies(p, texte)].forEach(ko);
+      [...refs.erreurs, ...(aLaMain(p, texte) ? referencesDecalees(p, texte, extraits[p], lire) : []), ...chiffresRecopies(p, texte)].forEach(ko);
     }
     // Index à jour
     const idxPath = join(PLATFORM, 'reports', 'index.json');
@@ -120,17 +120,22 @@ const commandes = {
     console.log(erreurs.length ? `FRAICHEUR_ECHEC (${erreurs.length}) : lancer wisal audit puis wisal graph, et committer` : `FRAICHEUR_OK (${Object.keys(attendus).length} documents)`);
     return erreurs.length ? 1 : 0;
   },
-  /** Suit le code cité : corrige les numéros de ligne déplacés ; « references <dépôt/chemin:ligne> … » accepte un code relu. */
+  /** Suit le code cité : corrige les numéros déplacés ; « references <document> <dépôt/chemin> » accepte les numéros relus. */
   references(args) {
     const suivis = cheminsSuivis(DEPOTS);
     const textes = Object.fromEntries(documents(suivis).map((p) => [p, lire(p)]).filter(([p, t]) => aLaMain(p, t)));
-    const r = recaler(textes, extraitsCites(), lire, new Set(args));
+    const [doc, chemin] = args;
+    if (args.length && (args.length !== 2 || !textes[doc]?.includes(`\`${chemin}:`))) {
+      console.log('Usage : wisal references [<document> <dépôt/chemin>] ; le document doit citer ce fichier avec un numéro de ligne');
+      return 2;
+    }
+    const r = recaler(textes, extraitsCites(), lire, new Set(args.length ? [`${doc} ${chemin}`] : []));
     for (const [p, t] of Object.entries(r.docs)) if (t !== textes[p]) writeFileSync(join(PLATFORM, p), t);
     writeFileSync(join(PLATFORM, 'config', 'references.json'), `${JSON.stringify(r.extraits, null, 1)}\n`);
     for (const d of r.deplacees) console.log(`↻ ${d}`);
-    for (const a of r.arelire) console.log(`✘ ${a}`);
-    if (r.arelire.length) console.log('Relire le document et corriger la ligne citée ; si elle reste juste : wisal references <dépôt/chemin:ligne>');
-    console.log(r.arelire.length ? `REFERENCES_A_RELIRE (${r.arelire.length})` : `REFERENCES_OK (${Object.keys(r.extraits).length} citations, ${r.deplacees.length} déplacées)`);
+    for (const a of r.arelire) console.log([`✘ ${a.doc} : ${a.chemin}, aucun numéro modifié`, ...a.details].join('\n    '));
+    if (r.arelire.length) console.log('Relire et corriger tous les numéros de ce fichier dans ce document, puis : wisal references <document> <dépôt/chemin>');
+    console.log(r.arelire.length ? `REFERENCES_A_RELIRE (${r.arelire.length})` : `REFERENCES_OK (${Object.values(r.extraits).flatMap(Object.values).flat().length} citations, ${r.deplacees.length} déplacées)`);
     return r.arelire.length ? 1 : 0;
   },
 };
