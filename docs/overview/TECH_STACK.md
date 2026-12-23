@@ -6,10 +6,10 @@
 | Cartes (site, admin) | MapLibre GL + PMTiles + supercluster, et Google Maps (fournisseur choisi par l'API) | `wisal-front/src/lib/maps/provider.ts:34` |
 | Admin | Next.js 16.5.3, React 19.3.1, Ant Design 6, ProComponents 3, Tiptap 3, dnd-kit | `wisal-admin/package.json:1` |
 | API | Express 5, TypeScript 6 strict, Drizzle ORM 0.45, zod 4, OpenFGA SDK 0.9, BullMQ 6, ioredis, argon2, jose, helmet, sharp, file-type, sanitize-html, resend | `wisal-backend/package.json:1` |
-| Données | PostgreSQL 16 + PostGIS 3.5 (image construite), Redis 7.4, OpenFGA 1.18.1 | `wisal-Deploy/dokploy/docker-compose.yml:106` |
+| Données | PostgreSQL 16 + PostGIS 3.5 (image construite), Redis 7.4, OpenFGA 1.18.1 | `wisal-Deploy/dokploy/docker-compose.yml:131` |
 | Fichiers | volume Docker `storage` (pilote local seul), Caddy (`statique`) pour media et tuiles | `wisal-backend/src/shared/storage/storage.ts:74` |
-| Antivirus | ClamAV 1.4 | `wisal-Deploy/dokploy/docker-compose.yml:200` |
-| Sauvegardes | restic, chiffrées, incrémentales | `wisal-Deploy/dokploy/docker-compose.yml:385` |
+| Antivirus | ClamAV 1.4 | `wisal-Deploy/dokploy/docker-compose.yml:225` |
+| Sauvegardes | restic, chiffrées, incrémentales | `wisal-Deploy/dokploy/docker-compose.yml:481` |
 | Orchestration | Dokploy + Traefik 3.6 | `wisal-Deploy/README.md:1` |
 | CI | GitHub Actions (gratuit sur dépôts publics) : lint, types, tests (base réelle pour l'API), build, Sécurité (gitleaks, osv-scanner) | `wisal-backend/.github/workflows/ci.yml:1` |
 

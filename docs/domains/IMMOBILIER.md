@@ -18,16 +18,16 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/immo`, `/api/fav
 - `/espace/annonces` — `wisal-front/src/app/espace/annonces/page.tsx`
 - `/espace/career/candidatures-recues/[id]` — `wisal-front/src/app/espace/career/candidatures-recues/[id]/page.tsx`
 - `/espace/career/cvtheque` — `wisal-front/src/app/espace/career/cvtheque/page.tsx`
+- `/espace/career/offres/[id]` — `wisal-front/src/app/espace/career/offres/[id]/page.tsx`
 - `/espace/career/offres/nouvelle` — `wisal-front/src/app/espace/career/offres/nouvelle/page.tsx`
 - `/espace/career/offres` — `wisal-front/src/app/espace/career/offres/page.tsx`
-- `/espace/career/offres/[id]` — `wisal-front/src/app/espace/career/offres/[id]/page.tsx`
 - `/espace/career` — `wisal-front/src/app/espace/career/page.tsx`
-- `/espace/cessions` — `wisal-front/src/app/espace/cessions/page.tsx`
 - `/espace/cessions/[id]` — `wisal-front/src/app/espace/cessions/[id]/page.tsx`
+- `/espace/cessions` — `wisal-front/src/app/espace/cessions/page.tsx`
 - `/espace/favoris` — `wisal-front/src/app/espace/favoris/page.tsx`
 - `/espace` — `wisal-front/src/app/espace/page.tsx`
-- `/espace/reventes/nouvelle` — `wisal-front/src/app/espace/reventes/nouvelle/page.tsx`
 - `/espace/reventes/[id]` — `wisal-front/src/app/espace/reventes/[id]/page.tsx`
+- `/espace/reventes/nouvelle` — `wisal-front/src/app/espace/reventes/nouvelle/page.tsx`
 - `/finance` — `wisal-front/src/app/finance/page.tsx`
 - `/immo/annonce/[slug]` — `wisal-front/src/app/immo/annonce/[slug]/page.tsx`
 - `/immo` — `wisal-front/src/app/immo/page.tsx`
@@ -255,10 +255,10 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/lib-audit.mjs`
 - e2e `wisal-backend/e2e/seed-e2e.mjs`
 - e2e `wisal-backend/e2e/seed-transfer.mjs`
-- site `wisal-front/src/lib/publish/__tests__/form.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
+- site `wisal-front/src/lib/publish/__tests__/form.test.ts`
 
 ## Dépendances envers les autres domaines
 

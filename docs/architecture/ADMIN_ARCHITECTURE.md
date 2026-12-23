@@ -2,8 +2,8 @@
 
 ## Organisation
 
-- `src/app/(admin)/` : 57 écrans (rendu navigateur derrière la connexion) : tableau de bord, CRM (pipeline, liste, configuration, fiche), modération, rubriques, CMS (8 écrans), communication, utilisateurs et équipe, paramètres.
-- `src/components/admin-shell.tsx` : menu et garde d'accès — sans session → `/connexion`, compte non-équipe → `/acces-refuse`, sans double authentification → `/securite` (`wisal-admin/src/components/admin-shell.tsx:167`).
+- `src/app/(admin)/` : écrans (rendu navigateur derrière la connexion) : tableau de bord, CRM (pipeline, liste, configuration, fiche), modération, rubriques, CMS, communication, utilisateurs et équipe, paramètres.
+- `src/components/admin-shell.tsx` : menu et garde d'accès — sans session → `/connexion`, compte non-équipe → `/acces-refuse`, sans double authentification → `/securite` (`wisal-admin/src/components/admin-shell.tsx:171`).
 - `src/lib/api.ts` : seul point d'appel à l'API (cookies, CSRF, renouvellement, messages en français) (`wisal-admin/src/lib/api.ts:50`).
 - `src/lib/permissions.ts` : droits d'**affichage** par préfixe d'URL ; l'API reste la seule autorité (`wisal-admin/src/lib/permissions.ts:14`).
 
@@ -13,8 +13,8 @@ CRM interne (`wisal-admin/src/components/crm/use-crm.ts:8`), modération des ann
 
 ## Tableaux
 
-Ant Design ProTable ; la plupart sans total renvoyé par l'API (une page « en plus » est simulée, `wisal-admin/src/lib/table.ts:5`). La PR de relances CRM (#30, en attente) introduit le total réel pour le CRM.
+Ant Design ProTable ; la plupart sans total renvoyé par l'API (une page « en plus » est simulée, `wisal-admin/src/lib/table.ts:5`). Le CRM reçoit le total réel de l'API (`wisal-admin/src/lib/table.ts:14`).
 
 ## Tests
 
-12 fichiers vitest sur la branche CRM, 11 sur `main` (droits, API, double authentification, helpers) ; aucun test d'écran du CRM.
+Tests Vitest de fonctions (droits, API, double authentification, helpers) ; aucun test d'écran du CRM.

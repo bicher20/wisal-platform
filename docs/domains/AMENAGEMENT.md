@@ -18,11 +18,11 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/pros`, `/api/pro
 - `/design` — `wisal-front/src/app/design/page.tsx`
 - `/design/pro/[slug]` — `wisal-front/src/app/design/pro/[slug]/page.tsx`
 - `/design/projet` — `wisal-front/src/app/design/projet/page.tsx`
-- `/espace/pro/demandes` — `wisal-front/src/app/espace/pro/demandes/page.tsx`
 - `/espace/pro/demandes/[id]` — `wisal-front/src/app/espace/pro/demandes/[id]/page.tsx`
+- `/espace/pro/demandes` — `wisal-front/src/app/espace/pro/demandes/page.tsx`
 - `/espace/pro` — `wisal-front/src/app/espace/pro/page.tsx`
-- `/espace/projets` — `wisal-front/src/app/espace/projets/page.tsx`
 - `/espace/projets/[id]` — `wisal-front/src/app/espace/projets/[id]/page.tsx`
+- `/espace/projets` — `wisal-front/src/app/espace/projets/page.tsx`
 
 ## Composants et modules du site qui appellent l'API du domaine
 
@@ -165,10 +165,10 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/e2e-admin-rubriques.mjs`
 - e2e `wisal-backend/e2e/e2e-crud-all.mjs`
 - e2e `wisal-backend/e2e/e2e-design-build.mjs`
-- site `wisal-front/src/lib/designbuild/__tests__/format.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
+- site `wisal-front/src/lib/designbuild/__tests__/format.test.ts`
 
 ## Dépendances envers les autres domaines
 

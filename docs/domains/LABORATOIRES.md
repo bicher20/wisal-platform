@@ -15,8 +15,8 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/lab`, `/api/admi
 - `/espace/lab/fiche` — `wisal-front/src/app/espace/lab/fiche/page.tsx`
 - `/espace/lab/nouveau` — `wisal-front/src/app/espace/lab/nouveau/page.tsx`
 - `/espace/lab` — `wisal-front/src/app/espace/lab/page.tsx`
-- `/lab` — `wisal-front/src/app/lab/page.tsx`
 - `/lab/[slug]` — `wisal-front/src/app/lab/[slug]/page.tsx`
+- `/lab` — `wisal-front/src/app/lab/page.tsx`
 
 ## Composants et modules du site qui appellent l'API du domaine
 
@@ -128,10 +128,10 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/e2e-crud-all.mjs`
 - e2e `wisal-backend/e2e/e2e-rien-en-dur-2.mjs`
 - e2e `wisal-backend/e2e/e2e-ux-simple.mjs`
-- site `wisal-front/src/lib/lab/__tests__/teeth.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
+- site `wisal-front/src/lib/lab/__tests__/teeth.test.ts`
 
 ## Dépendances envers les autres domaines
 

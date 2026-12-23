@@ -28,7 +28,7 @@ un autre service ou un workflow ComfyUI vidéo sur GPU. Rien de tel n'est dispon
 
 ## 3. Espace de production
 
-Le projet vidéo vit dans `video/` du dépôt central (privé), **jamais dans le site**. Aucune dépendance vidéo n'entre dans wisal-front.
+Le projet vidéo vit dans `video/` du dépôt central (public), **jamais dans le site**. Aucune dépendance vidéo n'entre dans wisal-front.
 
 ```
 video/

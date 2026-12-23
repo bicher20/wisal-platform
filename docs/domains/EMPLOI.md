@@ -14,16 +14,16 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/a
 - `/campus/evenements/[slug]` — `wisal-front/src/app/campus/evenements/[slug]/page.tsx`
 - `/campus` — `wisal-front/src/app/campus/page.tsx`
 - `/candidats` — `wisal-front/src/app/candidats/page.tsx`
+- `/career/[slug]` — `wisal-front/src/app/career/[slug]/page.tsx`
 - `/career/metier/[slug]` — `wisal-front/src/app/career/metier/[slug]/page.tsx`
 - `/career` — `wisal-front/src/app/career/page.tsx`
 - `/career/ville/[city]` — `wisal-front/src/app/career/ville/[city]/page.tsx`
-- `/career/[slug]` — `wisal-front/src/app/career/[slug]/page.tsx`
 - `/espace/career/candidatures` — `wisal-front/src/app/espace/career/candidatures/page.tsx`
 - `/espace/career/candidatures-recues/[id]` — `wisal-front/src/app/espace/career/candidatures-recues/[id]/page.tsx`
 - `/espace/career/cvtheque` — `wisal-front/src/app/espace/career/cvtheque/page.tsx`
+- `/espace/career/offres/[id]` — `wisal-front/src/app/espace/career/offres/[id]/page.tsx`
 - `/espace/career/offres/nouvelle` — `wisal-front/src/app/espace/career/offres/nouvelle/page.tsx`
 - `/espace/career/offres` — `wisal-front/src/app/espace/career/offres/page.tsx`
-- `/espace/career/offres/[id]` — `wisal-front/src/app/espace/career/offres/[id]/page.tsx`
 - `/espace/career` — `wisal-front/src/app/espace/career/page.tsx`
 - `/espace/career/profil` — `wisal-front/src/app/espace/career/profil/page.tsx`
 
@@ -234,11 +234,11 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/lib-audit.mjs`
 - e2e `wisal-backend/e2e/seed-e2e.mjs`
 - e2e `wisal-backend/e2e/seed-transfer.mjs`
-- site `wisal-front/src/lib/career/__tests__/format.test.ts`
 - site `wisal-front/src/lib/__tests__/apply-anchor.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
+- site `wisal-front/src/lib/career/__tests__/format.test.ts`
 
 ## Dépendances envers les autres domaines
 

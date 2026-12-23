@@ -1,0 +1,1514 @@
+{
+ "docs/architecture/ADMIN_ARCHITECTURE.md": {
+  "wisal-admin/src/components/admin-shell.tsx": [
+   {
+    "ligne": 171,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "if (isPending) return;",
+     "if (!me) router.replace(`/connexion?suite=${encodeURIComponent(pathname)}`);",
+     "else if (me.kind !== 'staff') router.replace('/acces-refuse');"
+    ]
+   }
+  ],
+  "wisal-admin/src/components/crm/use-crm.ts": [
+   {
+    "ligne": 8,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "export function useStages() {",
+     "return useQuery({ queryKey: ['crm-stages'], staleTime: 300_000, queryFn: async () => (await api<{ items: Stage[] }>('/api/admin/crm/config/stages')).items });",
+     "}"
+    ]
+   }
+  ],
+  "wisal-admin/src/components/rubrics/listings-moderation.tsx": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "'use client';",
+     "import { PageContainer, ProTable, type ActionType } from '@ant-design/pro-components';"
+    ]
+   }
+  ],
+  "wisal-admin/src/lib/api.ts": [
+   {
+    "ligne": 50,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "export async function api<T>(path: string, init: { method?: string; body?: unknown; form?: FormData; query?: Query } = {}): Promise<T> {",
+     "const method = init.method ?? (init.body !== undefined || init.form ? 'POST' : 'GET');"
+    ]
+   }
+  ],
+  "wisal-admin/src/lib/permissions.ts": [
+   {
+    "ligne": 14,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "export const SECTION_PERMISSIONS: [prefix: string, any: string[]][] = [",
+     "['/crm', ['can_manage_leads']],"
+    ]
+   }
+  ],
+  "wisal-admin/src/lib/table.ts": [
+   {
+    "ligne": 5,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "export function pageResult<T>(items: T[], current: number, pageSize: number) {",
+     "const offset = (current - 1) * pageSize;"
+    ]
+   },
+   {
+    "ligne": 14,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "export function pageResultWithTotal<T>(res: { items: T[]; total?: number | null }, current: number, pageSize: number) {",
+     "return typeof res.total === 'number' ? { data: res.items, success: true, total: res.total } : pageResult(res.items, current, pageSize);"
+    ]
+   }
+  ]
+ },
+ "docs/architecture/BACKEND_ARCHITECTURE.md": {
+  "wisal-backend/src/app.ts": [
+   {
+    "ligne": 65,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "import { serverEventsMiddleware } from './modules/stats/stats.collect.js';",
+     "export function createApp() {",
+     "const app = express();"
+    ]
+   },
+   {
+    "ligne": 131,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "app.use('/api/stats', helmet.crossOriginResourcePolicy({ policy: 'cross-origin' }), statsPublicRouter);",
+     "const api = express.Router();",
+     "// Libellés modifiables (dictionnaire) : cache mémoire rafraîchi toutes les 30 s au plus, jamais bloquant"
+    ]
+   },
+   {
+    "ligne": 98,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "// Webhook Resend : corps brut indispensable à la vérification de la signature (Svix), donc avant express.json",
+     "app.use('/api/webhooks/resend', resendWebhookRouter);",
+     "app.use(express.json({ limit: '200kb' }));"
+    ]
+   },
+   {
+    "ligne": 122,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "// bloque la réponse et affiche une erreur en console sur chaque page avec l'encart. La réponse ne contient aucune donnée.",
+     "app.use('/api/promotions/events', helmet.crossOriginResourcePolicy({ policy: 'cross-origin' }), promotionEventsRouter);",
+     "// Banque (CMI) : rappels et retours signés, sans cookie ni jeton CSRF — montés avant la protection CSRF"
+    ]
+   },
+   {
+    "ligne": 124,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "// Banque (CMI) : rappels et retours signés, sans cookie ni jeton CSRF — montés avant la protection CSRF",
+     "app.use('/api/payments/cmi', cmiPublicRouter);",
+     "// E-mails : logo public (repli CID si injoignable) et désinscription en un clic (RFC 8058, sans cookie ni jeton CSRF)"
+    ]
+   },
+   {
+    "ligne": 126,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "// E-mails : logo public (repli CID si injoignable) et désinscription en un clic (RFC 8058, sans cookie ni jeton CSRF)",
+     "app.use('/email-assets', emailAssetsRouter);",
+     "app.use('/api/emails/unsubscribe', unsubscribeRouter);"
+    ]
+   },
+   {
+    "ligne": 127,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "app.use('/email-assets', emailAssetsRouter);",
+     "app.use('/api/emails/unsubscribe', unsubscribeRouter);",
+     "// Mesure d'audience (sendBeacon du site, sans jeton CSRF ni réponse lue) : configuration publique et collecte"
+    ]
+   },
+   {
+    "ligne": 129,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "// Mesure d'audience (sendBeacon du site, sans jeton CSRF ni réponse lue) : configuration publique et collecte",
+     "app.use('/api/stats', helmet.crossOriginResourcePolicy({ policy: 'cross-origin' }), statsPublicRouter);",
+     "const api = express.Router();"
+    ]
+   }
+  ],
+  "wisal-backend/src/config/env.schema.ts": [
+   {
+    "ligne": 90,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "GOOGLE_MAPS_BROWSER_KEY: z.string().trim().max(200).optional().or(z.literal('').transform(() => undefined)),",
+     "GOOGLE_MAPS_MAP_ID: z.string().trim().max(100).optional().or(z.literal('').transform(() => undefined)),"
+    ]
+   },
+   {
+    "ligne": 62,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "/** Connexion Google : identifiant client OAuth (public). Sans lui, le bouton Google est désactivé. */",
+     "GOOGLE_CLIENT_ID: z.string().optional().transform((v) => (v ? v : undefined)),",
+     "GOOGLE_JWKS_URL: z.url().default('https://www.googleapis.com/oauth2/v3/certs'),"
+    ]
+   },
+   {
+    "ligne": 72,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "/** URL interne de Photon (réseau Docker, jamais public). Vide = recherche d'adresse indisponible, placement manuel sur la carte. */",
+     "PHOTON_URL: z.url().optional().or(z.literal('').transform(() => undefined)),",
+     "GEOCODER_TIMEOUT_MS: z.coerce.number().int().min(200).max(10_000).default(2500),"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/authz/authz.service.ts": [
+   {
+    "ligne": 19,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "export async function check(userId: string, relation: string, object: string): Promise<boolean> {",
+     "if (await staffWithoutMfa(userId)) return false;"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/documents/antivirus.ts": [
+   {
+    "ligne": 12,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "export async function scanBuffer(buffer: Buffer): Promise<ScanResult> {",
+     "if (!env.CLAMAV_HOST) return 'skipped';",
+     "return new Promise((resolve, reject) => {"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/leads/leads.jobs.ts": [
+   {
+    "ligne": 16,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "let queue: Queue | undefined;",
+     "export function leadsQueue(): Queue {",
+     "queue ??= new Queue(LEADS_QUEUE, {"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/payments/cmi.ts": [
+   {
+    "ligne": 44,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "}",
+     "export function computeHash(params: Record<string, string>, storeKey: string, opts: { decode?: boolean } = {}): string {",
+     "const keys = Object.keys(params)"
+    ]
+   }
+  ],
+  "wisal-backend/src/server.ts": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "import { env } from './config/env.js';",
+     "import { createApp } from './app.js';"
+    ]
+   }
+  ],
+  "wisal-backend/src/shared/email/mailer.ts": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "import { eq, sql } from 'drizzle-orm';",
+     "import { Resend } from 'resend';"
+    ]
+   }
+  ],
+  "wisal-backend/src/shared/middlewares/errorHandler.ts": [
+   {
+    "ligne": 23,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "}",
+     "export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {",
+     "if (err instanceof AppError) {"
+    ]
+   }
+  ],
+  "wisal-backend/src/worker.ts": [
+   {
+    "ligne": 38,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "/**",
+     "* Processus séparé du serveur web : emails, outbox (droits OpenFGA), et plus tard",
+     "* relances, alertes, routage des leads, résumés quotidiens."
+    ]
+   }
+  ]
+ },
+ "docs/architecture/CROSS_REPOSITORY_ARCHITECTURE.md": {
+  "wisal-admin/src/app/(admin)/crm/page.tsx": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "'use client';",
+     "import { DndContext, PointerSensor, KeyboardSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';"
+    ]
+   }
+  ],
+  "wisal-backend/src/app.ts": [
+   {
+    "ligne": 133,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "// Libellés modifiables (dictionnaire) : cache mémoire rafraîchi toutes les 30 s au plus, jamais bloquant",
+     "api.use(contentCacheMiddleware);",
+     "// Conversions fiables (lead, commande, candidature…) envoyées à la mesure d'audience après une réponse réussie"
+    ]
+   }
+  ],
+  "wisal-backend/src/db/schema/lab.ts": [
+   {
+    "ligne": 79,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     ".references(() => users.id, { onDelete: 'restrict' }),",
+     "patientRef: text('patient_ref').notNull(),",
+     "workType: text('work_type').notNull(),"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/leads/leads.service.ts": [
+   {
+    "ligne": 72,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "export async function createLead(db: Db, who: string | GuestContact, input: Omit<CreateLeadInput, 'rubric'> & { rubric: Rubric }, opts: { ownerId?: string; silentAck?: boolean } = {}): Promise<Lead> {",
+     "const guest = typeof who === 'string' ? null : { ...who, email: who.email.trim().toLowerCase() };"
+    ]
+   }
+  ],
+  "wisal-backend/src/shared/middlewares/csrf.ts": [
+   {
+    "ligne": 13,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "export const csrfProtection: RequestHandler = (req, _res, next) => {",
+     "if (SAFE_METHODS.has(req.method)) return next();"
+    ]
+   }
+  ],
+  "wisal-backend/src/worker.ts": [
+   {
+    "ligne": 92,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "// Revalidation du site après publication (reprises exponentielles en cas d'échec)",
+     "const siteWorker = new Worker<{ tags: string[] }>(SITE_QUEUE, async (job) => callSiteRevalidate(job.data.tags), { connection: bullConnection, concurrency: 2 });",
+     "siteWorker.on('failed', (job, err) => logger.warn({ err, jobId: job?.id }, 'Échec revalidation du site'));"
+    ]
+   }
+  ],
+  "wisal-front/src/app/api/revalidate/route.ts": [
+   {
+    "ligne": 12,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "const TAG = /^[a-z0-9][a-z0-9-]{0,119}$/;",
+     "function authorized(header: string | null): boolean {",
+     "const secret = process.env.REVALIDATE_TOKEN;"
+    ]
+   }
+  ],
+  "wisal-front/src/lib/api.ts": [
+   {
+    "ligne": 27,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "/** Lecture publique côté serveur (pages rendues pour Google et les IA). */",
+     "export async function serverGet<T>(path: string, init?: { query?: Record<string, string | number | boolean | undefined> }): Promise<T> {",
+     "const url = new URL(path, serverBase());"
+    ]
+   },
+   {
+    "ligne": 57,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "}",
+     "export async function clientFetch<T>(path: string, init: { method?: string; body?: unknown; form?: FormData } = {}): Promise<T> {",
+     "const method = init.method ?? (init.body || init.form ? 'POST' : 'GET');"
+    ]
+   }
+  ],
+  "wisal-front/src/lib/content/__tests__/rien-en-dur.test.ts": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';",
+     "import { tmpdir } from 'node:os';"
+    ]
+   }
+  ]
+ },
+ "docs/architecture/FRONTEND_ARCHITECTURE.md": {
+  "wisal-front/AGENTS.md": [
+   {
+    "ligne": 45,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "Tous les contenus visibles (accueil et sections, blog, guides, FAQ, pages ville, textes et visuels) viennent du CMS et sont **modifiables par le client depuis l'admin**. Aucun texte marketing codé en dur hors libellés d'interface. Le HTML riche reçu du CMS est déjà nettoyé côté backend ; ne jamais l'injecter autrement que par le composant de rendu prévu.",
+     "- **Rien en dur** (décision du 18/12/2026) : aucun texte visible écrit dans le code. Composant navigateur : `const { t: tf } = useDictionary()` ; composant serveur : `const { t: tf } = await dict()` ; tableau hors composant : `msg('clé', 'texte')` puis `tm()` ; fonction hors composant : `ct('clé', 'texte', { var })` ; table de libellés : `dictRecord` / `dictLabels`. Chaque clé est déclarée dans le registre de l'API (`content.registry.*.ts`) avec le même texte par défaut. Le test `src/lib/content/__tests__/rien-en-dur.test.ts` échoue sur tout texte en dur ; une exception se justifie par `// rien-en-dur: <raison>`.",
+     "## Sécurité côté front"
+    ]
+   }
+  ],
+  "wisal-front/src/app/globals.css": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "@import \"tailwindcss\";",
+     "@import \"@heroui/styles\";"
+    ]
+   }
+  ],
+  "wisal-front/src/lib/api.ts": [
+   {
+    "ligne": 27,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "/** Lecture publique côté serveur (pages rendues pour Google et les IA). */",
+     "export async function serverGet<T>(path: string, init?: { query?: Record<string, string | number | boolean | undefined> }): Promise<T> {",
+     "const url = new URL(path, serverBase());"
+    ]
+   },
+   {
+    "ligne": 57,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "}",
+     "export async function clientFetch<T>(path: string, init: { method?: string; body?: unknown; form?: FormData } = {}): Promise<T> {",
+     "const method = init.method ?? (init.body || init.form ? 'POST' : 'GET');"
+    ]
+   }
+  ],
+  "wisal-front/src/lib/csp.ts": [
+   {
+    "ligne": 53,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "// 'unsafe-eval' : uniquement en développement (rechargement à chaud de React)",
+     "'script-src': [\"'self'\", \"'unsafe-inline'\", ...(dev ? [\"'unsafe-eval'\"] : []), ...google.script],",
+     "'style-src': [\"'self'\", \"'unsafe-inline'\", ...google.style],"
+    ]
+   }
+  ],
+  "wisal-front/src/lib/maps/provider.ts": [
+   {
+    "ligne": 34,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "/** Carte effectivement utilisable : Google seulement si l'API fournit une clé navigateur. */",
+     "export function resolveMapKind(c: ProviderConfig): 'google' | 'selfhosted' {",
+     "return c.map === 'google' && c.google?.browserKey ? 'google' : 'selfhosted';"
+    ]
+   }
+  ],
+  "wisal-front/src/lib/seo/jsonld.tsx": [
+   {
+    "ligne": 16,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "'@context': 'https://schema.org',",
+     "'@type': 'Organization',",
+     "'@id': ORG_ID(),"
+    ]
+   }
+  ],
+  "wisal-front/src/lib/supply/client.ts": [
+   {
+    "ligne": 47,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "}",
+     "export async function supplyFetch<T>(path: string, init: { method?: string; body?: unknown; query?: Record<string, string | undefined> } = {}): Promise<T> {",
+     "const method = init.method ?? (init.body !== undefined ? 'POST' : 'GET');"
+    ]
+   }
+  ],
+  "wisal-front/src/proxy.ts": [
+   {
+    "ligne": 9,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "export async function proxy(req: NextRequest) {",
+     "if (req.method !== 'GET' && req.method !== 'HEAD') return NextResponse.next();"
+    ]
+   }
+  ]
+ },
+ "docs/architecture/INFRASTRUCTURE_ARCHITECTURE.md": {
+  "wisal-Deploy/dokploy/docker-compose.yml": [
+   {
+    "ligne": 131,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# ---------------------------------------------------------------- Données (réseau interne uniquement)",
+     "postgres:",
+     "<<: *hardening"
+    ]
+   },
+   {
+    "ligne": 161,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "logging: *logging",
+     "redis:",
+     "<<: *hardening"
+    ]
+   },
+   {
+    "ligne": 183,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# Création / mise à jour du schéma OpenFGA (s'exécute puis s'arrête, à chaque déploiement : idempotent)",
+     "openfga-migrate:",
+     "<<: *hardening"
+    ]
+   },
+   {
+    "ligne": 225,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# jusqu'à ~2,5 Go pendant le rechargement quotidien. Accès Internet nécessaire (mise à jour des signatures).",
+     "clamav:",
+     "<<: *hardening"
+    ]
+   },
+   {
+    "ligne": 253,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# API : applique les migrations de la base à chaque démarrage (commande de l'image : migrate puis server)",
+     "api:",
+     "<<: *sans-capacites"
+    ]
+   },
+   {
+    "ligne": 299,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# Tâches de fond : e-mails, SLA des leads, résumés, alertes, publications programmées, revalidation du site",
+     "worker:",
+     "<<: *sans-capacites"
+    ]
+   },
+   {
+    "ligne": 334,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# Serveur Caddy interne en HTTP seul (Traefik fait le HTTPS) ; jamais la zone privée du stockage.",
+     "statique:",
+     "<<: *sans-capacites"
+    ]
+   },
+   {
+    "ligne": 378,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# est ajouté aux variables Dokploy, une fois l'index importé (photon/README.md).",
+     "photon:",
+     "<<: *hardening"
+    ]
+   },
+   {
+    "ligne": 481,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# Lancement manuel : Dokploy → service « sauvegarde » → Terminal → wisal-sauvegarde [--verifier]",
+     "sauvegarde:",
+     "<<: *sans-capacites"
+    ]
+   },
+   {
+    "ligne": 16,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "#",
+     "# Le site (wisal-front) et l'admin (wisal-admin) sont deux « Applications » Dokploy séparées (un dépôt chacune,",
+     "# même branche d'environnement) qui joignent l'API par le réseau dokploy-network (alias wisal-api)."
+    ]
+   },
+   {
+    "ligne": 599,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "networks:",
+     "default:",
+     "backend:"
+    ]
+   },
+   {
+    "ligne": 283,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "healthcheck:",
+     "test: [\"CMD\", \"node\", \"-e\", \"fetch('http://127.0.0.1:4000/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"]",
+     "interval: 15s"
+    ]
+   },
+   {
+    "ligne": 291,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "redis: { condition: service_healthy }",
+     "openfga: { condition: service_healthy }",
+     "clamav: { condition: service_started }"
+    ]
+   },
+   {
+    "ligne": 292,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "openfga: { condition: service_healthy }",
+     "clamav: { condition: service_started }",
+     "deploy:"
+    ]
+   },
+   {
+    "ligne": 334,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# Serveur Caddy interne en HTTP seul (Traefik fait le HTTPS) ; jamais la zone privée du stockage.",
+     "statique:",
+     "<<: *sans-capacites"
+    ]
+   }
+  ],
+  "wisal-Deploy/dokploy/supervision/config.yaml": [
+   {
+    "ligne": 115,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "group: interne",
+     "url: \"http://api:4000/health/ready\"",
+     "interval: 1m"
+    ]
+   }
+  ],
+  "wisal-Deploy/dokploy/traefik/wisal.yml": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "# Routage public de Wisal.ma par le Traefik de Dokploy (fournisseur « file »), équivalent de l'ancien secours-caddy/Caddyfile.",
+     "#"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/health/health.routes.ts": [
+   {
+    "ligne": 15,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "/** Vivant : le processus répond (sonde de vie Docker). Ne vérifie volontairement aucune dépendance. */",
+     "router.get('/live', (_req, res) => {",
+     "res.set('Cache-Control', 'no-store');"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/leads/leads.service.ts": [
+   {
+    "ligne": 147,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "const contact = { name: displayName, email: requester?.email ?? guest!.email, phone: guest?.phone ?? null };",
+     "await afterLeadCreated(db, lead, requester, contact, opts.silentAck ?? false).catch((err) => logger.error({ err, leadId: lead.id }, 'Suites de création du lead'));",
+     "// Mesure d'audience : toute demande (toutes rubriques et routes), sans aucune donnée du demandeur"
+    ]
+   },
+   {
+    "ligne": 157,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "} else if (requester) {",
+     "await sendMail({ to: requester.email, ...(await leadAckEmail(db, { firstName: requester.firstName, reference: lead.reference, rubric: lead.rubric })), tag: 'lead_ack' });",
+     "} else {"
+    ]
+   }
+  ],
+  "wisal-backend/src/shared/jobs/redis.ts": [
+   {
+    "ligne": 7,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "export const redis = new Redis(env.REDIS_URL, { lazyConnect: true, maxRetriesPerRequest: 2 });",
+     "export const bullConnection = { url: env.REDIS_URL, maxRetriesPerRequest: null } as const;",
+     "(fin)"
+    ]
+   }
+  ],
+  "wisal-backend/src/shared/middlewares/rateLimit.ts": [
+   {
+    "ligne": 11,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "/**",
+     "* Panne de Redis (décision du 22/12/2026, docs/00-decisions.md) :",
+     "* - « open » : la limite est suspendue et la requête passe (panne journalisée) — API publique, formulaires, recherche ;"
+    ]
+   }
+  ],
+  "wisal-backend/src/worker.ts": [
+   {
+    "ligne": 104,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "let stopping = false;",
+     "async function outboxLoop() {",
+     "while (!stopping) {"
+    ]
+   }
+  ],
+  "wisal-front/README.md": [
+   {
+    "ligne": 24,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "| `npm run build` | Build de production (sortie `standalone`) |",
+     "Le build ne dépend pas d'une API joignable : si elle ne répond pas, les listes s'affichent vides et sont recalculées à la demande dès que l'API répond (cache de quelques secondes seulement).",
+     "## Variables d'environnement"
+    ]
+   },
+   {
+    "ligne": 24,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "| `npm run build` | Build de production (sortie `standalone`) |",
+     "Le build ne dépend pas d'une API joignable : si elle ne répond pas, les listes s'affichent vides et sont recalculées à la demande dès que l'API répond (cache de quelques secondes seulement).",
+     "## Variables d'environnement"
+    ]
+   }
+  ]
+ },
+ "docs/impact/RISK_REGISTER.md": {
+  "wisal-Deploy/docs/09-deploiement.md": [
+   {
+    "ligne": 820,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "- **Photon** (adresses de secours) : importer l'index (procédure `photon/README.md`, en remplaçant `docker compose -f secours-caddy/docker-compose.yml` par `docker compose -p <nom du projet Dokploy> -f /etc/dokploy/compose/<nom>/code/dokploy/docker-compose.yml`), puis ajouter `COMPOSE_PROFILES=secours` aux variables → Deploy.",
+     "## 16. Points à vérifier sur le serveur réel (non testables avant)",
+     "Validés hors serveur : syntaxe et contenu du compose (`docker compose config`), simulation du routage Traefik, commande de démarrage de l'API (publication du modèle, arrêt en cas d'échec), publication idempotente du modèle contre un vrai OpenFGA, serveur statique (vrai Caddy), sauvegarde incrémentale et restauration (vraie base, vrai restic 0.18.1), scripts (shellcheck). À confirmer au premier déploiement :"
+    ]
+   }
+  ],
+  "wisal-Deploy/dokploy/docker-compose.yml": [
+   {
+    "ligne": 283,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "healthcheck:",
+     "test: [\"CMD\", \"node\", \"-e\", \"fetch('http://127.0.0.1:4000/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"]",
+     "interval: 15s"
+    ]
+   }
+  ],
+  "wisal-Deploy/dokploy/supervision/config.yaml": [
+   {
+    "ligne": 115,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "group: interne",
+     "url: \"http://api:4000/health/ready\"",
+     "interval: 1m"
+    ]
+   }
+  ],
+  "wisal-backend/src/db/schema.ts": [
+   {
+    "ligne": 486,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "export type Lead = typeof leads.$inferSelect;",
+     "// ---------------------------------------------------------------- Annonces (toutes rubriques)",
+     "export const listingStatus = pgEnum('listing_status', ['draft', 'pending_review', 'published', 'rejected', 'expired', 'archived']);"
+    ]
+   }
+  ],
+  "wisal-backend/src/db/schema/lab.ts": [
+   {
+    "ligne": 79,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     ".references(() => users.id, { onDelete: 'restrict' }),",
+     "patientRef: text('patient_ref').notNull(),",
+     "workType: text('work_type').notNull(),"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/automations/automations.ops.ts": [
+   {
+    "ligne": 33,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "import { anonymizeAccount } from '../account/account.service.js';",
+     "import { housekeeping } from '../stockage/stockage.lifecycle.js';",
+     "import { RUBRIC_LABELS } from '../leads/leads.schema.js';"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/health/health.routes.ts": [
+   {
+    "ligne": 15,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "/** Vivant : le processus répond (sonde de vie Docker). Ne vérifie volontairement aucune dépendance. */",
+     "router.get('/live', (_req, res) => {",
+     "res.set('Cache-Control', 'no-store');"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/leads/leads.jobs.ts": [
+   {
+    "ligne": 16,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "let queue: Queue | undefined;",
+     "export function leadsQueue(): Queue {",
+     "queue ??= new Queue(LEADS_QUEUE, {"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/leads/leads.service.ts": [
+   {
+    "ligne": 147,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "const contact = { name: displayName, email: requester?.email ?? guest!.email, phone: guest?.phone ?? null };",
+     "await afterLeadCreated(db, lead, requester, contact, opts.silentAck ?? false).catch((err) => logger.error({ err, leadId: lead.id }, 'Suites de création du lead'));",
+     "// Mesure d'audience : toute demande (toutes rubriques et routes), sans aucune donnée du demandeur"
+    ]
+   }
+  ],
+  "wisal-backend/src/shared/jobs/redis.ts": [
+   {
+    "ligne": 7,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "export const redis = new Redis(env.REDIS_URL, { lazyConnect: true, maxRetriesPerRequest: 2 });",
+     "export const bullConnection = { url: env.REDIS_URL, maxRetriesPerRequest: null } as const;",
+     "(fin)"
+    ]
+   }
+  ],
+  "wisal-backend/src/shared/middlewares/rateLimit.ts": [
+   {
+    "ligne": 11,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "/**",
+     "* Panne de Redis (décision du 22/12/2026, docs/00-decisions.md) :",
+     "* - « open » : la limite est suspendue et la requête passe (panne journalisée) — API publique, formulaires, recherche ;"
+    ]
+   }
+  ],
+  "wisal-backend/src/worker.ts": [
+   {
+    "ligne": 104,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "let stopping = false;",
+     "async function outboxLoop() {",
+     "while (!stopping) {"
+    ]
+   }
+  ]
+ },
+ "docs/integrations/AUTHENTICATION.md": {
+  "wisal-admin/src/components/admin-shell.tsx": [
+   {
+    "ligne": 167,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "const menu = useMemo(() => ({ ...route, routes: filterMenu(route.routes, perms) }), [perms]);",
+     "const allowed = canOpen(pathname, perms);",
+     "useEffect(() => {"
+    ]
+   }
+  ],
+  "wisal-admin/src/lib/api.ts": [
+   {
+    "ligne": 68,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "if (res.status === 401 && !path.startsWith('/api/auth/')) {",
+     "const refreshed = await fetch(`${env.NEXT_PUBLIC_API_URL}/api/auth/refresh`, { method: 'POST', credentials: 'include', headers: { 'X-CSRF-Token': await csrf() } });",
+     "if (refreshed.ok) res = await run();"
+    ]
+   }
+  ],
+  "wisal-backend/src/config/env.schema.ts": [
+   {
+    "ligne": 63,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "GOOGLE_CLIENT_ID: z.string().optional().transform((v) => (v ? v : undefined)),",
+     "GOOGLE_JWKS_URL: z.url().default('https://www.googleapis.com/oauth2/v3/certs'),",
+     "STORAGE_DRIVER: z.enum(['local']).default('local'),"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/auth/cookies.ts": [
+   {
+    "ligne": 11,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "export const DEVICE_TTL_SEC = 180 * 24 * 3600; // 180 jours",
+     "export const ACCESS_TTL_SEC = 15 * 60; // 15 min",
+     "export const REFRESH_TTL_SEC = 30 * 24 * 3600; // 30 jours"
+    ]
+   },
+   {
+    "ligne": 23,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "// Le jeton de renouvellement n'est envoyé qu'aux routes d'authentification",
+     "res.cookie(REFRESH_COOKIE, refreshToken, { ...base, httpOnly: true, path: '/api/auth', maxAge: REFRESH_TTL_SEC * 1000 });",
+     "}"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/auth/otp.service.ts": [
+   {
+    "ligne": 11,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "export const OTP_TTL_MIN = 10;",
+     "export const OTP_MAX_ATTEMPTS = 5;",
+     "export const OTP_RESEND_COOLDOWN_SEC = 60;"
+    ]
+   },
+   {
+    "ligne": 19,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "export const OTP_MAX_FAILED_PER_DAY = 20;",
+     "/** Crée un code (les précédents du même usage sont invalidés). Retourne le code en clair, à envoyer par email uniquement. */"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/auth/password.ts": [
+   {
+    "ligne": 3,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "import { hash, verify } from '@node-rs/argon2';",
+     "// Argon2id, paramètres OWASP (19 Mio, 2 itérations)",
+     "const OPTIONS = { memoryCost: 19456, timeCost: 2, parallelism: 1 } as const;"
+    ]
+   }
+  ],
+  "wisal-backend/src/modules/authz/authz.service.ts": [
+   {
+    "ligne": 71,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "if (target === PLATFORM && req.auth.kind === 'staff' && !req.auth.mfa && (await getSetting(db, 'security.staffMfaRequired'))) {",
+     "return next(new AppError(403, 'MFA_REQUIRED', 'Activez la double authentification pour accéder à l’espace équipe.'));",
+     "}"
+    ]
+   }
+  ],
+  "wisal-backend/src/shared/middlewares/auth.ts": [
+   {
+    "ligne": 17,
+    "exemplaires": 2,
+    "avant": 1,
+    "extrait": [
+     "const claims = await verifyAccess(token);",
+     "const session = await getActiveSession(db, claims.sessionId, claims.userId);",
+     "if (!session) return next(AppError.unauthorized('Session expirée. Reconnectez-vous.'));"
+    ]
+   }
+  ],
+  "wisal-backend/src/shared/middlewares/csrf.ts": [
+   {
+    "ligne": 13,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "export const csrfProtection: RequestHandler = (req, _res, next) => {",
+     "if (SAFE_METHODS.has(req.method)) return next();"
+    ]
+   }
+  ],
+  "wisal-backend/src/shared/middlewares/rateLimit.ts": [
+   {
+    "ligne": 154,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "}",
+     "export const globalLimiter = createGlobalLimiter();",
+     "/** Estimation de valeur d'un cabinet (Transfer) : limite dédiée, indépendante de la connexion. */"
+    ]
+   }
+  ],
+  "wisal-front/src/lib/api.ts": [
+   {
+    "ligne": 73,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "// Jeton d'accès expiré (15 min) : renouvellement automatique puis nouvel essai",
+     "if (res.status === 401 && path !== '/api/auth/refresh') {",
+     "const refreshed = await fetch(`${env.NEXT_PUBLIC_API_URL}/api/auth/refresh`, { method: 'POST', credentials: 'include', headers: { 'X-CSRF-Token': await csrf() } });"
+    ]
+   }
+  ]
+ },
+ "docs/operations/DEPLOYMENT.md": {
+  "wisal-Deploy/README.md": [
+   {
+    "ligne": 30,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "git add versions.env && git commit -m \"Versions production : …\" && git push",
+     "bash scripts/versions.sh publier       # vérifie (code fusionné, CI verte) puis prépare la mise en ligne",
+     "```"
+    ]
+   },
+   {
+    "ligne": 33,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "puis cliquer sur **Deploy** dans Dokploy pour les services indiqués.",
+     "- **Revenir en arrière** (§ 12) : `bash scripts/versions.sh retour`, `git push`, `bash scripts/versions.sh publier`, Deploy.",
+     "- **Savoir ce qui est en ligne** : le fichier [`versions.env`](versions.env) (et son historique Git : qui a mis quoi en"
+    ]
+   }
+  ],
+  "wisal-Deploy/docs/09-deploiement.md": [
+   {
+    "ligne": 842,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "16. Mesure d'audience : les services `umami-init` (base `umami`) puis `umami-admin` (mot de passe administrateur) se terminent en « exited (0) » ; `umami` est « healthy » ; `https://stats.wisal.ma` demande la connexion Cloudflare Access ; `https://stats.wisal.ma/api/send` répond 403 ou la page Access ; l'écran Statistiques de l'admin affiche des chiffres après une visite du site (non testé ici : image Umami non téléchargeable dans l'environnement de développement).",
+     "## 17. Recette (cocher avant la mise en ligne)",
+     "- [ ] VPS 2000 G12.5 Nuremberg, Ubuntu 24.04, clé SSH ; pare-feu SCP 22/80/443 ; instantané initial"
+    ]
+   }
+  ],
+  "wisal-Deploy/dokploy/docker-compose.yml": [
+   {
+    "ligne": 264,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# 2) migrations de la base, 3) serveur. Un échec arrête le démarrage (Dokploy affiche le journal).",
+     "command: [\"sh\", \"-c\", \"ids=$$(node dist/scripts/authz-sync.js) && eval \\\"$$ids\\\" && node dist/src/db/migrate.js && exec node dist/src/server.js\"]",
+     "# Système de fichiers en lecture seule : seuls le volume de stockage et /tmp (mémoire) sont inscriptibles"
+    ]
+   }
+  ]
+ },
+ "docs/operations/LOCAL_SETUP.md": {
+  "wisal-Deploy/local/LISEZ-MOI.md": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "# Wisal en local sur Windows (sans droits administrateur)",
+     "Fait tourner **toute la plateforme sur votre PC** : site, admin, API, base de données. Les adresses sont `http://localhost:…`."
+    ]
+   }
+  ]
+ },
+ "docs/overview/PROJECT_OVERVIEW.md": {
+  "wisal-Deploy/LICENSE": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "Copyright (c) 2026 ALL MEDICAL SARL AU (RC Meknès 39985). Tous droits réservés.",
+     "Ce dépôt et l'ensemble de son contenu (configuration, scripts, documentation) sont la propriété exclusive"
+    ]
+   }
+  ],
+  "wisal-backend/AGENTS.md": [
+   {
+    "ligne": 6,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "## Le projet",
+     "Wisal est une plateforme web pour les professionnels du dentaire au Maroc. Objectif business : **générer des leads**. Gratuite pour les cabinets et les candidats ; payée par les partenaires (fournisseurs, banques, agences, organismes…) qui reçoivent des demandes qualifiées.",
+     "Quatre dépôts privés :"
+    ]
+   }
+  ]
+ },
+ "docs/overview/REPOSITORY_MAP.md": {
+  "wisal-Deploy/AGENTS.md": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "# AGENTS.md — wisal-deploy",
+     "Instructions pour toute IA ou tout développeur qui travaille sur ce dépôt. À lire en entier avant de modifier quoi que ce soit."
+    ]
+   }
+  ],
+  "wisal-Deploy/dokploy/docker-compose.yml": [
+   {
+    "ligne": 66,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "API_INTERNAL_TOKEN: ${API_INTERNAL_TOKEN:?API_INTERNAL_TOKEN manquant}",
+     "REVALIDATE_TOKEN: ${REVALIDATE_TOKEN:?REVALIDATE_TOKEN manquant}",
+     "# Le worker appelle la revalidation du site (Application Dokploy « wisal-front ») par le réseau dokploy-network"
+    ]
+   },
+   {
+    "ligne": 256,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# Image construite depuis le dépôt de l'API (son Dockerfile), à la version de la branche d'environnement",
+     "build: &construction-api",
+     "context: https://github.com/bicher20/wisal-backend.git#${WISAL_BRANCHE_APPLIS:-production}"
+    ]
+   }
+  ],
+  "wisal-Deploy/tests/verifier-env-api.py": [
+   {
+    "ligne": 57,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "def charger_contrat(dossier):",
+     "chemin = os.path.join(dossier, \"env.schema.json\")",
+     "if os.path.exists(chemin):"
+    ]
+   }
+  ],
+  "wisal-admin/AGENTS.md": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "# AGENTS.md — wisal-admin",
+     "Instructions pour toute IA ou tout développeur qui travaille sur ce dépôt (back-office et CRM Wisal). À lire en entier avant d'écrire du code."
+    ]
+   }
+  ],
+  "wisal-backend/AGENTS.md": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "# AGENTS.md — wisal-backend",
+     "Instructions pour toute IA ou tout développeur qui travaille sur ce dépôt. À lire en entier avant d'écrire du code."
+    ]
+   }
+  ],
+  "wisal-front/AGENTS.md": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "# AGENTS.md — wisal-front",
+     "Instructions pour toute IA ou tout développeur qui travaille sur ce dépôt (site public Wisal). À lire en entier avant d'écrire du code."
+    ]
+   },
+   {
+    "ligne": 45,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "Tous les contenus visibles (accueil et sections, blog, guides, FAQ, pages ville, textes et visuels) viennent du CMS et sont **modifiables par le client depuis l'admin**. Aucun texte marketing codé en dur hors libellés d'interface. Le HTML riche reçu du CMS est déjà nettoyé côté backend ; ne jamais l'injecter autrement que par le composant de rendu prévu.",
+     "- **Rien en dur** (décision du 18/12/2026) : aucun texte visible écrit dans le code. Composant navigateur : `const { t: tf } = useDictionary()` ; composant serveur : `const { t: tf } = await dict()` ; tableau hors composant : `msg('clé', 'texte')` puis `tm()` ; fonction hors composant : `ct('clé', 'texte', { var })` ; table de libellés : `dictRecord` / `dictLabels`. Chaque clé est déclarée dans le registre de l'API (`content.registry.*.ts`) avec le même texte par défaut. Le test `src/lib/content/__tests__/rien-en-dur.test.ts` échoue sur tout texte en dur ; une exception se justifie par `// rien-en-dur: <raison>`.",
+     "## Sécurité côté front"
+    ]
+   }
+  ]
+ },
+ "docs/overview/SYSTEM_ARCHITECTURE.md": {
+  "wisal-admin/src/lib/api.ts": [
+   {
+    "ligne": 50,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "*/",
+     "export async function api<T>(path: string, init: { method?: string; body?: unknown; form?: FormData; query?: Query } = {}): Promise<T> {",
+     "const method = init.method ?? (init.body !== undefined || init.form ? 'POST' : 'GET');"
+    ]
+   }
+  ],
+  "wisal-backend/AGENTS.md": [
+   {
+    "ligne": 60,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "```",
+     "Chaîne obligatoire : **route → validation Zod → contrôleur → service → Drizzle**. Un contrôleur n'appelle jamais la base directement. Une rubrique = un module + sa configuration (voir le cahier technique) ; toute demande passe par le service de leads.",
+     "## Règles de sécurité (non négociables)"
+    ]
+   }
+  ],
+  "wisal-backend/authz/model.fga": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "model",
+     "schema 1.1"
+    ]
+   }
+  ],
+  "wisal-backend/src/app.ts": [
+   {
+    "ligne": 131,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "app.use('/api/stats', helmet.crossOriginResourcePolicy({ policy: 'cross-origin' }), statsPublicRouter);",
+     "const api = express.Router();",
+     "// Libellés modifiables (dictionnaire) : cache mémoire rafraîchi toutes les 30 s au plus, jamais bloquant"
+    ]
+   },
+   {
+    "ligne": 154,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "api.use('/finance', financeRouter);",
+     "api.use('/equip', revalidateOnWrite(RUBRIC_WRITE_TAGS.equip), equipRouter);",
+     "api.use('/admin/equip', revalidateOnWrite(RUBRIC_WRITE_TAGS.equip), adminEquipRouter);"
+    ]
+   }
+  ],
+  "wisal-backend/src/worker.ts": [
+   {
+    "ligne": 57,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "emailWorker.on('failed', (job, err) => logger.error({ err, jobId: job?.id }, 'Échec envoi email'));",
+     "const leadsWorker = new Worker<{ leadId?: string }>(",
+     "LEADS_QUEUE,"
+    ]
+   },
+   {
+    "ligne": 104,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "let stopping = false;",
+     "async function outboxLoop() {",
+     "while (!stopping) {"
+    ]
+   }
+  ],
+  "wisal-front/src/app/api/revalidate/route.ts": [
+   {
+    "ligne": 12,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "const TAG = /^[a-z0-9][a-z0-9-]{0,119}$/;",
+     "function authorized(header: string | null): boolean {",
+     "const secret = process.env.REVALIDATE_TOKEN;"
+    ]
+   }
+  ],
+  "wisal-front/src/lib/api.ts": [
+   {
+    "ligne": 57,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "}",
+     "export async function clientFetch<T>(path: string, init: { method?: string; body?: unknown; form?: FormData } = {}): Promise<T> {",
+     "const method = init.method ?? (init.body || init.form ? 'POST' : 'GET');"
+    ]
+   }
+  ]
+ },
+ "docs/overview/TECH_STACK.md": {
+  "wisal-Deploy/README.md": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "# wisal-deploy — mise en ligne et exploitation de Wisal.ma",
+     "Ce dépôt contient **tout ce qui sert à faire tourner Wisal sur le serveur**, et rien du code des applications :"
+    ]
+   }
+  ],
+  "wisal-Deploy/dokploy/docker-compose.yml": [
+   {
+    "ligne": 131,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# ---------------------------------------------------------------- Données (réseau interne uniquement)",
+     "postgres:",
+     "<<: *hardening"
+    ]
+   },
+   {
+    "ligne": 225,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# jusqu'à ~2,5 Go pendant le rechargement quotidien. Accès Internet nécessaire (mise à jour des signatures).",
+     "clamav:",
+     "<<: *hardening"
+    ]
+   },
+   {
+    "ligne": 481,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "# Lancement manuel : Dokploy → service « sauvegarde » → Terminal → wisal-sauvegarde [--verifier]",
+     "sauvegarde:",
+     "<<: *sans-capacites"
+    ]
+   }
+  ],
+  "wisal-admin/package.json": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "{",
+     "\"name\": \"wisal-admin\","
+    ]
+   }
+  ],
+  "wisal-backend/.github/workflows/ci.yml": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "name: CI",
+     "on:"
+    ]
+   }
+  ],
+  "wisal-backend/package.json": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "{",
+     "\"name\": \"wisal-backend\","
+    ]
+   }
+  ],
+  "wisal-backend/src/shared/storage/storage.ts": [
+   {
+    "ligne": 74,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "}",
+     "export const storage: StorageDriver = new LocalStorageDriver(env.STORAGE_LOCAL_ROOT);",
+     "(fin)"
+    ]
+   }
+  ],
+  "wisal-front/next.config.ts": [
+   {
+    "ligne": 12,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "const nextConfig: NextConfig = {",
+     "cacheComponents: true,",
+     "// Navigation instantanée vérifiée sur les pages publiques (export `instant = true`) ; l'espace connecté est rendu côté navigateur"
+    ]
+   }
+  ],
+  "wisal-front/package.json": [
+   {
+    "ligne": 1,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "(début)",
+     "{",
+     "\"name\": \"wisal-front\","
+    ]
+   }
+  ],
+  "wisal-front/src/lib/maps/provider.ts": [
+   {
+    "ligne": 34,
+    "exemplaires": 1,
+    "avant": 1,
+    "extrait": [
+     "/** Carte effectivement utilisable : Google seulement si l'API fournit une clé navigateur. */",
+     "export function resolveMapKind(c: ProviderConfig): 'google' | 'selfhosted' {",
+     "return c.map === 'google' && c.google?.browserKey ? 'google' : 'selfhosted';"
+    ]
+   }
+  ]
+ }
+}

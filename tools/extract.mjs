@@ -14,7 +14,7 @@ const R = { back: 'wisal-backend', front: 'wisal-front', admin: 'wisal-admin', d
 const IGNORE = new Set(['node_modules', '.next', 'dist', '.git', 'coverage', '.turbo', 'out']);
 function walk(dir, filter, acc = []) {
   if (!existsSync(dir)) return acc;
-  for (const name of readdirSync(dir)) {
+  for (const name of readdirSync(dir).sort()) {                          // l'ordre du système diffère entre Windows et Linux
     if (IGNORE.has(name)) continue;
     const p = join(dir, name);
     const s = statSync(p);

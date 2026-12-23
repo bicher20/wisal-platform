@@ -17,10 +17,10 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 - `/campus/evenements/[slug]` — `wisal-front/src/app/campus/evenements/[slug]/page.tsx`
 - `/campus` — `wisal-front/src/app/campus/page.tsx`
 - `/candidats` — `wisal-front/src/app/candidats/page.tsx`
+- `/career/[slug]` — `wisal-front/src/app/career/[slug]/page.tsx`
 - `/career/metier/[slug]` — `wisal-front/src/app/career/metier/[slug]/page.tsx`
 - `/career` — `wisal-front/src/app/career/page.tsx`
 - `/career/ville/[city]` — `wisal-front/src/app/career/ville/[city]/page.tsx`
-- `/career/[slug]` — `wisal-front/src/app/career/[slug]/page.tsx`
 - `/cgv` — `wisal-front/src/app/cgv/page.tsx`
 - `/conditions` — `wisal-front/src/app/conditions/page.tsx`
 - `/confidentialite` — `wisal-front/src/app/confidentialite/page.tsx`
@@ -30,11 +30,11 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 - `/immo` — `wisal-front/src/app/immo/page.tsx`
 - `/immo/ville/[city]` — `wisal-front/src/app/immo/ville/[city]/page.tsx`
 - `/lab` — `wisal-front/src/app/lab/page.tsx`
-- `/media/categorie/[slug]` — `wisal-front/src/app/media/categorie/[slug]/page.tsx`
-- `/media/guides` — `wisal-front/src/app/media/guides/page.tsx`
-- `/media/guides/[slug]` — `wisal-front/src/app/media/guides/[slug]/page.tsx`
-- `/media` — `wisal-front/src/app/media/page.tsx`
 - `/media/[slug]` — `wisal-front/src/app/media/[slug]/page.tsx`
+- `/media/categorie/[slug]` — `wisal-front/src/app/media/categorie/[slug]/page.tsx`
+- `/media/guides/[slug]` — `wisal-front/src/app/media/guides/[slug]/page.tsx`
+- `/media/guides` — `wisal-front/src/app/media/guides/page.tsx`
+- `/media` — `wisal-front/src/app/media/page.tsx`
 - `/mentions-legales` — `wisal-front/src/app/mentions-legales/page.tsx`
 - `/` — `wisal-front/src/app/page.tsx`
 - `/supply` — `wisal-front/src/app/supply/page.tsx`
@@ -64,8 +64,8 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 - `/cms/libelles` — `wisal-admin/src/app/(admin)/cms/libelles/page.tsx`
 - `/cms/medias` — `wisal-admin/src/app/(admin)/cms/medias/page.tsx`
 - `/cms/menus` — `wisal-admin/src/app/(admin)/cms/menus/page.tsx`
-- `/cms/pages` — `wisal-admin/src/app/(admin)/cms/pages/page.tsx`
 - `/cms/pages/[id]` — `wisal-admin/src/app/(admin)/cms/pages/[id]/page.tsx`
+- `/cms/pages` — `wisal-admin/src/app/(admin)/cms/pages/page.tsx`
 - `/cms/referencement` — `wisal-admin/src/app/(admin)/cms/referencement/page.tsx`
 - `/cms/tags` — `wisal-admin/src/app/(admin)/cms/tags/page.tsx`
 - `/emails` — `wisal-admin/src/app/(admin)/emails/page.tsx`
@@ -216,15 +216,15 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/e2e-crud-all.mjs`
 - e2e `wisal-backend/e2e/e2e-rien-en-dur-2.mjs`
 - e2e `wisal-backend/e2e/e2e-rien-en-dur-3.mjs`
-- site `wisal-front/src/lib/content/__tests__/video-courte.test.ts`
-- site `wisal-front/src/lib/media/__tests__/gallery.test.ts`
-- site `wisal-front/src/lib/media/__tests__/rss.test.ts`
-- site `wisal-front/src/lib/media/__tests__/variants.test.ts`
 - site `wisal-front/src/lib/__tests__/content.test.ts`
 - site `wisal-front/src/lib/__tests__/example-noindex.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
+- site `wisal-front/src/lib/content/__tests__/video-courte.test.ts`
+- site `wisal-front/src/lib/media/__tests__/gallery.test.ts`
+- site `wisal-front/src/lib/media/__tests__/rss.test.ts`
+- site `wisal-front/src/lib/media/__tests__/variants.test.ts`
 - admin `wisal-admin/src/__tests__/helpers.test.ts`
 - admin `wisal-admin/src/__tests__/seo.test.ts`
 

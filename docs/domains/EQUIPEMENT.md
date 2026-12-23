@@ -11,19 +11,19 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/ad
 
 ## Pages du site
 
+- `/equip/[slug]` — `wisal-front/src/app/equip/[slug]/page.tsx`
 - `/equip/categorie/[slug]` — `wisal-front/src/app/equip/categorie/[slug]/page.tsx`
 - `/equip/comparer` — `wisal-front/src/app/equip/comparer/page.tsx`
 - `/equip/occasion` — `wisal-front/src/app/equip/occasion/page.tsx`
 - `/equip` — `wisal-front/src/app/equip/page.tsx`
-- `/equip/[slug]` — `wisal-front/src/app/equip/[slug]/page.tsx`
+- `/espace/reventes/[id]` — `wisal-front/src/app/espace/reventes/[id]/page.tsx`
 - `/espace/reventes/nouvelle` — `wisal-front/src/app/espace/reventes/nouvelle/page.tsx`
 - `/espace/reventes` — `wisal-front/src/app/espace/reventes/page.tsx`
-- `/espace/reventes/[id]` — `wisal-front/src/app/espace/reventes/[id]/page.tsx`
 
 ## Composants et modules du site qui appellent l'API du domaine
 
-- `wisal-front/src/app/espace/reventes/page.tsx`
 - `wisal-front/src/app/espace/reventes/[id]/page.tsx`
+- `wisal-front/src/app/espace/reventes/page.tsx`
 - `wisal-front/src/components/equip/compare-view.tsx`
 - `wisal-front/src/components/equip/quote-form.tsx`
 - `wisal-front/src/components/espace/resale-form.tsx`
@@ -152,10 +152,10 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/seed-equip-resales.mjs`
 - e2e `wisal-backend/e2e/seed-equip.mjs`
 - e2e `wisal-backend/e2e/staff-session.mjs`
-- site `wisal-front/src/lib/equip/__tests__/compare-store.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
+- site `wisal-front/src/lib/equip/__tests__/compare-store.test.ts`
 
 ## Dépendances envers les autres domaines
 

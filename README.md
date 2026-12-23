@@ -20,7 +20,7 @@ npm ci                      # une seule dépendance : yaml (lecture du Compose)
 ./wisal status              # Bash ; Windows PowerShell : .\wisal.ps1 status ; cmd : wisal status
 ```
 
-Prérequis : Git, Node.js 20 ou plus, un compte GitHub qui peut lire les dépôts (ils sont publics ; `wisal-platform` est privé).
+Prérequis : Git, Node.js 20 ou plus, un accès à GitHub (les cinq dépôts sont publics, aucun compte n'est nécessaire pour les lire).
 
 ## Commandes
 
@@ -28,11 +28,15 @@ Prérequis : Git, Node.js 20 ou plus, un compte GitHub qui peut lire les dépôt
 |---|---|
 | `wisal status` | état de chaque sous-module : commit extrait, commit enregistré, branche, modifications locales |
 | `wisal repos` | URL, branche et commit de référence des quatre dépôts |
-| `wisal sync-check` | récupère GitHub et liste les commits arrivés sur `main` depuis la référence |
+| `wisal sync-check` | récupère GitHub et liste les commits arrivés sur `main` depuis la référence ; code 1 si GitHub ne répond pas ou si un commit enregistré n'est pas sur `main` |
 | `wisal audit` | régénère l'index (`reports/index.json`) et `reports/AUDIT.md` (routes, tables, appels, cycles d'imports) |
 | `wisal graph` | régénère les diagrammes (`docs/diagrams/*.mmd`) et la documentation dérivée du code |
 | `wisal impact "<changement>"` | rapport d'impact Markdown + JSON dans `reports/impact/` |
-| `wisal validate` | sous-modules = référence, chemins cités par la documentation existants, index à jour |
+| `wisal validate` | sous-modules = référence, fichiers, lignes et liens cités valables, aucun volume recopié à la main |
+| `wisal references` | après une mise à jour : corrige les numéros de ligne cités qui ont bougé, liste ceux à relire (`config/references.json`) ; `wisal references <document> <dépôt/chemin>` accepte les numéros relus |
+| `wisal fraicheur` | recalcule les documents générés sans rien écrire et échoue s'ils diffèrent du dépôt |
+
+La CI (`.github/workflows/`) rejoue ces contrôles à chaque PR : `plateforme` (sous-modules, outils, documents), `secrets` (gitleaks) et `dependances` (osv-scanner).
 
 ## Où lire quoi
 

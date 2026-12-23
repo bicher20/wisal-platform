@@ -1,0 +1,74 @@
+name: Sécurité
+
+# Dépôt public : recherche de secrets dans tout l'historique (gitleaks) et de vulnérabilités connues des dépendances
+# (osv-scanner, tous les package-lock.json), comme dans les quatre dépôts applicatifs. Les sous-modules ne sont pas
+# récupérés : chacun a sa propre CI « Sécurité ». Binaires officiels à version épinglée, empreinte SHA-256 inscrite ici.
+# Lundi matin aussi : une vulnérabilité publiée après la dernière fusion est signalée sans attendre une PR.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Hors PR, un groupe par branche et par commit : dans un groupe commun, GitHub annule l'exécution en attente dès qu'une
+  # autre arrive, et un lancement manuel depuis une branche au même commit annulerait celle de main.
+  group: securite-${{ github.event.pull_request.number || format('{0}-{1}', github.ref, github.sha) }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+      - name: gitleaks (historique complet)
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          archive="gitleaks_${VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/${archive}"
+          echo "${SHA256}  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" gitleaks
+          config=(); [ -f .gitleaks.toml ] && config=(--config .gitleaks.toml)
+          "$RUNNER_TEMP/gitleaks" git . --log-opts=--all "${config[@]}" --redact --no-banner
+
+  dependances:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: osv-scanner (tous les package-lock.json suivis)
+        env:
+          VERSION: 2.8.1
+          SHA256: 57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f
+        run: |
+          set -euo pipefail
+          # Un fichier de dépendances d'un autre format passerait inaperçu : le contrôle échoue tant qu'il n'est pas pris en charge
+          autres=$(git ls-files | grep -E '(^|/)(npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|deno\.lock|poetry\.lock|uv\.lock|Pipfile\.lock|requirements[^/]*\.txt|Cargo\.lock|go\.mod|composer\.lock|Gemfile\.lock)$' || true)
+          if [ -n "$autres" ]; then echo "::error::Fichier de dépendances non couvert par ce contrôle : $autres"; exit 1; fi
+          # Sans package-lock.json voisin, les dépendances d'un package.json ne sont pas analysées
+          git ls-files -- 'package.json' '**/package.json' | node -e '
+            const { existsSync, readFileSync } = require("node:fs"), { dirname, join } = require("node:path");
+            const sans = readFileSync(0, "utf8").split("\n").filter(Boolean).filter((f) => {
+              const p = JSON.parse(readFileSync(f, "utf8"));
+              return ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"].some((k) => Object.keys(p[k] ?? {}).length) && !existsSync(join(dirname(f), "package-lock.json"));
+            });
+            if (sans.length) { console.log(`::error::Dépendances déclarées sans package-lock.json : ${sans.join(", ")}`); process.exit(1); }'
+          mapfile -t verrous < <(git ls-files -- 'package-lock.json' '**/package-lock.json')
+          if [ "${#verrous[@]}" -eq 0 ]; then echo "Aucun package-lock.json suivi."; exit 0; fi
+          printf 'Analysé : %s\n' "${verrous[@]}"
+          bin="$RUNNER_TEMP/osv-scanner_linux_amd64"
+          curl -fsSL -o "$bin" "https://github.com/google/osv-scanner/releases/download/v${VERSION}/osv-scanner_linux_amd64"
+          echo "${SHA256}  $bin" | sha256sum -c -
+          chmod +x "$bin"
+          # Pas de --config : chaque lockfile suit l'osv-scanner.toml de son propre dossier, sans hériter des exceptions de la racine
+          "$bin" scan source "${verrous[@]/#/--lockfile=}"
