@@ -40,18 +40,24 @@ const commandes = {
     return 0;
   },
   'sync-check'() {
-    let ecart = false;
+    let ecart = false, erreurs = 0;
+    const ko = (m) => { erreurs++; console.log(`✘ ${m}`); };
     for (const r of DEPOTS) {
       const dir = join(REPOS, r);
-      git(dir, 'fetch', '-q', 'origin');
       const e = etat(r);
+      if (!e.present) { ko(`${r} : sous-module absent (git submodule update --init)`); continue; }
+      if (!e.enregistre) { ko(`${r} : aucun commit enregistré dans le dépôt central`); continue; }
+      // Sans réponse de GitHub, origin/main est une ancienne copie : comparer avec elle ferait croire que tout est à jour
+      if (git(dir, 'fetch', '-q', 'origin') === null) { ko(`${r} : lecture de GitHub impossible (réseau ou accès), comparaison non faite`); continue; }
       const distant = git(dir, 'rev-parse', 'origin/main');
       const nouveaux = (git(dir, 'log', '--format=%h %s', `${e.enregistre}..origin/main`) ?? '').split('\n').filter(Boolean);
       const ancetre = spawnSync('git', ['-C', dir, 'merge-base', '--is-ancestor', e.enregistre, 'origin/main']).status === 0;
-      if (nouveaux.length || !ancetre) ecart = true;
+      if (nouveaux.length) ecart = true;
       console.log(`${r} : enregistré ${e.enregistre.slice(0, 7)} · origin/main ${distant.slice(0, 7)} · ${ancetre ? `${nouveaux.length} commit(s) en avance sur GitHub` : 'HISTOIRE DIVERGENTE'}`);
       for (const n of nouveaux.slice(0, 10)) console.log(`    ${n}`);
+      if (!ancetre) ko(`${r} : le commit enregistré n'est pas sur main`);
     }
+    if (erreurs) { console.log(`SYNC_ECHEC (${erreurs})`); return 1; }
     console.log(ecart ? 'MISES_A_JOUR_DISPONIBLES (git submodule update --remote, puis wisal audit et commit du dépôt central)' : 'SYNC_OK');
     return 0;
   },
