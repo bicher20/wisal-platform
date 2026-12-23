@@ -34,6 +34,6 @@ flowchart LR
 | Aucune tâche planifiée dans le processus web : tout passe par le worker | `wisal-backend/src/worker.ts:57` |
 | Droits OpenFGA écrits par outbox transactionnelle, appliqués par le worker | `wisal-backend/src/worker.ts:104` |
 | Revalidation du cache du site après écriture | `wisal-backend/src/app.ts:154` (revalidateOnWrite), `wisal-front/src/app/api/revalidate/route.ts:12` |
-| Versions déployées épinglées par commit | `wisal-Deploy/versions.env:7` |
+| Versions déployées épinglées par commit | `wisal-Deploy/versions.env` |
 
 Détail : [`docs/architecture/CROSS_REPOSITORY_ARCHITECTURE.md`](../architecture/CROSS_REPOSITORY_ARCHITECTURE.md).

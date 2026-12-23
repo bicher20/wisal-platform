@@ -17,5 +17,5 @@ Diagramme : [`docs/diagrams/REPOSITORY_DEPENDENCIES.mmd`](../diagrams/REPOSITORY
 | site | backend | clés du dictionnaire « rien en dur » déclarées dans le registre de l'API | `wisal-front/AGENTS.md:45` |
 | backend | site | `POST /api/revalidate` avec `REVALIDATE_TOKEN` | `wisal-Deploy/dokploy/docker-compose.yml:66` |
 | Deploy | backend | construit `api` et `worker` depuis la branche `production` | `wisal-Deploy/dokploy/docker-compose.yml:256` |
-| Deploy | 3 applications | `versions.env` (commits exacts) | `wisal-Deploy/versions.env:7` |
+| Deploy | 3 applications | `versions.env` (commits exacts) | `wisal-Deploy/versions.env` |
 | Deploy (CI) | backend | contrat de variables `wisal-backend/env.schema.json`, à la version de `versions.env` | `wisal-Deploy/tests/verifier-env-api.py:57` |

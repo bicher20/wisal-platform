@@ -45,4 +45,10 @@ Sortie : `reports/impact/<demande>.md` (18 sections + graphe Mermaid) et `.json`
 
 ## 5. Après la modification
 
-Une fois les PR fusionnées dans les dépôts : `git submodule update --remote`, `./wisal audit`, `./wisal graph`, `./wisal fraicheur`, commit du dépôt central.
+Une fois les PR fusionnées dans les dépôts, mettre à jour le dépôt central :
+
+1. `git submodule update --remote repos/<dépôt>` ;
+2. `config/reference.json` : reporter le `sha` et la `date` de chaque dépôt mis à jour (`git -C repos/<dépôt> log -1 --format="%H %cI"`) ;
+3. `./wisal audit`, puis `./wisal graph` (documents générés) ;
+4. `./wisal references` : corrige les lignes citées qui se sont déplacées et liste celles dont le code a changé, à relire ;
+5. `./wisal fraicheur`, commit de l'ensemble, puis `./wisal validate` (il lit le commit : le lancer avant échouerait).

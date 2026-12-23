@@ -11,7 +11,7 @@
 | tous | CI « Sécurité » | gitleaks (historique), osv-scanner (tous les lockfiles suivis ; échec si un format n'est pas couvert) | CI, chaque PR et chaque lundi |
 | wisal-platform | `npm test` | outils (`tools/tests/`) : résultat identique quel que soit l'ordre des fichiers, écarts détectés, `sync-check`, moteur d'impact | partout, CI |
 | wisal-platform | `./wisal sync-check` | commits enregistrés présents sur `main`, mises à jour disponibles ; code 1 si GitHub ne répond pas | partout, CI |
-| wisal-platform | `./wisal validate` | sous-modules = référence, références et liens cités, chiffres recopiés à la main | partout, CI |
+| wisal-platform | `./wisal validate` | sous-modules = référence, fichiers et liens cités, texte des lignes citées (`config/references.json`), chiffres recopiés à la main | partout, CI |
 | wisal-platform | `./wisal fraicheur` | documents générés identiques à ce que le code produit, `config/domaines.json` conforme au code ; n'écrit rien | partout, CI |
 
 Choisir les tests d'un changement : section « Tests to execute » de `wisal impact`. Lacunes connues : aucun test de composant ni de parcours dans le site et l'admin ; scripts e2e hors CI.

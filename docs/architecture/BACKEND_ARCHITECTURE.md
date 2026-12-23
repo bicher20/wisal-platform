@@ -20,7 +20,7 @@ Registres complets générés : [routes](../integrations/API_CONTRACTS.md), [tab
 
 `wisal-backend/src/app.ts:131` : routeur `/api` → `contentCacheMiddleware` (libellés) → `globalLimiter` (Redis) → `csrfProtection` → `requireTermsForWrites` → routeurs de modules (à la suite, dans le même fichier). Erreurs : `wisal-backend/src/shared/middlewares/errorHandler.ts:23` (format `{code, message, details?}`, détails masqués en production).
 
-Exceptions montées hors du routeur `/api` (sans limite globale ni CSRF) : webhook Resend (`wisal-backend/src/app.ts:98`), mesure « À la une » (`wisal-backend/src/app.ts:122`), rappels CMI (`wisal-backend/src/app.ts:124`), logo des e-mails et désinscription (`wisal-backend/src/app.ts:126`, `wisal-backend/src/app.ts:127`).
+Exceptions montées hors du routeur `/api` (sans limite globale ni CSRF) : webhook Resend (`wisal-backend/src/app.ts:98`), mesure « À la une » (`wisal-backend/src/app.ts:122`), rappels CMI (`wisal-backend/src/app.ts:124`), logo des e-mails et désinscription (`wisal-backend/src/app.ts:126`, `wisal-backend/src/app.ts:127`), mesure d'audience `/api/stats` (`wisal-backend/src/app.ts:129`).
 
 ## Intégrations externes
 
