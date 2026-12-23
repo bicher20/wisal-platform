@@ -1,6 +1,6 @@
 # Architecture transverse : comment les quatre dépôts fonctionnent ensemble
 
-Cœur de la cartographie. Chaque relation renvoie à sa preuve ; les volumes (nombre d'appels, de routes) sont mesurés par `wisal audit`.
+Cœur de la cartographie. Chaque relation renvoie à sa preuve ; les volumes (appels, routes, tables, tâches) sont dans [`reports/AUDIT.md`](../../reports/AUDIT.md), produit par `wisal audit` ; ils ne sont pas recopiés ici.
 
 ## 1. Requête type d'un professionnel
 
@@ -21,24 +21,24 @@ service du module → Drizzle → PostgreSQL ; droits nouveaux → table outbox
    └─ revalidation : worker → POST /api/revalidate du site (cache Next invalidé par étiquettes)
 ```
 
-Preuves : `wisal-front/src/lib/api.ts:26` (serverGet), `wisal-front/src/lib/api.ts:56` (clientFetch), `wisal-backend/src/app.ts:120` (chaîne des middlewares), `wisal-backend/src/shared/middlewares/csrf.ts:13`, `wisal-backend/src/worker.ts:84` (revalidation), `wisal-front/src/app/api/revalidate/route.ts:12`.
+Preuves : `wisal-front/src/lib/api.ts:27` (serverGet), `wisal-front/src/lib/api.ts:57` (clientFetch), `wisal-backend/src/app.ts:133` (chaîne des middlewares), `wisal-backend/src/shared/middlewares/csrf.ts:13`, `wisal-backend/src/worker.ts:92` (revalidation), `wisal-front/src/app/api/revalidate/route.ts:12`.
 
 ## 2. Relations entre couches
 
-| Relation | Mécanisme | Volume mesuré | Document |
-|---|---|---|---|
-| site → API | `clientFetch`, `serverGet`, `supplyFetch` | 307 appels, 0 sans route | [`API_CONSUMERS.md`](../integrations/API_CONSUMERS.md) |
-| admin → API | `api()` de `src/lib/api.ts` | 375 appels, 0 sans route | idem |
-| API → base | Drizzle (105 tables) ; propagation table → fonction → route dans l'index | 617 routes | [`DATABASE_SCHEMA.md`](../data/DATABASE_SCHEMA.md) |
-| API → droits | OpenFGA : `requireRelation` au montage, `check` dans les handlers | 320/320 routes admin contrôlées | [`PERMISSIONS.md`](../integrations/PERMISSIONS.md) |
-| API → tâches | BullMQ (file `leads` pour 19 tâches, `emails`, revalidation du site), boucle outbox | 22 tâches | [`EVENTS_AND_JOBS.md`](../integrations/EVENTS_AND_JOBS.md) |
-| API → fichiers | volume `storage` ; public servi par `statique`, privé par lien signé | — | [`INFRASTRUCTURE_ARCHITECTURE.md`](INFRASTRUCTURE_ARCHITECTURE.md) |
-| Deploy → applications | Compose (api, worker) + Applications Dokploy (site, admin), versions épinglées | 10 services | [`DEPLOYMENT.md`](../operations/DEPLOYMENT.md) |
-| domaines → composants | fiches par domaine | 12 | [`docs/domains/`](../domains/IMMOBILIER.md) |
+| Relation | Mécanisme | Document |
+|---|---|---|
+| site → API | `clientFetch`, `serverGet`, `supplyFetch` | [`API_CONSUMERS.md`](../integrations/API_CONSUMERS.md) |
+| admin → API | `api()` de `src/lib/api.ts` | idem |
+| API → base | Drizzle ; propagation table → fonction → route dans l'index | [`DATABASE_SCHEMA.md`](../data/DATABASE_SCHEMA.md) |
+| API → droits | OpenFGA : `requireRelation` au montage, `check` dans les handlers ; part des routes admin contrôlées dans le document | [`PERMISSIONS.md`](../integrations/PERMISSIONS.md) |
+| API → tâches | BullMQ (files `leads`, `emails`, revalidation du site), boucle outbox | [`EVENTS_AND_JOBS.md`](../integrations/EVENTS_AND_JOBS.md) |
+| API → fichiers | volume `storage` ; public servi par `statique`, privé par lien signé | [`INFRASTRUCTURE_ARCHITECTURE.md`](INFRASTRUCTURE_ARCHITECTURE.md) |
+| Deploy → applications | Compose (api, worker) + Applications Dokploy (site, admin), versions épinglées | [`DEPLOYMENT.md`](../operations/DEPLOYMENT.md) |
+| domaines → composants | fiches par domaine | [`docs/domains/`](../domains/IMMOBILIER.md) |
 
 ## 3. Le CRM interne, point de convergence
 
-Toutes les rubriques qui génèrent une demande passent par le moteur de leads unique (`wisal-backend/src/modules/leads/leads.service.ts:70`, `createLead`), directement (`POST /api/leads`) ou par leur service (contact immo, financement, projet). L'admin traite ces demandes dans le CRM (`wisal-admin/src/app/(admin)/crm/page.tsx:1`). Les parcours complets, dessinés depuis le code : [`DATA_FLOWS.md`](../data/DATA_FLOWS.md).
+Toutes les rubriques qui génèrent une demande passent par le moteur de leads unique (`wisal-backend/src/modules/leads/leads.service.ts:72`, `createLead`), directement (`POST /api/leads`) ou par leur service (contact immo, financement, projet). L'admin traite ces demandes dans le CRM (`wisal-admin/src/app/(admin)/crm/page.tsx:1`). Les parcours complets, dessinés depuis le code : [`DATA_FLOWS.md`](../data/DATA_FLOWS.md).
 
 Le CRM est **interne** (demandes adressées à Wisal). Aucune table de patients n'existe ; seule `lab_orders` porte une référence patient pseudonymisée (`wisal-backend/src/db/schema/lab.ts:79`).
 

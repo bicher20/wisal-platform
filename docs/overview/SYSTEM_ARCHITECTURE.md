@@ -28,12 +28,12 @@ flowchart LR
 
 | Principe | Preuve |
 |---|---|
-| Une seule API pour le site et l'admin ; aucune base partagée côté front | appels `/api` uniquement : `wisal-front/src/lib/api.ts:56`, `wisal-admin/src/lib/api.ts:50` |
-| Chaîne route → validation Zod → contrôleur → service → Drizzle | `wisal-backend/AGENTS.md:58` ; montage des routes `wisal-backend/src/app.ts:118` |
-| Toute autorisation passe par OpenFGA (`requireRelation`, `check`) | `wisal-backend/authz/model.fga:1` ; 320/320 routes `/api/admin` contrôlées (`docs/integrations/PERMISSIONS.md`) |
-| Aucune tâche planifiée dans le processus web : tout passe par le worker | `wisal-backend/src/worker.ts:54` |
-| Droits OpenFGA écrits par outbox transactionnelle, appliqués par le worker | `wisal-backend/src/worker.ts:95` |
-| Revalidation du cache du site après écriture | `wisal-backend/src/app.ts:138` (revalidateOnWrite), `wisal-front/src/app/api/revalidate/route.ts:12` |
+| Une seule API pour le site et l'admin ; aucune base partagée côté front | appels `/api` uniquement : `wisal-front/src/lib/api.ts:57`, `wisal-admin/src/lib/api.ts:50` |
+| Chaîne route → validation Zod → contrôleur → service → Drizzle | `wisal-backend/AGENTS.md:60` ; montage des routes `wisal-backend/src/app.ts:131` |
+| Toute autorisation passe par OpenFGA (`requireRelation`, `check`) | `wisal-backend/authz/model.fga:1` ; part des routes `/api/admin` contrôlées : [`PERMISSIONS.md`](../integrations/PERMISSIONS.md) |
+| Aucune tâche planifiée dans le processus web : tout passe par le worker | `wisal-backend/src/worker.ts:57` |
+| Droits OpenFGA écrits par outbox transactionnelle, appliqués par le worker | `wisal-backend/src/worker.ts:104` |
+| Revalidation du cache du site après écriture | `wisal-backend/src/app.ts:154` (revalidateOnWrite), `wisal-front/src/app/api/revalidate/route.ts:12` |
 | Versions déployées épinglées par commit | `wisal-Deploy/versions.env:7` |
 
 Détail : [`docs/architecture/CROSS_REPOSITORY_ARCHITECTURE.md`](../architecture/CROSS_REPOSITORY_ARCHITECTURE.md).

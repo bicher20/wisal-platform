@@ -14,9 +14,9 @@
 
 Immobilier, Cession et reprise, Financement, Équipement, Emploi, Academy, Aménagement, Travaux, Fournitures, Campus, Laboratoires, Actualités : une fiche par domaine dans [`docs/domains/`](../domains/IMMOBILIER.md), générée depuis le code (pages, endpoints, tables, droits, tâches, tests).
 
-## Chiffres mesurés (index du 22/12/2026)
+## Chiffres mesurés
 
-Mesurés par `wisal audit` sur les commits de [`config/reference.json`](../../config/reference.json) : 617 routes d'API, 105 tables, 62 types énumérés, 53 migrations, 22 tâches de fond, 101 pages publiques, 57 écrans d'administration, 307 appels d'API dans le site et 375 dans l'admin (tous rattachés à une route), 10 services Docker. Valeurs à jour : `reports/AUDIT.md`.
+Routes, tables, types énumérés, migrations, tâches, pages, écrans, appels d'API et services : [`reports/AUDIT.md`](../../reports/AUDIT.md), produit par `wisal audit` sur les commits de [`config/reference.json`](../../config/reference.json). Ils ne sont pas recopiés ici, et `wisal fraicheur` vérifie qu'ils correspondent au code.
 
 ## Documents de référence
 

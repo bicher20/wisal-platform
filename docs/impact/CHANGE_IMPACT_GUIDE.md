@@ -45,4 +45,4 @@ Sortie : `reports/impact/<demande>.md` (18 sections + graphe Mermaid) et `.json`
 
 ## 5. Après la modification
 
-Une fois les PR fusionnées dans les dépôts : `git submodule update --remote`, `./wisal audit`, `./wisal graph`, `./wisal validate`, commit du dépôt central.
+Une fois les PR fusionnées dans les dépôts : `git submodule update --remote`, `./wisal audit`, `./wisal graph`, `./wisal fraicheur`, commit du dépôt central.

@@ -14,7 +14,7 @@
 4. Ordre conseillé (repris par le rapport d'impact) : migration → backend (+ tests d'API) → admin → site → wisal-Deploy.
 5. Contrôles locaux (`npm run lint`, `typecheck`, `test`, `build`), push de la branche, PR, **CI verte** dans chaque dépôt.
 6. Fusion des PR dans l'ordre des dépendances (backend avant les consommateurs d'un nouveau contrat ; contrat rétrocompatible).
-7. Dépôt central : `git submodule update --remote`, `./wisal audit`, `./wisal graph`, `./wisal validate`, commit.
+7. Dépôt central : `git submodule update --remote`, mise à jour de `config/reference.json`, `./wisal audit`, `./wisal graph`, `./wisal fraicheur`, commit, puis `./wisal validate` (il compare au commit).
 8. Mise en ligne : [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
 ## Sous-modules : pièges

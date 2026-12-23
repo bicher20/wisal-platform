@@ -33,9 +33,7 @@ Le produit **existe**. Ce qui lui manque, c'est le **lien entre les besoins** et
 ## B. Diagnostic technique
 
 **Forces mesurées** (sources : `wisal audit` et les CI) :
-- 617 routes, dont les 320 routes admin sont toutes protégées ;
-- 105 tables avant L8, 55 migrations (0000 à 0054) ;
-- 22 tâches de fond BullMQ ;
+- routes admin toutes protégées (volumes à jour : [`reports/AUDIT.md`](../../reports/AUDIT.md)) ;
 - environ 612 tests d'API sur une vraie base en CI ;
 - CI verte sur main pour les 4 dépôts, avec analyse des secrets (gitleaks) et des dépendances (osv-scanner) ;
 - règle « rien en dur » : tous les textes du site passent par le dictionnaire du CMS ;

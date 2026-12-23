@@ -1,5 +1,7 @@
 # Audit post-push (22/12/2026)
 
+> Document daté : chiffres et numéros de ligne valent pour les commits du tableau ci-dessous. Valeurs actuelles : [`reports/AUDIT.md`](../../reports/AUDIT.md) et [`PERMISSIONS.md`](../integrations/PERMISSIONS.md).
+
 Comparaison entre la version auditée le matin (commits de `wisal-Deploy/versions.env:7`, versions du 20-21/12) et le point de référence du dépôt central ([`config/reference.json`](../../config/reference.json)). Méthode : `git diff --stat`, lecture des commits, CI GitHub des commits de tête, et index du dépôt central (`wisal audit`).
 
 ## Point de référence
@@ -74,7 +76,7 @@ Analyse Knip (lecture seule, à vérifier avant toute action) :
 | Incohérences frontend/backend | aucune : 307 appels du site et 375 de l'admin rattachés à une route, 0 inconnu |
 | Contrats API incompatibles | aucun changement de contrat sur `main` |
 | Modèles de données redondants | aucun changement ; tables partagées connues (`listings`, `leads`, `pro_profiles`) |
-| Problèmes d'autorisations | aucun nouveau ; écarts d'affichage `/credits` et `/quartiers` corrigés ; 320/320 routes admin contrôlées |
+| Problèmes d'autorisations | aucun nouveau ; écarts d'affichage `/credits` et `/quartiers` corrigés ; toutes les routes admin contrôlées |
 | Dépendances inutiles | trois retirées ; restent `@dnd-kit/sortable` (admin) et un fichier probablement mort (site) |
 | Difficultés de déploiement | CI de `wisal-Deploy` désormais verte ; restent : non déployé, doublon `deploy/`, mode de repli du contrat d'environnement |
 
