@@ -1,0 +1,48 @@
+name: CI
+
+# Contrôles du dépôt central : sous-modules, outils, documents. Rien n'est compilé ni déployé ici ; chaque application a
+# sa propre CI. Pas de filtre de chemin : « plateforme » est prévu comme contrôle obligatoire, il doit toujours démarrer.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Un groupe par commit sur main : dans un groupe commun, GitHub annule l'exécution en attente dès qu'une autre arrive.
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  plateforme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Historique complet : « sync-check » vérifie que chaque commit enregistré est bien sur la branche main du sous-module
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Syntaxe des scripts
+        run: |
+          set -euo pipefail
+          git ls-files -z -- '*.mjs' | xargs -0 -n1 node --check
+          bash -n wisal
+      - name: Sous-modules (commits enregistrés présents sur main)
+        run: ./wisal sync-check
+      - name: Références (sous-modules, fichiers et lignes cités, liens)
+        run: ./wisal validate
+      - name: Fraîcheur (index, cartes, domaines, audit)
+        run: ./wisal fraicheur
+      - name: Tests des outils (dont le moteur d'impact)
+        run: npm test
