@@ -13,10 +13,10 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/campus`, `/api/a
 
 - `/campus/evenements/[slug]` — `wisal-front/src/app/campus/evenements/[slug]/page.tsx`
 - `/campus` — `wisal-front/src/app/campus/page.tsx`
+- `/career/[slug]` — `wisal-front/src/app/career/[slug]/page.tsx`
 - `/career/metier/[slug]` — `wisal-front/src/app/career/metier/[slug]/page.tsx`
 - `/career` — `wisal-front/src/app/career/page.tsx`
 - `/career/ville/[city]` — `wisal-front/src/app/career/ville/[city]/page.tsx`
-- `/career/[slug]` — `wisal-front/src/app/career/[slug]/page.tsx`
 
 ## Composants et modules du site qui appellent l'API du domaine
 

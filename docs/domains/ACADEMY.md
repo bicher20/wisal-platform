@@ -11,19 +11,19 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/
 
 ## Pages du site
 
+- `/academy/[slug]` — `wisal-front/src/app/academy/[slug]/page.tsx`
 - `/academy` — `wisal-front/src/app/academy/page.tsx`
 - `/academy/theme/[slug]` — `wisal-front/src/app/academy/theme/[slug]/page.tsx`
-- `/academy/[slug]` — `wisal-front/src/app/academy/[slug]/page.tsx`
+- `/espace/academy/organisateur/[id]` — `wisal-front/src/app/espace/academy/organisateur/[id]/page.tsx`
 - `/espace/academy/organisateur/nouvelle` — `wisal-front/src/app/espace/academy/organisateur/nouvelle/page.tsx`
 - `/espace/academy/organisateur` — `wisal-front/src/app/espace/academy/organisateur/page.tsx`
-- `/espace/academy/organisateur/[id]` — `wisal-front/src/app/espace/academy/organisateur/[id]/page.tsx`
 - `/espace/academy` — `wisal-front/src/app/espace/academy/page.tsx`
 
 ## Composants et modules du site qui appellent l'API du domaine
 
+- `wisal-front/src/app/espace/academy/organisateur/[id]/page.tsx`
 - `wisal-front/src/app/espace/academy/organisateur/nouvelle/page.tsx`
 - `wisal-front/src/app/espace/academy/organisateur/page.tsx`
-- `wisal-front/src/app/espace/academy/organisateur/[id]/page.tsx`
 - `wisal-front/src/app/espace/academy/page.tsx`
 - `wisal-front/src/components/academy/sessions-panel.tsx`
 - `wisal-front/src/lib/academy/client.ts`
@@ -142,11 +142,11 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/e2e-academy.mjs`
 - e2e `wisal-backend/e2e/e2e-crud-all.mjs`
 - e2e `wisal-backend/e2e/e2e-reliquats-4.mjs`
-- site `wisal-front/src/lib/academy/__tests__/format.test.ts`
-- site `wisal-front/src/lib/academy/__tests__/text.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
+- site `wisal-front/src/lib/academy/__tests__/format.test.ts`
+- site `wisal-front/src/lib/academy/__tests__/text.test.ts`
 
 ## Dépendances envers les autres domaines
 

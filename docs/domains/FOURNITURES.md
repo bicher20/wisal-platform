@@ -11,9 +11,9 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/a
 
 ## Pages du site
 
+- `/academy/[slug]` — `wisal-front/src/app/academy/[slug]/page.tsx`
 - `/academy` — `wisal-front/src/app/academy/page.tsx`
 - `/academy/theme/[slug]` — `wisal-front/src/app/academy/theme/[slug]/page.tsx`
-- `/academy/[slug]` — `wisal-front/src/app/academy/[slug]/page.tsx`
 - `/apercu` — `wisal-front/src/app/apercu/page.tsx`
 - `/ar/[slug]` — `wisal-front/src/app/ar/[slug]/page.tsx`
 - `/badges-de-confiance` — `wisal-front/src/app/badges-de-confiance/page.tsx`
@@ -23,10 +23,10 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/a
 - `/campus/evenements/[slug]` — `wisal-front/src/app/campus/evenements/[slug]/page.tsx`
 - `/campus` — `wisal-front/src/app/campus/page.tsx`
 - `/candidats` — `wisal-front/src/app/candidats/page.tsx`
+- `/career/[slug]` — `wisal-front/src/app/career/[slug]/page.tsx`
 - `/career/metier/[slug]` — `wisal-front/src/app/career/metier/[slug]/page.tsx`
 - `/career` — `wisal-front/src/app/career/page.tsx`
 - `/career/ville/[city]` — `wisal-front/src/app/career/ville/[city]/page.tsx`
-- `/career/[slug]` — `wisal-front/src/app/career/[slug]/page.tsx`
 - `/cgv` — `wisal-front/src/app/cgv/page.tsx`
 - `/conditions/accepter` — `wisal-front/src/app/conditions/accepter/page.tsx`
 - `/conditions` — `wisal-front/src/app/conditions/page.tsx`
@@ -36,50 +36,50 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/a
 - `/design` — `wisal-front/src/app/design/page.tsx`
 - `/design/pro/[slug]` — `wisal-front/src/app/design/pro/[slug]/page.tsx`
 - `/design/projet` — `wisal-front/src/app/design/projet/page.tsx`
+- `/equip/[slug]` — `wisal-front/src/app/equip/[slug]/page.tsx`
 - `/equip/categorie/[slug]` — `wisal-front/src/app/equip/categorie/[slug]/page.tsx`
 - `/equip/comparer` — `wisal-front/src/app/equip/comparer/page.tsx`
 - `/equip/occasion` — `wisal-front/src/app/equip/occasion/page.tsx`
 - `/equip` — `wisal-front/src/app/equip/page.tsx`
-- `/equip/[slug]` — `wisal-front/src/app/equip/[slug]/page.tsx`
+- `/espace/academy/organisateur/[id]` — `wisal-front/src/app/espace/academy/organisateur/[id]/page.tsx`
 - `/espace/academy/organisateur/nouvelle` — `wisal-front/src/app/espace/academy/organisateur/nouvelle/page.tsx`
 - `/espace/academy/organisateur` — `wisal-front/src/app/espace/academy/organisateur/page.tsx`
-- `/espace/academy/organisateur/[id]` — `wisal-front/src/app/espace/academy/organisateur/[id]/page.tsx`
 - `/espace/academy` — `wisal-front/src/app/espace/academy/page.tsx`
 - `/espace/alertes` — `wisal-front/src/app/espace/alertes/page.tsx`
 - `/espace/annonces` — `wisal-front/src/app/espace/annonces/page.tsx`
 - `/espace/career/candidatures` — `wisal-front/src/app/espace/career/candidatures/page.tsx`
 - `/espace/career/candidatures-recues/[id]` — `wisal-front/src/app/espace/career/candidatures-recues/[id]/page.tsx`
 - `/espace/career/cvtheque` — `wisal-front/src/app/espace/career/cvtheque/page.tsx`
+- `/espace/career/offres/[id]` — `wisal-front/src/app/espace/career/offres/[id]/page.tsx`
 - `/espace/career/offres/nouvelle` — `wisal-front/src/app/espace/career/offres/nouvelle/page.tsx`
 - `/espace/career/offres` — `wisal-front/src/app/espace/career/offres/page.tsx`
-- `/espace/career/offres/[id]` — `wisal-front/src/app/espace/career/offres/[id]/page.tsx`
 - `/espace/career` — `wisal-front/src/app/espace/career/page.tsx`
 - `/espace/career/profil` — `wisal-front/src/app/espace/career/profil/page.tsx`
+- `/espace/cessions/[id]` — `wisal-front/src/app/espace/cessions/[id]/page.tsx`
 - `/espace/cessions/demandes` — `wisal-front/src/app/espace/cessions/demandes/page.tsx`
 - `/espace/cessions` — `wisal-front/src/app/espace/cessions/page.tsx`
-- `/espace/cessions/[id]` — `wisal-front/src/app/espace/cessions/[id]/page.tsx`
 - `/espace/commandes` — `wisal-front/src/app/espace/commandes/page.tsx`
 - `/espace/credits` — `wisal-front/src/app/espace/credits/page.tsx`
-- `/espace/demandes` — `wisal-front/src/app/espace/demandes/page.tsx`
 - `/espace/demandes/[id]` — `wisal-front/src/app/espace/demandes/[id]/page.tsx`
+- `/espace/demandes` — `wisal-front/src/app/espace/demandes/page.tsx`
 - `/espace/favoris` — `wisal-front/src/app/espace/favoris/page.tsx`
 - `/espace/lab/commandes/[id]` — `wisal-front/src/app/espace/lab/commandes/[id]/page.tsx`
 - `/espace/lab/fiche` — `wisal-front/src/app/espace/lab/fiche/page.tsx`
 - `/espace/lab/nouveau` — `wisal-front/src/app/espace/lab/nouveau/page.tsx`
 - `/espace/lab` — `wisal-front/src/app/espace/lab/page.tsx`
-- `/espace/messages` — `wisal-front/src/app/espace/messages/page.tsx`
 - `/espace/messages/[id]` — `wisal-front/src/app/espace/messages/[id]/page.tsx`
+- `/espace/messages` — `wisal-front/src/app/espace/messages/page.tsx`
 - `/espace/notifications` — `wisal-front/src/app/espace/notifications/page.tsx`
 - `/espace` — `wisal-front/src/app/espace/page.tsx`
-- `/espace/pro/demandes` — `wisal-front/src/app/espace/pro/demandes/page.tsx`
 - `/espace/pro/demandes/[id]` — `wisal-front/src/app/espace/pro/demandes/[id]/page.tsx`
+- `/espace/pro/demandes` — `wisal-front/src/app/espace/pro/demandes/page.tsx`
 - `/espace/pro` — `wisal-front/src/app/espace/pro/page.tsx`
 - `/espace/profil` — `wisal-front/src/app/espace/profil/page.tsx`
-- `/espace/projets` — `wisal-front/src/app/espace/projets/page.tsx`
 - `/espace/projets/[id]` — `wisal-front/src/app/espace/projets/[id]/page.tsx`
+- `/espace/projets` — `wisal-front/src/app/espace/projets/page.tsx`
+- `/espace/reventes/[id]` — `wisal-front/src/app/espace/reventes/[id]/page.tsx`
 - `/espace/reventes/nouvelle` — `wisal-front/src/app/espace/reventes/nouvelle/page.tsx`
 - `/espace/reventes` — `wisal-front/src/app/espace/reventes/page.tsx`
-- `/espace/reventes/[id]` — `wisal-front/src/app/espace/reventes/[id]/page.tsx`
 - `/finance/demande` — `wisal-front/src/app/finance/demande/page.tsx`
 - `/finance` — `wisal-front/src/app/finance/page.tsx`
 - `/immo/annonce/[slug]` — `wisal-front/src/app/immo/annonce/[slug]/page.tsx`
@@ -88,23 +88,23 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/a
 - `/immo/type/[slug]` — `wisal-front/src/app/immo/type/[slug]/page.tsx`
 - `/immo/ville/[city]` — `wisal-front/src/app/immo/ville/[city]/page.tsx`
 - `/inscription` — `wisal-front/src/app/inscription/page.tsx`
-- `/lab` — `wisal-front/src/app/lab/page.tsx`
 - `/lab/[slug]` — `wisal-front/src/app/lab/[slug]/page.tsx`
-- `/media/categorie/[slug]` — `wisal-front/src/app/media/categorie/[slug]/page.tsx`
-- `/media/guides` — `wisal-front/src/app/media/guides/page.tsx`
-- `/media/guides/[slug]` — `wisal-front/src/app/media/guides/[slug]/page.tsx`
-- `/media` — `wisal-front/src/app/media/page.tsx`
+- `/lab` — `wisal-front/src/app/lab/page.tsx`
 - `/media/[slug]` — `wisal-front/src/app/media/[slug]/page.tsx`
+- `/media/categorie/[slug]` — `wisal-front/src/app/media/categorie/[slug]/page.tsx`
+- `/media/guides/[slug]` — `wisal-front/src/app/media/guides/[slug]/page.tsx`
+- `/media/guides` — `wisal-front/src/app/media/guides/page.tsx`
+- `/media` — `wisal-front/src/app/media/page.tsx`
 - `/mentions-legales` — `wisal-front/src/app/mentions-legales/page.tsx`
 - `/mot-de-passe-oublie` — `wisal-front/src/app/mot-de-passe-oublie/page.tsx`
 - `/` — `wisal-front/src/app/page.tsx`
 - `/paiement/echec` — `wisal-front/src/app/paiement/echec/page.tsx`
 - `/paiement/ok` — `wisal-front/src/app/paiement/ok/page.tsx`
+- `/supply/[slug]` — `wisal-front/src/app/supply/[slug]/page.tsx`
 - `/supply/commande/[code]` — `wisal-front/src/app/supply/commande/[code]/page.tsx`
 - `/supply` — `wisal-front/src/app/supply/page.tsx`
 - `/supply/panier` — `wisal-front/src/app/supply/panier/page.tsx`
 - `/supply/suivi` — `wisal-front/src/app/supply/suivi/page.tsx`
-- `/supply/[slug]` — `wisal-front/src/app/supply/[slug]/page.tsx`
 - `/tags/[slug]` — `wisal-front/src/app/tags/[slug]/page.tsx`
 - `/transfer/annonce/[slug]` — `wisal-front/src/app/transfer/annonce/[slug]/page.tsx`
 - `/transfer/ceder` — `wisal-front/src/app/transfer/ceder/page.tsx`
@@ -311,11 +311,11 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/e2e-backlog-final.mjs`
 - e2e `wisal-backend/e2e/e2e-crud-all.mjs`
 - e2e `wisal-backend/e2e/seed-supply.mts`
-- site `wisal-front/src/lib/stats/__tests__/tracker.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
 - site `wisal-front/src/lib/__tests__/supply-format.test.ts`
+- site `wisal-front/src/lib/stats/__tests__/tracker.test.ts`
 - admin `wisal-admin/src/__tests__/rubrics.test.ts`
 
 ## Dépendances envers les autres domaines
