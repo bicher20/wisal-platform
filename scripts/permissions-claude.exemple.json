@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(./**)",
+      "Edit(./wisal-front/**)", "Edit(./wisal-backend/**)", "Edit(./wisal-admin/**)", "Edit(./wisal-Deploy/**)", "Edit(./wisal-platform/**)", "Edit(./.travail/**)",
+      "Bash(wisal-platform/scripts/wisal-test-bootstrap.sh *)",
+      "Bash(wisal-platform/scripts/wisal-test-cleanup.sh)", "Bash(wisal-platform/scripts/wisal-test-cleanup.sh --arreter)",
+      "Bash(wisal-platform/scripts/banc/banc.sh *)", "Bash(wisal-platform/scripts/banc/suite.sh *)", "Bash(wisal-platform/scripts/banc/parcours.sh *)",
+      "Bash(npm ci)", "Bash(npm run lint)", "Bash(npm run typecheck)", "Bash(npm run build)", "Bash(npm test)", "Bash(npx vitest run *)",
+      "Bash(shellcheck *)", "Bash(colima status)", "Bash(colima start)",
+      "Bash(docker ps *)", "Bash(docker logs *)", "Bash(docker inspect *)", "Bash(docker stats --no-stream *)",
+      "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(git show *)", "Bash(git worktree list)", "Bash(git worktree add *)", "Bash(git fetch *)", "Bash(git add *)", "Bash(git commit *)"
+    ],
+    "ask": ["Bash(git push *)", "Bash(git merge *)", "Bash(docker volume rm *)", "Bash(docker rmi *)", "Bash(wisal-platform/scripts/wisal-test-cleanup.sh --tout)"],
+    "deny": [
+      "Read(./**/.env)", "Read(./**/.env.local)", "Read(./**/.env.production)", "Read(./.wisal-test/test.env)",
+      "Bash(sudo *)", "Bash(docker system prune *)", "Bash(docker volume prune *)", "Bash(git push --force *)", "Bash(git push -f *)", "Bash(gh pr merge *)", "Bash(gh pr close *)",
+      "Bash(*versions.sh publier*)"
+    ]
+  }
+}

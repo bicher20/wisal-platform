@@ -1,0 +1,29 @@
+# Services locaux de test, joignables de ce seul poste (127.0.0.1). Lancés par scripts/wisal-test-bootstrap.sh --setup.
+name: wisal-test
+x-commun: &commun
+  labels: { ma.wisal.test: "1" }
+  restart: "no"
+services:
+  postgres:
+    <<: *commun
+    image: wisal-banc:base
+    command: ["serveur-postgres"]
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["pg:/pg"]
+    healthcheck: { test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"], interval: 2s, retries: 30 }
+    mem_limit: 1536m
+  redis:
+    <<: *commun
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    command: ["redis-server", "--save", "", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    ports: ["127.0.0.1:56379:6379"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 2s, retries: 30 }
+    mem_limit: 384m
+  openfga:
+    <<: *commun
+    image: openfga/openfga:v1.18.1@sha256:efde89d24487da1a8bc37d85b61341f1fb7024943a1ded65f4b7d51a75666688
+    command: ["run", "--datastore-engine", "memory", "--playground-enabled=false", "--authn-method", "preshared", "--authn-preshared-keys", "${OPENFGA_API_TOKEN:?lancer wisal-test-bootstrap.sh --setup}"]
+    ports: ["127.0.0.1:58080:8080"]
+    mem_limit: 512m
+volumes:
+  pg: { labels: { ma.wisal.test: "1" } }
