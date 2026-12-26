@@ -1,6 +1,6 @@
 # Carte des dépendances
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@34a7726). Ne pas modifier à la main : relancer `wisal graph`.
 
 Dépendances entre modules du backend (imports statiques), puis dossiers du site et de l'admin vers les modules d'API qu'ils appellent. Une flèche « A → B » signifie : modifier B peut casser A.
 
@@ -8,54 +8,54 @@ Dépendances entre modules du backend (imports statiques), puis dossiers du site
 
 | Module | Dépend de | Est utilisé par |
 |---|---|---|
-| academy | audit, authz, consents, content, emails, leads, listings, notifications, payments, settings, shared, tags, taxonomy | account, admin-content, content, taxonomy |
-| account | academy, audit, auth, authz, career, content, credits, designbuild, documents, emails, leads, listings, notifications, organizations, shared, supply, transfer | admin-content, automations |
-| admin | audit, auth, authz, emails, leads, mfa, organizations, shared, team-notifications |  |
-| admin-content | academy, account, audit, auth, authz, career, content, designbuild, documents, emails, equip, immo, leads, listings, notifications, organizations, privacy, settings, shared, supply, tags, transfer, uploads | career, equip, listings, stats, supply |
+| academy | audit, authz, consents, content, emails, leads, listings, notifications, organizations, payments, search, settings, shared, tags, taxonomy | account, admin-content, content, taxonomy |
+| account | academy, audit, auth, authz, career, consents, content, credits, designbuild, documents, emails, leads, listings, notifications, organizations, shared, supply, transfer | admin-content, automations |
+| admin | audit, auth, authz, emails, leads, mfa, organizations, search, shared, team-notifications |  |
+| admin-content | academy, account, audit, auth, authz, career, consents, content, designbuild, documents, emails, equip, immo, leads, listings, notifications, organizations, privacy, search, settings, shared, supply, tags, transfer, uploads | career, equip, listings, stats, supply |
 | ads | audit, authz, leads, mediatheque, shared |  |
 | alerts | career, emails, geo, immo, listings, shared, transfer |  |
-| auth | audit, authz, content, credits, emails, leads, mfa, settings, shared | account, admin, admin-content, designbuild, equip, immo, leads, newsletter, shared, stats, supply |
-| authz | settings, shared | academy, account, admin, admin-content, ads, auth, automations, career, chat, cms, consents, content, credits, demo, designbuild, emails, equip, finance, geo, lab, leads, listings, media, mediatheque, moderation, organizations, outbox, payments, privacy, promotions, seo, settings, stats, stockage, supply, tags, taxonomy, team-notifications, transfer, visuels |
+| auth | audit, authz, content, credits, emails, leads, mfa, organizations, settings, shared | account, admin, admin-content, designbuild, equip, immo, leads, newsletter, shared, stats, supply |
+| authz | settings, shared | academy, account, admin, admin-content, ads, auth, automations, career, chat, cms, consents, content, credits, demo, designbuild, emails, equip, finance, geo, health, lab, leads, listings, media, mediatheque, moderation, organizations, outbox, payments, privacy, promotions, seo, settings, stats, stockage, supply, tags, taxonomy, team-notifications, transfer, visuels |
 | automations | account, audit, authz, career, cms, documents, emails, leads, listings, media, newsletter, notifications, settings, shared, stats, stockage, taxonomy, team-notifications | emails |
-| career | admin-content, audit, authz, content, credits, documents, emails, leads, listings, notifications, organizations, settings, shared, tags, taxonomy | account, admin-content, alerts, automations, content, taxonomy |
+| career | admin-content, audit, authz, content, credits, documents, emails, leads, listings, notifications, organizations, search, settings, shared, tags, taxonomy | account, admin-content, alerts, automations, content, documents, taxonomy |
 | chat | audit, authz, emails, notifications, shared, team-notifications |  |
 | cms | audit, authz, emails, leads, media, mediatheque, shared, site, uploads | automations, emails, media, seo, supply |
-| consents | audit, authz, content, emails, leads, notifications, shared, team-notifications | academy, designbuild, emails, equip, finance, immo, leads, transfer |
+| consents | audit, authz, content, emails, leads, notifications, search, shared, team-notifications | academy, account, admin-content, designbuild, emails, equip, finance, immo, leads, organizations, transfer |
 | content | academy, audit, authz, career, designbuild, equip, finance, immo, lab, leads, shared, tags, transfer | academy, account, admin-content, auth, career, consents, designbuild, emails, equip, finance, immo, lab, leads, listings, media, newsletter, notifications, payments, promotions, shared, site, stats, supply, tags, transfer |
 | credits | audit, authz, leads, notifications, payments, settings, shared | account, auth, career, payments |
 | demo | audit, authz, documents, shared, uploads |  |
-| designbuild | audit, auth, authz, consents, content, documents, emails, leads, notifications, settings, shared, tags, taxonomy, uploads | account, admin-content, content, taxonomy |
-| documents | audit, listings, settings, shared | account, admin-content, automations, career, demo, designbuild, finance, lab, leads, listings, privacy, stockage, transfer |
-| emails | audit, authz, automations, cms, consents, content, leads, notifications, settings, shared | academy, account, admin, admin-content, alerts, auth, automations, career, chat, cms, consents, designbuild, geo, lab, leads, newsletter, organizations, outbox, payments, settings, supply, team-notifications |
+| designbuild | audit, auth, authz, consents, content, documents, emails, leads, notifications, organizations, search, settings, shared, tags, taxonomy, uploads | account, admin-content, content, taxonomy |
+| documents | audit, career, listings, settings, shared | account, admin-content, automations, career, demo, designbuild, finance, lab, leads, listings, privacy, stockage, transfer |
+| emails | audit, authz, automations, cms, consents, content, leads, notifications, search, settings, shared | academy, account, admin, admin-content, alerts, auth, automations, career, chat, cms, consents, designbuild, geo, lab, leads, newsletter, organizations, outbox, payments, settings, supply, team-notifications |
 | equip | admin-content, audit, auth, authz, consents, content, leads, listings, notifications, search, settings, shared, taxonomy, uploads | admin-content, content |
 | finance | authz, consents, content, documents, leads, settings, shared, taxonomy | content, taxonomy |
-| geo | audit, authz, emails, notifications, settings, shared, team-notifications | alerts, immo, listings, settings |
-| health | outbox, shared |  |
+| geo | audit, authz, emails, notifications, search, settings, shared, team-notifications | alerts, immo, listings, settings |
+| health | authz, outbox, shared |  |
 | immo | auth, consents, content, geo, listings, shared, taxonomy, uploads | admin-content, alerts, content, taxonomy |
-| lab | audit, authz, content, documents, emails, notifications, shared, taxonomy, uploads | content, taxonomy |
-| leads | audit, auth, authz, consents, content, documents, emails, notifications, organizations, settings, shared, stats, tags, team-notifications | academy, account, admin, admin-content, ads, auth, automations, career, cms, consents, content, credits, designbuild, emails, equip, finance, listings, maintenance, moderation, promotions, stats, supply, transfer, visuels |
+| lab | audit, authz, content, documents, emails, notifications, organizations, search, shared, taxonomy, uploads | content, taxonomy |
+| leads | audit, auth, authz, consents, content, documents, emails, notifications, organizations, search, settings, shared, stats, tags, team-notifications | academy, account, admin, admin-content, ads, auth, automations, career, cms, consents, content, credits, designbuild, emails, equip, finance, listings, maintenance, moderation, promotions, stats, supply, transfer, visuels |
 | listings | admin-content, audit, authz, content, documents, geo, leads, notifications, organizations, payments, promotions, search, settings, shared, tags, transfer, uploads | academy, account, admin-content, alerts, automations, career, documents, equip, immo, moderation, organizations, promotions, search, transfer |
 | maintenance | audit, leads, settings, shared |  |
 | media | audit, authz, cms, content, search, shared, tags, taxonomy | automations, cms |
-| mediatheque | audit, authz, settings, shared, stockage, uploads | ads, cms, stockage, visuels |
-| mfa | audit, shared | admin, auth |
-| moderation | audit, authz, leads, listings, promotions, shared |  |
+| mediatheque | audit, authz, search, settings, shared, stockage, uploads | ads, cms, seo, stockage, visuels |
+| mfa | audit, organizations, shared | admin, auth |
+| moderation | audit, authz, leads, listings, promotions, search, shared |  |
 | newsletter | auth, content, emails, shared | automations |
 | notifications | content, shared | academy, account, admin-content, automations, career, chat, consents, credits, designbuild, emails, equip, geo, lab, leads, listings, organizations, outbox, payments, promotions, supply, transfer |
-| organizations | audit, authz, emails, listings, notifications, settings, shared, team-notifications | account, admin, admin-content, career, leads, listings |
+| organizations | audit, authz, consents, emails, listings, notifications, settings, shared, team-notifications | academy, account, admin, admin-content, auth, career, designbuild, lab, leads, listings, mfa |
 | outbox | audit, authz, emails, notifications, shared, team-notifications | health |
-| payments | audit, authz, content, credits, emails, notifications, settings, shared, stats, team-notifications | academy, credits, listings, promotions, supply |
+| payments | audit, authz, content, credits, emails, notifications, search, settings, shared, stats, team-notifications | academy, credits, listings, promotions, supply |
 | privacy | audit, authz, documents, settings, shared, transfer | admin-content, settings |
 | promotions | audit, authz, content, leads, listings, notifications, payments, settings, shared | listings, moderation |
-| search | listings, shared | equip, listings, media, supply |
-| seo | audit, authz, cms, settings, shared, tags |  |
+| search | listings, shared | academy, admin, admin-content, career, consents, designbuild, emails, equip, geo, lab, leads, listings, media, mediatheque, moderation, payments, supply, tags |
+| seo | audit, authz, cms, mediatheque, settings, shared, tags |  |
 | settings | audit, authz, emails, geo, privacy, shared, site | academy, admin-content, auth, authz, automations, career, credits, designbuild, documents, emails, equip, finance, geo, leads, listings, maintenance, mediatheque, organizations, payments, privacy, promotions, seo, shared, site, stats, stockage, supply, team-notifications, transfer, uploads, visuels |
 | shared | auth, content, settings | academy, account, admin, admin-content, ads, alerts, auth, authz, automations, career, chat, cms, consents, content, credits, demo, designbuild, documents, emails, equip, finance, geo, health, immo, lab, leads, listings, maintenance, media, mediatheque, mfa, moderation, newsletter, notifications, organizations, outbox, payments, privacy, promotions, search, seo, settings, site, stats, stockage, supply, tags, taxonomy, team-notifications, transfer, uploads, visuels |
 | site | content, settings, shared | cms, settings, supply |
 | stats | admin-content, audit, auth, authz, content, leads, settings, shared | automations, leads, payments |
 | stockage | audit, authz, documents, mediatheque, settings, shared, uploads | automations, mediatheque |
 | supply | admin-content, audit, auth, authz, cms, content, emails, leads, notifications, payments, search, settings, shared, site, tags, taxonomy, uploads | account, admin-content |
-| tags | audit, authz, content, shared | academy, admin-content, career, content, designbuild, leads, listings, media, seo, supply, taxonomy |
+| tags | audit, authz, content, search, shared | academy, admin-content, career, content, designbuild, leads, listings, media, seo, supply, taxonomy |
 | taxonomy | academy, audit, authz, career, designbuild, finance, immo, lab, shared, tags, transfer | academy, automations, career, designbuild, equip, finance, immo, lab, media, supply, transfer |
 | team-notifications | audit, authz, emails, settings, shared | admin, automations, chat, consents, geo, leads, organizations, outbox, payments |
 | transfer | audit, authz, consents, content, documents, leads, listings, notifications, settings, shared, taxonomy, uploads | account, admin-content, alerts, content, listings, privacy, taxonomy |
@@ -88,7 +88,7 @@ Dépendances entre modules du backend (imports statiques), puis dossiers du site
 | `src/components/transfer` | leads, transfer |
 | `src/lib/academy` | academy |
 | `src/lib/career` | career, cms |
-| `src/lib/consents.ts` | consents |
+| `src/lib/consents.ts` | academy, consents |
 | `src/lib/content` | cms, content, seo |
 | `src/lib/designbuild` | designbuild |
 | `src/lib/equip` | equip |
@@ -124,6 +124,7 @@ Dépendances entre modules du backend (imports statiques), puis dossiers du site
 | `src/components/cms` | mediatheque, visuels |
 | `src/components/content` | academy, admin-content, designbuild, lab, leads, taxonomy |
 | `src/components/crm` | consents, leads |
+| `src/components/devices.tsx` | account |
 | `src/components/documents-list.tsx` | finance |
 | `src/components/equip` | equip |
 | `src/components/geo` | geo |
@@ -166,4 +167,4 @@ Dépendances entre modules du backend (imports statiques), puis dossiers du site
 - `x-hardening` (&hardening) : postgres, redis, openfga-migrate, openfga, clamav, photon — `wisal-Deploy/dokploy/docker-compose.yml:33`
 - `x-sans-capacites` (&sans-capacites) : api, worker, statique, umami-init, umami, umami-admin, sauvegarde, supervision — `wisal-Deploy/dokploy/docker-compose.yml:41`
 - `x-backend-env` (&backend-env) : api, worker — `wisal-Deploy/dokploy/docker-compose.yml:49`
-- `services.api` (&construction-api) : api, worker — `wisal-Deploy/dokploy/docker-compose.yml:259`
+- `services.api` (&construction-api) : api, worker — `wisal-Deploy/dokploy/docker-compose.yml:263`

@@ -12,7 +12,7 @@
 | Fonction | Contexte | Méthode | Preuve |
 |---|---|---|---|
 | `serverGet` | rendu serveur, cache Next | GET | `wisal-front/src/lib/api.ts:28` |
-| `clientFetch` | navigateur, cookies + CSRF, renouvellement de session | explicite, sinon POST si corps, sinon GET | `wisal-front/src/lib/api.ts:66` |
+| `clientFetch` | navigateur, cookies + CSRF, renouvellement de session | explicite, sinon POST si corps, sinon GET | `wisal-front/src/lib/api.ts:74` |
 | `supplyFetch` | panier Fournitures (jeton de panier) | idem | `wisal-front/src/lib/supply/client.ts:38` |
 
 ## Règles structurantes

@@ -1,4 +1,4 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576
+%% Généré par tools/graph.mjs depuis wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@34a7726
 erDiagram
   academy_courses {
     uuid id PK
@@ -199,6 +199,12 @@ erDiagram
     text email PK
     text reason
     text detail
+    timestamp created_at
+  }
+  idempotency_keys {
+    uuid user_id FK
+    text key
+    integer status
     timestamp created_at
   }
   neighborhoods {
@@ -828,6 +834,7 @@ erDiagram
   users ||--o{ project_forwards : "forwarded_by_id"
   project_forwards ||--o{ project_quotes : "forward_id"
   users ||--o{ project_quotes : "created_by_id"
+  users ||--o{ idempotency_keys : "user_id"
   organizations ||--o{ lab_profiles : "organization_id"
   organizations ||--o{ lab_profile_photos : "organization_id"
   organizations ||--o{ lab_orders : "lab_organization_id"

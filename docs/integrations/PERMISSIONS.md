@@ -1,6 +1,6 @@
 # Droits et autorisations
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@34a7726). Ne pas modifier à la main : relancer `wisal graph`.
 
 Modèle OpenFGA : `wisal-backend/authz/model.fga`. Les droits sont toujours contrôlés par l'API ; l'admin masque seulement les écrans (SECTION_PERMISSIONS).
 
@@ -35,7 +35,7 @@ Source : `wisal-backend/authz/model.fga:8`
 | `can_moderate` | moderator | 19 | 0 |
 | `can_manage_leads` | sales | 28 | 19 |
 | `can_edit_content` | editor | 75 | 1 |
-| `can_manage_catalog` | editor or sales | 40 | 1 |
+| `can_manage_catalog` | editor or sales | 40 | 0 |
 | `can_manage_notifications` | notifications_manager | 21 | 0 |
 | `can_manage_promotions` | sales or moderator | 5 | 0 |
 | `can_manage_orders` | sales | 12 | 0 |
@@ -47,7 +47,7 @@ Source : `wisal-backend/authz/model.fga:8`
 | `can_manage_content` | moderator | 27 | 18 |
 | `can_manage_wisal_content` | editor or moderator | 46 | 0 |
 | `can_purge_content` | super_admin | 1 | 0 |
-| `can_manage_accounts` | moderator | 16 | 0 |
+| `can_manage_accounts` | moderator | 18 | 0 |
 | `can_erase_accounts` | super_admin | 1 | 0 |
 | `can_view_audit` | moderator | 1 | 0 |
 | `can_view_stats` | sales or moderator | 11 | 0 |
@@ -155,9 +155,9 @@ Source : `wisal-backend/authz/model.fga:133`
 
 - aucune : 101 routes
 - facultative : 21 routes
-- obligatoire : 546 routes
+- obligatoire : 548 routes
 
-Routes `/api/admin` avec un contrôle de droit identifié : 349 / 349.
+Routes `/api/admin` avec un contrôle de droit identifié : 351 / 351.
 
 ## Écrans de l'admin (affichage)
 

@@ -3,8 +3,8 @@
 ## Organisation
 
 - `src/app/(admin)/` : écrans (rendu navigateur derrière la connexion) : tableau de bord, CRM (pipeline, liste, configuration, fiche), modération, rubriques, CMS, communication, utilisateurs et équipe, paramètres.
-- `src/components/admin-shell.tsx` : menu et garde d'accès — sans session → `/connexion`, compte non-équipe → `/acces-refuse`, sans double authentification → `/securite` (`wisal-admin/src/components/admin-shell.tsx:176`).
-- `src/lib/api.ts` : seul point d'appel à l'API (cookies, CSRF, renouvellement, messages en français) (`wisal-admin/src/lib/api.ts:170`).
+- `src/components/admin-shell.tsx` : menu et garde d'accès — sans session → `/connexion`, compte non-équipe → `/acces-refuse`, sans double authentification → `/securite` (`wisal-admin/src/components/admin-shell.tsx:209`).
+- `src/lib/api.ts` : seul point d'appel à l'API (cookies, CSRF, renouvellement, messages en français) (`wisal-admin/src/lib/api.ts:172`).
 - `src/lib/permissions.ts` : droits d'**affichage** par préfixe d'URL ; l'API reste la seule autorité (`wisal-admin/src/lib/permissions.ts:14`).
 
 ## Domaines gérés

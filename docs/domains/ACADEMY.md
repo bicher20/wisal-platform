@@ -1,23 +1,54 @@
 # Domaine : Academy et formation
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@34a7726). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/admin/academy` ; modules `academy`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 27 routes (3 d'administration), 3 tables propres, 7 pages du site, 1 écrans d'admin, 2 tâches, 19 fichiers de tests d'API/e2e.
-- Tables écrites par les routes du domaine : academy_registrations, academy_sessions, payment_events, payments, consent_texts, lead_events, leads, partners, lead_consents, lead_routing_rules, audit_logs, staff_notifications, notifications, academy_courses, tag_links.
+- 27 routes (3 d'administration), 3 tables propres, 38 pages du site, 1 écrans d'admin, 2 tâches, 22 fichiers de tests d'API/e2e.
+- Tables écrites par les routes du domaine : academy_registrations, academy_sessions, leads, payment_events, payments, consent_texts, lead_events, partners, lead_consents, lead_routing_rules, audit_logs, staff_notifications, notifications, academy_courses, tag_links.
 
 ## Pages du site
 
 - `/academy/[slug]` — `wisal-front/src/app/academy/[slug]/page.tsx`
 - `/academy` — `wisal-front/src/app/academy/page.tsx`
 - `/academy/theme/[slug]` — `wisal-front/src/app/academy/theme/[slug]/page.tsx`
+- `/accords` — `wisal-front/src/app/accords/page.tsx`
+- `/apercu` — `wisal-front/src/app/apercu/page.tsx`
+- `/build/devis` — `wisal-front/src/app/build/devis/page.tsx`
+- `/build` — `wisal-front/src/app/build/page.tsx`
+- `/build/pro/[slug]` — `wisal-front/src/app/build/pro/[slug]/page.tsx`
+- `/candidats` — `wisal-front/src/app/candidats/page.tsx`
+- `/design` — `wisal-front/src/app/design/page.tsx`
+- `/design/pro/[slug]` — `wisal-front/src/app/design/pro/[slug]/page.tsx`
+- `/design/projet` — `wisal-front/src/app/design/projet/page.tsx`
+- `/equip/[slug]` — `wisal-front/src/app/equip/[slug]/page.tsx`
+- `/equip/comparer` — `wisal-front/src/app/equip/comparer/page.tsx`
 - `/espace/academy/organisateur/[id]` — `wisal-front/src/app/espace/academy/organisateur/[id]/page.tsx`
 - `/espace/academy/organisateur/nouvelle` — `wisal-front/src/app/espace/academy/organisateur/nouvelle/page.tsx`
 - `/espace/academy/organisateur` — `wisal-front/src/app/espace/academy/organisateur/page.tsx`
 - `/espace/academy` — `wisal-front/src/app/espace/academy/page.tsx`
+- `/espace/demandes/[id]` — `wisal-front/src/app/espace/demandes/[id]/page.tsx`
+- `/espace/demandes` — `wisal-front/src/app/espace/demandes/page.tsx`
+- `/espace/favoris` — `wisal-front/src/app/espace/favoris/page.tsx`
+- `/espace/messages/[id]` — `wisal-front/src/app/espace/messages/[id]/page.tsx`
+- `/espace/messages` — `wisal-front/src/app/espace/messages/page.tsx`
+- `/espace` — `wisal-front/src/app/espace/page.tsx`
+- `/espace/pro/demandes/[id]` — `wisal-front/src/app/espace/pro/demandes/[id]/page.tsx`
+- `/espace/pro/demandes` — `wisal-front/src/app/espace/pro/demandes/page.tsx`
+- `/espace/pro` — `wisal-front/src/app/espace/pro/page.tsx`
+- `/espace/projets/[id]` — `wisal-front/src/app/espace/projets/[id]/page.tsx`
+- `/espace/projets` — `wisal-front/src/app/espace/projets/page.tsx`
+- `/finance/demande` — `wisal-front/src/app/finance/demande/page.tsx`
+- `/finance` — `wisal-front/src/app/finance/page.tsx`
+- `/immo/annonce/[slug]` — `wisal-front/src/app/immo/annonce/[slug]/page.tsx`
+- `/immo` — `wisal-front/src/app/immo/page.tsx`
+- `/immo/type/[slug]` — `wisal-front/src/app/immo/type/[slug]/page.tsx`
+- `/immo/ville/[city]` — `wisal-front/src/app/immo/ville/[city]/page.tsx`
+- `/` — `wisal-front/src/app/page.tsx`
+- `/transfer/annonce/[slug]` — `wisal-front/src/app/transfer/annonce/[slug]/page.tsx`
+- `/transfer/ceder` — `wisal-front/src/app/transfer/ceder/page.tsx`
 
 ## Composants et modules du site qui appellent l'API du domaine
 
@@ -28,6 +59,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/
 - `wisal-front/src/components/academy/sessions-panel.tsx`
 - `wisal-front/src/lib/academy/client.ts`
 - `wisal-front/src/lib/academy/data.ts`
+- `wisal-front/src/lib/consents.ts`
 - `wisal-front/src/lib/seo/not-found-proxy.ts`
 
 ## Écrans de l'admin
@@ -68,39 +100,39 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/
 
 ## Services backend (fonctions appelées par les routes)
 
-- upcomingCities() — `wisal-backend/src/modules/academy/academy.service.ts:405`
+- upcomingCities() — `wisal-backend/src/modules/academy/academy.service.ts:399`
 - refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
 - termLabels() — `wisal-backend/src/modules/taxonomy/taxonomy.cache.ts:25`
 - listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
-- searchCourses() — `wisal-backend/src/modules/academy/academy.service.ts:348`
-- tagsOf() — `wisal-backend/src/modules/tags/tags.service.ts:51`
-- getCourse() — `wisal-backend/src/modules/academy/academy.service.ts:418`
-- tagsOfOne() — `wisal-backend/src/modules/tags/tags.service.ts:70`
-- contactNotice() — `wisal-backend/src/modules/academy/academy.service.ts:535`
-- sitemapEntries() — `wisal-backend/src/modules/academy/academy.service.ts:492`
-- registerToSession() — `wisal-backend/src/modules/academy/academy.service.ts:549`
-- enrollElearning() — `wisal-backend/src/modules/academy/academy.service.ts:584`
-- payRegistration() — `wisal-backend/src/modules/academy/academy.service.ts:616`
-- myRegistrations() — `wisal-backend/src/modules/academy/academy.service.ts:860`
-- setRegistrationStatus() — `wisal-backend/src/modules/academy/academy.service.ts:761`
-- myTrainingOrganizations() — `wisal-backend/src/modules/academy/academy.service.ts:62`
-- myCourses() — `wisal-backend/src/modules/academy/academy.service.ts:154`
-- resolveUserTags() — `wisal-backend/src/modules/tags/tags.service.ts:112`
-- createCourse() — `wisal-backend/src/modules/academy/academy.service.ts:73`
-- setContentTags() — `wisal-backend/src/modules/tags/tags.service.ts:164`
-- managedCourseDetail() — `wisal-backend/src/modules/academy/academy.service.ts:185`
-- updateCourse() — `wisal-backend/src/modules/academy/academy.service.ts:96`
-- submitCourse() — `wisal-backend/src/modules/academy/academy.service.ts:110`
-- archiveCourse() — `wisal-backend/src/modules/academy/academy.service.ts:142`
-- deleteCourse() — `wisal-backend/src/modules/listings/listings.delete.ts:252`
-- createSession() — `wisal-backend/src/modules/academy/academy.service.ts:203`
-- updateSession() — `wisal-backend/src/modules/academy/academy.service.ts:213`
-- cancelSession() — `wisal-backend/src/modules/academy/academy.service.ts:319`
-- sessionRegistrations() — `wisal-backend/src/modules/academy/academy.service.ts:819`
-- sessionRegistrationsCsv() — `wisal-backend/src/modules/academy/academy.service.ts:849`
-- listForReview() — `wisal-backend/src/modules/academy/academy.service.ts:889`
-- listSessionsForAdmin() — `wisal-backend/src/modules/academy/academy.service.ts:1006`
-- decide() — `wisal-backend/src/modules/academy/academy.service.ts:903`
+- searchCourses() — `wisal-backend/src/modules/academy/academy.service.ts:342`
+- tagsOf() — `wisal-backend/src/modules/tags/tags.service.ts:52`
+- getCourse() — `wisal-backend/src/modules/academy/academy.service.ts:412`
+- tagsOfOne() — `wisal-backend/src/modules/tags/tags.service.ts:71`
+- contactNotice() — `wisal-backend/src/modules/academy/academy.service.ts:529`
+- sitemapEntries() — `wisal-backend/src/modules/academy/academy.service.ts:486`
+- registerToSession() — `wisal-backend/src/modules/academy/academy.service.ts:554`
+- enrollElearning() — `wisal-backend/src/modules/academy/academy.service.ts:592`
+- payRegistration() — `wisal-backend/src/modules/academy/academy.service.ts:624`
+- myRegistrations() — `wisal-backend/src/modules/academy/academy.service.ts:890`
+- setRegistrationStatus() — `wisal-backend/src/modules/academy/academy.service.ts:791`
+- myTrainingOrganizations() — `wisal-backend/src/modules/academy/academy.service.ts:56`
+- myCourses() — `wisal-backend/src/modules/academy/academy.service.ts:148`
+- resolveUserTags() — `wisal-backend/src/modules/tags/tags.service.ts:113`
+- createCourse() — `wisal-backend/src/modules/academy/academy.service.ts:67`
+- setContentTags() — `wisal-backend/src/modules/tags/tags.service.ts:165`
+- managedCourseDetail() — `wisal-backend/src/modules/academy/academy.service.ts:179`
+- updateCourse() — `wisal-backend/src/modules/academy/academy.service.ts:90`
+- submitCourse() — `wisal-backend/src/modules/academy/academy.service.ts:104`
+- archiveCourse() — `wisal-backend/src/modules/academy/academy.service.ts:136`
+- deleteCourse() — `wisal-backend/src/modules/listings/listings.delete.ts:256`
+- createSession() — `wisal-backend/src/modules/academy/academy.service.ts:197`
+- updateSession() — `wisal-backend/src/modules/academy/academy.service.ts:207`
+- cancelSession() — `wisal-backend/src/modules/academy/academy.service.ts:313`
+- sessionRegistrations() — `wisal-backend/src/modules/academy/academy.service.ts:849`
+- sessionRegistrationsCsv() — `wisal-backend/src/modules/academy/academy.service.ts:879`
+- listForReview() — `wisal-backend/src/modules/academy/academy.service.ts:919`
+- listSessionsForAdmin() — `wisal-backend/src/modules/academy/academy.service.ts:1037`
+- decide() — `wisal-backend/src/modules/academy/academy.service.ts:933`
 
 ## Tables et relations
 
@@ -123,18 +155,19 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `academy-reminders` (pattern: '5 * * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:67`
-- `payments-expire` (every: 10 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:78`
+- `academy-reminders` (pattern: '5 * * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:68`
+- `payments-expire` (every: 10 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:80`
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:256`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:260`), PostgreSQL, Redis, OpenFGA.
 - Écritures suivies d'une revalidation du cache du site (`revalidateOnWrite`).
 
 ## Tests
 
 - API `wisal-backend/tests/academy-inscriptions.test.ts`
 - API `wisal-backend/tests/academy.test.ts`
+- API `wisal-backend/tests/acces-croise.test.ts`
 - API `wisal-backend/tests/accords-suites.test.ts`
 - API `wisal-backend/tests/admin-content.test.ts`
 - API `wisal-backend/tests/admin-crud-2.test.ts`
@@ -142,8 +175,10 @@ Clés étrangères :
 - API `wisal-backend/tests/backlog-final.test.ts`
 - API `wisal-backend/tests/champs-effaces.test.ts`
 - API `wisal-backend/tests/compte-supprime.test.ts`
+- API `wisal-backend/tests/envoi-suites.test.ts`
 - API `wisal-backend/tests/espace-annonces.test.ts`
 - API `wisal-backend/tests/identite-verifiee.test.ts`
+- API `wisal-backend/tests/reunion-lots.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
 - API `wisal-backend/tests/seo-categories.test.ts`
 - API `wisal-backend/tests/tags.test.ts`
@@ -155,11 +190,13 @@ Clés étrangères :
 - site `wisal-front/src/app/espace/academy/organisateur/[id]/page.test.tsx`
 - site `wisal-front/src/components/academy/sessions-panel.test.tsx`
 - site `wisal-front/src/lib/__tests__/filtre-invalide.test.ts`
+- site `wisal-front/src/lib/__tests__/fuseau.test.ts`
 - site `wisal-front/src/lib/__tests__/metadonnees-listes.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`
 - site `wisal-front/src/lib/__tests__/page-deplacee.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
+- site `wisal-front/src/lib/__tests__/visiteur-panne.test.tsx`
 - site `wisal-front/src/lib/academy/__tests__/format.test.ts`
 - site `wisal-front/src/lib/academy/__tests__/text.test.ts`
 

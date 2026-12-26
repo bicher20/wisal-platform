@@ -1,13 +1,13 @@
 # Domaine : Actualités et guides
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@34a7726). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/admin/media`, `/api/cms`, `/api/admin/cms`, `/api/newsletter` ; modules `media`, `cms`, `newsletter`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 43 routes (30 d'administration), 5 tables propres, 33 pages du site, 12 écrans d'admin, 1 tâches, 33 fichiers de tests d'API/e2e.
-- Tables écrites par les routes du domaine : cms_pages, audit_logs, cms_page_versions, cms_menus, content_entry_versions, media_assets, email_templates, taxonomy_terms, media_article_meta, tag_links, newsletter_subscribers.
+- 43 routes (30 d'administration), 5 tables propres, 33 pages du site, 12 écrans d'admin, 1 tâches, 38 fichiers de tests d'API/e2e.
+- Tables écrites par les routes du domaine : cms_pages, cms_page_versions, audit_logs, cms_menus, content_entry_versions, media_assets, email_templates, taxonomy_terms, media_article_meta, tag_links, newsletter_subscribers.
 
 ## Pages du site
 
@@ -78,35 +78,35 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 
 | Méthode | Chemin | Auth | Droits | Source |
 |---|---|---|---|---|
-| GET | `/api/cms/pages/:type` | aucune |  | `wisal-backend/src/modules/cms/cms.routes.ts:24` |
-| GET | `/api/cms/pages/:type/*slug` | facultative | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:31` |
-| GET | `/api/cms/menus/:key` | aucune |  | `wisal-backend/src/modules/cms/cms.routes.ts:42` |
-| GET | `/api/cms/city-pages` | aucune |  | `wisal-backend/src/modules/cms/cms.routes.ts:47` |
-| GET | `/api/cms/sitemap` | aucune |  | `wisal-backend/src/modules/cms/cms.routes.ts:51` |
-| GET | `/api/admin/cms/pages` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:62` |
-| GET | `/api/admin/cms/pages/:id` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:66` |
-| POST | `/api/admin/cms/pages` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:69` |
-| PATCH | `/api/admin/cms/pages/:id` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:72` |
-| POST | `/api/admin/cms/pages/:id/publication` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:76` |
-| GET | `/api/admin/cms/pages/:id/versions` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:79` |
-| POST | `/api/admin/cms/pages/:id/versions/:version/restore` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:82` |
-| PUT | `/api/admin/cms/pages/:id/draft` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:92` |
-| POST | `/api/admin/cms/pages/:id/draft/publish` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:96` |
-| DELETE | `/api/admin/cms/pages/:id/draft` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:99` |
-| GET | `/api/admin/cms/pages/:id/draft/preview` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:102` |
-| GET | `/api/admin/cms/preview` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:111` |
-| GET | `/api/admin/cms/menus/:key` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:126` |
-| PUT | `/api/admin/cms/menus/:key/draft` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:129` |
-| POST | `/api/admin/cms/menus/:key/draft/publish` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:132` |
-| DELETE | `/api/admin/cms/menus/:key/draft` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:135` |
-| PUT | `/api/admin/cms/menus/:key` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:138` |
-| DELETE | `/api/admin/cms/menus/:key` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:145` |
-| GET | `/api/admin/cms/menus/:key/versions` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:148` |
-| POST | `/api/admin/cms/menus/:key/versions/:version/restore` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:151` |
-| POST | `/api/admin/cms/media` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:155` |
-| GET | `/api/admin/cms/email-templates` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:162` |
-| PUT | `/api/admin/cms/email-templates/:key` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:165` |
-| DELETE | `/api/admin/cms/email-templates/:key` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:169` |
+| GET | `/api/cms/pages/:type` | aucune |  | `wisal-backend/src/modules/cms/cms.routes.ts:25` |
+| GET | `/api/cms/pages/:type/*slug` | facultative | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:32` |
+| GET | `/api/cms/menus/:key` | aucune |  | `wisal-backend/src/modules/cms/cms.routes.ts:43` |
+| GET | `/api/cms/city-pages` | aucune |  | `wisal-backend/src/modules/cms/cms.routes.ts:48` |
+| GET | `/api/cms/sitemap` | aucune |  | `wisal-backend/src/modules/cms/cms.routes.ts:52` |
+| GET | `/api/admin/cms/pages` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:63` |
+| GET | `/api/admin/cms/pages/:id` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:67` |
+| POST | `/api/admin/cms/pages` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:70` |
+| PATCH | `/api/admin/cms/pages/:id` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:73` |
+| POST | `/api/admin/cms/pages/:id/publication` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:77` |
+| GET | `/api/admin/cms/pages/:id/versions` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:80` |
+| POST | `/api/admin/cms/pages/:id/versions/:version/restore` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:83` |
+| PUT | `/api/admin/cms/pages/:id/draft` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:93` |
+| POST | `/api/admin/cms/pages/:id/draft/publish` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:97` |
+| DELETE | `/api/admin/cms/pages/:id/draft` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:100` |
+| GET | `/api/admin/cms/pages/:id/draft/preview` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:103` |
+| GET | `/api/admin/cms/preview` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:112` |
+| GET | `/api/admin/cms/menus/:key` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:127` |
+| PUT | `/api/admin/cms/menus/:key/draft` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:130` |
+| POST | `/api/admin/cms/menus/:key/draft/publish` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:133` |
+| DELETE | `/api/admin/cms/menus/:key/draft` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:136` |
+| PUT | `/api/admin/cms/menus/:key` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:139` |
+| DELETE | `/api/admin/cms/menus/:key` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:146` |
+| GET | `/api/admin/cms/menus/:key/versions` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:149` |
+| POST | `/api/admin/cms/menus/:key/versions/:version/restore` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:152` |
+| POST | `/api/admin/cms/media` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:156` |
+| GET | `/api/admin/cms/email-templates` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:163` |
+| PUT | `/api/admin/cms/email-templates/:key` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:166` |
+| DELETE | `/api/admin/cms/email-templates/:key` | obligatoire | can_edit_content | `wisal-backend/src/modules/cms/cms.routes.ts:170` |
 | GET | `/api/media/categories` | aucune |  | `wisal-backend/src/modules/media/media.routes.ts:15` |
 | GET | `/api/media/categories/:slug` | aucune |  | `wisal-backend/src/modules/media/media.routes.ts:20` |
 | GET | `/api/media/articles` | aucune |  | `wisal-backend/src/modules/media/media.routes.ts:25` |
@@ -119,38 +119,38 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 | GET | `/api/admin/media/articles/:id/meta` | obligatoire | can_edit_content | `wisal-backend/src/modules/media/media.routes.ts:59` |
 | PUT | `/api/admin/media/articles/:id/meta` | obligatoire | can_edit_content | `wisal-backend/src/modules/media/media.routes.ts:62` |
 | POST | `/api/newsletter/subscribe` | aucune |  | `wisal-backend/src/modules/newsletter/newsletter.routes.ts:24` |
-| POST | `/api/newsletter/confirm` | aucune |  | `wisal-backend/src/modules/newsletter/newsletter.routes.ts:42` |
-| POST | `/api/newsletter/unsubscribe` | aucune |  | `wisal-backend/src/modules/newsletter/newsletter.routes.ts:52` |
+| POST | `/api/newsletter/confirm` | aucune |  | `wisal-backend/src/modules/newsletter/newsletter.routes.ts:43` |
+| POST | `/api/newsletter/unsubscribe` | aucune |  | `wisal-backend/src/modules/newsletter/newsletter.routes.ts:53` |
 
 ## Services backend (fonctions appelées par les routes)
 
-- listPublished() — `wisal-backend/src/modules/cms/cms.service.ts:299`
-- getPublishedPage() — `wisal-backend/src/modules/cms/cms.service.ts:276`
-- check() — `wisal-backend/src/modules/authz/authz.service.ts:20`
-- getMenu() — `wisal-backend/src/modules/cms/cms.service.ts:323`
-- cityPages() — `wisal-backend/src/modules/cms/cms.service.ts:410`
-- sitemapEntries() — `wisal-backend/src/modules/cms/cms.service.ts:421`
-- adminListPages() — `wisal-backend/src/modules/cms/cms.service.ts:307`
-- getPageForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:314`
+- listPublished() — `wisal-backend/src/modules/cms/cms.service.ts:302`
+- getPublishedPage() — `wisal-backend/src/modules/cms/cms.service.ts:279`
+- check() — `wisal-backend/src/modules/authz/authz.service.ts:34`
+- getMenu() — `wisal-backend/src/modules/cms/cms.service.ts:326`
+- cityPages() — `wisal-backend/src/modules/cms/cms.service.ts:413`
+- sitemapEntries() — `wisal-backend/src/modules/cms/cms.service.ts:424`
+- adminListPages() — `wisal-backend/src/modules/cms/cms.service.ts:310`
+- getPageForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:317`
 - createPage() — `wisal-backend/src/modules/cms/cms.service.ts:48`
-- updatePage() — `wisal-backend/src/modules/cms/cms.service.ts:98`
-- setPublication() — `wisal-backend/src/modules/cms/cms.service.ts:195`
-- listVersions() — `wisal-backend/src/modules/cms/cms.service.ts:109`
-- restoreVersion() — `wisal-backend/src/modules/cms/cms.service.ts:121`
-- saveDraft() — `wisal-backend/src/modules/cms/cms.service.ts:137`
-- publishDraft() — `wisal-backend/src/modules/cms/cms.service.ts:164`
-- discardDraft() — `wisal-backend/src/modules/cms/cms.service.ts:179`
-- draftPreview() — `wisal-backend/src/modules/cms/cms.service.ts:189`
-- mediaFor() — `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:292`
-- getMenuForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:330`
-- saveMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:336`
-- publishMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:346`
-- discardMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:354`
-- setMenu() — `wisal-backend/src/modules/cms/cms.service.ts:363`
-- resetMenu() — `wisal-backend/src/modules/cms/cms.service.ts:378`
-- listMenuVersions() — `wisal-backend/src/modules/cms/cms.service.ts:388`
-- restoreMenuVersion() — `wisal-backend/src/modules/cms/cms.service.ts:393`
-- uploadMedia() — `wisal-backend/src/modules/cms/cms.service.ts:400`
+- updatePage() — `wisal-backend/src/modules/cms/cms.service.ts:100`
+- setPublication() — `wisal-backend/src/modules/cms/cms.service.ts:198`
+- listVersions() — `wisal-backend/src/modules/cms/cms.service.ts:111`
+- restoreVersion() — `wisal-backend/src/modules/cms/cms.service.ts:123`
+- saveDraft() — `wisal-backend/src/modules/cms/cms.service.ts:139`
+- publishDraft() — `wisal-backend/src/modules/cms/cms.service.ts:167`
+- discardDraft() — `wisal-backend/src/modules/cms/cms.service.ts:182`
+- draftPreview() — `wisal-backend/src/modules/cms/cms.service.ts:192`
+- mediaFor() — `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:333`
+- getMenuForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:333`
+- saveMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:339`
+- publishMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:349`
+- discardMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:357`
+- setMenu() — `wisal-backend/src/modules/cms/cms.service.ts:366`
+- resetMenu() — `wisal-backend/src/modules/cms/cms.service.ts:381`
+- listMenuVersions() — `wisal-backend/src/modules/cms/cms.service.ts:391`
+- restoreMenuVersion() — `wisal-backend/src/modules/cms/cms.service.ts:396`
+- uploadMedia() — `wisal-backend/src/modules/cms/cms.service.ts:403`
 - adminTemplates() — `wisal-backend/src/modules/emails/emails.templates.ts:106`
 - saveTemplate() — `wisal-backend/src/modules/emails/emails.templates.ts:70`
 - resetTemplate() — `wisal-backend/src/modules/emails/emails.templates.ts:82`
@@ -167,10 +167,10 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 
 ## Tables et relations
 
-- cms_pages — `wisal-backend/src/db/schema.ts:829`
-- cms_page_versions — `wisal-backend/src/db/schema.ts:875`
+- cms_pages — `wisal-backend/src/db/schema.ts:838`
+- cms_page_versions — `wisal-backend/src/db/schema.ts:884`
 - media_article_meta — `wisal-backend/src/db/schema/media.ts:24`
-- newsletter_subscribers — `wisal-backend/src/db/schema.ts:1027`
+- newsletter_subscribers — `wisal-backend/src/db/schema.ts:1036`
 - newsletter_drafts — `wisal-backend/src/db/schema/automations.ts:113`
 
 Clés étrangères :
@@ -186,11 +186,11 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `cms-publish` (every: 5 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:63`
+- `cms-publish` (every: 5 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:64`
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:256`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:260`), PostgreSQL, Redis, OpenFGA.
 
 ## Tests
 
@@ -201,6 +201,7 @@ Clés étrangères :
 - API `wisal-backend/tests/cms-edition.test.ts`
 - API `wisal-backend/tests/cms-locale-legal.test.ts`
 - API `wisal-backend/tests/cms.test.ts`
+- API `wisal-backend/tests/compte-traces.test.ts`
 - API `wisal-backend/tests/comptes-suites.test.ts`
 - API `wisal-backend/tests/content.test.ts`
 - API `wisal-backend/tests/correctifs-a.test.ts`
@@ -212,11 +213,13 @@ Clés étrangères :
 - API `wisal-backend/tests/login-code.test.ts`
 - API `wisal-backend/tests/lot-b4-suites.test.ts`
 - API `wisal-backend/tests/media.test.ts`
+- API `wisal-backend/tests/medias-course.test.ts`
 - API `wisal-backend/tests/medias-usages.test.ts`
 - API `wisal-backend/tests/mediatheque.test.ts`
 - API `wisal-backend/tests/parcours-navigateur.test.ts`
 - API `wisal-backend/tests/postes-locaux.test.ts`
 - API `wisal-backend/tests/recherche.test.ts`
+- API `wisal-backend/tests/refonte-visuelle.test.ts`
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
 - API `wisal-backend/tests/rien-en-dur-3.test.ts`
 - API `wisal-backend/tests/securite.test.ts`
@@ -227,7 +230,10 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/e2e-crud-all.mjs`
 - e2e `wisal-backend/e2e/e2e-rien-en-dur-2.mjs`
 - e2e `wisal-backend/e2e/e2e-rien-en-dur-3.mjs`
+- e2e `wisal-backend/e2e/mesures/routes.mjs`
+- e2e `wisal-backend/e2e/pannes/pdf.mjs`
 - site `wisal-front/src/components/content/blocks.test.tsx`
+- site `wisal-front/src/components/content/cartes.test.tsx`
 - site `wisal-front/src/components/content/videos.test.tsx`
 - site `wisal-front/src/components/media/gallery-view.test.tsx`
 - site `wisal-front/src/components/media/lightbox.test.tsx`

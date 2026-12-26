@@ -1,6 +1,6 @@
 # Flux de données (parcours métier)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@34a7726). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque parcours part d'une route réelle et suit l'index : appel du site → route (contrôles) → fonctions → tables écrites → tâches qui relisent ces tables → écrans de l'admin qui consomment des routes lisant ces tables. Seules les relations trouvées dans le code sont dessinées.
 
@@ -13,7 +13,7 @@ Professionnel
 Site : src/components/immo/contact-panel.tsx
       │
       ▼
-API POST /api/immo/listings/:id/contact  (src/modules/immo/immo.routes.ts:92)
+API POST /api/immo/listings/:id/contact  (src/modules/immo/immo.routes.ts:93)
       ├── authentification : facultative
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -39,13 +39,13 @@ Professionnel
 Site : src/components/transfer/sell-form.tsx
       │
       ▼
-API POST /api/leads  (src/modules/leads/leads.routes.ts:40)
+API POST /api/leads  (src/modules/leads/leads.routes.ts:41)
       ├── authentification : facultative
       ├── validation : Zod (validate)
       ├── droits : aucun
       │
       ▼
-Fonctions : createLead(), saleData()
+Fonctions : clientLeadData(), createLead(), saleData(), assertSellsFor()
       │
       ▼
 PostgreSQL (écrit) : lead_events, leads, partners, lead_consents, lead_routing_rules
@@ -65,7 +65,7 @@ Professionnel
 Site : src/components/finance/request-flow.tsx
       │
       ▼
-API POST /api/finance/requests  (src/modules/finance/finance.routes.ts:50)
+API POST /api/finance/requests  (src/modules/finance/finance.routes.ts:51)
       ├── authentification : obligatoire
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -100,12 +100,12 @@ API POST /api/academy/sessions/:id/register  (src/modules/academy/academy.routes
 Fonctions : registerToSession()
       │
       ▼
-PostgreSQL (écrit) : academy_registrations, academy_sessions
+PostgreSQL (écrit) : academy_registrations, academy_sessions, leads
       ├── effets transverses : —
       │
-      ├── tâches qui relisent ces données : academy-reminders, payments-expire
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest, academy-reminders, payments-expire
       ▼
-Admin : src/app/(admin)/academy/page.tsx, src/components/content/content-courses.tsx, src/components/content/shared.tsx, src/components/ops/ops-tables.tsx
+Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/components/accounts/account-status.tsx
 ```
 
 ## Candidature à une offre d'emploi
@@ -117,7 +117,7 @@ Professionnel
 Site : src/components/career/apply-panel.tsx
       │
       ▼
-API POST /api/career/jobs/:id/apply  (src/modules/career/career.routes.ts:160)
+API POST /api/career/jobs/:id/apply  (src/modules/career/career.routes.ts:161)
       ├── authentification : obligatoire
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -143,7 +143,7 @@ Professionnel
 Site : src/components/designbuild/project-form.tsx
       │
       ▼
-API POST /api/projects  (src/modules/designbuild/designbuild.routes.ts:119)
+API POST /api/projects  (src/modules/designbuild/designbuild.routes.ts:120)
       ├── authentification : facultative
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -169,7 +169,7 @@ Professionnel
 Site : src/components/supply/checkout.tsx
       │
       ▼
-API POST /api/supply/checkout  (src/modules/supply/supply.routes.ts:109)
+API POST /api/supply/checkout  (src/modules/supply/supply.routes.ts:110)
       ├── authentification : facultative
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -195,7 +195,7 @@ Professionnel
 Site : src/components/supply/checkout.tsx
       │
       ▼
-API POST /api/supply/quotes  (src/modules/supply/supply.routes.ts:167)
+API POST /api/supply/quotes  (src/modules/supply/supply.routes.ts:168)
       ├── authentification : obligatoire
       ├── validation : aucune déclarée au montage
       ├── droits : aucun
@@ -221,20 +221,20 @@ Professionnel
 Site : src/components/lab/order-form.tsx
       │
       ▼
-API POST /api/lab/orders  (src/modules/lab/lab.routes.ts:116)
+API POST /api/lab/orders  (src/modules/lab/lab.routes.ts:119)
       ├── authentification : obligatoire
       ├── validation : Zod (validate)
       ├── droits : aucun
       │
       ▼
-Fonctions : createOrder()
+Fonctions : envoiUnique(), createOrder()
       │
       ▼
-PostgreSQL (écrit) : lab_order_events, lab_orders
+PostgreSQL (écrit) : idempotency_keys, lab_order_events, lab_orders
       ├── effets transverses : audit_logs
       │
-      ├── tâches qui relisent ces données : —
+      ├── tâches qui relisent ces données : idempotency-purge
       ▼
-Admin : src/app/(admin)/donnees-exemple/page.tsx, src/app/(admin)/lab/page.tsx
+Admin : src/app/(admin)/crm/[id]/page.tsx, src/app/(admin)/credits/page.tsx, src/app/(admin)/chat/page.tsx, src/app/(admin)/publicites/page.tsx
 ```
 

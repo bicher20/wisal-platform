@@ -1,11 +1,11 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576
+%% Généré par tools/graph.mjs depuis wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@34a7726
 flowchart LR
   F["wisal-front"]
   A["wisal-admin"]
   B["wisal-backend"]
   D["wisal-Deploy"]
-  F -- "HTTP : 331 appels vers 33 modules" --> B
-  A -- "HTTP : 451 appels vers 39 modules" --> B
+  F -- "HTTP : 332 appels vers 33 modules" --> B
+  A -- "HTTP : 456 appels vers 39 modules" --> B
   B -- "POST /api/revalidate du site REVALIDATE_TOKEN" --> F
   F -. "clés du dictionnaire rien en dur déclarées dans le registre de l'API" .-> B
   D -- "construit api et worker depuis la branche production" --> B

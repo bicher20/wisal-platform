@@ -1,30 +1,30 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576
+%% Généré par tools/graph.mjs depuis wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@34a7726
 flowchart LR
   F["wisal-front"]
   A["wisal-admin"]
-  m_academy["academy : 27 routes, 26 tables"]
-  m_account["account : 17 routes, 45 tables"]
-  m_admin["admin : 12 routes, 21 tables"]
-  m_admin_content["admin-content : 73 routes, 52 tables"]
-  m_ads["ads : 5 routes, 3 tables"]
-  m_alerts["alerts : 4 routes, 1 tables"]
+  m_academy["academy : 27 routes, 27 tables"]
+  m_account["account : 17 routes, 46 tables"]
+  m_admin["admin : 12 routes, 22 tables"]
+  m_admin_content["admin-content : 75 routes, 56 tables"]
+  m_ads["ads : 5 routes, 4 tables"]
+  m_alerts["alerts : 4 routes, 2 tables"]
   m_auth["auth : 20 routes, 0 tables"]
-  m_automations["automations : 20 routes, 14 tables"]
+  m_automations["automations : 20 routes, 16 tables"]
   m_career["career : 46 routes, 49 tables"]
-  m_chat["chat : 10 routes, 10 tables"]
+  m_chat["chat : 10 routes, 11 tables"]
   m_cms["cms : 29 routes, 12 tables"]
   m_consents["consents : 9 routes, 15 tables"]
   m_content["content : 8 routes, 3 tables"]
-  m_credits["credits : 4 routes, 24 tables"]
+  m_credits["credits : 4 routes, 25 tables"]
   m_demo["demo : 2 routes, 30 tables"]
-  m_designbuild["designbuild : 37 routes, 32 tables"]
-  m_documents["documents : 1 routes, 6 tables"]
-  m_emails["emails : 15 routes, 7 tables"]
-  m_equip["equip : 31 routes, 25 tables"]
+  m_designbuild["designbuild : 37 routes, 33 tables"]
+  m_documents["documents : 1 routes, 12 tables"]
+  m_emails["emails : 15 routes, 8 tables"]
+  m_equip["equip : 31 routes, 26 tables"]
   m_finance["finance : 9 routes, 25 tables"]
   m_geo["geo : 17 routes, 8 tables"]
-  m_immo["immo : 20 routes, 36 tables"]
-  m_lab["lab : 20 routes, 17 tables"]
+  m_immo["immo : 20 routes, 38 tables"]
+  m_lab["lab : 20 routes, 19 tables"]
   m_leads["leads : 22 routes, 29 tables"]
   m_listings["listings : 1 routes, 3 tables"]
   m_media["media : 11 routes, 8 tables"]
@@ -32,11 +32,11 @@ flowchart LR
   m_moderation["moderation : 6 routes, 6 tables"]
   m_newsletter["newsletter : 3 routes, 3 tables"]
   m_notifications["notifications : 2 routes, 1 tables"]
-  m_organizations["organizations : 4 routes, 9 tables"]
-  m_payments["payments : 8 routes, 7 tables"]
-  m_promotions["promotions : 9 routes, 10 tables"]
+  m_organizations["organizations : 4 routes, 11 tables"]
+  m_payments["payments : 8 routes, 8 tables"]
+  m_promotions["promotions : 9 routes, 12 tables"]
   m_search["search : 1 routes, 1 tables"]
-  m_seo["seo : 9 routes, 8 tables"]
+  m_seo["seo : 9 routes, 9 tables"]
   m_settings["settings : 4 routes, 6 tables"]
   m_site["site : 1 routes, 1 tables"]
   m_stats["stats : 13 routes, 8 tables"]
@@ -45,10 +45,10 @@ flowchart LR
   m_tags["tags : 19 routes, 12 tables"]
   m_taxonomy["taxonomy : 12 routes, 2 tables"]
   m_team_notifications["team-notifications : 6 routes, 7 tables"]
-  m_transfer["transfer : 29 routes, 34 tables"]
+  m_transfer["transfer : 29 routes, 36 tables"]
   m_visuels["visuels : 7 routes, 5 tables"]
   F -- "8" --> m_cms
-  F -- "32" --> m_academy
+  F -- "33" --> m_academy
   F -- "4" --> m_alerts
   F -- "24" --> m_immo
   F -- "32" --> m_transfer
@@ -58,9 +58,9 @@ flowchart LR
   F -- "6" --> m_leads
   F -- "7" --> m_finance
   F -- "3" --> m_listings
-  F -- "24" --> m_lab
+  F -- "25" --> m_lab
   F -- "7" --> m_chat
-  F -- "7" --> m_account
+  F -- "8" --> m_account
   F -- "19" --> m_equip
   F -- "2" --> m_organizations
   F -- "4" --> m_automations
@@ -70,7 +70,7 @@ flowchart LR
   F -- "28" --> m_designbuild
   F -- "4" --> m_promotions
   F -- "1" --> m_newsletter
-  F -- "6" --> m_tags
+  F -- "5" --> m_tags
   F -- "9" --> m_seo
   F -- "3" --> m_content
   F -- "5" --> m_geo
@@ -81,7 +81,7 @@ flowchart LR
   F -- "2" --> m_stats
   F -- "1" --> m_stockage
   A -- "8" --> m_academy
-  A -- "137" --> m_admin_content
+  A -- "139" --> m_admin_content
   A -- "16" --> m_admin
   A -- "27" --> m_automations
   A -- "8" --> m_career
@@ -114,8 +114,8 @@ flowchart LR
   A -- "11" --> m_geo
   A -- "14" --> m_stats
   A -- "41" --> m_supply
-  A -- "2" --> m_account
-  A -- "9" --> m_auth
+  A -- "4" --> m_account
+  A -- "10" --> m_auth
   A -- "7" --> m_visuels
   A -- "2" --> m_finance
   A -- "2" --> m_stockage

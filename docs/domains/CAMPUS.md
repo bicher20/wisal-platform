@@ -1,6 +1,6 @@
 # Domaine : Campus
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@34a7726). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/campus`, `/api/admin/campus` ; modules `career`. Tout le reste est déduit du code.
 
@@ -31,19 +31,19 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/campus`, `/api/a
 
 | Méthode | Chemin | Auth | Droits | Source |
 |---|---|---|---|---|
-| GET | `/api/campus/events` | aucune |  | `wisal-backend/src/modules/career/career.routes.ts:321` |
-| GET | `/api/campus/events/:slug` | aucune |  | `wisal-backend/src/modules/career/career.routes.ts:341` |
-| GET | `/api/admin/campus/events` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:352` |
-| POST | `/api/admin/campus/events` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:357` |
-| PATCH | `/api/admin/campus/events/:id` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:366` |
-| DELETE | `/api/admin/campus/events/:id` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:371` |
-| POST | `/api/admin/campus/events/:id/restore` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:375` |
+| GET | `/api/campus/events` | aucune |  | `wisal-backend/src/modules/career/career.routes.ts:322` |
+| GET | `/api/campus/events/:slug` | aucune |  | `wisal-backend/src/modules/career/career.routes.ts:342` |
+| GET | `/api/admin/campus/events` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:353` |
+| POST | `/api/admin/campus/events` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:358` |
+| PATCH | `/api/admin/campus/events/:id` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:367` |
+| DELETE | `/api/admin/campus/events/:id` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:372` |
+| POST | `/api/admin/campus/events/:id/restore` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:376` |
 
 ## Services backend (fonctions appelées par les routes)
 
 - uniqueSlug() — `wisal-backend/src/shared/utils/slug.ts:16`
 - audit() — `wisal-backend/src/modules/audit/audit.service.ts:14`
-- updateCampusEvent() — `wisal-backend/src/modules/career/career.service.ts:634`
+- updateCampusEvent() — `wisal-backend/src/modules/career/career.service.ts:655`
 - trashCampusEvent() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:166`
 - restoreCampusEvent() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:176`
 
@@ -62,7 +62,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/campus`, `/api/a
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:256`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:260`), PostgreSQL, Redis, OpenFGA.
 - Écritures suivies d'une revalidation du cache du site (`revalidateOnWrite`).
 
 ## Tests
