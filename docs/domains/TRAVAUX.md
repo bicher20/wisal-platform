@@ -1,13 +1,13 @@
 # Domaine : Travaux
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/pros`, `/api/projects`, `/api/admin/designbuild` ; modules `designbuild`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 31 routes (12 d'administration), 6 tables propres, 12 pages du site, 2 écrans d'admin, 0 tâches, 8 fichiers de tests d'API/e2e.
-- Tables écrites par les routes du domaine : memberships, organizations, pro_profiles, outbox, audit_logs, pro_photos, lead_events, project_forwards, project_quotes, project_requests, documents, notifications, project_events, leads, lead_routing_rules, staff_notifications, inspirations, tag_links.
+- 35 routes (12 d'administration), 6 tables propres, 12 pages du site, 2 écrans d'admin, 0 tâches, 25 fichiers de tests d'API/e2e.
+- Tables écrites par les routes du domaine : memberships, organizations, pro_profiles, audit_logs, pro_photos, lead_events, project_forwards, project_quotes, project_requests, documents, notifications, project_events, leads, partners, lead_consents, lead_routing_rules, consent_texts, staff_notifications, inspirations, tag_links.
 
 ## Pages du site
 
@@ -43,76 +43,83 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/pros`, `/api/pro
 
 | Méthode | Chemin | Auth | Droits | Source |
 |---|---|---|---|---|
-| GET | `/api/pros/meta` | aucune |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:38` |
-| GET | `/api/pros` | aucune |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:43` |
-| GET | `/api/pros/me/profiles` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:48` |
-| POST | `/api/pros/me/profiles` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:51` |
-| PATCH | `/api/pros/me/profiles/:id` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:54` |
-| POST | `/api/pros/me/profiles/:id/submit` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:57` |
-| POST | `/api/pros/me/profiles/:id/photos` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:60` |
-| DELETE | `/api/pros/me/profiles/:id/photos/:photoId` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:67` |
-| GET | `/api/pros/me/requests` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:72` |
-| GET | `/api/pros/me/requests/:id` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:75` |
-| POST | `/api/pros/me/requests/:id/quote` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:79` |
-| POST | `/api/pros/me/requests/:id/decline` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:94` |
-| GET | `/api/pros/:slug` | aucune |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:99` |
-| POST | `/api/projects` | facultative |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:112` |
-| GET | `/api/projects/mine` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:135` |
-| GET | `/api/projects/mine/:id` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:138` |
-| POST | `/api/projects/mine/:id/cancel` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:141` |
-| POST | `/api/projects/mine/:id/documents` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:145` |
-| GET | `/api/projects/documents/:id/link` | obligatoire | can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:153` |
-| GET | `/api/admin/designbuild/projects` | obligatoire | can_access_admin, can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:185` |
-| GET | `/api/admin/designbuild/projects/:id` | obligatoire | can_access_admin, can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:188` |
-| POST | `/api/admin/designbuild/projects/:id/forward` | obligatoire | can_access_admin, can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:191` |
-| POST | `/api/admin/designbuild/projects/:id/status` | obligatoire | can_access_admin, can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:195` |
-| GET | `/api/admin/designbuild/profiles` | obligatoire | can_access_admin, can_moderate | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:205` |
-| GET | `/api/admin/designbuild/candidates` | obligatoire | can_access_admin, can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:210` |
-| POST | `/api/admin/designbuild/profiles/:id/moderate` | obligatoire | can_access_admin, can_moderate | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:213` |
-| GET | `/api/admin/designbuild/inspirations` | obligatoire | can_access_admin, can_edit_content | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:217` |
-| POST | `/api/admin/designbuild/inspirations` | obligatoire | can_access_admin, can_edit_content | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:220` |
-| PATCH | `/api/admin/designbuild/inspirations/:id` | obligatoire | can_access_admin, can_edit_content | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:223` |
-| POST | `/api/admin/designbuild/inspirations/:id/image` | obligatoire | can_access_admin, can_edit_content | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:226` |
-| DELETE | `/api/admin/designbuild/inspirations/:id` | obligatoire | can_access_admin, can_edit_content | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:230` |
+| GET | `/api/pros/meta` | aucune |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:41` |
+| GET | `/api/pros` | aucune |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:46` |
+| GET | `/api/pros/me/profiles` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:51` |
+| POST | `/api/pros/me/profiles` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:54` |
+| PATCH | `/api/pros/me/profiles/:id` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:57` |
+| POST | `/api/pros/me/profiles/:id/submit` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:60` |
+| POST | `/api/pros/me/profiles/:id/photos` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:63` |
+| DELETE | `/api/pros/me/profiles/:id/photos/:photoId` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:70` |
+| GET | `/api/pros/me/requests` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:75` |
+| GET | `/api/pros/me/requests/:id` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:78` |
+| POST | `/api/pros/me/requests/:id/quote` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:82` |
+| DELETE | `/api/pros/me/requests/:id/documents/:docId` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:98` |
+| POST | `/api/pros/me/requests/:id/decline` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:102` |
+| GET | `/api/pros/:slug` | aucune |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:107` |
+| POST | `/api/projects` | facultative |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:120` |
+| GET | `/api/projects/mine` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:143` |
+| GET | `/api/projects/mine/:id` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:146` |
+| POST | `/api/projects/mine/:id/cancel` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:149` |
+| POST | `/api/projects/mine/:id/documents` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:153` |
+| POST | `/api/projects/mine/:id/professionals/:forwardId/consent` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:161` |
+| DELETE | `/api/projects/mine/:id/professionals/:forwardId/consent` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:165` |
+| DELETE | `/api/projects/mine/:id/documents/:docId` | obligatoire |  | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:169` |
+| GET | `/api/projects/documents/:id/link` | obligatoire | can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:175` |
+| GET | `/api/admin/designbuild/projects` | obligatoire | can_access_admin, can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:207` |
+| GET | `/api/admin/designbuild/projects/:id` | obligatoire | can_access_admin, can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:210` |
+| POST | `/api/admin/designbuild/projects/:id/forward` | obligatoire | can_access_admin, can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:213` |
+| POST | `/api/admin/designbuild/projects/:id/status` | obligatoire | can_access_admin, can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:217` |
+| GET | `/api/admin/designbuild/profiles` | obligatoire | can_access_admin, can_moderate | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:227` |
+| GET | `/api/admin/designbuild/candidates` | obligatoire | can_access_admin, can_manage_leads | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:232` |
+| POST | `/api/admin/designbuild/profiles/:id/moderate` | obligatoire | can_access_admin, can_moderate | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:235` |
+| GET | `/api/admin/designbuild/inspirations` | obligatoire | can_access_admin, can_edit_content | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:239` |
+| POST | `/api/admin/designbuild/inspirations` | obligatoire | can_access_admin, can_edit_content | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:242` |
+| PATCH | `/api/admin/designbuild/inspirations/:id` | obligatoire | can_access_admin, can_edit_content | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:245` |
+| POST | `/api/admin/designbuild/inspirations/:id/image` | obligatoire | can_access_admin, can_edit_content | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:248` |
+| DELETE | `/api/admin/designbuild/inspirations/:id` | obligatoire | can_access_admin, can_edit_content | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:252` |
 
 ## Services backend (fonctions appelées par les routes)
 
 - refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
 - termLabels() — `wisal-backend/src/modules/taxonomy/taxonomy.cache.ts:25`
 - listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
-- searchPros() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:85`
-- myProfiles() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:154`
-- createProfile() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:194`
-- updateProfile() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:233`
-- submitProfile() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:252`
-- addProPhotos() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:260`
-- deleteProPhoto() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:277`
-- listProRequests() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:438`
-- getProRequest() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:463`
-- submitQuote() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:502`
-- storeDocument() — `wisal-backend/src/modules/documents/documents.service.ts:78`
-- declineRequest() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:539`
-- getPublicPro() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:119`
-- createProject() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:292`
-- listMyProjects() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:361`
-- getMyProject() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:382`
-- cancelMyProject() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:408`
-- assertRequester() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:417`
-- canReadProjectDocument() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:555`
-- getDocument() — `wisal-backend/src/modules/documents/documents.service.ts:153`
-- check() — `wisal-backend/src/modules/authz/authz.service.ts:19`
-- signedLink() — `wisal-backend/src/modules/documents/documents.service.ts:193`
-- adminListProjects() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:587`
-- adminGetProject() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:604`
-- forwardProject() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:615`
-- setProjectStatus() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:669`
-- adminListProfiles() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:679`
-- moderateProfile() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:693`
-- adminListInspirations() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:749`
-- createInspiration() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:754`
-- updateInspiration() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:767`
-- setInspirationImage() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:781`
-- deleteInspiration() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:797`
+- searchPros() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:90`
+- myProfiles() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:159`
+- createProfile() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:199`
+- updateProfile() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:242`
+- submitProfile() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:260`
+- addProPhotos() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:268`
+- deleteProPhoto() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:291`
+- listProRequests() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:535`
+- getProRequest() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:561`
+- submitQuote() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:601`
+- storeDocument() — `wisal-backend/src/modules/documents/documents.service.ts:132`
+- removeQuoteDocument() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:665`
+- declineRequest() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:647`
+- getPublicPro() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:124`
+- createProject() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:310`
+- listMyProjects() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:402`
+- getMyProject() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:423`
+- cancelMyProject() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:457`
+- assertRequester() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:502`
+- setProfessionalConsent() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:488`
+- removeProjectDocument() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:658`
+- canReadProjectDocument() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:694`
+- getDocument() — `wisal-backend/src/modules/documents/documents.service.ts:235`
+- check() — `wisal-backend/src/modules/authz/authz.service.ts:34`
+- signedLink() — `wisal-backend/src/modules/documents/documents.service.ts:354`
+- adminListProjects() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:728`
+- adminGetProject() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:745`
+- forwardProject() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:765`
+- setProjectStatus() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:841`
+- adminListProfiles() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:856`
+- moderateProfile() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:873`
+- adminListInspirations() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:932`
+- createInspiration() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:937`
+- updateInspiration() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:950`
+- setInspirationImage() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:964`
+- deleteInspiration() — `wisal-backend/src/modules/designbuild/designbuild.service.ts:980`
 
 ## Tables et relations
 
@@ -145,23 +152,50 @@ Clés étrangères :
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:253`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:260`), PostgreSQL, Redis, OpenFGA.
 - Écritures suivies d'une revalidation du cache du site (`revalidateOnWrite`).
 - Fichiers : volume `storage`, service `statique` (médias publics), ClamAV pour les documents privés.
 
 ## Tests
 
+- API `wisal-backend/tests/acces-croise.test.ts`
+- API `wisal-backend/tests/accords-partenaires.test.ts`
+- API `wisal-backend/tests/accords-preuves.test.ts`
+- API `wisal-backend/tests/accords-suites.test.ts`
 - API `wisal-backend/tests/admin-crud-2.test.ts`
+- API `wisal-backend/tests/api-contrat.test.ts`
+- API `wisal-backend/tests/api-reponses.test.ts`
+- API `wisal-backend/tests/attente-suites.test.ts`
 - API `wisal-backend/tests/automations.test.ts`
+- API `wisal-backend/tests/comptes-suites.test.ts`
+- API `wisal-backend/tests/conservation.test.ts`
+- API `wisal-backend/tests/demandes.test.ts`
 - API `wisal-backend/tests/design-build.test.ts`
+- API `wisal-backend/tests/identite-verifiee.test.ts`
+- API `wisal-backend/tests/projets-labo-comptes.test.ts`
+- API `wisal-backend/tests/projets-suites.test.ts`
+- API `wisal-backend/tests/reunion-lots.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
+- API `wisal-backend/tests/structure-renommee.test.ts`
 - API `wisal-backend/tests/tags.test.ts`
 - e2e `wisal-backend/e2e/e2e-admin-rubriques.mjs`
 - e2e `wisal-backend/e2e/e2e-crud-all.mjs`
 - e2e `wisal-backend/e2e/e2e-design-build.mjs`
+- e2e `wisal-backend/e2e/parcours/11-amenagement-travaux.mjs`
+- e2e `wisal-backend/e2e/parcours/donnees.mjs`
+- site `wisal-front/src/app/espace/panne-saisie.test.tsx`
+- site `wisal-front/src/app/espace/relecture.test.tsx`
+- site `wisal-front/src/components/account/stabilite.test.tsx`
+- site `wisal-front/src/components/consents/accords.test.tsx`
+- site `wisal-front/src/components/forms/form.test.tsx`
+- site `wisal-front/src/components/forms/saisie-gardee.test.tsx`
+- site `wisal-front/src/components/remove-piece.test.tsx`
+- site `wisal-front/src/lib/__tests__/filtre-invalide.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`
+- site `wisal-front/src/lib/__tests__/page-deplacee.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
+- site `wisal-front/src/lib/__tests__/visiteur-panne.test.tsx`
 - site `wisal-front/src/lib/designbuild/__tests__/format.test.ts`
 
 ## Dépendances envers les autres domaines

@@ -8,8 +8,8 @@
 | [Knip](https://github.com/webpro-nl/knip) | 6.57.0 (19/12/2026) | ISC | très active | **Retenu (audit ponctuel)** | détecte fichiers, exports et dépendances inutilisés ; lancé à la demande via `npx` sur les copies des applications, sans l'installer dedans ; ses résultats sont des pistes (faux positifs : scripts e2e, chargeurs Turbopack) |
 | [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) | 18.9.1 (08/12/2026) | MIT | très active | Écarté pour l'instant | le graphe d'imports et la détection de cycles sont déjà produits par `tools/extract.mjs` (sans dépendance) ; à reconsidérer pour imposer des règles de frontières (ex. un module n'importe jamais la base d'un autre) |
 | [Madge](https://github.com/pahen/madge) | 8.0.0 (05/08/2024) | MIT | dernière version de 2024 | Écarté | redondant avec l'extracteur et dependency-cruiser ; dépendance paire TypeScript ^5 alors que le backend est en TypeScript 6 |
-| [Orval](https://github.com/orval-labs/orval) | 8.55.0 (21/12/2026) | MIT | très active | Écarté pour l'instant | nécessite une spécification OpenAPI, **inexistante** ; générer une spécification approximative contredirait la règle « ne jamais inventer d'API » |
-| [zod-to-openapi](https://github.com/asteasolutions/zod-to-openapi) | 9.3.0 (15/12/2026) | MIT | active | Recommandé pour plus tard | les validations sont déjà en Zod 4 (dépendance paire `zod ^4`) : produire une spécification OpenAPI fidèle depuis les schémas réels, puis seulement évaluer Orval pour les clients du site et de l'admin |
+| [Orval](https://github.com/orval-labs/orval) | 8.55.0 (21/12/2026) | MIT | très active | Écarté pour l'instant | la spécification existe depuis le 24/12/2026 (`wisal-backend/api.contrat.json`), mais la plupart des réponses y sont « sans schéma vérifié » : clients typés à évaluer quand elles seront couvertes |
+| [zod-to-openapi](https://github.com/asteasolutions/zod-to-openapi) | 9.3.0 (15/12/2026) | MIT | active | Non retenu | l'API génère elle-même son contrat depuis ses routes et ses schémas Zod (`wisal-backend/scripts/api-contrat.ts`) |
 
 Aucune vulnérabilité OSV connue sur les dernières versions de ces paquets.
 

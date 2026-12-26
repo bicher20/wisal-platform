@@ -5,15 +5,15 @@
 - `src/app/` : pages (App Router), dont l'espace connecté sous `/espace` ; nombre à jour : [`reports/AUDIT.md`](../../reports/AUDIT.md). Routes techniques : `sitemap.xml`, `sitemaps/[name]`, `llms.txt`, `llms-full.txt`, `media/rss.xml`, `api/revalidate`.
 - `src/components/<domaine>/` : composants par rubrique ; `src/components/ui`, `forms`, `content` (blocs du CMS), `maps`, `seo`.
 - `src/lib/` : accès API (`api.ts`), données par rubrique (`<domaine>/data.ts`), dictionnaire (`content/`), SEO (`seo/`), cartes (`maps/`), CSP (`csp.ts`).
-- `src/proxy.ts` : renvoie un vrai 404 pour les fiches inconnues (`wisal-front/src/proxy.ts:9`).
+- `src/proxy.ts` : renvoie un vrai 404 pour les fiches inconnues (`wisal-front/src/proxy.ts:16`).
 
 ## Accès aux données
 
 | Fonction | Contexte | Méthode | Preuve |
 |---|---|---|---|
-| `serverGet` | rendu serveur, cache Next | GET | `wisal-front/src/lib/api.ts:27` |
-| `clientFetch` | navigateur, cookies + CSRF, renouvellement de session | explicite, sinon POST si corps, sinon GET | `wisal-front/src/lib/api.ts:57` |
-| `supplyFetch` | panier Fournitures (jeton de panier) | idem | `wisal-front/src/lib/supply/client.ts:47` |
+| `serverGet` | rendu serveur, cache Next | GET | `wisal-front/src/lib/api.ts:28` |
+| `clientFetch` | navigateur, cookies + CSRF, renouvellement de session | explicite, sinon POST si corps, sinon GET | `wisal-front/src/lib/api.ts:74` |
+| `supplyFetch` | panier Fournitures (jeton de panier) | idem | `wisal-front/src/lib/supply/client.ts:38` |
 
 ## Règles structurantes
 
@@ -25,4 +25,4 @@
 
 ## Tests
 
-Tests Vitest sur des fonctions pures (`src/lib/**/__tests__`) ; aucun test de composant ni de parcours (roadmap L4).
+Tests Vitest de fonctions (`src/lib/**/__tests__`) et de composants (Testing Library : `wisal-front/src/components/consents/accords.test.tsx`). Parcours Chrome joués par la CI de l'API (`wisal-backend/.github/workflows/parcours.yml`), pas encore par celle du site.

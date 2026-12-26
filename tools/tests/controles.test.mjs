@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PLATFORM, extract } from '../extract.mjs';
 import { analyse, rendre } from '../impact.mjs';
-import { chiffresRecopies, cheminsSuivis, documentsGeneres, domainesFaux, ecarts, referencesFausses } from '../controles.mjs';
+import { chiffresRecopies, cheminsSuivis, documentsGeneres, domainesFaux, ecarts, indexIncomplet, referencesFausses } from '../controles.mjs';
 
 const idx = extract();
 const cfg = JSON.parse(readFileSync(join(PLATFORM, 'config', 'domaines.json'), 'utf8'));
@@ -58,4 +58,31 @@ test('moteur d\'impact : chaque domaine est reconnu et relié à la base, à l\'
     for (const s of (d.tables ?? []).length ? ['base', 'api', 'tests'] : ['api']) assert.ok(r.items.some((x) => x.section === s), `${d.id} : section ${s} vide`);
   }
   assert.match(rendre(analyse('Ajouter un statut aux annonces immobilières', idx)), /^# CHANGE IMPACT REPORT/);
+});
+
+test('tâches du worker : chaque planification a son traitement ; une extraction qui ne les voit plus est signalée', () => {
+  assert.deepEqual(indexIncomplet(idx), []);
+  const { jobs } = idx.backend;
+  const tache = (n) => jobs.find((j) => j.name === n);
+  // Traitements suivis jusqu'aux tables, et ligne citée dans le bon fichier
+  for (const [nom, fonction] of [['payments-expire', 'expireAbandonedPayments'], ['payments-expire', 'expireUnpaidRegistrations'], ['automations-daily', 'runCadence'], ['sla-check', 'checkSla']]) assert.ok(tache(nom)?.handlers.some((h) => h.endsWith(`#${fonction}`)), `${nom} → ${fonction}`);
+  assert.ok(Object.keys(tache('payments-expire').tables).length > 0);
+  const source = readFileSync(join(PLATFORM, 'repos', tache('sla-check').file), 'utf8').split('\n');
+  assert.match(source[tache('sla-check').line - 1], /sla-check/);
+  const perdue = { backend: { ...idx.backend, jobs: jobs.filter((j) => j.name !== 'daily-digest'), envVars: [] } };
+  assert.equal(indexIncomplet(perdue).length, 2);
+  const abimee = (handlers) => ({ backend: { ...idx.backend, jobs: jobs.map((j) => (j.queue === 'emails' ? { ...j, handlers } : j)) } });
+  for (const handlers of [[], ['wisal-backend/src/shared/email/mailer.ts#disparue']]) assert.equal(indexIncomplet(abimee(handlers)).length, 1);
+});
+
+test('impact d\'une migration nommée : ses tables si elle est dans la référence, sinon un inconnu explicite', () => {
+  const derniere = idx.backend.migrations.findLast((m) => m.tables.length);
+  const numero = derniere.file.split('/').pop().slice(0, 4);
+  const r = analyse(`migration ${numero}`, idx);
+  assert.deepEqual([...r.tables].sort(), [...derniere.tables].sort());
+  for (const s of ['base', 'backend', 'tests']) assert.ok(r.items.some((x) => x.section === s), `section ${s} vide`);
+  // Autres façons de la nommer, dont le nom du fichier
+  for (const d of [`migration n° ${numero}`, `migration ${derniere.file.split('/').pop()}`, `rejouer ${derniere.file.split('/').pop()}`, `migrations 9999 et ${numero}`]) assert.deepEqual([...analyse(d, idx).tables].sort(), [...derniere.tables].sort(), d);
+  assert.ok(analyse(`migrations ${numero}, 9999`, idx).items.some((x) => x.quoi.includes('migration 9999 absente')));
+  assert.ok(analyse('migration 9999', idx).items.some((x) => x.section === 'inconnues' && x.quoi.includes('migration 9999 absente')));
 });

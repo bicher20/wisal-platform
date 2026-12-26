@@ -1,4 +1,4 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf
+%% Généré par tools/graph.mjs depuis wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c
 flowchart TB
   traefik{{"Traefik Dokploy HTTPS"}}
   s_postgres["postgres 1536M"]
@@ -6,7 +6,7 @@ flowchart TB
   s_openfga_migrate["openfga-migrate"]
   s_openfga["openfga 512M"]
   s_clamav["clamav 3G"]
-  s_api["api 768M"]
+  s_api["api 1G"]
   s_worker["worker 512M"]
   s_statique["statique 128M"]
   s_photon["photon ${PHOTON_MEMORY_LIMIT:-2G} profil secours"]

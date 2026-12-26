@@ -1,0 +1,59 @@
+# Surcharge de wisal-Deploy/dokploy/docker-compose.yml pour l'essai local (scripts/local/wisal-local.sh) : mêmes services et mêmes
+# réglages qu'en production, images construites depuis les dépôts du poste, ports sur 127.0.0.1, faux Resend et faux antivirus.
+name: wisal-local
+x-marque: &marque
+  labels: { ma.wisal.local: "1" }
+services:
+  postgres: { <<: *marque, build: !reset null, image: "wisal-local-postgres", platform: linux/amd64, pull_policy: never }
+  redis: *marque
+  openfga-migrate: *marque
+  openfga: *marque
+  api:
+    <<: *marque
+    build: !reset null
+    image: wisal-local-api
+    pull_policy: never
+    ports: ["127.0.0.1:4000:4000"]
+    environment: &essai { RESEND_BASE_URL: "http://boite-mail:8025" }
+  worker: { <<: *marque, build: !reset null, image: wisal-local-api, pull_policy: never, environment: *essai }
+  # Dans le réseau du site : l'adresse http://localhost:8080 des photos vaut pour le navigateur ET pour le site, qui les redimensionne
+  statique:
+    <<: *marque
+    build: !reset null
+    image: wisal-local-statique
+    pull_policy: never
+    networks: !reset null
+    expose: !reset null
+    network_mode: "service:wisal-front"
+  clamav:
+    # L'image du banc porte la marque des essais : sans « 0 », wisal-test-cleanup.sh retirerait ce conteneur
+    labels: { ma.wisal.local: "1", ma.wisal.test: "0" }
+    image: wisal-banc:base
+    pull_policy: never
+    entrypoint: !override ["python3", "-I", "/clamd.py"]
+    volumes: !override ["${WISAL_LOCAL_ICI}/clamd.py:/clamd.py:ro"]
+    healthcheck: !reset null
+  boite-mail:
+    <<: *marque
+    image: node:22-bookworm-slim
+    command: ["node", "/boite-mail.mjs"]
+    user: "1000:1000"
+    read_only: true
+    volumes: ["${WISAL_LOCAL_ICI}/boite-mail.mjs:/boite-mail.mjs:ro"]
+    networks: [default, dokploy-network]
+    ports: ["127.0.0.1:8025:8025"]
+  wisal-front:
+    <<: *marque
+    image: wisal-local-front
+    pull_policy: never
+    environment: { API_INTERNAL_URL: "http://wisal-api:4000", API_INTERNAL_TOKEN: "${API_INTERNAL_TOKEN}", REVALIDATE_TOKEN: "${REVALIDATE_TOKEN}" }
+    networks: [dokploy-network]
+    ports: ["127.0.0.1:3000:3000", "127.0.0.1:8080:8080"]
+  wisal-admin:
+    <<: *marque
+    image: wisal-local-admin
+    pull_policy: never
+    networks: [dokploy-network]
+    ports: ["127.0.0.1:3200:3200"]
+networks:
+  dokploy-network: { name: wisal-local-web, external: !reset null }

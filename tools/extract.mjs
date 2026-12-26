@@ -317,40 +317,49 @@ function extractBackend() {
     for (const [t, ops] of Object.entries(r.directTables)) r.tables[nameOf(t)] = { ops, depth: 0, via: `${r.file}:${r.line}` };
   }
 
-  // --- tâches (worker.ts) : nom → fonction
+  // --- tâches : nom → traitement. Table TACHES de worker.jobs.ts (file `leads`) ; avant elle, une suite de « if (job.name === … » dans worker.ts
   const workerFile = join(srcRoot, 'worker.ts');
   const wsrc = texts[workerFile];
-  const wimp = imports[workerFile];
-  const constValue = (id) => {
-    const t = wimp.named[id];
-    if (!t) return null;
-    const m = texts[t.file]?.match(new RegExp(`export const ${t.name}\\s*=\\s*'([^']+)'`));
-    return m ? m[1] : null;
+  const tachesFile = join(srcRoot, 'worker.jobs.ts');
+  const constante = (f, id) => {
+    const t = imports[f].named[id];
+    return texts[t?.file ?? f]?.match(new RegExp(`(?:export )?const ${t?.name ?? id}\\s*=\\s*'([^']+)'`))?.[1] ?? id;
   };
+  // Fonctions importées appelées par un traitement ; les fichiers de files (`getEmailQueue`) et la table elle-même n'en sont pas
+  const traitements = (f, corps) => [...new Set([...corps.matchAll(/\b(\w+)\(/g)].map((x) => imports[f].named[x[1]]).filter((t) => t && t.file !== tachesFile && !rel(t.file).includes('/shared/jobs/')).map((t) => `${rel(t.file)}#${t.name}`))];
   const jobs = [];
-  for (const m of wsrc.matchAll(/job\.name\s*===\s*('([^']+)'|(\w+))\)?([^\n]*(?:\n(?!\s*if \(job\.name)[^\n]*){0,4})/g)) {
-    const name = m[2] ?? constValue(m[3]) ?? m[3];
-    const body = m[4];
-    const handlers = [...body.matchAll(/\b(\w+)\(/g)].map((x) => wimp.named[x[1]]).filter(Boolean).map((t) => `${rel(t.file)}#${t.name}`);
-    jobs.push({ name, queue: 'leads', handlers: [...new Set(handlers)], line: lineOf(wsrc, m.index) });
+  for (const m of wsrc.matchAll(/job\.name\s*===\s*(?:'([^']+)'|(\w+))\)?([^\n]*(?:\n(?!\s*if \(job\.name)[^\n]*){0,4})/g)) {
+    jobs.push({ name: m[1] ?? constante(workerFile, m[2]), queue: 'leads', handlers: traitements(workerFile, m[3]), file: rel(workerFile), line: lineOf(wsrc, m.index) });
+  }
+  const tsrc = texts[tachesFile] ?? '';
+  const table = tsrc.match(/export const TACHES\b[^\n]*\n([\s\S]*?)\n\};/);
+  if (table) {
+    const debut = table.index + table[0].indexOf('\n') + 1;
+    for (const m of table[1].matchAll(/^ {2}(?:'([^']+)'|\[(\w+)\]|\.\.\.[^\n]*?\b([A-Z][A-Z0-9_]+)\b)([^\n]*(?:\n {3,}[^\n]*)*)/gm)) {
+      // « ...Object.fromEntries(Object.entries(AUTOMATION_JOBS)… » : une tâche par clé de cet objet
+      const noms = m[3] ? [...(texts[imports[tachesFile].named[m[3]]?.file]?.match(new RegExp(`const ${m[3]}\\s*=\\s*\\{([\\s\\S]*?)\\n\\}`))?.[1] ?? '').matchAll(/^\s*'([^']+)'\s*:/gm)].map((x) => x[1]) : [m[1] ?? constante(tachesFile, m[2])];
+      for (const name of noms) jobs.push({ name, queue: 'leads', handlers: traitements(tachesFile, m[4]), file: rel(tachesFile), line: lineOf(tsrc, debut + m.index) });
+    }
   }
   const schedules = [];
   for (const f of files) for (const m of texts[f].matchAll(/upsertJobScheduler\(\s*(?:'([^']+)'|(\w+))\s*,\s*\{([^}]*)\}/g)) {
-    let name = m[1];
-    if (!name) { const t = imports[f].named[m[2]]; const src = t ? texts[t.file] : texts[f]; name = src?.match(new RegExp(`(?:export )?const ${t?.name ?? m[2]}\\s*=\\s*'([^']+)'`))?.[1] ?? m[2]; }
+    const name = m[1] ?? constante(f, m[2]);
     schedules.push({ name, schedule: m[3].replace(/\s+/g, ' ').trim(), file: rel(f), line: lineOf(texts[f], m.index) });
   }
   const automationJobs = schedules.filter((s) => s.file.includes('automations.jobs')).map((s) => s.name);
-  if (/job\.name in AUTOMATION_JOBS/.test(wsrc)) for (const n of automationJobs) if (!jobs.some((j) => j.name === n)) jobs.push({ name: n, queue: 'leads', handlers: ['wisal-backend/src/modules/automations/automations.service.ts#runCadence'], line: lineOf(wsrc, wsrc.indexOf('AUTOMATION_JOBS)')) });
+  if (/job\.name in AUTOMATION_JOBS/.test(wsrc)) for (const n of automationJobs) if (!jobs.some((j) => j.name === n)) jobs.push({ name: n, queue: 'leads', handlers: ['wisal-backend/src/modules/automations/automations.service.ts#runCadence'], file: rel(workerFile), line: lineOf(wsrc, wsrc.indexOf('AUTOMATION_JOBS)')) });
   for (const j of jobs) { j.schedule = schedules.find((s) => s.name === j.name) ?? null; const rr = reach(j.handlers); j.tables = rr.tables; }
   const producers = [];
-  for (const f of files) for (const m of texts[f].matchAll(/\.add\(\s*'([^']+)'/g)) producers.push({ job: m[1], file: rel(f), line: lineOf(texts[f], m.index) });
+  for (const f of files) for (const m of texts[f].matchAll(/\.(?:add|ajouter)\(\s*(?:'([^']+)'|([A-Z][A-Z0-9_]+))/g)) producers.push({ job: m[1] ?? constante(f, m[2]), file: rel(f), line: lineOf(texts[f], m.index) });
   jobs.push({ name: 'send (e-mails)', queue: 'emails', handlers: ['wisal-backend/src/shared/email/mailer.ts#deliverMail'], line: lineOf(wsrc, wsrc.indexOf('QUEUES.emails')), schedule: null, tables: reach(['wisal-backend/src/shared/email/mailer.ts#deliverMail']).tables });
+  if (/executerGeneration/.test(wsrc)) jobs.push({ name: 'generer (studio visuel)', queue: 'visuels', handlers: ['wisal-backend/src/modules/visuels/visuels.service.ts#executerGeneration'], line: lineOf(wsrc, wsrc.indexOf('visuelsWorker')), schedule: null, tables: reach(['wisal-backend/src/modules/visuels/visuels.service.ts#executerGeneration']).tables });
   jobs.push({ name: 'revalidate (site)', queue: 'site-revalidate', handlers: ['wisal-backend/src/shared/revalidate.ts#callSiteRevalidate'], line: lineOf(wsrc, wsrc.indexOf('SITE_QUEUE')), schedule: null, tables: {} });
   jobs.push({ name: 'outbox (droits OpenFGA)', queue: 'boucle du worker', handlers: ['wisal-backend/src/modules/outbox/outbox.processor.ts#processOutboxBatch'], line: lineOf(wsrc, wsrc.indexOf('outboxLoop')), schedule: { schedule: 'boucle continue (1 s à vide)' }, tables: reach(['wisal-backend/src/modules/outbox/outbox.processor.ts#processOutboxBatch']).tables });
 
-  // --- variables d'environnement
-  const envFile = join(srcRoot, 'config', 'env.ts');
+  for (const j of jobs) j.file ??= rel(workerFile);
+
+  // --- variables d'environnement (schéma Zod : env.schema.ts, dans env.ts avant le 22/12/2026)
+  const envFile = [join(srcRoot, 'config', 'env.schema.ts'), join(srcRoot, 'config', 'env.ts')].find((f) => texts[f]);
   const envSrc = texts[envFile] ?? '';
   const envVars = [...envSrc.matchAll(/^[ \t]+([A-Z][A-Z0-9_]+)\s*:/gm)].map((m) => ({ name: m[1], line: lineOf(envSrc, m.index + m[0].indexOf(m[1])) }));
   const envDirect = [];

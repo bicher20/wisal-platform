@@ -71,7 +71,7 @@ export function generer(idx = loadIndex()) {
   {
     const L = entete('Événements et tâches asynchrones', 'Toutes les tâches tournent dans le processus `worker` (Compose), jamais dans le serveur web. Files BullMQ dans Redis ; boucle outbox pour les droits OpenFGA.');
     L.push('| Tâche | File | Planification | Traitement | Tables (lecture/écriture) | Source |', '|---|---|---|---|---|---|');
-    for (const j of b.jobs) L.push(`| ${code(j.name)} | ${j.queue} | ${cell(j.schedule?.schedule ?? 'à la demande')} | ${cell(j.handlers.map((h) => h.split('#')[1] + '()').join(', '))} | ${cell(Object.entries(j.tables ?? {}).slice(0, 8).map(([t, v]) => `${tname(t)} (${v.ops.join('/')})`).join(', '))} | ${code(`wisal-backend/src/worker.ts:${j.line}`)} |`);
+    for (const j of b.jobs) L.push(`| ${code(j.name)} | ${j.queue} | ${cell(j.schedule?.schedule ?? 'à la demande')} | ${cell(j.handlers.map((h) => h.split('#')[1] + '()').join(', '))} | ${cell(Object.entries(j.tables ?? {}).slice(0, 8).map(([t, v]) => `${tname(t)} (${v.ops.join('/')})`).join(', '))} | ${code(`${j.file}:${j.line}`)} |`);
     L.push('', '## Déclencheurs à la demande (`queue.add`)', '', ...b.producers.map((p) => `- ${code(p.job)} ajouté par ${code(`${p.file}:${p.line}`)}`), '');
     L.push('## Planifications déclarées', '', ...b.schedules.map((s) => `- ${code(s.name)} : ${cell(s.schedule)} — ${code(`${s.file}:${s.line}`)}`), '');
     const hooks = b.routes.filter((r) => /webhooks|payments\/cmi|emails\/unsubscribe|promotions\/events/.test(r.path ?? ''));
@@ -194,7 +194,7 @@ export function generer(idx = loadIndex()) {
     L.push('## Services backend (fonctions appelées par les routes)', '', ...[...new Set(rts.flatMap((r) => r.calls))].map((c) => b.functions[c]).filter(Boolean).slice(0, 40).map((fn) => `- ${fn.name}() — ${code(`${fn.file}:${fn.line}`)}`), '');
     L.push('## Tables et relations', '', ...tables.map((t) => { const x = b.tables.find((y) => y.name === t); return `- ${t} — ${code(`${x.file}:${x.line}`)}`; }), '', ...(fks.length ? ['Clés étrangères :', '', ...fks.map((x) => `- ${x}`)] : []), '');
     L.push('## Droits', '', relations.length ? relations.map(code).join(', ') : 'Aucun droit OpenFGA sur les routes publiques du domaine.', '');
-    L.push('## Tâches asynchrones', '', ...(jobs.length ? jobs.map((j) => `- ${code(j.name)} (${j.schedule?.schedule ?? 'à la demande'}) — ${code(`wisal-backend/src/worker.ts:${j.line}`)}`) : ['—']), '');
+    L.push('## Tâches asynchrones', '', ...(jobs.length ? jobs.map((j) => `- ${code(j.name)} (${j.schedule?.schedule ?? 'à la demande'}) — ${code(`${j.file}:${j.line}`)}`) : ['—']), '');
     L.push('## Infrastructure', '', `- API et worker : services ${code('api')} et ${code('worker')} (${code(`${d.composeFile}:${d.services.find((s) => s.name === 'api')?.line}`)}), PostgreSQL, Redis, OpenFGA.`, ...(rts.some((r) => r.revalidate) ? ['- Écritures suivies d\'une revalidation du cache du site (`revalidateOnWrite`).'] : []), ...(rts.some((r) => /photo|upload|document|file/.test(r.path)) ? [`- Fichiers : volume ${code('storage')}, service ${code('statique')} (médias publics), ClamAV pour les documents privés.`] : []), '');
     L.push('## Tests', '', ...tests.map((t) => `- ${t.kind === 'e2e' ? 'e2e' : 'API'} ${code(t.file)}`), ...ftests.map((t) => `- site ${code(t)}`), ...atests.map((t) => `- admin ${code(t)}`), ...(tests.length + ftests.length + atests.length ? [] : ['—']), '');
     L.push('## Dépendances envers les autres domaines', '', ...(others.length ? others.map((o) => `- ${o}`) : ['—']), '');

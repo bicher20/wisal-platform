@@ -2,29 +2,29 @@
     "wisal-front": {
         "url": "https://github.com/bicher20/wisal-front",
         "branche": "main",
-        "sha": "44feaacdf5aefdb406eeaeb42c66fd7ce62a883e",
-        "date": "2026-12-22T21:37:15Z",
-        "synchronisation": "main après la stabilisation du 22/12/2026 (PR fix/stab-* fusionnées après intégration locale testée)"
+        "sha": "49519d5e762b11b4ac3444f46c74b263e0ebfa3a",
+        "date": "2026-12-26T18:05:22Z",
+        "synchronisation": "main du 26/12/2026 après fusion des PR de validation : code identique à la candidate essayée (reports/VALIDATION_PREPRODUCTION.md)"
     },
     "wisal-backend": {
         "url": "https://github.com/bicher20/wisal-backend",
         "branche": "main",
-        "sha": "8dbb7f70e1e5f2b428144878a94dd4365d594b4b",
-        "date": "2026-12-22T21:36:42Z",
-        "synchronisation": "main après la stabilisation du 22/12/2026 (PR fix/stab-* fusionnées après intégration locale testée)"
+        "sha": "39235c015d79cded653788590d3bf366e9fa4a7f",
+        "date": "2026-12-26T18:59:56Z",
+        "synchronisation": "main du 26/12/2026 après fusion des PR de validation : code identique à la candidate essayée (reports/VALIDATION_PREPRODUCTION.md)"
     },
     "wisal-admin": {
         "url": "https://github.com/bicher20/wisal-admin",
         "branche": "main",
-        "sha": "7710c9a0f5280ebf05bbbbaeff1d36487c258256",
-        "date": "2026-12-22T21:37:02Z",
-        "synchronisation": "main après la stabilisation du 22/12/2026 (PR fix/stab-* fusionnées après intégration locale testée)"
+        "sha": "0c50ad501e5a63df4b1b3ea7e038e34a0e71aa57",
+        "date": "2026-12-26T18:08:28Z",
+        "synchronisation": "main du 26/12/2026 après fusion des PR de validation : code identique à la candidate essayée (reports/VALIDATION_PREPRODUCTION.md)"
     },
     "wisal-Deploy": {
         "url": "https://github.com/bicher20/wisal-Deploy",
         "branche": "main",
-        "sha": "438bcdf0b68b117611db36506b0089f193182b31",
-        "date": "2026-12-22T21:40:08Z",
-        "synchronisation": "main après la stabilisation du 22/12/2026 (PR fix/stab-* fusionnées après intégration locale testée)"
+        "sha": "4ce4e9cbc8c6fce023200d4653eac074650b9454",
+        "date": "2026-12-26T19:36:18Z",
+        "synchronisation": "main du 26/12/2026 après fusion des PR de validation : code identique à la candidate essayée (reports/VALIDATION_PREPRODUCTION.md)"
     }
 }

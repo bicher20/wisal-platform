@@ -1,6 +1,6 @@
 # Flux de données (parcours métier)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque parcours part d'une route réelle et suit l'index : appel du site → route (contrôles) → fonctions → tables écrites → tâches qui relisent ces tables → écrans de l'admin qui consomment des routes lisant ces tables. Seules les relations trouvées dans le code sont dessinées.
 
@@ -13,7 +13,7 @@ Professionnel
 Site : src/components/immo/contact-panel.tsx
       │
       ▼
-API POST /api/immo/listings/:id/contact  (src/modules/immo/immo.routes.ts:92)
+API POST /api/immo/listings/:id/contact  (src/modules/immo/immo.routes.ts:93)
       ├── authentification : facultative
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -27,7 +27,7 @@ PostgreSQL (écrit) : listings, lead_events, leads
       │
       ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest, listing-lifecycle, promotions-expire, career-reminders, geo-reassign
       ▼
-Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
+Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/components/accounts/account-status.tsx
 ```
 
 ## Demande générique (cession, rubriques) via le moteur de leads
@@ -39,21 +39,21 @@ Professionnel
 Site : src/components/transfer/sell-form.tsx
       │
       ▼
-API POST /api/leads  (src/modules/leads/leads.routes.ts:38)
+API POST /api/leads  (src/modules/leads/leads.routes.ts:41)
       ├── authentification : facultative
       ├── validation : Zod (validate)
       ├── droits : aucun
       │
       ▼
-Fonctions : createLead()
+Fonctions : clientLeadData(), createLead(), saleData(), assertSellsFor()
       │
       ▼
-PostgreSQL (écrit) : lead_events, leads, lead_routing_rules
-      ├── effets transverses : notifications, outbox
+PostgreSQL (écrit) : lead_events, leads, partners, lead_consents, lead_routing_rules
+      ├── effets transverses : notifications
       │
       ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest
       ▼
-Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
+Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/components/accounts/account-status.tsx
 ```
 
 ## Demande de financement
@@ -65,7 +65,7 @@ Professionnel
 Site : src/components/finance/request-flow.tsx
       │
       ▼
-API POST /api/finance/requests  (src/modules/finance/finance.routes.ts:50)
+API POST /api/finance/requests  (src/modules/finance/finance.routes.ts:51)
       ├── authentification : obligatoire
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -74,12 +74,12 @@ API POST /api/finance/requests  (src/modules/finance/finance.routes.ts:50)
 Fonctions : createLead()
       │
       ▼
-PostgreSQL (écrit) : lead_events, leads, lead_routing_rules
-      ├── effets transverses : notifications, outbox
+PostgreSQL (écrit) : lead_events, leads, partners, lead_consents, lead_routing_rules
+      ├── effets transverses : notifications
       │
       ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest
       ▼
-Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
+Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/components/accounts/account-status.tsx
 ```
 
 ## Inscription à une session de formation
@@ -91,7 +91,7 @@ Professionnel
 Site : src/components/academy/sessions-panel.tsx
       │
       ▼
-API POST /api/academy/sessions/:id/register  (src/modules/academy/academy.routes.ts:63)
+API POST /api/academy/sessions/:id/register  (src/modules/academy/academy.routes.ts:69)
       ├── authentification : obligatoire
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -100,12 +100,12 @@ API POST /api/academy/sessions/:id/register  (src/modules/academy/academy.routes
 Fonctions : registerToSession()
       │
       ▼
-PostgreSQL (écrit) : academy_registrations, academy_sessions
+PostgreSQL (écrit) : academy_registrations, academy_sessions, leads
       ├── effets transverses : —
       │
-      ├── tâches qui relisent ces données : academy-reminders, payments-expire
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest, academy-reminders, payments-expire
       ▼
-Admin : src/app/(admin)/academy/page.tsx, src/components/content/content-courses.tsx, src/components/content/shared.tsx, src/components/ops/ops-tables.tsx
+Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/components/accounts/account-status.tsx
 ```
 
 ## Candidature à une offre d'emploi
@@ -117,7 +117,7 @@ Professionnel
 Site : src/components/career/apply-panel.tsx
       │
       ▼
-API POST /api/career/jobs/:id/apply  (src/modules/career/career.routes.ts:160)
+API POST /api/career/jobs/:id/apply  (src/modules/career/career.routes.ts:161)
       ├── authentification : obligatoire
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -143,7 +143,7 @@ Professionnel
 Site : src/components/designbuild/project-form.tsx
       │
       ▼
-API POST /api/projects  (src/modules/designbuild/designbuild.routes.ts:112)
+API POST /api/projects  (src/modules/designbuild/designbuild.routes.ts:120)
       ├── authentification : facultative
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -157,7 +157,7 @@ PostgreSQL (écrit) : leads, project_requests, lead_events, project_events
       │
       ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest
       ▼
-Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/app/(admin)/crm/[id]/page.tsx
+Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/components/accounts/account-status.tsx
 ```
 
 ## Commande de fournitures
@@ -169,7 +169,7 @@ Professionnel
 Site : src/components/supply/checkout.tsx
       │
       ▼
-API POST /api/supply/checkout  (src/modules/supply/supply.routes.ts:106)
+API POST /api/supply/checkout  (src/modules/supply/supply.routes.ts:110)
       ├── authentification : facultative
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -183,7 +183,7 @@ PostgreSQL (écrit) : supply_cart_items, supply_order_events, supply_order_items
       │
       ├── tâches qui relisent ces données : payments-expire
       ▼
-Admin : src/app/(admin)/donnees-exemple/page.tsx, src/app/(admin)/supply/produits/page.tsx, src/app/(admin)/supply/promotions/page.tsx, src/app/(admin)/supply/commandes/page.tsx
+Admin : src/app/(admin)/donnees-exemple/page.tsx, src/app/(admin)/supply/produits/page.tsx, src/components/supply/api.ts, src/app/(admin)/supply/promotions/page.tsx
 ```
 
 ## Demande de devis fournitures
@@ -195,7 +195,7 @@ Professionnel
 Site : src/components/supply/checkout.tsx
       │
       ▼
-API POST /api/supply/quotes  (src/modules/supply/supply.routes.ts:164)
+API POST /api/supply/quotes  (src/modules/supply/supply.routes.ts:168)
       ├── authentification : obligatoire
       ├── validation : aucune déclarée au montage
       ├── droits : aucun
@@ -221,20 +221,20 @@ Professionnel
 Site : src/components/lab/order-form.tsx
       │
       ▼
-API POST /api/lab/orders  (src/modules/lab/lab.routes.ts:113)
+API POST /api/lab/orders  (src/modules/lab/lab.routes.ts:119)
       ├── authentification : obligatoire
       ├── validation : Zod (validate)
       ├── droits : aucun
       │
       ▼
-Fonctions : createOrder()
+Fonctions : envoiUnique(), createOrder()
       │
       ▼
-PostgreSQL (écrit) : lab_order_events, lab_orders
-      ├── effets transverses : outbox, audit_logs
+PostgreSQL (écrit) : idempotency_keys, lab_order_events, lab_orders
+      ├── effets transverses : audit_logs
       │
-      ├── tâches qui relisent ces données : —
+      ├── tâches qui relisent ces données : idempotency-purge
       ▼
-Admin : src/app/(admin)/donnees-exemple/page.tsx, src/app/(admin)/lab/page.tsx
+Admin : src/app/(admin)/crm/[id]/page.tsx, src/app/(admin)/credits/page.tsx, src/app/(admin)/chat/page.tsx, src/app/(admin)/publicites/page.tsx
 ```
 

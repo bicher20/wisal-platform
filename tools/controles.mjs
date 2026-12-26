@@ -114,3 +114,16 @@ export function domainesFaux(cfg, idx, suivis) {
   }
   return out;
 }
+
+/** Ce que l'extraction ne voit plus après une réorganisation du code : sans ce contrôle, les documents perdraient ces relations sans rien dire. */
+export function indexIncomplet(idx) {
+  const { jobs, schedules, envVars, functions } = idx.backend;
+  const out = schedules.filter((s) => !jobs.some((j) => j.name === s.name)).map((s) => `tâche planifiée sans traitement trouvé : ${s.name} (${s.file}:${s.line}) ; adapter tools/extract.mjs`);
+  // Traitement vide (forme de code non lue) ou fonction disparue : la tâche resterait listée, sans ses tables. `battement` ne fait que témoigner.
+  for (const j of jobs) {
+    if (!j.handlers.length && j.name !== 'battement') out.push(`tâche sans fonction trouvée : ${j.name} (${j.file}:${j.line}) ; adapter tools/extract.mjs`);
+    for (const h of j.handlers) if (!functions[h]) out.push(`tâche ${j.name} : fonction absente du code : ${h} ; adapter tools/extract.mjs`);
+  }
+  if (!envVars.length) out.push('aucune variable d\'environnement lue dans wisal-backend/src/config ; adapter tools/extract.mjs');
+  return out;
+}
