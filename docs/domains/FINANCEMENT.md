@@ -1,13 +1,13 @@
 # Domaine : Financement
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modules `finance`, `leads`, `documents`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 8 routes (0 d'administration), 3 tables propres, 3 pages du site, 2 écrans d'admin, 4 tâches, 43 fichiers de tests d'API/e2e.
-- Tables écrites par les routes du domaine : lead_events, leads, notifications, outbox, lead_routing_rules, staff_notifications, email_deliveries, documents.
+- 9 routes (0 d'administration), 3 tables propres, 3 pages du site, 2 écrans d'admin, 6 tâches, 76 fichiers de tests d'API/e2e.
+- Tables écrites par les routes du domaine : lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, consent_texts, audit_logs, project_forwards, staff_notifications, documents.
 
 ## Pages du site
 
@@ -36,29 +36,31 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modul
 | POST | `/api/finance/simulate` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:36` |
 | POST | `/api/finance/capacity` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:44` |
 | POST | `/api/finance/requests` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:50` |
-| POST | `/api/finance/requests/:id/documents` | obligatoire | can_manage_leads, can_manage | `wisal-backend/src/modules/finance/finance.routes.ts:73` |
-| GET | `/api/finance/requests/:id/documents` | obligatoire | can_manage_leads, can_manage | `wisal-backend/src/modules/finance/finance.routes.ts:81` |
-| GET | `/api/finance/documents/:docId/link` | obligatoire | can_manage_leads, can_manage | `wisal-backend/src/modules/finance/finance.routes.ts:86` |
+| POST | `/api/finance/requests/:id/documents` | obligatoire | can_manage_leads, can_manage | `wisal-backend/src/modules/finance/finance.routes.ts:74` |
+| GET | `/api/finance/requests/:id/documents` | obligatoire | can_manage_leads, can_manage | `wisal-backend/src/modules/finance/finance.routes.ts:82` |
+| DELETE | `/api/finance/requests/:id/documents/:docId` | obligatoire | can_manage_leads, can_manage | `wisal-backend/src/modules/finance/finance.routes.ts:88` |
+| GET | `/api/finance/documents/:docId/link` | obligatoire | can_manage_leads, can_manage | `wisal-backend/src/modules/finance/finance.routes.ts:98` |
 
 ## Services backend (fonctions appelées par les routes)
 
 - refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
-- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:547`
+- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:575`
 - termLabels() — `wisal-backend/src/modules/taxonomy/taxonomy.cache.ts:25`
 - listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
 - simulate() — `wisal-backend/src/modules/finance/finance.service.ts:16`
 - capacity() — `wisal-backend/src/modules/finance/finance.service.ts:42`
-- createLead() — `wisal-backend/src/modules/leads/leads.service.ts:72`
-- storeDocument() — `wisal-backend/src/modules/documents/documents.service.ts:78`
-- listDocuments() — `wisal-backend/src/modules/documents/documents.service.ts:145`
-- getDocument() — `wisal-backend/src/modules/documents/documents.service.ts:153`
-- signedLink() — `wisal-backend/src/modules/documents/documents.service.ts:193`
+- createLead() — `wisal-backend/src/modules/leads/leads.service.ts:232`
+- storeDocument() — `wisal-backend/src/modules/documents/documents.service.ts:132`
+- listDocuments() — `wisal-backend/src/modules/documents/documents.service.ts:227`
+- getDocument() — `wisal-backend/src/modules/documents/documents.service.ts:235`
+- deleteDocument() — `wisal-backend/src/modules/documents/documents.service.ts:288`
+- signedLink() — `wisal-backend/src/modules/documents/documents.service.ts:354`
 
 ## Tables et relations
 
-- leads — `wisal-backend/src/db/schema.ts:379`
-- lead_events — `wisal-backend/src/db/schema.ts:449`
-- documents — `wisal-backend/src/db/schema.ts:668`
+- leads — `wisal-backend/src/db/schema.ts:388`
+- lead_events — `wisal-backend/src/db/schema.ts:458`
+- documents — `wisal-backend/src/db/schema.ts:687`
 
 Clés étrangères :
 
@@ -73,50 +75,81 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `sla-check` (à la demande) — `wisal-backend/src/worker.ts:60`
-- `sla-sweep` (every: 15 * 60 * 1000) — `wisal-backend/src/worker.ts:61`
-- `leads-recontact` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.ts:65`
-- `daily-digest` (pattern: '0 8 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.ts:66`
+- `sla-check` (à la demande) — `wisal-backend/src/worker.jobs.ts:58`
+- `sla-sweep` (every: 15 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:59`
+- `leads-recontact` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:60`
+- `daily-digest` (pattern: '0 8 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:61`
+- `content-trash-purge` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:69`
+- `emails-reconcile` (every: 15 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:71`
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:253`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:256`), PostgreSQL, Redis, OpenFGA.
 - Fichiers : volume `storage`, service `statique` (médias publics), ClamAV pour les documents privés.
 
 ## Tests
 
 - API `wisal-backend/tests/academy.test.ts`
+- API `wisal-backend/tests/accords-partenaires.test.ts`
+- API `wisal-backend/tests/accords-preuves.test.ts`
+- API `wisal-backend/tests/accords-suites.test.ts`
 - API `wisal-backend/tests/admin-crud-2.test.ts`
 - API `wisal-backend/tests/admin.test.ts`
+- API `wisal-backend/tests/alertes-isolees.test.ts`
+- API `wisal-backend/tests/api-contrat.test.ts`
+- API `wisal-backend/tests/api-reponses.test.ts`
+- API `wisal-backend/tests/attente-suites.test.ts`
 - API `wisal-backend/tests/automations.test.ts`
+- API `wisal-backend/tests/cession-acces.test.ts`
+- API `wisal-backend/tests/cession-prix-masque.test.ts`
+- API `wisal-backend/tests/cession-rattachement.test.ts`
+- API `wisal-backend/tests/champs-effaces.test.ts`
 - API `wisal-backend/tests/chat-google.test.ts`
 - API `wisal-backend/tests/cms.test.ts`
+- API `wisal-backend/tests/comptes-securite.test.ts`
+- API `wisal-backend/tests/comptes-suites.test.ts`
+- API `wisal-backend/tests/conservation.test.ts`
 - API `wisal-backend/tests/correctifs-a.test.ts`
 - API `wisal-backend/tests/crm-relances.test.ts`
+- API `wisal-backend/tests/demandes-suites.test.ts`
+- API `wisal-backend/tests/demandes.test.ts`
 - API `wisal-backend/tests/design-build.test.ts`
+- API `wisal-backend/tests/documents-prives.test.ts`
+- API `wisal-backend/tests/emploi-retrait.test.ts`
 - API `wisal-backend/tests/equip.test.ts`
 - API `wisal-backend/tests/espace-annonces.test.ts`
 - API `wisal-backend/tests/finance.test.ts`
 - API `wisal-backend/tests/guest-contact.test.ts`
+- API `wisal-backend/tests/identite-verifiee.test.ts`
 - API `wisal-backend/tests/immo.test.ts`
 - API `wisal-backend/tests/juridique-contact.test.ts`
 - API `wisal-backend/tests/lab.test.ts`
 - API `wisal-backend/tests/leads.test.ts`
+- API `wisal-backend/tests/lot-b4-suites.test.ts`
 - API `wisal-backend/tests/maps.test.ts`
 - API `wisal-backend/tests/notif-featured.test.ts`
 - API `wisal-backend/tests/parcours/delai-reponse.test.ts`
 - API `wisal-backend/tests/parcours/demande-generique.test.ts`
 - API `wisal-backend/tests/parcours/droits-crm.test.ts`
 - API `wisal-backend/tests/parcours/lead-immo.test.ts`
+- API `wisal-backend/tests/parcours-navigateur.test.ts`
+- API `wisal-backend/tests/projets-labo-comptes.test.ts`
+- API `wisal-backend/tests/projets-suites.test.ts`
+- API `wisal-backend/tests/redis-panne-files.test.ts`
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
 - API `wisal-backend/tests/rien-en-dur-3.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
 - API `wisal-backend/tests/rien-en-dur-audit.test.ts`
 - API `wisal-backend/tests/stats/stats.test.ts`
+- API `wisal-backend/tests/stockage/reprise.test.ts`
 - API `wisal-backend/tests/stockage/stockage.test.ts`
+- API `wisal-backend/tests/structures-depart.test.ts`
 - API `wisal-backend/tests/supply-payments.test.ts`
+- API `wisal-backend/tests/taches-fond.test.ts`
 - API `wisal-backend/tests/tags.test.ts`
 - API `wisal-backend/tests/transfer.test.ts`
+- API `wisal-backend/tests/worker-fumee.test.ts`
+- API `wisal-backend/tests/worker-sante.test.ts`
 - e2e `wisal-backend/e2e/check-demo-seed.mjs`
 - e2e `wisal-backend/e2e/e2e-admin-crud.mjs`
 - e2e `wisal-backend/e2e/e2e-admin-rubriques.mjs`
@@ -127,7 +160,15 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/e2e-rien-en-dur-4.mjs`
 - e2e `wisal-backend/e2e/e2e-stockage.mjs`
 - e2e `wisal-backend/e2e/e2e-transfer.mjs`
+- e2e `wisal-backend/e2e/parcours/2-demande.mjs`
+- e2e `wisal-backend/e2e/parcours/4-cession.mjs`
+- e2e `wisal-backend/e2e/parcours/7-financement-equipement.mjs`
+- e2e `wisal-backend/e2e/parcours/donnees.mjs`
 - e2e `wisal-backend/e2e/seed-transfer.mjs`
+- site `wisal-front/src/components/consents/accords.test.tsx`
+- site `wisal-front/src/components/finance/request-flow.test.tsx`
+- site `wisal-front/src/components/finance/simulator.test.tsx`
+- site `wisal-front/src/components/forms/saisie-gardee.test.tsx`
 - site `wisal-front/src/lib/finance/__tests__/calc.test.ts`
 
 ## Dépendances envers les autres domaines

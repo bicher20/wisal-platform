@@ -2,29 +2,29 @@
     "wisal-front": {
         "url": "https://github.com/bicher20/wisal-front",
         "branche": "main",
-        "sha": "44feaacdf5aefdb406eeaeb42c66fd7ce62a883e",
-        "date": "2026-12-22T21:37:15Z",
-        "synchronisation": "main après la stabilisation du 22/12/2026 (PR fix/stab-* fusionnées après intégration locale testée)"
+        "sha": "8edc7f89ccc1642b2123fcecc65ccc655b741d34",
+        "date": "2026-12-24T12:31:00Z",
+        "synchronisation": "main publié sur GitHub le 26/12/2026. Ce n'est pas la candidate essayée avant la préproduction : ses PR ne sont pas fusionnées, sync-check les refuserait ; elle est décrite dans le rapport de cette validation"
     },
     "wisal-backend": {
         "url": "https://github.com/bicher20/wisal-backend",
         "branche": "main",
-        "sha": "8dbb7f70e1e5f2b428144878a94dd4365d594b4b",
-        "date": "2026-12-22T21:36:42Z",
-        "synchronisation": "main après la stabilisation du 22/12/2026 (PR fix/stab-* fusionnées après intégration locale testée)"
+        "sha": "61544e377b5abfb533bb21c14dd5ccaecdb57bd1",
+        "date": "2026-12-24T14:05:10Z",
+        "synchronisation": "main publié sur GitHub le 26/12/2026. Ce n'est pas la candidate essayée avant la préproduction : ses PR ne sont pas fusionnées, sync-check les refuserait ; elle est décrite dans le rapport de cette validation"
     },
     "wisal-admin": {
         "url": "https://github.com/bicher20/wisal-admin",
         "branche": "main",
-        "sha": "7710c9a0f5280ebf05bbbbaeff1d36487c258256",
-        "date": "2026-12-22T21:37:02Z",
-        "synchronisation": "main après la stabilisation du 22/12/2026 (PR fix/stab-* fusionnées après intégration locale testée)"
+        "sha": "1794fd131507061a83c0d24d10d15f6d604ffd1c",
+        "date": "2026-12-24T14:28:47Z",
+        "synchronisation": "main publié sur GitHub le 26/12/2026. Ce n'est pas la candidate essayée avant la préproduction : ses PR ne sont pas fusionnées, sync-check les refuserait ; elle est décrite dans le rapport de cette validation"
     },
     "wisal-Deploy": {
         "url": "https://github.com/bicher20/wisal-Deploy",
         "branche": "main",
-        "sha": "438bcdf0b68b117611db36506b0089f193182b31",
-        "date": "2026-12-22T21:40:08Z",
-        "synchronisation": "main après la stabilisation du 22/12/2026 (PR fix/stab-* fusionnées après intégration locale testée)"
+        "sha": "98915760c0fd66a9c82c9208ebd0d99382f6296b",
+        "date": "2026-12-24T13:08:14Z",
+        "synchronisation": "main publié sur GitHub le 26/12/2026. Ce n'est pas la candidate essayée avant la préproduction : ses PR ne sont pas fusionnées, sync-check les refuserait ; elle est décrite dans le rapport de cette validation"
     }
 }

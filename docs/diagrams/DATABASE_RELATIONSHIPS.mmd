@@ -1,4 +1,4 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf
+%% Généré par tools/graph.mjs depuis wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576
 erDiagram
   academy_courses {
     uuid id PK
@@ -762,6 +762,33 @@ erDiagram
     text source
     timestamp confirmed_at
   }
+  consent_texts {
+    text kind
+    text locale
+    text body
+  }
+  partners {
+    uuid id PK
+    uuid organization_id FK
+    boolean active
+    timestamp updated_at
+  }
+  lead_consents {
+    uuid id PK
+    uuid lead_id FK
+    uuid partner_id FK
+    text text_version FK
+    text origin
+    timestamp granted_at
+  }
+  organization_invitations {
+    uuid id PK
+    uuid organization_id FK
+    text email
+    memberRole role
+    text token_hash
+    uuid invited_by_id FK
+  }
   ad_campaigns {
     uuid id PK
     text advertiser_name
@@ -775,6 +802,7 @@ erDiagram
   academy_courses ||--o{ academy_sessions : "course_id"
   academy_courses ||--o{ academy_registrations : "course_id"
   users ||--o{ academy_registrations : "user_id"
+  consent_texts ||--o{ academy_registrations : "contact_notice_version"
   users ||--o{ content_trash : "deleted_by_id"
   users ||--o{ automation_rules : "updated_by_id"
   users ||--o{ automation_sends : "user_id"
@@ -866,6 +894,7 @@ erDiagram
   users ||--o{ memberships : "user_id"
   organizations ||--o{ memberships : "organization_id"
   users ||--o{ credit_transactions : "user_id"
+  users ||--o{ outbox : "acknowledged_by_id"
   lead_stages ||--o{ leads : "stage_id"
   lead_lost_reasons ||--o{ leads : "lost_reason_id"
   users ||--o{ leads : "assignee_id"
@@ -873,6 +902,7 @@ erDiagram
   users ||--o{ notifications : "user_id"
   users ||--o{ listings : "owner_id"
   organizations ||--o{ listings : "organization_id"
+  organizations ||--o{ listings : "held_organization_id"
   listings ||--o{ listing_photos : "listing_id"
   users ||--o{ favorites : "user_id"
   listings ||--o{ favorites : "listing_id"
@@ -893,4 +923,10 @@ erDiagram
   leads ||--o{ conversations : "lead_id"
   conversations ||--o{ messages : "conversation_id"
   users ||--o{ saved_searches : "user_id"
+  organizations ||--o{ partners : "organization_id"
+  leads ||--o{ lead_consents : "lead_id"
+  partners ||--o{ lead_consents : "partner_id"
+  consent_texts ||--o{ lead_consents : "text_version"
+  organizations ||--o{ organization_invitations : "organization_id"
+  users ||--o{ organization_invitations : "invited_by_id"
   organizations ||--o{ ad_campaigns : "organization_id"

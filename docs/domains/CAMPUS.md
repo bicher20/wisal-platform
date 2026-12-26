@@ -1,12 +1,12 @@
 # Domaine : Campus
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal-Deploy@438bcdf). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@61544e3, wisal-front@8edc7f8, wisal-admin@1794fd1, wisal-Deploy@9891576). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/campus`, `/api/admin/campus` ; modules `career`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 7 routes (5 d'administration), 1 tables propres, 6 pages du site, 1 écrans d'admin, 0 tâches, 4 fichiers de tests d'API/e2e.
+- 7 routes (5 d'administration), 1 tables propres, 6 pages du site, 1 écrans d'admin, 0 tâches, 6 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : audit_logs, campus_events, content_trash.
 
 ## Pages du site
@@ -36,13 +36,14 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/campus`, `/api/a
 | GET | `/api/admin/campus/events` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:352` |
 | POST | `/api/admin/campus/events` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:357` |
 | PATCH | `/api/admin/campus/events/:id` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:366` |
-| DELETE | `/api/admin/campus/events/:id` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:375` |
-| POST | `/api/admin/campus/events/:id/restore` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:379` |
+| DELETE | `/api/admin/campus/events/:id` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:371` |
+| POST | `/api/admin/campus/events/:id/restore` | obligatoire | can_edit_content | `wisal-backend/src/modules/career/career.routes.ts:375` |
 
 ## Services backend (fonctions appelées par les routes)
 
 - uniqueSlug() — `wisal-backend/src/shared/utils/slug.ts:16`
 - audit() — `wisal-backend/src/modules/audit/audit.service.ts:14`
+- updateCampusEvent() — `wisal-backend/src/modules/career/career.service.ts:634`
 - trashCampusEvent() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:166`
 - restoreCampusEvent() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:176`
 
@@ -61,16 +62,20 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/campus`, `/api/a
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:253`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:256`), PostgreSQL, Redis, OpenFGA.
 - Écritures suivies d'une revalidation du cache du site (`revalidateOnWrite`).
 
 ## Tests
 
 - API `wisal-backend/tests/admin-crud-2.test.ts`
+- API `wisal-backend/tests/api-admin.test.ts`
 - API `wisal-backend/tests/career.test.ts`
 - API `wisal-backend/tests/demo-data.test.ts`
 - e2e `wisal-backend/e2e/e2e-crud-all.mjs`
+- e2e `wisal-backend/e2e/parcours/donnees.mjs`
+- site `wisal-front/src/lib/__tests__/filtre-invalide.test.ts`
 - site `wisal-front/src/lib/__tests__/not-found-proxy.test.ts`
+- site `wisal-front/src/lib/__tests__/page-deplacee.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
 

@@ -21,7 +21,7 @@ service du module → Drizzle → PostgreSQL ; droits nouveaux → table outbox
    └─ revalidation : worker → POST /api/revalidate du site (cache Next invalidé par étiquettes)
 ```
 
-Preuves : `wisal-front/src/lib/api.ts:27` (serverGet), `wisal-front/src/lib/api.ts:57` (clientFetch), `wisal-backend/src/app.ts:133` (chaîne des middlewares), `wisal-backend/src/shared/middlewares/csrf.ts:13`, `wisal-backend/src/worker.ts:92` (revalidation), `wisal-front/src/app/api/revalidate/route.ts:12`.
+Preuves : `wisal-front/src/lib/api.ts:28` (serverGet), `wisal-front/src/lib/api.ts:66` (clientFetch), `wisal-backend/src/app.ts:135` (chaîne des middlewares), `wisal-backend/src/shared/middlewares/csrf.ts:13`, `wisal-backend/src/worker.ts:65` (revalidation), `wisal-front/src/app/api/revalidate/route.ts:12`.
 
 ## 2. Relations entre couches
 
@@ -38,13 +38,13 @@ Preuves : `wisal-front/src/lib/api.ts:27` (serverGet), `wisal-front/src/lib/api.
 
 ## 3. Le CRM interne, point de convergence
 
-Toutes les rubriques qui génèrent une demande passent par le moteur de leads unique (`wisal-backend/src/modules/leads/leads.service.ts:72`, `createLead`), directement (`POST /api/leads`) ou par leur service (contact immo, financement, projet). L'admin traite ces demandes dans le CRM (`wisal-admin/src/app/(admin)/crm/page.tsx:1`). Les parcours complets, dessinés depuis le code : [`DATA_FLOWS.md`](../data/DATA_FLOWS.md).
+Toutes les rubriques qui génèrent une demande passent par le moteur de leads unique (`wisal-backend/src/modules/leads/leads.service.ts:232`, `createLead`), directement (`POST /api/leads`) ou par leur service (contact immo, financement, projet). L'admin traite ces demandes dans le CRM (`wisal-admin/src/app/(admin)/crm/page.tsx:1`). Les parcours complets, dessinés depuis le code : [`DATA_FLOWS.md`](../data/DATA_FLOWS.md).
 
 Le CRM est **interne** (demandes adressées à Wisal). Aucune table de patients n'existe ; seule `lab_orders` porte une référence patient pseudonymisée (`wisal-backend/src/db/schema/lab.ts:79`).
 
 ## 4. Couplages à connaître
 
 - **Tables partagées entre domaines** : `listings` (Immobilier, Cession, Emploi via `rubric`), `leads` (toutes les demandes), `pro_profiles` (Aménagement et Travaux). Un changement de colonne touche plusieurs rubriques : `wisal impact` le signale en « Risks ».
-- **Contrat implicite** : pas d'OpenAPI ni de client typé ; un renommage de champ n'est détecté que par les tests et la CI des consommateurs.
+- **Contrat d'API** : `wisal-backend/api.contrat.json` (OpenAPI 3.1, généré depuis les routes et les schémas Zod). La CI de l'API refuse une rupture non déclarée et un appel du site ou de l'admin (`main`) sans route (`wisal-backend/docs/contrat-api.md`). Pas de client typé : le corps envoyé par un écran n'est comparé à rien, et seules les réponses des parcours essentiels ont un schéma.
 - **Dictionnaire** : chaque texte du site doit exister dans le registre de l'API (`wisal-front/src/lib/content/__tests__/rien-en-dur.test.ts:1`).
 - **Cache du site** : une écriture qui n'appelle pas la revalidation laisse le site afficher l'ancienne donnée jusqu'à expiration.
