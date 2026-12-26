@@ -12,7 +12,7 @@ note() { echo "$1 $2" | tee -a "$R/bilan.txt"; }
 : > "$R/bilan.txt"
 # shellcheck disable=SC2016 # développé dans le conteneur
 # D'abord ce qui remplit le cache des dépendances et échoue vite
-SORTIE=$R "$ICI/banc.sh" "$d" 'set -o pipefail; npm run lint >/sortie/lint.log 2>&1; echo "lint $?" >/sortie/codes; npm run typecheck >/sortie/types.log 2>&1; echo "types $?" >>/sortie/codes; if [ -f authz/model.fga ]; then fga model test --tests authz/model.fga.yaml >/sortie/fga.log 2>&1; echo "droits $?" >>/sortie/codes; DATABASE_URL=$TEST_DATABASE_URL npx drizzle-kit generate --name ci-check >/sortie/migrations.log 2>&1 && test -z "$(git status --porcelain drizzle/)"; echo "migrations $?" >>/sortie/codes; fi' > "$R/avant.log" 2>&1
+SORTIE=$R MEMOIRE=3500m "$ICI/banc.sh" "$d" 'set -o pipefail; export NODE_OPTIONS=--max-old-space-size=3000; npm run lint >/sortie/lint.log 2>&1; echo "lint $?" >/sortie/codes; npm run typecheck >/sortie/types.log 2>&1; echo "types $?" >>/sortie/codes; if [ -f authz/model.fga ]; then fga model test --tests authz/model.fga.yaml >/sortie/fga.log 2>&1; echo "droits $?" >>/sortie/codes; DATABASE_URL=$TEST_DATABASE_URL npx drizzle-kit generate --name ci-check >/sortie/migrations.log 2>&1 && test -z "$(git status --porcelain drizzle/)"; echo "migrations $?" >>/sortie/codes; fi' > "$R/avant.log" 2>&1
 while read -r n c; do note "$n" "$c"; done < "$R/codes"
 i=1; while [ "$i" -le "$parts" ]; do
   SORTIE=$R "$ICI/banc.sh" "$d" "NODE_OPTIONS=--max-old-space-size=1536 npx vitest run --shard=$i/$parts --reporter=default --reporter=json --outputFile.json=/sortie/part-$i.json" > "$R/part-$i.log" 2>&1 &
@@ -33,5 +33,5 @@ print(f"tests {1 if t['ko'] or manque or not t['total'] else 0}  ({t['ok']} réu
 for k in ko: print('  KO',k)
 P
 env=''; grep -q '"next"' "$d/package.json" && env='NEXT_PUBLIC_API_URL=http://localhost:4000 NEXT_PUBLIC_SITE_URL=http://localhost:3000 NEXT_PUBLIC_MEDIA_URL=http://localhost:4000/media NEXT_TELEMETRY_DISABLED=1'
-"$ICI/banc.sh" "$d" "$env npm run build" > "$R/build.log" 2>&1; code=$?; note build "$code"
+MEMOIRE=3500m "$ICI/banc.sh" "$d" "$env npm run build" > "$R/build.log" 2>&1; code=$?; note build "$code"
 echo "Résultats : $R"; ! awk '$1!="KO" && $2!="0" {exit 1}' "$R/bilan.txt" && exit 1; exit 0

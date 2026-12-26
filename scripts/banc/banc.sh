@@ -6,8 +6,11 @@
 set -euo pipefail
 [ $# -ge 2 ] || { sed -n '2,6p' "$0" | sed 's/^# //'; exit 2; }
 dossier=$(cd "$1" && pwd); shift
-racine=${WISAL_RACINE:-$(cd "$(dirname "$0")/../../.." && pwd)}
-case "$dossier" in "$racine"/*) ;; *) racine=$(dirname "$dossier") ;; esac
+# Racine : le dossier qui contient les cinq dépôts. Un dossier de travail (git worktree) a besoin du dépôt d'origine, monté avec lui.
+racine=${WISAL_RACINE:-}
+if [ -z "$racine" ]; then racine=$dossier; while [ ! -d "$racine/wisal-platform" ] && [ "$racine" != / ]; do racine=$(dirname "$racine"); done; fi
+case "$dossier" in "$racine"/*) ;; *) racine=/ ;; esac
+[ "$racine" != / ] || { echo "banc.sh : $dossier n'est pas sous un dossier qui contient wisal-platform" >&2; exit 2; }
 options=(--rm --init --label ma.wisal.test=1 --cpus "${CPUS:-2}" --memory "${MEMOIRE:-2200m}" -v "$racine:$racine:ro" -v wisal-test-npm:/root/.npm -e CI=true -e "D=$dossier" -e "RACINE=$racine" -e "SANS_NPM=${SANS_NPM:-}")
 if [ -n "${SORTIE:-}" ]; then mkdir -p "$SORTIE"; options+=(-v "$(cd "$SORTIE" && pwd):/sortie"); fi
 # Une place = un dossier créé d'un seul geste ; celle d'un programme disparu est reprise
@@ -23,7 +26,8 @@ done
 trap 'rm -f "$place/pid"; rmdir "$place" 2>/dev/null' EXIT
 # shellcheck disable=SC2016 # développé dans le conteneur
 docker run "${options[@]}" "${IMAGE:-wisal-banc:base}" bash -c '
-set -e; mkdir /w; cd "$D"
+set -eo pipefail; mkdir /w; cd "$D"
+n=$(git ls-files | wc -l); [ "$n" -gt 0 ] || { echo "BANC : aucun fichier suivi lisible dans $D, rien n est essayé" >&2; exit 91; }
 git ls-files -co --exclude-standard -z | while IFS= read -r -d "" f; do [ -e "$f" ] || [ -L "$f" ] && printf "%s\0" "$f"; done | tar --null -T - -cf - | tar -xf - -C /w
 cd /w; git init -q .; git add -A; git -c user.name=banc -c user.email=banc@localhost commit -qm banc
 installer() { # npm ci, ou reprise d une installation identique (même package-lock.json, même Node, même processeur)
@@ -33,4 +37,4 @@ installer() { # npm ci, ou reprise d une installation identique (même package-l
   mkdir -p "${garde%/*}"; tar -cf "$garde.$$.$(hostname)" node_modules && mv "$garde.$$.$(hostname)" "$garde"
 }
 if [ -f package-lock.json ] && [ -z "$SANS_NPM" ]; then installer; fi
-set +e; eval "$1"' _ "$*"
+set +eo pipefail; eval "$1"' _ "$*"
