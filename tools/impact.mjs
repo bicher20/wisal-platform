@@ -91,6 +91,13 @@ export function analyse(demande, idx = loadIndex()) {
       add('base', `table principale ${main} (${tableBySql[main].columns.length} colonnes)`, `${tableBySql[main].file}:${tableBySql[main].line}`, V, 'table d\'entrée du domaine');
     }
   }
+  // Migration nommée par son numéro (« migration 0060 ») : ses tables sont le point de départ
+  for (const [, numero] of q.matchAll(/\bmigrations? (\d{4})\b/g)) {
+    const m = b.migrations.find((x) => x.file.split('/').pop().startsWith(`${numero}_`));
+    if (!m) { add('inconnues', `migration ${numero} absente de la référence analysée (dernière : ${b.migrations.at(-1)?.file.split('/').pop() ?? 'aucune'}) : rien n'est analysé pour elle`, 'config/reference.json', U, 'branche non fusionnée ou numéro faux'); continue; }
+    add('base', `migration ${m.file.split('/').pop()} : ${m.tables.length} table(s)`, m.file, V, 'migration nommée dans la demande', 3);
+    for (const t of m.tables) seedTables.add(t);
+  }
   // CRM « statut » : la table d'étapes est dans le socle
   const seedIdents = new Set([...seedTables].map((t) => tableBySql[t].ident));
 
@@ -229,10 +236,10 @@ export function analyse(demande, idx = loadIndex()) {
   // 7. Tâches asynchrones
   for (const j of b.jobs) for (const id of seedIdents) {
     const t = j.tables?.[id];
-    if (t) add('taches', `${j.name} (file ${j.queue}${j.schedule?.schedule ? ` ; ${j.schedule.schedule}` : ''}) — ${t.ops.join('/')} ${id}`, `wisal-backend/src/worker.ts:${j.line}`, t.depth <= 1 ? V : I, `via ${t.via.split('#').pop()}()`);
+    if (t) add('taches', `${j.name} (file ${j.queue}${j.schedule?.schedule ? ` ; ${j.schedule.schedule}` : ''}) — ${t.ops.join('/')} ${id}`, `${j.file}:${j.line}`, t.depth <= 1 ? V : I, `via ${t.via.split('#').pop()}()`);
   }
-  for (const j of b.jobs) if (j.handlers.some((h) => notionBackFiles.has(h.split('#')[0]))) add('taches', `${j.name} (file ${j.queue})`, `wisal-backend/src/worker.ts:${j.line}`, V, 'traitée par un fichier de la notion');
-  if (has('redis')) for (const j of b.jobs) add('taches', `${j.name} (file ${j.queue}) dépend de Redis`, `wisal-backend/src/worker.ts:${j.line}`, j.queue === 'boucle du worker' ? I : V, 'BullMQ stocke ses files dans Redis');
+  for (const j of b.jobs) if (j.handlers.some((h) => notionBackFiles.has(h.split('#')[0]))) add('taches', `${j.name} (file ${j.queue})`, `${j.file}:${j.line}`, V, 'traitée par un fichier de la notion');
+  if (has('redis')) for (const j of b.jobs) add('taches', `${j.name} (file ${j.queue}) dépend de Redis`, `${j.file}:${j.line}`, j.queue === 'boucle du worker' ? I : V, 'BullMQ stocke ses files dans Redis');
 
   // 8. Tests backend
   const touchedBack = new Set([...backFiles.keys(), ...[...routes.values()].map((x) => x.r.file), ...notionBackFiles]);
@@ -287,7 +294,7 @@ export function analyse(demande, idx = loadIndex()) {
   const dyn = items.filter((x) => (x.section === 'frontend' || x.section === 'admin') && x.confiance === I).length;
   if (dyn) add('inconnues', `${dyn} élément(s) du site/admin déduits (chemin d'API calculé, méthode dynamique ou mot-clé) : à confirmer`, '—', I, 'analyse statique');
   add('inconnues', 'SQL brut (sql`…`), contenus du CMS et appels construits à l\'exécution peuvent échapper à l\'analyse', '—', U, 'limite de l\'analyse statique');
-  if (!domaines.length && !notions.length) add('inconnues', 'aucun domaine ni notion reconnu dans la demande : préciser le vocabulaire (voir config/domaines.json)', 'config/domaines.json', U, 'aucun point d\'entrée');
+  if (!domaines.length && !notions.length && !seedTables.size) add('inconnues', 'aucun domaine ni notion reconnu dans la demande : préciser le vocabulaire (voir config/domaines.json)', 'config/domaines.json', U, 'aucun point d\'entrée');
 
   return { demande, domaines: domaines.map((x) => x.d.id), notions: notions.map((x) => x.n.id), items, reference: idx.reference, tables: [...seedTables], routes: [...routes.keys()] };
 }

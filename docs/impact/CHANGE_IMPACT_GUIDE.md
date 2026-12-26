@@ -11,6 +11,8 @@
 
 Sortie : `reports/impact/<demande>.md` (18 sections + graphe Mermaid) et `.json` (tous les éléments). Formuler la demande avec le vocabulaire des domaines et notions de [`config/domaines.json`](../../config/domaines.json) : un domaine (« annonce immobilière », « CRM », « Academy »…) et une notion (« statut », « champ », « contrat API », « upload », « Redis », « Docker »…).
 
+Une migration se nomme par son numéro (`./wisal impact "migration 0060"`) : ses tables sont le point de départ. Une migration encore dans une PR est signalée « absente de la référence », sans analyse.
+
 ## 2. Ce que fait le moteur
 
 1. **Points d'entrée** (INFERRED) : domaines et notions reconnus par mots-clés ; tables du domaine, colonnes de statut (enum ou `status`/`stage`), préfixes d'API, dossiers, paquets, services Docker.

@@ -28,12 +28,14 @@ Toutes les tâches tournent dans le processus `worker` (Compose), jamais dans le
 | `automations-weekly` | leads | pattern: '0 8 * * 1', tz: 'Africa/Casablanca' | runCadence() | automation_sends (écrit/lit), settings (lit), automation_rules (lit) | `wisal-backend/src/worker.ts:79` |
 | `automations-monthly` | leads | pattern: '30 7 * * *', tz: 'Africa/Casablanca' | runCadence() | automation_sends (écrit/lit), settings (lit), automation_rules (lit) | `wisal-backend/src/worker.ts:79` |
 | `send (e-mails)` | emails | à la demande | deliverMail() |  | `wisal-backend/src/worker.ts:42` |
+| `generer (studio visuel)` | visuels | à la demande | executerGeneration() | visuel_generations (écrit), visuel_variantes (écrit), audit_logs (écrit), settings (lit) | `wisal-backend/src/worker.ts:89` |
 | `revalidate (site)` | site-revalidate | à la demande | callSiteRevalidate() |  | `wisal-backend/src/worker.ts:25` |
 | `outbox (droits OpenFGA)` | boucle du worker | boucle continue (1 s à vide) | processOutboxBatch() | outbox (écrit/lit) | `wisal-backend/src/worker.ts:104` |
 
 ## Déclencheurs à la demande (`queue.add`)
 
 - `sla-check` ajouté par `wisal-backend/src/modules/leads/leads.jobs.ts:27`
+- `generer` ajouté par `wisal-backend/src/modules/visuels/visuels.jobs.ts:24`
 - `send` ajouté par `wisal-backend/src/shared/email/mailer.ts:252`
 - `revalidate` ajouté par `wisal-backend/src/shared/revalidate.ts:85`
 

@@ -7,7 +7,7 @@ Commits : wisal-backend@8dbb7f7, wisal-front@44feaac, wisal-admin@7710c9a, wisal
 | Routes montées | 639 (routeurs non montés : 1) |
 | Routes /api/admin sans contrôle de droit identifié | 0 |
 | Tables / types énumérés / migrations | 107 / 64 / 59 |
-| Tâches du worker (dont file `leads`) | 24 (21) |
+| Tâches du worker (dont file `leads`) | 25 (21) |
 | Pages du site / écrans de l'admin | 102 / 58 |
 | Services du Compose | 14 |
 | Appels /api front (VERIFIED / INFERRED / UNKNOWN) | 245 / 74 / 0 |

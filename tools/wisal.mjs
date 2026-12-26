@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { PLATFORM, REPOS, extract } from './extract.mjs';
-import { DATES, chiffresRecopies, cheminsSuivis, documentsGeneres, estGenere, domainesFaux, ecarts, rapportAudit, referencesFausses } from './controles.mjs';
+import { DATES, chiffresRecopies, cheminsSuivis, documentsGeneres, estGenere, domainesFaux, ecarts, indexIncomplet, rapportAudit, referencesFausses } from './controles.mjs';
 import { recaler, referencesDecalees } from './references.mjs';
 
 const DEPOTS = ['wisal-front', 'wisal-backend', 'wisal-admin', 'wisal-Deploy'];
@@ -115,6 +115,7 @@ const commandes = {
     const erreurs = [
       ...ecarts(attendus, lire, [...suivis].filter((p) => /^docs\/.+\.(?:md|mmd)$/.test(p))),
       ...domainesFaux(JSON.parse(lire('config/domaines.json')), idx, suivis),
+      ...indexIncomplet(idx),
     ];
     for (const e of erreurs) console.log(`✘ ${e}`);
     console.log(erreurs.length ? `FRAICHEUR_ECHEC (${erreurs.length}) : lancer wisal audit puis wisal graph, et committer` : `FRAICHEUR_OK (${Object.keys(attendus).length} documents)`);

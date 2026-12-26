@@ -114,3 +114,11 @@ export function domainesFaux(cfg, idx, suivis) {
   }
   return out;
 }
+
+/** Ce que l'extraction ne voit plus après une réorganisation du code : sans ce contrôle, les documents perdraient ces relations sans rien dire. */
+export function indexIncomplet(idx) {
+  const { jobs, schedules, envVars } = idx.backend;
+  const out = schedules.filter((s) => !jobs.some((j) => j.name === s.name)).map((s) => `tâche planifiée sans traitement trouvé : ${s.name} (${s.file}:${s.line}) ; adapter tools/extract.mjs`);
+  if (!envVars.length) out.push('aucune variable d\'environnement lue dans wisal-backend/src/config ; adapter tools/extract.mjs');
+  return out;
+}

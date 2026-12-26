@@ -1584,7 +1584,7 @@ Index et contraintes : index `visuel_generations_created_idx`, index `visuel_gen
 - Lue par : `wisal-backend/src/modules/visuels/visuels.service.ts:64` getGeneration(), `wisal-backend/src/modules/visuels/visuels.service.ts:80` listerGenerations(), `wisal-backend/src/modules/visuels/visuels.service.ts:93` budgetDuMois()
 - Routes (profondeur ≤ 1) : `GET /api/admin/visuels`, `POST /api/admin/visuels`, `POST /api/admin/visuels/:id/valider`, `POST /api/admin/visuels/:id/rejeter`
 - Site : — · Admin : `wisal-admin/src/components/cms/studio-visuel.tsx`
-- Tâches : —
+- Tâches : `generer (studio visuel)`
 - Migrations : 0056_studio_visuel.sql
 
 ## visuel_variantes
@@ -1607,7 +1607,7 @@ Index et contraintes : uniqueIndex `visuel_variantes_gen_numero_uq`
 - Lue par : `wisal-backend/src/modules/visuels/visuels.service.ts:70` variantesDe(), `wisal-backend/src/modules/visuels/visuels.service.ts:262` getVariante()
 - Routes (profondeur ≤ 1) : —
 - Site : — · Admin : —
-- Tâches : —
+- Tâches : `generer (studio visuel)`
 - Migrations : 0056_studio_visuel.sql
 
 ## users
@@ -1836,7 +1836,7 @@ Index et contraintes : index `audit_actor_idx`, index `audit_target_idx`, index 
 - Lue par : `wisal-backend/src/modules/admin/admin.service.ts:195` searchAudit(), `wisal-backend/src/modules/admin-content/admin-accounts.service.ts:263` userHistory(), `wisal-backend/src/modules/admin-content/admin-content.service.ts:169` history(), `wisal-backend/src/modules/admin-content/admin-ops.service.ts:357` journal(), `wisal-backend/src/modules/mfa/mfa.service.ts:29` verifySecondFactor()
 - Routes (profondeur ≤ 1) : `POST /api/emails/unsubscribe`, `PUT /api/admin/settings/:key`, `POST /api/admin/moderation/reports/:id`, `POST /api/admin/credits/:id`, `POST /api/admin/ads`, `PATCH /api/admin/ads/:id`, `POST /api/admin/campus/events`, `PATCH /api/admin/campus/events/:id`, `PUT /api/admin/geo/settings`, `PUT /api/admin/seo/rubrics`, `GET /api/admin/content/history`, `PUT /api/admin/emails/quota`, `GET /api/admin/accounts/users/:id/history`, `GET /api/admin/journal`, `GET /api/admin/stats/export` (+6)
 - Site : — · Admin : `wisal-admin/src/app/(admin)/cms/referencement/page.tsx`, `wisal-admin/src/app/(admin)/parametres/page.tsx`, `wisal-admin/src/app/(admin)/supply/reglages/page.tsx`, `wisal-admin/src/components/ops/stockage-tab.tsx`, `wisal-admin/src/components/settings/societe-tab.tsx`, `wisal-admin/src/app/(admin)/moderation/signalements/page.tsx`, `wisal-admin/src/app/(admin)/credits/page.tsx`, `wisal-admin/src/app/(admin)/publicites/page.tsx`
-- Tâches : `audit-retention`
+- Tâches : `audit-retention`, `generer (studio visuel)`
 - Migrations : 0000_init.sql, 0050_audit_append_only.sql
 
 ## outbox
