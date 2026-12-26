@@ -1,6 +1,6 @@
 # Consommateurs de l'API (site et admin)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité du rattachement (VERIFIED : chemin littéral et méthode connue, route choisie selon l'ordre d'Express ; INFERRED : chemin calculé ou méthode dynamique ; NON_APPEL : simple mention).
 
@@ -837,9 +837,9 @@ Appelées par d'autres moyens (webhooks, banque, e-mails, robots, scripts e2e) o
 - `POST /api/transfer/my-listings/:id/photos/order` — `wisal-backend/src/modules/transfer/transfer.routes.ts:162`
 - `POST /api/transfer/my-listings/:id/republish` — `wisal-backend/src/modules/transfer/transfer.routes.ts:169`
 - `GET /api/transfer/my-listings/:id/access-requests` — `wisal-backend/src/modules/transfer/transfer.routes.ts:188`
-- `POST /api/finance/simulate` — `wisal-backend/src/modules/finance/finance.routes.ts:37`
-- `POST /api/finance/capacity` — `wisal-backend/src/modules/finance/finance.routes.ts:45`
-- `DELETE /api/finance/requests/:id/documents/:docId` — `wisal-backend/src/modules/finance/finance.routes.ts:89`
+- `POST /api/finance/simulate` — `wisal-backend/src/modules/finance/finance.routes.ts:35`
+- `POST /api/finance/capacity` — `wisal-backend/src/modules/finance/finance.routes.ts:43`
+- `DELETE /api/finance/requests/:id/documents/:docId` — `wisal-backend/src/modules/finance/finance.routes.ts:78`
 - `POST /api/equip/my-resales/:id/photos` — `wisal-backend/src/modules/equip/equip.routes.ts:112`
 - `DELETE /api/equip/my-resales/:id/photos/:photoId` — `wisal-backend/src/modules/equip/equip.routes.ts:137`
 - `POST /api/equip/my-resales/:id/photos/order` — `wisal-backend/src/modules/equip/equip.routes.ts:143`
@@ -868,7 +868,7 @@ Appelées par d'autres moyens (webhooks, banque, e-mails, robots, scripts e2e) o
 - `GET /api/geo/search` — `wisal-backend/src/modules/geo/geocoding.routes.ts:70`
 - `GET /api/admin/geo/metrics` — `wisal-backend/src/modules/geo/geocoding.routes.ts:80`
 - `GET /api/admin/geo/usage` — `wisal-backend/src/modules/geo/geocoding.routes.ts:84`
-- `PUT /api/admin/geo/settings` — `wisal-backend/src/modules/geo/geocoding.routes.ts:101`
+- `PUT /api/admin/geo/settings` — `wisal-backend/src/modules/geo/geocoding.routes.ts:102`
 - `PUT /api/admin/supply/products/:id/images/order` — `wisal-backend/src/modules/supply/supply.routes.ts:260`
 - `POST /api/admin/tags/reorder` — `wisal-backend/src/modules/tags/tags.routes.ts:67`
 - `DELETE /api/admin/crm-labels/:id` — `wisal-backend/src/modules/tags/tags.routes.ts:104`

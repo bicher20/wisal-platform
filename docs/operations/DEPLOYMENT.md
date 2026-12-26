@@ -15,4 +15,4 @@ Guide complet (mise en ligne en 10 étapes, variables, sauvegardes, retour arri�
 2. Admin et site qui utilisent le nouveau contrat.
 3. Nettoyage de l'ancien contrat dans une version ultérieure.
 
-État au 22/12/2026 : **jamais déployé** ; la recette (`wisal-Deploy/docs/09-deploiement.md:1099`) n'est pas cochée.
+État au 22/12/2026 : **jamais déployé** ; la recette (`wisal-Deploy/docs/09-deploiement.md:1101`) n'est pas cochée.

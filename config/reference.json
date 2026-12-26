@@ -9,8 +9,8 @@
     "wisal-backend": {
         "url": "https://github.com/bicher20/wisal-backend",
         "branche": "main",
-        "sha": "39235c015d79cded653788590d3bf366e9fa4a7f",
-        "date": "2026-12-26T18:59:56Z",
+        "sha": "0cec01eb785b03a202929901ed4aabd875404727",
+        "date": "2026-12-26T21:34:50Z",
         "synchronisation": "main du 26/12/2026 après fusion des PR de validation : code identique à la candidate essayée (reports/VALIDATION_PREPRODUCTION.md)"
     },
     "wisal-admin": {
@@ -23,8 +23,8 @@
     "wisal-Deploy": {
         "url": "https://github.com/bicher20/wisal-Deploy",
         "branche": "main",
-        "sha": "4ce4e9cbc8c6fce023200d4653eac074650b9454",
-        "date": "2026-12-26T19:36:18Z",
+        "sha": "726148e58c6a13d6fdb896841c9cc44907d6684e",
+        "date": "2026-12-26T22:10:54Z",
         "synchronisation": "main du 26/12/2026 après fusion des PR de validation : code identique à la candidate essayée (reports/VALIDATION_PREPRODUCTION.md)"
     }
 }

@@ -1,6 +1,6 @@
 # Flux de données (parcours métier)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque parcours part d'une route réelle et suit l'index : appel du site → route (contrôles) → fonctions → tables écrites → tâches qui relisent ces tables → écrans de l'admin qui consomment des routes lisant ces tables. Seules les relations trouvées dans le code sont dessinées.
 
@@ -65,7 +65,7 @@ Professionnel
 Site : src/components/finance/request-flow.tsx
       │
       ▼
-API POST /api/finance/requests  (src/modules/finance/finance.routes.ts:51)
+API POST /api/finance/requests  (src/modules/finance/finance.routes.ts:49)
       ├── authentification : obligatoire
       ├── validation : Zod (validate)
       ├── droits : aucun

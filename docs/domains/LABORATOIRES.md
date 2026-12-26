@@ -1,12 +1,12 @@
 # Domaine : Laboratoires
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/lab`, `/api/admin/lab` ; modules `lab`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 20 routes (1 d'administration), 5 tables propres, 6 pages du site, 1 écrans d'admin, 0 tâches, 17 fichiers de tests d'API/e2e.
+- 20 routes (1 d'administration), 5 tables propres, 6 pages du site, 1 écrans d'admin, 0 tâches, 19 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : lab_profiles, audit_logs, lab_profile_photos, idempotency_keys, lab_order_events, lab_orders, notifications, lab_order_messages.
 
 ## Pages du site
@@ -130,8 +130,10 @@ Clés étrangères :
 - API `wisal-backend/tests/accords-suites.test.ts`
 - API `wisal-backend/tests/api-reponses.test.ts`
 - API `wisal-backend/tests/backlog-final.test.ts`
+- API `wisal-backend/tests/compte-photos.test.ts`
 - API `wisal-backend/tests/comptes-suites.test.ts`
 - API `wisal-backend/tests/conservation.test.ts`
+- API `wisal-backend/tests/documents-acces-relu.test.ts`
 - API `wisal-backend/tests/envoi-suites.test.ts`
 - API `wisal-backend/tests/envoi-unique.test.ts`
 - API `wisal-backend/tests/lab.test.ts`

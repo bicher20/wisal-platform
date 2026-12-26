@@ -1,12 +1,12 @@
 # Domaine : Équipement
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/admin/equip` ; modules `equip`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 31 routes (15 d'administration), 2 tables propres, 8 pages du site, 4 écrans d'admin, 0 tâches, 38 fichiers de tests d'API/e2e.
+- 31 routes (15 d'administration), 2 tables propres, 8 pages du site, 4 écrans d'admin, 1 tâches, 39 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, consent_texts, audit_logs, project_forwards, staff_notifications, products, product_photos, taxonomy_terms, content_trash.
 
 ## Pages du site
@@ -102,8 +102,8 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/ad
 - templateCsv() — `wisal-backend/src/modules/equip/equip.import.ts:21`
 - importCatalog() — `wisal-backend/src/modules/equip/equip.import.ts:45`
 - verifyResale() — `wisal-backend/src/modules/equip/equip.service.ts:418`
-- createResaleForPractitioner() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:87`
-- submitResaleByStaff() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:104`
+- createResaleForPractitioner() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:89`
+- submitResaleByStaff() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:106`
 - trashEquipProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:52`
 - restoreEquipProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:62`
 
@@ -124,7 +124,7 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-—
+- `content-trash-purge` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:70`
 
 ## Infrastructure
 
@@ -145,6 +145,7 @@ Clés étrangères :
 - API `wisal-backend/tests/authz.test.ts`
 - API `wisal-backend/tests/backlog-final.test.ts`
 - API `wisal-backend/tests/champs-effaces.test.ts`
+- API `wisal-backend/tests/compte-photos.test.ts`
 - API `wisal-backend/tests/demo-data.test.ts`
 - API `wisal-backend/tests/equip.test.ts`
 - API `wisal-backend/tests/espace-annonces.test.ts`

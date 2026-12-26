@@ -1,6 +1,6 @@
 # Domaine : Fournitures
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/admin/supply` ; modules `supply`, `payments`. Tout le reste est déduit du code.
 
@@ -236,8 +236,8 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/a
 - setContentTags() — `wisal-backend/src/modules/tags/tags.service.ts:165`
 - adminGetProduct() — `wisal-backend/src/modules/supply/supply.admin.ts:165`
 - updateProduct() — `wisal-backend/src/modules/supply/supply.admin.ts:88`
-- trashSupplyProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:124`
-- restoreSupplyProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:135`
+- trashSupplyProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:126`
+- restoreSupplyProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:137`
 - addVariant() — `wisal-backend/src/modules/supply/supply.admin.ts:104`
 - updateVariant() — `wisal-backend/src/modules/supply/supply.admin.ts:123`
 - addImages() — `wisal-backend/src/modules/supply/supply.admin.ts:189`

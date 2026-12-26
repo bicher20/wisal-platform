@@ -1,12 +1,12 @@
 # Domaine : Aménagement
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/pros`, `/api/projects`, `/api/inspirations`, `/api/admin/designbuild` ; modules `designbuild`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 37 routes (12 d'administration), 7 tables propres, 12 pages du site, 2 écrans d'admin, 0 tâches, 26 fichiers de tests d'API/e2e.
+- 37 routes (12 d'administration), 7 tables propres, 12 pages du site, 2 écrans d'admin, 0 tâches, 28 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : memberships, organizations, pro_profiles, audit_logs, pro_photos, lead_events, project_forwards, project_quotes, project_requests, documents, notifications, project_events, leads, partners, lead_consents, lead_routing_rules, consent_texts, staff_notifications, inspirations, tag_links.
 
 ## Pages du site
@@ -171,10 +171,12 @@ Clés étrangères :
 - API `wisal-backend/tests/api-reponses.test.ts`
 - API `wisal-backend/tests/attente-suites.test.ts`
 - API `wisal-backend/tests/automations.test.ts`
+- API `wisal-backend/tests/compte-photos.test.ts`
 - API `wisal-backend/tests/comptes-suites.test.ts`
 - API `wisal-backend/tests/conservation.test.ts`
 - API `wisal-backend/tests/demandes.test.ts`
 - API `wisal-backend/tests/design-build.test.ts`
+- API `wisal-backend/tests/documents-acces-relu.test.ts`
 - API `wisal-backend/tests/identite-verifiee.test.ts`
 - API `wisal-backend/tests/projets-labo-comptes.test.ts`
 - API `wisal-backend/tests/projets-suites.test.ts`

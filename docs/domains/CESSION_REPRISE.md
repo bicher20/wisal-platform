@@ -1,12 +1,12 @@
 # Domaine : Cession et reprise
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/transfer`, `/api/admin/transfer`, `/api/files` ; modules `transfer`, `listings`, `documents`, `moderation`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 30 routes (2 d'administration), 5 tables propres, 105 pages du site, 5 écrans d'admin, 5 tâches, 126 fichiers de tests d'API/e2e.
+- 30 routes (2 d'administration), 5 tables propres, 105 pages du site, 5 écrans d'admin, 5 tâches, 128 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : access_requests, lead_events, leads, audit_logs, partners, notifications, lead_consents, lead_routing_rules, consent_texts, project_forwards, staff_notifications, listings, listing_photos, payment_events, documents.
 
 ## Pages du site
@@ -172,7 +172,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/transfer`, `/api
 | DELETE | `/api/transfer/my-listings/:id/documents/:docId` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:215` |
 | GET | `/api/admin/transfer/access-requests` | obligatoire | can_manage_leads | `wisal-backend/src/modules/transfer/transfer.routes.ts:227` |
 | POST | `/api/admin/transfer/access-requests/:id` | obligatoire | can_manage_leads | `wisal-backend/src/modules/transfer/transfer.routes.ts:232` |
-| GET | `/api/files/:token` | obligatoire |  | `wisal-backend/src/modules/documents/files.routes.ts:16` |
+| GET | `/api/files/:token` | obligatoire |  | `wisal-backend/src/modules/documents/files.routes.ts:12` |
 
 ## Services backend (fonctions appelées par les routes)
 
@@ -212,8 +212,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/transfer`, `/api
 - deleteDocument() — `wisal-backend/src/modules/documents/documents.service.ts:288`
 - staffReview() — `wisal-backend/src/modules/transfer/transfer.service.ts:78`
 - verifyLink() — `wisal-backend/src/modules/documents/documents.service.ts:360`
-- visibleTo() — `wisal-backend/src/modules/listings/listings.hold.ts:35`
-- assertCanReadCv() — `wisal-backend/src/modules/career/career.service.ts:336`
+- assertCanReadDocument() — `wisal-backend/src/modules/documents/documents.access.ts:20`
 - openDocument() — `wisal-backend/src/modules/documents/documents.service.ts:327`
 - logAccess() — `wisal-backend/src/modules/documents/documents.service.ts:374`
 
@@ -282,6 +281,7 @@ Clés étrangères :
 - API `wisal-backend/tests/cession-prix-masque.test.ts`
 - API `wisal-backend/tests/cession-rattachement.test.ts`
 - API `wisal-backend/tests/champs-effaces.test.ts`
+- API `wisal-backend/tests/compte-photos.test.ts`
 - API `wisal-backend/tests/compte-supprime.test.ts`
 - API `wisal-backend/tests/compte-traces.test.ts`
 - API `wisal-backend/tests/comptes-suites.test.ts`
@@ -293,6 +293,7 @@ Clés étrangères :
 - API `wisal-backend/tests/demandes.test.ts`
 - API `wisal-backend/tests/demo-data.test.ts`
 - API `wisal-backend/tests/design-build.test.ts`
+- API `wisal-backend/tests/documents-acces-relu.test.ts`
 - API `wisal-backend/tests/documents-prives.test.ts`
 - API `wisal-backend/tests/emploi-retrait.test.ts`
 - API `wisal-backend/tests/envoi-suites.test.ts`
