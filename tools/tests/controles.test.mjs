@@ -71,6 +71,8 @@ test('tâches du worker : chaque planification a son traitement ; une extraction
   assert.match(source[tache('sla-check').line - 1], /sla-check/);
   const perdue = { backend: { ...idx.backend, jobs: jobs.filter((j) => j.name !== 'daily-digest'), envVars: [] } };
   assert.equal(indexIncomplet(perdue).length, 2);
+  const abimee = (handlers) => ({ backend: { ...idx.backend, jobs: jobs.map((j) => (j.queue === 'emails' ? { ...j, handlers } : j)) } });
+  for (const handlers of [[], ['wisal-backend/src/shared/email/mailer.ts#disparue']]) assert.equal(indexIncomplet(abimee(handlers)).length, 1);
 });
 
 test('impact d\'une migration nommée : ses tables si elle est dans la référence, sinon un inconnu explicite', () => {
@@ -79,5 +81,8 @@ test('impact d\'une migration nommée : ses tables si elle est dans la référen
   const r = analyse(`migration ${numero}`, idx);
   assert.deepEqual([...r.tables].sort(), [...derniere.tables].sort());
   for (const s of ['base', 'backend', 'tests']) assert.ok(r.items.some((x) => x.section === s), `section ${s} vide`);
+  // Autres façons de la nommer, dont le nom du fichier
+  for (const d of [`migration n° ${numero}`, `migration ${derniere.file.split('/').pop()}`, `rejouer ${derniere.file.split('/').pop()}`, `migrations 9999 et ${numero}`]) assert.deepEqual([...analyse(d, idx).tables].sort(), [...derniere.tables].sort(), d);
+  assert.ok(analyse(`migrations ${numero}, 9999`, idx).items.some((x) => x.quoi.includes('migration 9999 absente')));
   assert.ok(analyse('migration 9999', idx).items.some((x) => x.section === 'inconnues' && x.quoi.includes('migration 9999 absente')));
 });

@@ -92,7 +92,10 @@ export function analyse(demande, idx = loadIndex()) {
     }
   }
   // Migration nommée par son numéro (« migration 0060 ») : ses tables sont le point de départ
-  for (const [, numero] of q.matchAll(/\bmigrations? (\d{4})\b/g)) {
+  // Aussi « migrations 0059 et 0060 », « migration n° 0060 », « 0060_nom.sql »
+  const numeros = [...q.matchAll(/\bmigrations?((?:[\s,;&]+|et |n[°o]s? ?|\d{4}(?:_\w+(?:\.sql)?)?(?![\d\w]))+)/g)].flatMap((m) => [...m[1].matchAll(/(?<![\w])\d{4}(?=_|\b)/g)].map((x) => x[0]));
+  numeros.push(...[...q.matchAll(/(?<![\w])(\d{4})_\w+\.sql\b/g)].map((x) => x[1]));
+  for (const numero of new Set(numeros)) {
     const m = b.migrations.find((x) => x.file.split('/').pop().startsWith(`${numero}_`));
     if (!m) { add('inconnues', `migration ${numero} absente de la référence analysée (dernière : ${b.migrations.at(-1)?.file.split('/').pop() ?? 'aucune'}) : rien n'est analysé pour elle`, 'config/reference.json', U, 'branche non fusionnée ou numéro faux'); continue; }
     add('base', `migration ${m.file.split('/').pop()} : ${m.tables.length} table(s)`, m.file, V, 'migration nommée dans la demande', 3);
