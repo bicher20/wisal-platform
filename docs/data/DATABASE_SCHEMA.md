@@ -1,6 +1,6 @@
 # Schéma de la base de données
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@34a7726). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
 
 112 tables, 64 types énumérés, 64 migrations (Drizzle, PostgreSQL 16 + PostGIS). Pour chaque table : colonnes, clés étrangères, index, fonctions qui la lisent ou l'écrivent, routes qui l'atteignent, écrans qui consomment ces routes, tâches.
 

@@ -23,8 +23,8 @@
     "wisal-Deploy": {
         "url": "https://github.com/bicher20/wisal-Deploy",
         "branche": "main",
-        "sha": "34a7726e0c53905fc3c69c8785337dfe4c19fcd3",
-        "date": "2026-12-26T17:59:11Z",
+        "sha": "4ce4e9cbc8c6fce023200d4653eac074650b9454",
+        "date": "2026-12-26T19:36:18Z",
         "synchronisation": "main du 26/12/2026 après fusion des PR de validation : code identique à la candidate essayée (reports/VALIDATION_PREPRODUCTION.md)"
     }
 }

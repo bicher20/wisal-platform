@@ -780,7 +780,7 @@ Versions essayées ensemble :
 | wisal-backend | refonte/accueil (contient la PR de validation) | `8030977f60440637c23e55a26a619c574477dbbe` | `39235c015d79cded653788590d3bf366e9fa4a7f` |
 | wisal-front | refonte/accueil-et-cartes | `16a91d222c33016dd9bc69db4435399174be355b` | `49519d5e762b11b4ac3444f46c74b263e0ebfa3a` |
 | wisal-admin | refonte/icones-cartes | `08d38d70de84d6d1a8a8ce7fe5da67ff508c1d74` | `0c50ad501e5a63df4b1b3ea7e038e34a0e71aa57` |
-| wisal-Deploy | correctif/versions-messages | `eb223158cc57f755700fd1e76b542b1b2ea25a87` | `34a7726e0c53905fc3c69c8785337dfe4c19fcd3` |
+| wisal-Deploy | correctif/versions-messages | `eb223158cc57f755700fd1e76b542b1b2ea25a87` | `4ce4e9cbc8c6fce023200d4653eac074650b9454` |
 
 - **PR fusionnées, dans l'ordre :** API #83, #85, #86, #87 (validation), #88 (accueil) ; site #50, #51 ; admin #48, #49 ; Deploy #18. Par « merge commit », `main` vert entre deux fusions d'un même dépôt.
 - **Dépendances :** l'admin a besoin de #85 ; Deploy a besoin de #83 (sonde OpenFGA, délai de base).
