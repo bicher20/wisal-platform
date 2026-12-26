@@ -1,12 +1,12 @@
 # Domaine : Emploi
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/admin/career` ; modules `career`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 39 routes (2 d'administration), 6 tables propres, 16 pages du site, 1 écrans d'admin, 4 tâches, 120 fichiers de tests d'API/e2e.
+- 39 routes (2 d'administration), 6 tables propres, 16 pages du site, 1 écrans d'admin, 5 tâches, 122 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : candidate_profiles, tag_links, audit_logs, documents, job_application_events, job_applications, listings, notifications, access_requests, payment_events, cv_unlocks, organization_recruiters, lead_events, leads, partners, lead_consents, lead_routing_rules, consent_texts, project_forwards, staff_notifications.
 
 ## Pages du site
@@ -168,6 +168,7 @@ Clés étrangères :
 - `promotions-expire` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:66`
 - `career-reminders` (pattern: '0 9 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:67`
 - `geo-reassign` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:69`
+- `content-trash-purge` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:70`
 
 ## Infrastructure
 
@@ -204,6 +205,7 @@ Clés étrangères :
 - API `wisal-backend/tests/cession-prix-masque.test.ts`
 - API `wisal-backend/tests/cession-rattachement.test.ts`
 - API `wisal-backend/tests/champs-effaces.test.ts`
+- API `wisal-backend/tests/compte-photos.test.ts`
 - API `wisal-backend/tests/compte-supprime.test.ts`
 - API `wisal-backend/tests/compte-traces.test.ts`
 - API `wisal-backend/tests/comptes-suites.test.ts`
@@ -214,6 +216,7 @@ Clés étrangères :
 - API `wisal-backend/tests/demandes-suites.test.ts`
 - API `wisal-backend/tests/demandes.test.ts`
 - API `wisal-backend/tests/demo-data.test.ts`
+- API `wisal-backend/tests/documents-acces-relu.test.ts`
 - API `wisal-backend/tests/emploi-retrait.test.ts`
 - API `wisal-backend/tests/envoi-suites.test.ts`
 - API `wisal-backend/tests/envoi-unique.test.ts`

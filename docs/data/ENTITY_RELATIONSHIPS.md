@@ -1,6 +1,6 @@
 # Relations entre entités
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 134 clés étrangères déclarées. Diagramme complet : `docs/diagrams/DATABASE_RELATIONSHIPS.mmd`.
 

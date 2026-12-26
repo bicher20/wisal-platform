@@ -1,6 +1,6 @@
 # Événements et tâches asynchrones
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Toutes les tâches tournent dans le processus `worker` (Compose), jamais dans le serveur web. Files BullMQ dans Redis ; boucle outbox pour les droits OpenFGA.
 
@@ -18,7 +18,7 @@ Toutes les tâches tournent dans le processus `worker` (Compose), jamais dans le
 | `career-reminders` | leads | pattern: '0 9 * * *', tz: 'Africa/Casablanca' | runApplicationReminders() | job_applications (lit), listings (lit), users (lit), settings (lit), email_deliveries (référence), email_templates (lit) | `wisal-backend/src/worker.jobs.ts:67` |
 | `academy-reminders` | leads | pattern: '5 * * * *', tz: 'Africa/Casablanca' | runReminders() | academy_courses (lit), academy_registrations (lit), academy_sessions (écrit/lit), users (lit), email_deliveries (référence), content_entries (lit), email_templates (lit) | `wisal-backend/src/worker.jobs.ts:68` |
 | `geo-reassign` | leads | pattern: '30 3 * * *', tz: 'Africa/Casablanca' | reassignNeighborhoods() | listings (référence) | `wisal-backend/src/worker.jobs.ts:69` |
-| `content-trash-purge` | leads | pattern: '30 3 * * *', tz: 'Africa/Casablanca' | purgeExpiredTrash() | content_trash (lit), audit_logs (lit), documents (référence), leads (référence), users (lit), organization_invitations (écrit), conversations (référence), idempotency_keys (écrit) | `wisal-backend/src/worker.jobs.ts:70` |
+| `content-trash-purge` | leads | pattern: '30 3 * * *', tz: 'Africa/Casablanca' | purgeExpiredTrash() | content_trash (lit), audit_logs (lit), documents (référence), leads (référence), listings (référence), memberships (référence), products (référence), users (lit) | `wisal-backend/src/worker.jobs.ts:70` |
 | `emails-maintenance` | leads | pattern: '20 3 * * *', tz: 'Africa/Casablanca' | emailsMaintenance() | email_deliveries (écrit), settings (lit) | `wisal-backend/src/worker.jobs.ts:71` |
 | `emails-reconcile` | leads | every: 15 * 60 * 1000 | reconcilierEmails() | email_deliveries (écrit/lit), leads (lit), staff_notifications (écrit), users (lit), notifications (référence) | `wisal-backend/src/worker.jobs.ts:72` |
 | `audit-retention` | leads | pattern: '40 3 * * *', tz: 'Africa/Casablanca' | purgeExpiredAudit() | audit_logs (écrit), settings (lit) | `wisal-backend/src/worker.jobs.ts:73` |

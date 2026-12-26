@@ -1,12 +1,12 @@
 # Domaine : Financement
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modules `finance`, `leads`, `documents`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 9 routes (0 d'administration), 3 tables propres, 3 pages du site, 2 écrans d'admin, 6 tâches, 98 fichiers de tests d'API/e2e.
+- 9 routes (0 d'administration), 3 tables propres, 3 pages du site, 2 écrans d'admin, 6 tâches, 99 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, consent_texts, audit_logs, project_forwards, staff_notifications, documents.
 
 ## Pages du site
@@ -31,15 +31,15 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modul
 
 | Méthode | Chemin | Auth | Droits | Source |
 |---|---|---|---|---|
-| GET | `/api/finance/meta` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:25` |
-| GET | `/api/finance/documents-checklist` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:31` |
-| POST | `/api/finance/simulate` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:37` |
-| POST | `/api/finance/capacity` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:45` |
-| POST | `/api/finance/requests` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:51` |
-| POST | `/api/finance/requests/:id/documents` | obligatoire | can_manage_leads, can_manage | `wisal-backend/src/modules/finance/finance.routes.ts:75` |
-| GET | `/api/finance/requests/:id/documents` | obligatoire | can_manage_leads, can_manage | `wisal-backend/src/modules/finance/finance.routes.ts:83` |
-| DELETE | `/api/finance/requests/:id/documents/:docId` | obligatoire | can_manage_leads, can_manage | `wisal-backend/src/modules/finance/finance.routes.ts:89` |
-| GET | `/api/finance/documents/:docId/link` | obligatoire | can_manage_leads, can_manage | `wisal-backend/src/modules/finance/finance.routes.ts:99` |
+| GET | `/api/finance/meta` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:23` |
+| GET | `/api/finance/documents-checklist` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:29` |
+| POST | `/api/finance/simulate` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:35` |
+| POST | `/api/finance/capacity` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:43` |
+| POST | `/api/finance/requests` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:49` |
+| POST | `/api/finance/requests/:id/documents` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:64` |
+| GET | `/api/finance/requests/:id/documents` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:72` |
+| DELETE | `/api/finance/requests/:id/documents/:docId` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:78` |
+| GET | `/api/finance/documents/:docId/link` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:88` |
 
 ## Services backend (fonctions appelées par les routes)
 
@@ -50,6 +50,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modul
 - simulate() — `wisal-backend/src/modules/finance/finance.service.ts:16`
 - capacity() — `wisal-backend/src/modules/finance/finance.service.ts:42`
 - createLead() — `wisal-backend/src/modules/leads/leads.service.ts:237`
+- assertLeadDocAccess() — `wisal-backend/src/modules/finance/finance.access.ts:8`
 - storeDocument() — `wisal-backend/src/modules/documents/documents.service.ts:132`
 - listDocuments() — `wisal-backend/src/modules/documents/documents.service.ts:227`
 - getDocument() — `wisal-backend/src/modules/documents/documents.service.ts:235`
@@ -71,7 +72,7 @@ Clés étrangères :
 
 ## Droits
 
-`can_manage_leads`, `can_manage`
+Aucun droit OpenFGA sur les routes publiques du domaine.
 
 ## Tâches asynchrones
 
@@ -122,6 +123,7 @@ Clés étrangères :
 - API `wisal-backend/tests/demandes-suites.test.ts`
 - API `wisal-backend/tests/demandes.test.ts`
 - API `wisal-backend/tests/design-build.test.ts`
+- API `wisal-backend/tests/documents-acces-relu.test.ts`
 - API `wisal-backend/tests/documents-prives.test.ts`
 - API `wisal-backend/tests/emails-comptes.test.ts`
 - API `wisal-backend/tests/emploi-retrait.test.ts`

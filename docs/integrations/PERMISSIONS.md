@@ -1,6 +1,6 @@
 # Droits et autorisations
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Modèle OpenFGA : `wisal-backend/authz/model.fga`. Les droits sont toujours contrôlés par l'API ; l'admin masque seulement les écrans (SECTION_PERMISSIONS).
 
@@ -31,9 +31,9 @@ Source : `wisal-backend/authz/model.fga:8`
 | `staff` | [user, role#assignee] or super_admin or moderator or sales or editor or notifications_manager | 0 | 0 |
 | `can_access_admin` | staff | 81 | 0 |
 | `can_manage_users` | super_admin | 13 | 0 |
-| `can_manage_settings` | super_admin | 6 | 1 |
+| `can_manage_settings` | super_admin | 7 | 1 |
 | `can_moderate` | moderator | 19 | 0 |
-| `can_manage_leads` | sales | 28 | 19 |
+| `can_manage_leads` | sales | 28 | 15 |
 | `can_edit_content` | editor | 75 | 1 |
 | `can_manage_catalog` | editor or sales | 40 | 0 |
 | `can_manage_notifications` | notifications_manager | 21 | 0 |
@@ -64,7 +64,7 @@ Source : `wisal-backend/authz/model.fga:13`
 | `member` | [user] or admin | 0 | 0 |
 | `recruiter` | [user] or admin | 0 | 0 |
 | `can_view` | member or staff from platform | 0 | 0 |
-| `can_manage` | admin or moderator from platform | 0 | 8 |
+| `can_manage` | admin or moderator from platform | 0 | 4 |
 | `can_manage_members` | owner or super_admin from platform | 0 | 0 |
 | `can_verify` | moderator from platform | 0 | 0 |
 
@@ -92,7 +92,7 @@ Source : `wisal-backend/authz/model.fga:75`
 | `deal` | [listing] | 0 | 0 |
 | `viewer` | [user] | 0 | 0 |
 | `can_view` | viewer or can_edit from deal | 0 | 0 |
-| `can_manage` | can_edit from deal | 0 | 8 |
+| `can_manage` | can_edit from deal | 0 | 4 |
 
 Source : `wisal-backend/authz/model.fga:90`
 
@@ -116,7 +116,7 @@ Source : `wisal-backend/authz/model.fga:98`
 | `requester` | [user] | 0 | 0 |
 | `assignee` | [user] | 0 | 0 |
 | `can_view` | requester or assignee or sales from platform | 0 | 0 |
-| `can_manage` | assignee or sales from platform | 0 | 8 |
+| `can_manage` | assignee or sales from platform | 0 | 4 |
 
 Source : `wisal-backend/authz/model.fga:107`
 

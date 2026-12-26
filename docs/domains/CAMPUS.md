@@ -1,6 +1,6 @@
 # Domaine : Campus
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/campus`, `/api/admin/campus` ; modules `career`. Tout le reste est déduit du code.
 
@@ -44,8 +44,8 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/campus`, `/api/a
 - uniqueSlug() — `wisal-backend/src/shared/utils/slug.ts:16`
 - audit() — `wisal-backend/src/modules/audit/audit.service.ts:14`
 - updateCampusEvent() — `wisal-backend/src/modules/career/career.service.ts:655`
-- trashCampusEvent() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:166`
-- restoreCampusEvent() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:176`
+- trashCampusEvent() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:168`
+- restoreCampusEvent() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:178`
 
 ## Tables et relations
 

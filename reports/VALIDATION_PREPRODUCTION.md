@@ -21,18 +21,16 @@ Statuts : **PASS** exécuté et vert, **PARTIAL** exécuté en partie, **FAIL** 
 - P0 : prix de cession masqué, retrouvable en essayant des valeurs.
 - P0 : paiement CMI, message signé détournable vers une autre commande, et montant modifiable.
 - P1 : CV et dossiers encore lisibles juste après un retrait ou un départ ; membre retiré qui retrouvait ses droits ; valeurs personnelles dans les journaux ; mémoire de l'API (arrêt brutal à 1 Go) ; service des photos qui ne démarrait pas en production ; sauvegarde incomplète qui pouvait effacer un fichier à la restauration.
+- Avant la production (API #89) : pièces privées coupées dès le retrait de l'accès ; photos et reventes d'un compte supprimé retirées ; envoi qui pouvait recevoir une erreur 502 par une connexion fermée trop tôt.
 - Trouvé en regardant les pages : le site refusait toutes les images des articles et inspirations dès que les médias sont à la racine d'un domaine, donc avec `media.wisal.ma`.
 
 **Ouverts, avec décision du responsable**
 | Sujet | Recommandation |
 |---|---|
 | Rappel de la CMI : l'API ne distingue pas le serveur de la banque du navigateur du client (ARG-4) | Garder le paiement par carte désactivé jusqu'à la documentation de la CMI |
-| Photos d'annonces d'un compte supprimé, gardées en zone publique (CONF-06) | Les effacer avec le compte |
-| Pièces autres que les CV : lien encore valable 5 minutes après un retrait (CONF-07) | Même règle que les CV |
-| Tout membre de l'équipe peut changer les réglages de cartes et plafonds Google (D-09) | Réserver au super administrateur |
 | Site et admin ouverts ensemble : 4 renouvellements simultanés en 24 h ferment les sessions (D-10) | Surveiller en recette |
 
-**Risques avant préproduction :** aucun bloquant connu. **Risques avant production :** paiement CMI réel jamais essayé ; vrais Resend, ClamAV, Let's Encrypt et stockage externe jamais essayés ; charge au-delà de 50 utilisateurs et durée longue non mesurées.
+**Risques avant préproduction :** aucun bloquant connu. **Risques avant production :** paiement CMI réel jamais essayé ; vrais Resend, Let's Encrypt et stockage externe jamais essayés avec un vrai compte ou serveur. Levés depuis : antivirus (vrai ClamAV), certificats (vrai Traefik, autorité d'essai de Let's Encrypt), charge jusqu'à 400 utilisateurs et endurance d'une heure (section D).
 
 **Actions prioritaires**
 1. Commander le serveur dédié et dérouler le guide `docs/09-deploiement.md` de `wisal-Deploy`, recette d'abord.
@@ -66,11 +64,11 @@ Statuts : **PASS** exécuté et vert, **PARTIAL** exécuté en partie, **FAIL** 
 | Lint | PASS | PASS | PASS | PASS (shellcheck) | PASS (shellcheck des scripts) |
 | Types | PASS | PASS | PASS | NOT RUN (sans objet) | NOT RUN (sans objet) |
 | Build | PASS | PASS | PASS | PARTIAL (images construites, sauf Photon) | NOT RUN (sans objet) |
-| Unit tests | PASS (748/748) | PASS (1623/1623) | PASS (645/645) | PASS (versions 234, doctor 123, runner 38, secrets 20) | PASS |
+| Unit tests | PASS (748/748) | PASS (1636/1636) | PASS (645/645) | PASS (versions 234, doctor 123, runner 38, secrets 20) | PASS |
 | Integration | PASS | PASS | PASS | PASS (pile complète en local) | PASS (audit, impact, sync-check) |
 | E2E | PASS (12 parcours) | PASS (12 parcours) | PASS (12 parcours) | NOT RUN (serveur réel) | NOT RUN (sans objet) |
 | Security | PASS | PASS | PASS | PASS | PARTIAL (relecture) |
-| Performance | PARTIAL (décalages, pas de charge) | PASS (50 utilisateurs, 50 000 annonces) | PARTIAL (décalages) | NOT RUN | NOT RUN |
+| Performance | PARTIAL (décalages, pas de charge) | PASS (400 utilisateurs, une heure en continu) | PARTIAL (décalages) | NOT RUN | NOT RUN |
 | Linux | PASS | PASS | PASS | PASS | PASS |
 | Docker | PASS | PASS | PASS | PASS | PASS |
 
@@ -224,23 +222,23 @@ Branches : `mission/finale` (API), `mission/ecrans` (site et admin), `mission/re
 - **Preuve :** tests/compte-traces.test.ts
 - **Risque résiduel :** Un e-mail encore en attente d'envoi garde son contenu jusqu'à la purge de 30 jours. Un homonyme perd au plus la possibilité d'un renvoi.
 
-#### CONF-06 · P2 · wisal-backend · décision requise
+#### CONF-06 · P2 · wisal-backend · corrigé : API #89
 - **Emplacement :** src/modules/account/account.service.ts (anonymizeAccount)
 - **Défaut :** Les photos des annonces d'un compte supprimé ne sont pas effacées : l'annonce est archivée, ses fichiers restent dans la zone publique. Constat par lecture du code, non reproduit par un essai.
 - **Reproduction :** Publier une annonce avec photo, garder l'adresse de la photo, supprimer le compte, rouvrir l'adresse.
 - **Impact :** Des photos de locaux peuvent rester accessibles à qui connaît l'adresse. Le texte légal annonce des « annonces archivées sans coordonnées » et ne parle pas des photos.
-- **Correction :** Aucune : le client doit dire si les photos partent avec le compte ou après un délai.
-- **Preuve :** Aucun
-- **Risque résiduel :** Inchangé tant que la décision n'est pas prise.
+- **Correction :** Photos d'annonces, de reventes et de fiches (laboratoire, professionnel) effacées avec le compte, lignes et fichiers, reprise la nuit. Ses reventes, qui restaient en ligne, quittent le site.
+- **Preuve :** tests/compte-photos.test.ts, 7 essais ; ils échouent sans la correction, sauf les garde-fous
+- **Risque résiduel :** Une copie réduite peut vivre quelques heures dans le cache d'images du site.
 
-#### CONF-07 · P2 · wisal-backend · décision requise
+#### CONF-07 · P2 · wisal-backend · corrigé : API #89
 - **Emplacement :** src/modules/documents/files.routes.ts
 - **Défaut :** Pour le dossier de cession, les projets, le financement et les laboratoires, une adresse signée reste valable jusqu'à 5 minutes après le retrait de l'accès. Risque accepté le 24/12/2026 (décision R9), non modifié.
 - **Reproduction :** Repreneur accepté : obtenir le lien d'une pièce ; le cédant ferme l'accès ; ouvrir l'ancien lien dans les 5 minutes. Lu dans le code et la décision, non exécuté ici.
 - **Impact :** Une pièce confidentielle peut encore être téléchargée pendant quelques minutes, par le compte qui a demandé le lien seulement.
-- **Correction :** Aucune. Même principe possible que pour les CV : relire le droit au téléchargement.
-- **Preuve :** Aucun
-- **Risque résiduel :** Fenêtre de 5 minutes.
+- **Correction :** Droit relu à chaque ouverture d'une adresse signée, pour tous les dossiers ; type inconnu refusé (documents.access.ts).
+- **Preuve :** tests/documents-acces-relu.test.ts, 5 essais ; ils échouent sans la correction
+- **Risque résiduel :** Aucun connu.
 
 #### D-03 · P2 · wisal-backend · corrigé localement
 - **Emplacement :** src/modules/account/account.service.ts, changePassword
@@ -278,14 +276,14 @@ Branches : `mission/finale` (API), `mission/ecrans` (site et admin), `mission/re
 - **Preuve :** tests/matrice-droits.test.ts, groupe « valeurs que la base ne sait pas lire » : en échec sur la candidate, vert après.
 - **Risque résiduel :** Un vrai bogue du code qui produirait ces mêmes codes PostgreSQL sera en avertissement et non en erreur.
 
-#### D-09 · P2 · wisal-backend · décision requise
+#### D-09 · P2 · wisal-backend · corrigé : API #89
 - **Emplacement :** src/modules/geo/geocoding.routes.ts, PUT /api/admin/geo/settings
 - **Défaut :** Tout membre de l'équipe, même simple « staff » ou rédacteur, peut changer le fournisseur de cartes et les plafonds Google, sans borne haute. Les autres réglages exigent can_manage_settings (super admin).
 - **Reproduction :** Matrice : avec le seul rôle staff, la route n'est pas refusée (garde can_access_admin). La hausse réelle d'un plafond n'a pas été jouée : lue dans le schéma (nombre entier, minimum 0, aucun maximum).
 - **Impact :** Dépense Google possible par erreur ou par un compte d'équipe peu privilégié compromis. Le geste est journalisé.
-- **Correction :** Non corrigé : docs/10-cartes.md dit explicitement « réservé à can_access_admin ». Proposition : can_manage_settings.
-- **Preuve :** tests/matrice-droits.test.ts verrouille le comportement actuel ; changer la garde demandera de régénérer le contrat.
-- **Risque résiduel :** Ouvert tant que le client n'a pas tranché.
+- **Correction :** can_manage_settings exigé sur PUT /api/admin/geo/settings ; restriction déclarée dans api.ruptures.json.
+- **Preuve :** tests/maps.test.ts et tests/matrice-droits.test.ts ; échec sans la correction
+- **Risque résiduel :** Aucun connu.
 
 #### E1 · P2 · wisal-front · corrigé localement
 - **Emplacement :** src/lib/query-client.ts
@@ -730,13 +728,16 @@ Branches : `mission/finale` (API), `mission/ecrans` (site et admin), `mission/re
 | REL-P2-2 | P2 | Inscription payée : la reprise après un arrêt doublait la demande ou perdait les e-mails. | corrigé : 125520d |
 | REL-P2-3 | P2 | Un geste de l’équipe pendant la suppression d’un compte rétablissait ses données. | corrigé : 125520d |
 | REL-P3 | P3 | Trois interblocages, une demande et une structure créées pendant la suppression d’un compte, image de partage supprimée au même instant. | corrigés : 125520d |
+| CHARGE-1 | P2 | L’API fermait une connexion inactive après 5 s, Traefik la réutilise jusqu’à 90 s : un envoi au mauvais instant recevait une erreur 502. Trouvé par la montée en charge (2 coupures sur 15 715). | corrigé : API #89, tests/arret-api.test.ts ; aucune erreur ensuite sur 86 869 requêtes |
+| PROD-1 | P2 | Les reventes de matériel d’un compte supprimé restaient en ligne, sans vendeur. | corrigé : API #89, tests/compte-photos.test.ts |
+| PROD-2 | P3 | Annonce ou revente dans la corbeille, compte supprimé, puis restaurée par l’équipe : revenait en ligne. | corrigé : API #89 |
 | RUN-1 | P2 | tester-runner.sh ne connaissait pas les parcours appelés : la CI de Deploy serait devenue rouge à la mise à jour des versions. | corrigé : 91f54ed, contrôle négatif joué |
 
 
 ### Limites structurelles relevées, sans refonte
 - Fonctions très longues : assistant de publication du site (550 lignes), éditeur de pages de l'admin (396).
 - Une dizaine de fonctions sans usage dans l'API (ST-3).
-- Une seule instance de l'API : son processeur est la première limite sous charge.
+- Une seule instance de l'API et une seule base : le processeur est la première limite sous charge (celui de PostgreSQL dans la montée en charge, section D).
 
 ### Recherche de solutions open source
 Aucune nouvelle brique retenue. Les limites trouvées se corrigeaient dans le code ou avec PostgreSQL déjà en place. Aucune dépense engagée.
@@ -758,6 +759,17 @@ Mesures de ce poste (base, API, tâches de fond et générateur de charge sur la
 
 - **Avant et après, à 20 utilisateurs (p95) :** tri du CRM par délai 602 → 124 ms ; suggestions 200 → 96 ; recherche avec faute 271 → 111. Réponses identiques sur 740 adresses.
 - **Après ces mesures :** file des droits 8,5 → 0,7 ms par message avec 20 000 messages en attente ; statistiques du CRM qui ne figent plus l'API (non remesuré sous charge) ; index par ville et par structure.
+- **Montée en charge** (machine GitHub de 4 cœurs, tout ensemble, API à 1 Go, deux minutes par palier au volume de la première année) :
+
+| Utilisateurs, 5 000 annonces | Requêtes/s | p50 (ms) | p95 | p99 | Erreurs |
+|---|---|---|---|---|---|
+| 50 | 97 | 10 | 56 | 87 | 0 |
+| 100 | 187 | 21 | 113 | 195 | 0 |
+| 200 | 218 | 407 | 774 | 1 093 | 0 |
+| 400 | 215 | 1 368 | 2 448 | 3 132 | 0 |
+
+  Avec 50 000 annonces : plafond à 72 requêtes/s, p95 de 838 ms à 50 utilisateurs et 1 975 ms à 100, aucune erreur. La limite est le processeur de PostgreSQL. À refaire sur le vrai serveur : workflow « Mesures », `montee`.
+- **Endurance :** une heure à 50 utilisateurs sur le code final, 285 601 requêtes (79 par seconde), p95 de 520 ms, p99 de 860 ms, aucune erreur. Mémoire de l'API de 216 à 230 Mo, stable sur les vingt dernières minutes ; worker de 171 à 174 Mo hors tâches périodiques, 190 au plus haut.
 - **E-mails :** cadence tenue à 4,91 par seconde pour 5 demandés, reprise en 1 s après un arrêt brutal, aucun double.
 - **Restent lents, acceptables aujourd'hui :** liste d'équipement triée par prix (248 ms), page 2 000 des annonces dans l'admin (190 ms).
 
@@ -769,7 +781,9 @@ Mesures de ce poste (base, API, tâches de fond et générateur de charge sur la
 - **Fichiers :** PDF piégés, bombes, tronqués ; 90 vérifications.
 - **Dépendances :** `npm audit --omit=dev` de l'API sans vulnérabilité. **Secrets :** gitleaks en CI ; deux alertes passées du site étaient des jetons inventés pour des essais.
 - **Isolation :** bases sur un réseau interne, aucun port publié, conteneurs sans droits, système de fichiers en lecture seule.
-- **Limites :** antivirus simulé, pas de test d'intrusion externe, politique de sécurité du site avec scripts en ligne autorisés (contrainte de Next.js, documentée).
+- **Antivirus :** vrai ClamAV, image de production : EICAR nu, dans un .docx et dans un PDF, 50 Mo, dix envois ensemble ; l'API refuse le CV infecté.
+- **Certificats et routage :** vrai Traefik, fichiers de production, autorité d'essai de Let's Encrypt : 12 noms, renouvellement, panne de l'autorité, refus, débit. Rejoué à chaque PR de Deploy.
+- **Limites :** pas de test d'intrusion externe, politique de sécurité du site avec scripts en ligne autorisés (contrainte de Next.js, documentée).
 
 ## F. État des PR et des commits
 
@@ -777,17 +791,17 @@ Versions essayées ensemble :
 
 | Dépôt | Branche | Commit essayé | Commit de `main` (pointeur du sous-module) |
 |---|---|---|---|
-| wisal-backend | refonte/accueil (contient la PR de validation) | `8030977f60440637c23e55a26a619c574477dbbe` | `39235c015d79cded653788590d3bf366e9fa4a7f` |
+| wisal-backend | correctif/avant-production | `61ce8706e4c527d2efa32d0074f238bcbe57e369` | `0cec01eb785b03a202929901ed4aabd875404727` |
 | wisal-front | refonte/accueil-et-cartes | `16a91d222c33016dd9bc69db4435399174be355b` | `49519d5e762b11b4ac3444f46c74b263e0ebfa3a` |
 | wisal-admin | refonte/icones-cartes | `08d38d70de84d6d1a8a8ce7fe5da67ff508c1d74` | `0c50ad501e5a63df4b1b3ea7e038e34a0e71aa57` |
-| wisal-Deploy | correctif/versions-messages | `eb223158cc57f755700fd1e76b542b1b2ea25a87` | `4ce4e9cbc8c6fce023200d4653eac074650b9454` |
+| wisal-Deploy | correctif/essais-reels | `8fa9e31c9d39a2e697c2478fc0f6409fe45db1c8` | `726148e58c6a13d6fdb896841c9cc44907d6684e` |
 
-- **PR fusionnées, dans l'ordre :** API #83, #85, #86, #87 (validation), #88 (accueil) ; site #50, #51 ; admin #48, #49 ; Deploy #18. Par « merge commit », `main` vert entre deux fusions d'un même dépôt.
+- **PR fusionnées, dans l'ordre :** API #83, #85, #86, #87 (validation), #88 (accueil), #89 (avant la production) ; site #50, #51 ; admin #48, #49 ; Deploy #18, #19 (versions), #20 (essais réels), #21 (recette). Par « merge commit », `main` vert entre deux fusions d'un même dépôt.
 - **Dépendances :** l'admin a besoin de #85 ; Deploy a besoin de #83 (sonde OpenFGA, délai de base).
 - **Migrations :** 0061 (contraintes, clés d'envoi), 0062 (trois index), 0063 (accueil livré, seulement s'il n'a jamais été modifié). Retour arrière écrit et essayé pour les trois.
 - **CI :** `main` était verte dans les cinq dépôts avant les fusions. Les rouges de #83, #86 et Deploy #18 sont expliqués et corrigés.
 
-- **Après les fusions :** toutes ces PR sont fusionnées, plus aucune en attente de cette mission. La CI de `main` est verte après chaque fusion. Le code de `main` est identique, fichier pour fichier, à celui qui a été essayé ; dans Deploy, seul `versions-recette.env` a changé ensuite (PR #19).
+- **Après les fusions :** toutes ces PR sont fusionnées, plus aucune en attente de cette mission. La CI de `main` est verte après chaque fusion. Le code de `main` est identique, fichier pour fichier, à celui qui a été essayé ; dans Deploy, seuls `versions-recette.env` et une phrase du guide ont changé ensuite.
 - **Recette :** `versions-recette.env` désigne les trois commits de `main` ci-dessus. Les anciennes versions qu'il désignait avaient une CI rouge. `versions.env` (production) n'a pas été touché : il se remplit depuis la recette une fois celle-ci validée (`versions.sh proposer --depuis-recette`).
 - **Serveur :** aucun déploiement n'a eu lieu.
 

@@ -1,6 +1,6 @@
 # Audit automatique
 
-Commits : wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c
+Commits : wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e
 
 | Indicateur | Valeur |
 |---|---|

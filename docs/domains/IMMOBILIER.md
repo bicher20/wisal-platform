@@ -1,12 +1,12 @@
 # Domaine : Immobilier dentaire
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/immo`, `/api/favorites`, `/api/account/listings`, `/api/admin/moderation`, `/api/promotions`, `/api/admin/promotions` ; modules `immo`, `listings`, `moderation`, `promotions`, `geo`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 38 routes (11 d'administration), 10 tables propres, 24 pages du site, 7 écrans d'admin, 5 tâches, 119 fichiers de tests d'API/e2e.
+- 38 routes (11 d'administration), 10 tables propres, 24 pages du site, 7 écrans d'admin, 6 tâches, 121 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : promotion_exposures, listings, notifications, audit_logs, listing_promotions, reports, lead_events, leads, partners, lead_consents, lead_routing_rules, consent_texts, project_forwards, staff_notifications, favorites, listing_photos, access_requests, payment_events, idempotency_keys, promotion_orders, payments.
 
 ## Pages du site
@@ -188,6 +188,7 @@ Clés étrangères :
 - `promotions-expire` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:66`
 - `career-reminders` (pattern: '0 9 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:67`
 - `geo-reassign` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:69`
+- `content-trash-purge` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:70`
 
 ## Infrastructure
 
@@ -223,6 +224,7 @@ Clés étrangères :
 - API `wisal-backend/tests/cession-prix-masque.test.ts`
 - API `wisal-backend/tests/cession-rattachement.test.ts`
 - API `wisal-backend/tests/champs-effaces.test.ts`
+- API `wisal-backend/tests/compte-photos.test.ts`
 - API `wisal-backend/tests/compte-supprime.test.ts`
 - API `wisal-backend/tests/compte-traces.test.ts`
 - API `wisal-backend/tests/comptes-suites.test.ts`
@@ -233,6 +235,7 @@ Clés étrangères :
 - API `wisal-backend/tests/demandes-suites.test.ts`
 - API `wisal-backend/tests/demandes.test.ts`
 - API `wisal-backend/tests/demo-data.test.ts`
+- API `wisal-backend/tests/documents-acces-relu.test.ts`
 - API `wisal-backend/tests/envoi-suites.test.ts`
 - API `wisal-backend/tests/envoi-unique.test.ts`
 - API `wisal-backend/tests/espace-annonces.test.ts`

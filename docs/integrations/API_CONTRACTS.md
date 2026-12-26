@@ -1,6 +1,6 @@
 # Contrats d'API (registre complet)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@39235c0, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@4ce4e9c). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
 
 670 routes montées. Colonnes : authentification (aucune / facultative / obligatoire), droits OpenFGA au montage (`requireRelation`) et dans le handler (`check`), validation Zod, tables atteintes (lecture/écriture, par les appels du handler), consommateurs. Spécification OpenAPI : **aucune n'existe** dans les dépôts ; voir `docs/integrations/API_CONSUMERS.md` pour la conformité des appels.
 
@@ -92,8 +92,8 @@
 | DELETE | `/api/admin/content/listings/:id/photos/:photoId` | obligatoire | can_manage_wisal_content, can_manage_content | params: z.object({ id: z.uuid(), photoId: z.uuid() | listings (lit), listing_photos (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/admin-content/admin-content.routes.ts:98` |
 | POST | `/api/admin/content/listings/:id/photos/order` | obligatoire | can_manage_wisal_content, can_manage_content | params: idParams, body: z.strictObject({ ids: z.array(z.uuid()).min(1).max(20) | listings (lit), listing_photos (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/admin-content/admin-content.routes.ts:104` |
 | DELETE | `/api/admin/content/listings/:id` | obligatoire | can_manage_wisal_content, can_manage_content | params: idParams, body: s.trashBody | listings (écrit/lit), content_trash (écrit), access_requests (écrit) | 0 | 3 | `wisal-backend/src/modules/admin-content/admin-content.routes.ts:111` |
-| POST | `/api/admin/content/listings/:id/restore` | obligatoire | can_manage_wisal_content, can_manage_content | params: idParams | content_trash (écrit), listings (écrit/lit), access_requests (écrit) | 0 | 1 | `wisal-backend/src/modules/admin-content/admin-content.routes.ts:115` |
-| POST | `/api/admin/content/listings/bulk` | obligatoire | can_manage_wisal_content, can_manage_content | body: s.bulkBody | listings (écrit/lit), content_trash (écrit), listing_photos (lit), access_requests (écrit), notifications (écrit) | 0 | 2 | `wisal-backend/src/modules/admin-content/admin-content.routes.ts:119` |
+| POST | `/api/admin/content/listings/:id/restore` | obligatoire | can_manage_wisal_content, can_manage_content | params: idParams | content_trash (écrit), listings (écrit/lit), users (lit), access_requests (écrit) | 0 | 1 | `wisal-backend/src/modules/admin-content/admin-content.routes.ts:115` |
+| POST | `/api/admin/content/listings/bulk` | obligatoire | can_manage_wisal_content, can_manage_content | body: s.bulkBody | listings (écrit/lit), content_trash (écrit), listing_photos (lit), access_requests (écrit), users (lit), notifications (écrit) | 0 | 2 | `wisal-backend/src/modules/admin-content/admin-content.routes.ts:119` |
 | GET | `/api/admin/content/courses` | obligatoire | can_manage_wisal_content, can_manage_content* | query: s.courseQuery | academy_courses (lit), organizations (lit), users (lit) | 0 | 2 | `wisal-backend/src/modules/admin-content/admin-content.routes.ts:136` |
 | GET | `/api/admin/content/courses/export.csv` | obligatoire | can_manage_wisal_content, can_manage_content* | query: s.courseQuery | academy_courses (lit), organizations (lit), users (lit), audit_logs (écrit) | 0 | 5 | `wisal-backend/src/modules/admin-content/admin-content.routes.ts:139` |
 | GET | `/api/admin/content/courses/:id` | obligatoire | can_manage_wisal_content, can_manage_content* | params: idParams | academy_courses (lit), academy_sessions (lit), organizations (lit), users (lit), content_trash (lit), tags (référence) | 0 | 5 | `wisal-backend/src/modules/admin-content/admin-content.routes.ts:144` |
@@ -413,7 +413,7 @@
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
 |---|---|---|---|---|---|---|---|---|
-| GET | `/api/files/:token` | obligatoire |  |  | documents (lit), candidate_profiles (lit), job_applications (lit), listings (lit), document_access_logs (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/documents/files.routes.ts:16` |
+| GET | `/api/files/:token` | obligatoire |  |  | documents (lit), document_access_logs (écrit), audit_logs (écrit), candidate_profiles (lit), job_applications (lit), listings (lit) | 0 | 1 | `wisal-backend/src/modules/documents/files.routes.ts:12` |
 
 ## Module emails (15)
 
@@ -469,21 +469,21 @@
 | POST | `/api/admin/equip/resales` | obligatoire | can_manage_catalog | body: resaleSchema.extend({ ownerId: z.uuid() | users (lit), products (écrit), notifications (écrit) | 0 | 1 | `wisal-backend/src/modules/equip/equip.routes.ts:244` |
 | POST | `/api/admin/equip/resales/:id/submit` | obligatoire | can_manage_catalog | params: idParams | product_photos (lit), products (écrit), content_trash (lit) | 0 | 2 | `wisal-backend/src/modules/equip/equip.routes.ts:248` |
 | DELETE | `/api/admin/equip/products/:id` | obligatoire | can_manage_catalog | params: idParams, body: trashReason | products (écrit), content_trash (écrit) | 0 | 1 | `wisal-backend/src/modules/equip/equip.routes.ts:252` |
-| POST | `/api/admin/equip/products/:id/restore` | obligatoire | can_manage_catalog | params: idParams | products (écrit), content_trash (écrit) | 0 | 1 | `wisal-backend/src/modules/equip/equip.routes.ts:256` |
+| POST | `/api/admin/equip/products/:id/restore` | obligatoire | can_manage_catalog | params: idParams | products (écrit), users (lit), content_trash (écrit) | 0 | 1 | `wisal-backend/src/modules/equip/equip.routes.ts:256` |
 
 ## Module finance (9)
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
 |---|---|---|---|---|---|---|---|---|
-| GET | `/api/finance/meta` | aucune |  |  | settings (lit), content_entries (lit) | 1 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:25` |
-| GET | `/api/finance/documents-checklist` | aucune |  | query: z.object({ situation: z.enum(['installed', 'installing', 'student']) | settings (lit) | 1 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:31` |
-| POST | `/api/finance/simulate` | aucune |  | body: simulateSchema | settings (lit), content_entries (lit) | 0 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:37` |
-| POST | `/api/finance/capacity` | aucune |  | body: capacitySchema | settings (lit) | 0 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:45` |
-| POST | `/api/finance/requests` | obligatoire |  | body: financeRequestSchema | lead_events (écrit), leads (écrit), users (lit), settings (lit), partners (écrit), notifications (écrit) | 1 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:51` |
-| POST | `/api/finance/requests/:id/documents` | obligatoire | can_manage_leads*, can_manage* | params: z.object({ id: z.uuid() | documents (écrit), settings (lit), users (lit) | 2 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:75` |
-| GET | `/api/finance/requests/:id/documents` | obligatoire | can_manage_leads*, can_manage* | params: z.object({ id: z.uuid() | documents (lit) | 1 | 1 | `wisal-backend/src/modules/finance/finance.routes.ts:83` |
-| DELETE | `/api/finance/requests/:id/documents/:docId` | obligatoire | can_manage_leads*, can_manage* | params: z.object({ id: z.uuid(), docId: z.uuid() | documents (lit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:89` |
-| GET | `/api/finance/documents/:docId/link` | obligatoire | can_manage_leads*, can_manage* | params: z.object({ docId: z.uuid() | documents (lit), audit_logs (écrit) | 1 | 1 | `wisal-backend/src/modules/finance/finance.routes.ts:99` |
+| GET | `/api/finance/meta` | aucune |  |  | settings (lit), content_entries (lit) | 1 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:23` |
+| GET | `/api/finance/documents-checklist` | aucune |  | query: z.object({ situation: z.enum(['installed', 'installing', 'student']) | settings (lit) | 1 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:29` |
+| POST | `/api/finance/simulate` | aucune |  | body: simulateSchema | settings (lit), content_entries (lit) | 0 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:35` |
+| POST | `/api/finance/capacity` | aucune |  | body: capacitySchema | settings (lit) | 0 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:43` |
+| POST | `/api/finance/requests` | obligatoire |  | body: financeRequestSchema | lead_events (écrit), leads (écrit), users (lit), settings (lit), partners (écrit), notifications (écrit) | 1 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:49` |
+| POST | `/api/finance/requests/:id/documents` | obligatoire |  | params: z.object({ id: z.uuid() | leads (lit), documents (écrit), settings (lit), users (lit) | 2 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:64` |
+| GET | `/api/finance/requests/:id/documents` | obligatoire |  | params: z.object({ id: z.uuid() | leads (lit), documents (lit) | 1 | 1 | `wisal-backend/src/modules/finance/finance.routes.ts:72` |
+| DELETE | `/api/finance/requests/:id/documents/:docId` | obligatoire |  | params: z.object({ id: z.uuid(), docId: z.uuid() | leads (lit), documents (lit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:78` |
+| GET | `/api/finance/documents/:docId/link` | obligatoire |  | params: z.object({ docId: z.uuid() | documents (lit), leads (lit), audit_logs (écrit) | 1 | 1 | `wisal-backend/src/modules/finance/finance.routes.ts:88` |
 
 ## Module geo (17)
 
@@ -499,7 +499,7 @@
 | GET | `/api/geo/search` | aucune |  | query: searchQuery |  | 0 | 0 | `wisal-backend/src/modules/geo/geocoding.routes.ts:70` |
 | GET | `/api/admin/geo/metrics` | obligatoire | can_access_admin |  |  | 0 | 0 | `wisal-backend/src/modules/geo/geocoding.routes.ts:80` |
 | GET | `/api/admin/geo/usage` | obligatoire | can_access_admin |  | settings (lit) | 0 | 0 | `wisal-backend/src/modules/geo/geocoding.routes.ts:84` |
-| PUT | `/api/admin/geo/settings` | obligatoire | can_access_admin | body: settingsBody | settings (lit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/geo/geocoding.routes.ts:101` |
+| PUT | `/api/admin/geo/settings` | obligatoire | can_access_admin, can_manage_settings | body: settingsBody | settings (lit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/geo/geocoding.routes.ts:102` |
 | GET | `/api/admin/geo/neighborhoods` | obligatoire | can_edit_content | query: z.object({ city: z.string().trim().max(80).optional(), q: z.string().trim | listings (référence), neighborhoods (lit) | 0 | 1 | `wisal-backend/src/modules/geo/geo.routes.ts:34` |
 | GET | `/api/admin/geo/neighborhoods/:id` | obligatoire | can_edit_content | params: idParams | neighborhoods (lit) | 0 | 1 | `wisal-backend/src/modules/geo/geo.routes.ts:38` |
 | POST | `/api/admin/geo/neighborhoods` | obligatoire | can_edit_content | body: neighborhoodInput | neighborhoods (écrit/lit), audit_logs (écrit), listings (référence) | 0 | 1 | `wisal-backend/src/modules/geo/geo.routes.ts:41` |
