@@ -1,12 +1,12 @@
 # Domaine : Actualités et guides
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/admin/media`, `/api/cms`, `/api/admin/cms`, `/api/newsletter` ; modules `media`, `cms`, `newsletter`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 43 routes (30 d'administration), 5 tables propres, 33 pages du site, 12 écrans d'admin, 1 tâches, 39 fichiers de tests d'API/e2e.
+- 43 routes (30 d'administration), 5 tables propres, 34 pages du site, 12 écrans d'admin, 1 tâches, 42 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : cms_pages, cms_page_versions, audit_logs, cms_menus, content_entry_versions, media_assets, email_templates, taxonomy_terms, media_article_meta, tag_links, newsletter_subscribers.
 
 ## Pages du site
@@ -40,6 +40,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 - `/media` — `wisal-front/src/app/media/page.tsx`
 - `/mentions-legales` — `wisal-front/src/app/mentions-legales/page.tsx`
 - `/` — `wisal-front/src/app/page.tsx`
+- `/qui-sommes-nous` — `wisal-front/src/app/qui-sommes-nous/page.tsx`
 - `/supply` — `wisal-front/src/app/supply/page.tsx`
 - `/transfer` — `wisal-front/src/app/transfer/page.tsx`
 - `/transfer/ville/[city]` — `wisal-front/src/app/transfer/ville/[city]/page.tsx`
@@ -48,6 +49,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 ## Composants et modules du site qui appellent l'API du domaine
 
 - `wisal-front/src/app/apercu/page.tsx`
+- `wisal-front/src/components/introuvable.tsx`
 - `wisal-front/src/components/media/newsletter-box.tsx`
 - `wisal-front/src/lib/career/data.ts`
 - `wisal-front/src/lib/content/menus.ts`
@@ -124,33 +126,33 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 
 ## Services backend (fonctions appelées par les routes)
 
-- listPublished() — `wisal-backend/src/modules/cms/cms.service.ts:302`
-- getPublishedPage() — `wisal-backend/src/modules/cms/cms.service.ts:279`
+- listPublished() — `wisal-backend/src/modules/cms/cms.service.ts:309`
+- getPublishedPage() — `wisal-backend/src/modules/cms/cms.service.ts:285`
 - check() — `wisal-backend/src/modules/authz/authz.service.ts:34`
-- getMenu() — `wisal-backend/src/modules/cms/cms.service.ts:326`
-- cityPages() — `wisal-backend/src/modules/cms/cms.service.ts:413`
-- sitemapEntries() — `wisal-backend/src/modules/cms/cms.service.ts:424`
-- adminListPages() — `wisal-backend/src/modules/cms/cms.service.ts:310`
-- getPageForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:317`
-- createPage() — `wisal-backend/src/modules/cms/cms.service.ts:48`
-- updatePage() — `wisal-backend/src/modules/cms/cms.service.ts:100`
-- setPublication() — `wisal-backend/src/modules/cms/cms.service.ts:198`
-- listVersions() — `wisal-backend/src/modules/cms/cms.service.ts:111`
-- restoreVersion() — `wisal-backend/src/modules/cms/cms.service.ts:123`
-- saveDraft() — `wisal-backend/src/modules/cms/cms.service.ts:139`
-- publishDraft() — `wisal-backend/src/modules/cms/cms.service.ts:167`
-- discardDraft() — `wisal-backend/src/modules/cms/cms.service.ts:182`
-- draftPreview() — `wisal-backend/src/modules/cms/cms.service.ts:192`
+- getMenu() — `wisal-backend/src/modules/cms/cms.service.ts:333`
+- cityPages() — `wisal-backend/src/modules/cms/cms.service.ts:420`
+- sitemapEntries() — `wisal-backend/src/modules/cms/cms.service.ts:431`
+- adminListPages() — `wisal-backend/src/modules/cms/cms.service.ts:317`
+- getPageForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:324`
+- createPage() — `wisal-backend/src/modules/cms/cms.service.ts:49`
+- updatePage() — `wisal-backend/src/modules/cms/cms.service.ts:101`
+- setPublication() — `wisal-backend/src/modules/cms/cms.service.ts:200`
+- listVersions() — `wisal-backend/src/modules/cms/cms.service.ts:112`
+- restoreVersion() — `wisal-backend/src/modules/cms/cms.service.ts:124`
+- saveDraft() — `wisal-backend/src/modules/cms/cms.service.ts:140`
+- publishDraft() — `wisal-backend/src/modules/cms/cms.service.ts:168`
+- discardDraft() — `wisal-backend/src/modules/cms/cms.service.ts:183`
+- draftPreview() — `wisal-backend/src/modules/cms/cms.service.ts:193`
 - mediaFor() — `wisal-backend/src/modules/mediatheque/mediatheque.service.ts:333`
-- getMenuForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:333`
-- saveMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:339`
-- publishMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:349`
-- discardMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:357`
-- setMenu() — `wisal-backend/src/modules/cms/cms.service.ts:366`
-- resetMenu() — `wisal-backend/src/modules/cms/cms.service.ts:381`
-- listMenuVersions() — `wisal-backend/src/modules/cms/cms.service.ts:391`
-- restoreMenuVersion() — `wisal-backend/src/modules/cms/cms.service.ts:396`
-- uploadMedia() — `wisal-backend/src/modules/cms/cms.service.ts:403`
+- getMenuForAdmin() — `wisal-backend/src/modules/cms/cms.service.ts:340`
+- saveMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:346`
+- publishMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:356`
+- discardMenuDraft() — `wisal-backend/src/modules/cms/cms.service.ts:364`
+- setMenu() — `wisal-backend/src/modules/cms/cms.service.ts:373`
+- resetMenu() — `wisal-backend/src/modules/cms/cms.service.ts:388`
+- listMenuVersions() — `wisal-backend/src/modules/cms/cms.service.ts:398`
+- restoreMenuVersion() — `wisal-backend/src/modules/cms/cms.service.ts:403`
+- uploadMedia() — `wisal-backend/src/modules/cms/cms.service.ts:410`
 - adminTemplates() — `wisal-backend/src/modules/emails/emails.templates.ts:106`
 - saveTemplate() — `wisal-backend/src/modules/emails/emails.templates.ts:70`
 - resetTemplate() — `wisal-backend/src/modules/emails/emails.templates.ts:82`
@@ -167,10 +169,10 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 
 ## Tables et relations
 
-- cms_pages — `wisal-backend/src/db/schema.ts:858`
-- cms_page_versions — `wisal-backend/src/db/schema.ts:904`
+- cms_pages — `wisal-backend/src/db/schema.ts:863`
+- cms_page_versions — `wisal-backend/src/db/schema.ts:909`
 - media_article_meta — `wisal-backend/src/db/schema/media.ts:24`
-- newsletter_subscribers — `wisal-backend/src/db/schema.ts:1056`
+- newsletter_subscribers — `wisal-backend/src/db/schema.ts:1061`
 - newsletter_drafts — `wisal-backend/src/db/schema/automations.ts:113`
 
 Clés étrangères :
@@ -203,8 +205,10 @@ Clés étrangères :
 - API `wisal-backend/tests/cms.test.ts`
 - API `wisal-backend/tests/compte-traces.test.ts`
 - API `wisal-backend/tests/comptes-suites.test.ts`
+- API `wisal-backend/tests/confiance.test.ts`
 - API `wisal-backend/tests/content.test.ts`
 - API `wisal-backend/tests/correctifs-a.test.ts`
+- API `wisal-backend/tests/demandes-parcours.test.ts`
 - API `wisal-backend/tests/demo-data.test.ts`
 - API `wisal-backend/tests/emails.test.ts`
 - API `wisal-backend/tests/identite-verifiee.test.ts`
@@ -222,6 +226,7 @@ Clés étrangères :
 - API `wisal-backend/tests/refonte-visuelle.test.ts`
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
 - API `wisal-backend/tests/rien-en-dur-3.test.ts`
+- API `wisal-backend/tests/routes-publiques-sensibles.test.ts`
 - API `wisal-backend/tests/securite-accords.test.ts`
 - API `wisal-backend/tests/securite.test.ts`
 - API `wisal-backend/tests/seo.test.ts`
@@ -236,8 +241,10 @@ Clés étrangères :
 - site `wisal-front/src/components/content/blocks.test.tsx`
 - site `wisal-front/src/components/content/cartes.test.tsx`
 - site `wisal-front/src/components/content/videos.test.tsx`
+- site `wisal-front/src/components/introuvable.test.tsx`
 - site `wisal-front/src/components/media/gallery-view.test.tsx`
 - site `wisal-front/src/components/media/lightbox.test.tsx`
+- site `wisal-front/src/components/publish/choix-annonce.test.tsx`
 - site `wisal-front/src/lib/__tests__/content.test.ts`
 - site `wisal-front/src/lib/__tests__/example-noindex.test.ts`
 - site `wisal-front/src/lib/__tests__/filtre-invalide.test.ts`

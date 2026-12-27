@@ -1,9 +1,9 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1
+%% Généré par tools/graph.mjs depuis wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b
 flowchart LR
   visiteur(["Professionnel / visiteur"]) --> front["wisal-front site public Next.js"]
   equipe(["Équipe Wisal"]) --> admin["wisal-admin back-office et CRM"]
-  front -- "341 appels /api" --> api["API Express wisal-backend"]
-  admin -- "464 appels /api" --> api
+  front -- "346 appels /api" --> api["API Express wisal-backend"]
+  admin -- "463 appels /api" --> api
   api --> postgres[("postgres")]
   api --> redis[("redis")]
   api --> openfga[("openfga")]

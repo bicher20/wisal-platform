@@ -1,4 +1,4 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1
+%% Généré par tools/graph.mjs depuis wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b
 erDiagram
   academy_courses {
     uuid id PK
@@ -345,8 +345,10 @@ erDiagram
   cabinet_project_steps {
     uuid project_id FK
     text step
+    text block_motive
+    text block_reason
+    bigint planned_mad
     date due_date
-    text note
   }
   cabinet_project_items {
     uuid id PK

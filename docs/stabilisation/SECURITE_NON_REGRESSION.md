@@ -1,7 +1,7 @@
 # Sécurité : contrôles rejoués
 
 ## Défauts trouvés et corrigés
-Ils existent dans `main` et dans la version `recette` publiée. **Ne pas installer cette recette avant la fusion.**
+Corrigés dans `main` et dans `recette` depuis la fusion du 27/12/2026. **Ne pas installer une version antérieure** (API avant `73a577a`).
 
 | Gravité | Défaut | Correction |
 |---|---|---|

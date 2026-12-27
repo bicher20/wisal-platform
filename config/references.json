@@ -98,7 +98,7 @@
  "docs/architecture/BACKEND_ARCHITECTURE.md": {
   "wisal-backend/src/app.ts": [
    {
-    "ligne": 69,
+    "ligne": 70,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -108,7 +108,7 @@
     ]
    },
    {
-    "ligne": 137,
+    "ligne": 138,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -118,7 +118,7 @@
     ]
    },
    {
-    "ligne": 104,
+    "ligne": 105,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -128,7 +128,7 @@
     ]
    },
    {
-    "ligne": 128,
+    "ligne": 129,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -138,7 +138,7 @@
     ]
    },
    {
-    "ligne": 130,
+    "ligne": 131,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -148,7 +148,7 @@
     ]
    },
    {
-    "ligne": 132,
+    "ligne": 133,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -158,7 +158,7 @@
     ]
    },
    {
-    "ligne": 133,
+    "ligne": 134,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -168,7 +168,7 @@
     ]
    },
    {
-    "ligne": 135,
+    "ligne": 136,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -320,7 +320,7 @@
  "docs/architecture/CROSS_REPOSITORY_ARCHITECTURE.md": {
   "wisal-admin/src/app/(admin)/crm/page.tsx": [
    {
-    "ligne": 170,
+    "ligne": 172,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -332,7 +332,7 @@
   ],
   "wisal-backend/src/app.ts": [
    {
-    "ligne": 139,
+    "ligne": 140,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -344,7 +344,7 @@
   ],
   "wisal-backend/src/db/schema/lab.ts": [
    {
-    "ligne": 79,
+    "ligne": 82,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -356,7 +356,7 @@
   ],
   "wisal-backend/src/modules/leads/leads.service.ts": [
    {
-    "ligne": 264,
+    "ligne": 265,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -496,9 +496,9 @@
     ]
    }
   ],
-  "wisal-front/src/lib/maps/provider.ts": [
+  "wisal-front/src/lib/maps/choix.ts": [
    {
-    "ligne": 34,
+    "ligne": 7,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -770,7 +770,7 @@
   ],
   "wisal-backend/src/modules/leads/leads.service.ts": [
    {
-    "ligne": 394,
+    "ligne": 395,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -842,7 +842,7 @@
  "docs/impact/RISK_REGISTER.md": {
   "wisal-Deploy/docs/09-deploiement.md": [
    {
-    "ligne": 1075,
+    "ligne": 1076,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -880,7 +880,7 @@
   ],
   "wisal-backend/src/db/schema.ts": [
    {
-    "ligne": 514,
+    "ligne": 515,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -892,7 +892,7 @@
   ],
   "wisal-backend/src/db/schema/lab.ts": [
    {
-    "ligne": 79,
+    "ligne": 82,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1142,7 +1142,7 @@
   ],
   "wisal-Deploy/docs/09-deploiement.md": [
    {
-    "ligne": 1103,
+    "ligne": 1104,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1338,7 +1338,7 @@
   ],
   "wisal-backend/src/app.ts": [
    {
-    "ligne": 137,
+    "ligne": 138,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1348,7 +1348,7 @@
     ]
    },
    {
-    "ligne": 164,
+    "ligne": 165,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1522,9 +1522,9 @@
     ]
    }
   ],
-  "wisal-front/src/lib/maps/provider.ts": [
+  "wisal-front/src/lib/maps/choix.ts": [
    {
-    "ligne": 34,
+    "ligne": 7,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [

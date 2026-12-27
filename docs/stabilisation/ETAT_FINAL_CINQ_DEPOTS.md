@@ -1,6 +1,6 @@
 # État final et rapport
 
-27/12/2026. Rien n'est fusionné, publié ni déployé.
+27/12/2026. Fusionné dans les `main` avec l'accord de Marouane, branches `recette` remplacées. Rien n'est déployé sur un serveur.
 
 ## A. Résumé
 
@@ -18,13 +18,15 @@ Branche `stabilisation/ux` partout.
 
 | Dépôt | Départ | Fin | PR | Essais |
 |---|---|---|---|---|
-| wisal-backend | `9e004aa` | `9bc4304` | [#93](https://github.com/bicher20/wisal-backend/pull/93) | Suite complète verte sur GitHub. Parcours Chrome verts avec les trois nouvelles versions ([exécution](https://github.com/bicher20/wisal-backend/actions/runs/52106232435)), rouges avec l'ancien site : attendu |
-| wisal-front | `38a235e` | `5dfb70b` | [#53](https://github.com/bicher20/wisal-front/pull/53) | 888 sur 888, types et lint. Parcours Chrome rouges avec l'ancienne API : attendu |
+| wisal-backend | `9e004aa` | `9bc4304` | [#93](https://github.com/bicher20/wisal-backend/pull/93) | Suite complète verte sur GitHub. Parcours Chrome verts avec les trois nouvelles versions ([exécution](https://github.com/bicher20/wisal-backend/actions/runs/52106232435)), fusionnée après le site : contrôle obligatoire vert, règle respectée |
+| wisal-front | `38a235e` | `5dfb70b` | [#53](https://github.com/bicher20/wisal-front/pull/53) | 888 sur 888, types et lint. Parcours Chrome verts sur `main` avec la nouvelle API |
 | wisal-admin | `29e3551` | `574e532` | [#51](https://github.com/bicher20/wisal-admin/pull/51) | 702 sur 702 en fuseau UTC, types et lint. Contrôles GitHub verts |
 | wisal-Deploy | `a676db1` | `33b20a4` | [#24](https://github.com/bicher20/wisal-Deploy/pull/24) | Contrôles GitHub verts |
 | wisal-platform | `6ef9960` | branche de ce document | voir la PR | `validate`, `fraicheur`, `references`, `sync-check` |
 
-**Fusion, après accord** : API, puis site et admin aussitôt, puis Deploy, puis ce dépôt avec ses sous-modules avancés. Entre l'API et le site, les parcours Chrome de `main` sont rouges : l'ancien site ne connaît pas l'étape des démarches. Ensuite, passer `etats` à `exige: true` dans `wisal-backend/e2e/parcours/accords.mjs` avant le 04/01/2027.
+**Fusion** : site et admin d'abord, puis API, Deploy ([#24](https://github.com/bicher20/wisal-Deploy/pull/24)) et ce dépôt. Les 13 parcours Chrome ont aussi été rejoués sur ce poste avec les `main` fusionnés : tous réussis. Les étapes « en cours » et « bloquée » sont désormais exigées ([#94](https://github.com/bicher20/wisal-backend/pull/94)).
+
+**Recette** : API `73a577a`, site `e44e1f1`, admin `1577adf` ([#25](https://github.com/bicher20/wisal-Deploy/pull/25)). Les trois vont ensemble : avant de revenir à l'ancienne API, jouer le retour arrière de la migration 0069.
 
 **À savoir** : sur un Mac au fuseau Africa/Casablanca, deux essais de l'admin échouent d'une heure (dates de décembre 2027), avant comme après cette mission.
 

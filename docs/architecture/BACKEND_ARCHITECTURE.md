@@ -6,7 +6,7 @@ Registres complets générés : [routes](../integrations/API_CONTRACTS.md), [tab
 
 | Processus | Point d'entrée | Rôle |
 |---|---|---|
-| web | `wisal-backend/src/server.ts:1` → `wisal-backend/src/app.ts:69` | API HTTP |
+| web | `wisal-backend/src/server.ts:1` → `wisal-backend/src/app.ts:70` | API HTTP |
 | worker | `wisal-backend/src/worker.ts:27` | e-mails (file `emails`), tâches (`leads`, traitements dans `wisal-backend/src/worker.jobs.ts:59`), studio visuel (`visuels`), revalidation du site, boucle outbox |
 
 ## Organisation
@@ -18,9 +18,9 @@ Registres complets générés : [routes](../integrations/API_CONTRACTS.md), [tab
 
 ## Chaîne d'une requête
 
-`wisal-backend/src/app.ts:137` : routeur `/api` → `contentCacheMiddleware` (libellés) → `globalLimiter` (Redis) → `csrfProtection` → `requireTermsForWrites` → routeurs de modules (à la suite, dans le même fichier). Erreurs : `wisal-backend/src/shared/middlewares/errorHandler.ts:24` (format `{code, message, details?}`, détails masqués en production).
+`wisal-backend/src/app.ts:138` : routeur `/api` → `contentCacheMiddleware` (libellés) → `globalLimiter` (Redis) → `csrfProtection` → `requireTermsForWrites` → routeurs de modules (à la suite, dans le même fichier). Erreurs : `wisal-backend/src/shared/middlewares/errorHandler.ts:24` (format `{code, message, details?}`, détails masqués en production).
 
-Exceptions montées hors du routeur `/api` (sans limite globale ni CSRF) : webhook Resend (`wisal-backend/src/app.ts:104`), mesure « À la une » (`wisal-backend/src/app.ts:128`), rappels CMI (`wisal-backend/src/app.ts:130`), logo des e-mails et désinscription (`wisal-backend/src/app.ts:132`, `wisal-backend/src/app.ts:133`), mesure d'audience `/api/stats` (`wisal-backend/src/app.ts:135`).
+Exceptions montées hors du routeur `/api` (sans limite globale ni CSRF) : webhook Resend (`wisal-backend/src/app.ts:105`), mesure « À la une » (`wisal-backend/src/app.ts:129`), rappels CMI (`wisal-backend/src/app.ts:131`), logo des e-mails et désinscription (`wisal-backend/src/app.ts:133`, `wisal-backend/src/app.ts:134`), mesure d'audience `/api/stats` (`wisal-backend/src/app.ts:136`).
 
 ## Intégrations externes
 

@@ -1,12 +1,12 @@
 # Domaine : Financement
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modules `finance`, `leads`, `documents`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 9 routes (0 d'administration), 3 tables propres, 3 pages du site, 2 écrans d'admin, 7 tâches, 104 fichiers de tests d'API/e2e.
+- 9 routes (0 d'administration), 3 tables propres, 3 pages du site, 2 écrans d'admin, 7 tâches, 109 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, consent_texts, cabinet_project_events, audit_logs, project_forwards, staff_notifications, documents.
 
 ## Pages du site
@@ -19,6 +19,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modul
 
 - `wisal-front/src/app/espace/demandes/[id]/page.tsx`
 - `wisal-front/src/components/finance/request-flow.tsx`
+- `wisal-front/src/components/introuvable.tsx`
 - `wisal-front/src/lib/finance/data.ts`
 - `wisal-front/src/lib/finance/upload.ts`
 
@@ -31,25 +32,26 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modul
 
 | Méthode | Chemin | Auth | Droits | Source |
 |---|---|---|---|---|
-| GET | `/api/finance/meta` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:23` |
-| GET | `/api/finance/documents-checklist` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:29` |
-| POST | `/api/finance/simulate` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:35` |
-| POST | `/api/finance/capacity` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:43` |
-| POST | `/api/finance/requests` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:49` |
-| POST | `/api/finance/requests/:id/documents` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:65` |
-| GET | `/api/finance/requests/:id/documents` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:73` |
-| DELETE | `/api/finance/requests/:id/documents/:docId` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:79` |
-| GET | `/api/finance/documents/:docId/link` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:89` |
+| GET | `/api/finance/meta` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:24` |
+| GET | `/api/finance/documents-checklist` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:30` |
+| POST | `/api/finance/simulate` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:36` |
+| POST | `/api/finance/capacity` | aucune |  | `wisal-backend/src/modules/finance/finance.routes.ts:44` |
+| POST | `/api/finance/requests` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:50` |
+| POST | `/api/finance/requests/:id/documents` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:66` |
+| GET | `/api/finance/requests/:id/documents` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:74` |
+| DELETE | `/api/finance/requests/:id/documents/:docId` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:80` |
+| GET | `/api/finance/documents/:docId/link` | obligatoire |  | `wisal-backend/src/modules/finance/finance.routes.ts:90` |
 
 ## Services backend (fonctions appelées par les routes)
 
-- refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
-- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:576`
+- refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:118`
+- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:609`
 - termLabels() — `wisal-backend/src/modules/taxonomy/taxonomy.cache.ts:25`
-- listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
+- listLabels() — `wisal-backend/src/modules/content/content.service.ts:168`
 - simulate() — `wisal-backend/src/modules/finance/finance.service.ts:16`
 - capacity() — `wisal-backend/src/modules/finance/finance.service.ts:42`
-- createLead() — `wisal-backend/src/modules/leads/leads.service.ts:264`
+- createLead() — `wisal-backend/src/modules/leads/leads.service.ts:265`
+- promisedCallback() — `wisal-backend/src/modules/leads/leads.parcours.ts:187`
 - assertLeadDocAccess() — `wisal-backend/src/modules/finance/finance.access.ts:8`
 - storeDocument() — `wisal-backend/src/modules/documents/documents.service.ts:132`
 - listDocuments() — `wisal-backend/src/modules/documents/documents.service.ts:227`
@@ -59,9 +61,9 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modul
 
 ## Tables et relations
 
-- leads — `wisal-backend/src/db/schema.ts:396`
-- lead_events — `wisal-backend/src/db/schema.ts:476`
-- documents — `wisal-backend/src/db/schema.ts:716`
+- leads — `wisal-backend/src/db/schema.ts:397`
+- lead_events — `wisal-backend/src/db/schema.ts:477`
+- documents — `wisal-backend/src/db/schema.ts:719`
 
 Clés étrangères :
 
@@ -96,6 +98,7 @@ Aucun droit OpenFGA sur les routes publiques du domaine.
 - API `wisal-backend/tests/accords-partenaires.test.ts`
 - API `wisal-backend/tests/accords-preuves.test.ts`
 - API `wisal-backend/tests/accords-suites.test.ts`
+- API `wisal-backend/tests/accords-tous-chemins.test.ts`
 - API `wisal-backend/tests/admin-crud-2.test.ts`
 - API `wisal-backend/tests/admin.test.ts`
 - API `wisal-backend/tests/alertes-isolees.test.ts`
@@ -108,6 +111,7 @@ Aucun droit OpenFGA sur les routes publiques du domaine.
 - API `wisal-backend/tests/automations.test.ts`
 - API `wisal-backend/tests/cession-acces.test.ts`
 - API `wisal-backend/tests/cession-prix-fuites.test.ts`
+- API `wisal-backend/tests/cession-prix-independance.test.ts`
 - API `wisal-backend/tests/cession-prix-masque.test.ts`
 - API `wisal-backend/tests/cession-rattachement.test.ts`
 - API `wisal-backend/tests/champs-effaces.test.ts`
@@ -121,6 +125,7 @@ Aucun droit OpenFGA sur les routes publiques du domaine.
 - API `wisal-backend/tests/crm-relances.test.ts`
 - API `wisal-backend/tests/cv-acces-coupe.test.ts`
 - API `wisal-backend/tests/demande-arret.test.ts`
+- API `wisal-backend/tests/demandes-parcours.test.ts`
 - API `wisal-backend/tests/demandes-suites.test.ts`
 - API `wisal-backend/tests/demandes.test.ts`
 - API `wisal-backend/tests/design-build.test.ts`
@@ -151,6 +156,7 @@ Aucun droit OpenFGA sur les routes publiques du domaine.
 - API `wisal-backend/tests/parcours-navigateur.test.ts`
 - API `wisal-backend/tests/projet-cabinet-etapes.test.ts`
 - API `wisal-backend/tests/projet-cabinet.test.ts`
+- API `wisal-backend/tests/projet-etats.test.ts`
 - API `wisal-backend/tests/projets-labo-comptes.test.ts`
 - API `wisal-backend/tests/projets-suites.test.ts`
 - API `wisal-backend/tests/redis-panne-files.test.ts`
@@ -167,6 +173,7 @@ Aucun droit OpenFGA sur les routes publiques du domaine.
 - API `wisal-backend/tests/structures-depart.test.ts`
 - API `wisal-backend/tests/suivi-demandes.test.ts`
 - API `wisal-backend/tests/supply-payments.test.ts`
+- API `wisal-backend/tests/taches-doublees.test.ts`
 - API `wisal-backend/tests/taches-fond.test.ts`
 - API `wisal-backend/tests/tags.test.ts`
 - API `wisal-backend/tests/transfer.test.ts`
@@ -199,6 +206,7 @@ Aucun droit OpenFGA sur les routes publiques du domaine.
 - site `wisal-front/src/components/finance/request-flow.test.tsx`
 - site `wisal-front/src/components/finance/simulator.test.tsx`
 - site `wisal-front/src/components/forms/saisie-gardee.test.tsx`
+- site `wisal-front/src/components/introuvable.test.tsx`
 - site `wisal-front/src/lib/__tests__/visiteur-panne.test.tsx`
 - site `wisal-front/src/lib/finance/__tests__/calc.test.ts`
 

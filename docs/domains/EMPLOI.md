@@ -1,12 +1,12 @@
 # Domaine : Emploi
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/admin/career` ; modules `career`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 39 routes (2 d'administration), 6 tables propres, 16 pages du site, 1 écrans d'admin, 5 tâches, 124 fichiers de tests d'API/e2e.
+- 39 routes (2 d'administration), 6 tables propres, 16 pages du site, 1 écrans d'admin, 5 tâches, 133 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : candidate_profiles, tag_links, audit_logs, documents, job_application_events, job_applications, listings, notifications, access_requests, payment_events, cv_unlocks, organization_recruiters, lead_events, leads, partners, lead_consents, lead_routing_rules, consent_texts, cabinet_project_events, project_forwards, staff_notifications.
 
 ## Pages du site
@@ -41,6 +41,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/a
 - `wisal-front/src/components/career/espace/profile-editor.tsx`
 - `wisal-front/src/components/career/espace/recruiter.tsx`
 - `wisal-front/src/components/career/espace/use-meta.ts`
+- `wisal-front/src/components/introuvable.tsx`
 - `wisal-front/src/lib/career/data.ts`
 - `wisal-front/src/lib/seo/not-found-proxy.ts`
 
@@ -52,88 +53,88 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/a
 
 | Méthode | Chemin | Auth | Droits | Source |
 |---|---|---|---|---|
-| GET | `/api/career/meta` | aucune |  | `wisal-backend/src/modules/career/career.routes.ts:67` |
-| GET | `/api/career/jobs` | aucune |  | `wisal-backend/src/modules/career/career.routes.ts:85` |
-| GET | `/api/career/jobs/for-me` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:113` |
-| GET | `/api/career/jobs/:slug` | facultative |  | `wisal-backend/src/modules/career/career.routes.ts:118` |
-| GET | `/api/career/profile` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:126` |
-| PUT | `/api/career/profile` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:131` |
-| POST | `/api/career/profile/cv` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:141` |
-| DELETE | `/api/career/profile/cv` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:146` |
-| GET | `/api/career/profile/cv/link` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:151` |
-| GET | `/api/career/profile/unlocks` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:157` |
-| POST | `/api/career/jobs/:id/apply` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:161` |
-| GET | `/api/career/jobs/:id/my-application` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:166` |
-| GET | `/api/career/applications` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:170` |
-| POST | `/api/career/applications/:id/withdraw` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:174` |
-| GET | `/api/career/my-jobs` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:180` |
-| POST | `/api/career/my-jobs` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:184` |
-| GET | `/api/career/my-jobs/:id` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:193` |
-| PATCH | `/api/career/my-jobs/:id` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:198` |
-| POST | `/api/career/my-jobs/:id/submit` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:207` |
-| POST | `/api/career/my-jobs/:id/renew` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:213` |
-| POST | `/api/career/my-jobs/:id/archive` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:218` |
-| POST | `/api/career/my-jobs/:id/republish` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:224` |
-| DELETE | `/api/career/my-jobs/:id` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:231` |
-| GET | `/api/career/my-jobs/:id/applications` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:239` |
-| GET | `/api/career/my-jobs/:id/matches` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:251` |
-| GET | `/api/career/recommended-jobs` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:257` |
-| GET | `/api/career/received/:id` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:261` |
-| POST | `/api/career/received/:id/status` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:265` |
-| GET | `/api/career/received/:id/cv-link` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:269` |
-| GET | `/api/career/candidates` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:274` |
-| GET | `/api/career/candidates/:id` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:278` |
-| POST | `/api/career/candidates/:id/unlock` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:282` |
-| GET | `/api/career/candidates/:id/cv-link` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:286` |
-| GET | `/api/career/organizations/:id/recruiters` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:291` |
-| POST | `/api/career/organizations/:id/recruiters` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:295` |
-| DELETE | `/api/career/organizations/:id/recruiters/:userId` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:300` |
-| POST | `/api/career/assist` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:306` |
-| GET | `/api/admin/career/cv-unlocks` | obligatoire | can_supervise_career | `wisal-backend/src/modules/career/career.routes.ts:391` |
-| GET | `/api/admin/career/recruiters` | obligatoire | can_supervise_career | `wisal-backend/src/modules/career/career.routes.ts:394` |
+| GET | `/api/career/meta` | aucune |  | `wisal-backend/src/modules/career/career.routes.ts:68` |
+| GET | `/api/career/jobs` | aucune |  | `wisal-backend/src/modules/career/career.routes.ts:86` |
+| GET | `/api/career/jobs/for-me` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:114` |
+| GET | `/api/career/jobs/:slug` | facultative |  | `wisal-backend/src/modules/career/career.routes.ts:119` |
+| GET | `/api/career/profile` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:129` |
+| PUT | `/api/career/profile` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:134` |
+| POST | `/api/career/profile/cv` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:144` |
+| DELETE | `/api/career/profile/cv` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:149` |
+| GET | `/api/career/profile/cv/link` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:154` |
+| GET | `/api/career/profile/unlocks` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:160` |
+| POST | `/api/career/jobs/:id/apply` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:164` |
+| GET | `/api/career/jobs/:id/my-application` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:169` |
+| GET | `/api/career/applications` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:173` |
+| POST | `/api/career/applications/:id/withdraw` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:177` |
+| GET | `/api/career/my-jobs` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:183` |
+| POST | `/api/career/my-jobs` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:187` |
+| GET | `/api/career/my-jobs/:id` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:196` |
+| PATCH | `/api/career/my-jobs/:id` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:201` |
+| POST | `/api/career/my-jobs/:id/submit` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:210` |
+| POST | `/api/career/my-jobs/:id/renew` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:216` |
+| POST | `/api/career/my-jobs/:id/archive` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:221` |
+| POST | `/api/career/my-jobs/:id/republish` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:227` |
+| DELETE | `/api/career/my-jobs/:id` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:234` |
+| GET | `/api/career/my-jobs/:id/applications` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:242` |
+| GET | `/api/career/my-jobs/:id/matches` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:254` |
+| GET | `/api/career/recommended-jobs` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:260` |
+| GET | `/api/career/received/:id` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:264` |
+| POST | `/api/career/received/:id/status` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:268` |
+| GET | `/api/career/received/:id/cv-link` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:272` |
+| GET | `/api/career/candidates` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:277` |
+| GET | `/api/career/candidates/:id` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:281` |
+| POST | `/api/career/candidates/:id/unlock` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:285` |
+| GET | `/api/career/candidates/:id/cv-link` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:289` |
+| GET | `/api/career/organizations/:id/recruiters` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:294` |
+| POST | `/api/career/organizations/:id/recruiters` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:298` |
+| DELETE | `/api/career/organizations/:id/recruiters/:userId` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:303` |
+| POST | `/api/career/assist` | obligatoire |  | `wisal-backend/src/modules/career/career.routes.ts:309` |
+| GET | `/api/admin/career/cv-unlocks` | obligatoire | can_supervise_career | `wisal-backend/src/modules/career/career.routes.ts:393` |
+| GET | `/api/admin/career/recruiters` | obligatoire | can_supervise_career | `wisal-backend/src/modules/career/career.routes.ts:396` |
 
 ## Services backend (fonctions appelées par les routes)
 
-- refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
+- refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:118`
 - termLabels() — `wisal-backend/src/modules/taxonomy/taxonomy.cache.ts:25`
-- listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
-- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:576`
-- searchListings() — `wisal-backend/src/modules/listings/listings.service.ts:518`
-- suggestFor() — `wisal-backend/src/modules/tags/tags.service.ts:279`
-- getListingBySlug() — `wisal-backend/src/modules/listings/listings.service.ts:610`
-- tagsOfOne() — `wisal-backend/src/modules/tags/tags.service.ts:71`
+- listLabels() — `wisal-backend/src/modules/content/content.service.ts:168`
+- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:609`
+- searchListings() — `wisal-backend/src/modules/listings/listings.service.ts:535`
+- suggestFor() — `wisal-backend/src/modules/tags/tags.service.ts:281`
+- getListingBySlug() — `wisal-backend/src/modules/listings/listings.service.ts:633`
+- tagsOfOne() — `wisal-backend/src/modules/tags/tags.service.ts:73`
 - isExistenceProbe() — `wisal-backend/src/shared/middlewares/probe.ts:7`
-- getProfile() — `wisal-backend/src/modules/career/career.service.ts:62`
-- cvMeta() — `wisal-backend/src/modules/career/career.service.ts:106`
-- resolveUserTags() — `wisal-backend/src/modules/tags/tags.service.ts:113`
-- matchExisting() — `wisal-backend/src/modules/tags/tags.service.ts:267`
-- upsertProfile() — `wisal-backend/src/modules/career/career.service.ts:67`
-- setContentTags() — `wisal-backend/src/modules/tags/tags.service.ts:165`
-- setProfileCv() — `wisal-backend/src/modules/career/career.service.ts:85`
-- removeProfileCv() — `wisal-backend/src/modules/career/career.service.ts:99`
+- getProfile() — `wisal-backend/src/modules/career/career.service.ts:60`
+- cvMeta() — `wisal-backend/src/modules/career/career.service.ts:104`
+- resolveUserTags() — `wisal-backend/src/modules/tags/tags.service.ts:115`
+- matchExisting() — `wisal-backend/src/modules/tags/tags.service.ts:269`
+- upsertProfile() — `wisal-backend/src/modules/career/career.service.ts:65`
+- setContentTags() — `wisal-backend/src/modules/tags/tags.service.ts:167`
+- setProfileCv() — `wisal-backend/src/modules/career/career.service.ts:83`
+- removeProfileCv() — `wisal-backend/src/modules/career/career.service.ts:97`
 - signedLink() — `wisal-backend/src/modules/documents/documents.service.ts:354`
-- myUnlocks() — `wisal-backend/src/modules/career/career.service.ts:510`
-- apply() — `wisal-backend/src/modules/career/career.service.ts:120`
-- myApplicationFor() — `wisal-backend/src/modules/career/career.service.ts:179`
-- myApplications() — `wisal-backend/src/modules/career/career.service.ts:162`
-- withdraw() — `wisal-backend/src/modules/career/career.service.ts:195`
-- manageableJobs() — `wisal-backend/src/modules/career/career.service.ts:521`
-- assertRecruiter() — `wisal-backend/src/modules/career/career.service.ts:52`
-- createListing() — `wisal-backend/src/modules/listings/listings.service.ts:113`
-- updateListing() — `wisal-backend/src/modules/listings/listings.service.ts:194`
-- submitListing() — `wisal-backend/src/modules/listings/listings.service.ts:218`
-- renewListing() — `wisal-backend/src/modules/listings/listings.service.ts:272`
-- archiveListing() — `wisal-backend/src/modules/listings/listings.service.ts:286`
+- myUnlocks() — `wisal-backend/src/modules/career/career.service.ts:508`
+- apply() — `wisal-backend/src/modules/career/career.service.ts:118`
+- myApplicationFor() — `wisal-backend/src/modules/career/career.service.ts:177`
+- myApplications() — `wisal-backend/src/modules/career/career.service.ts:160`
+- withdraw() — `wisal-backend/src/modules/career/career.service.ts:193`
+- manageableJobs() — `wisal-backend/src/modules/career/career.service.ts:519`
+- assertRecruiter() — `wisal-backend/src/modules/career/career.service.ts:50`
+- createListing() — `wisal-backend/src/modules/listings/listings.service.ts:115`
+- updateListing() — `wisal-backend/src/modules/listings/listings.service.ts:196`
+- submitListing() — `wisal-backend/src/modules/listings/listings.service.ts:220`
+- renewListing() — `wisal-backend/src/modules/listings/listings.service.ts:274`
+- archiveListing() — `wisal-backend/src/modules/listings/listings.service.ts:288`
 - republishListing() — `wisal-backend/src/modules/listings/listings.delete.ts:281`
-- getListingOr404() — `wisal-backend/src/modules/listings/listings.service.ts:57`
+- getListingOr404() — `wisal-backend/src/modules/listings/listings.service.ts:59`
 - deleteListing() — `wisal-backend/src/modules/listings/listings.delete.ts:174`
-- jobApplicationsFor() — `wisal-backend/src/modules/career/career.service.ts:231`
+- jobApplicationsFor() — `wisal-backend/src/modules/career/career.service.ts:229`
 - matchingCandidates() — `wisal-backend/src/modules/career/career.matching.ts:53`
 - jobsForCandidate() — `wisal-backend/src/modules/career/career.matching.ts:89`
-- applicationForRecruiter() — `wisal-backend/src/modules/career/career.service.ts:270`
-- setApplicationStatus() — `wisal-backend/src/modules/career/career.service.ts:294`
-- applicationCvLink() — `wisal-backend/src/modules/career/career.service.ts:327`
-- searchCandidates() — `wisal-backend/src/modules/career/career.service.ts:394`
+- applicationForRecruiter() — `wisal-backend/src/modules/career/career.service.ts:268`
+- setApplicationStatus() — `wisal-backend/src/modules/career/career.service.ts:292`
+- applicationCvLink() — `wisal-backend/src/modules/career/career.service.ts:325`
+- searchCandidates() — `wisal-backend/src/modules/career/career.service.ts:399`
 
 ## Tables et relations
 
@@ -142,7 +143,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/a
 - job_application_events — `wisal-backend/src/db/schema/career.ts:90`
 - cv_unlocks — `wisal-backend/src/db/schema/career.ts:109`
 - organization_recruiters — `wisal-backend/src/db/schema/career.ts:158`
-- listings — `wisal-backend/src/db/schema.ts:523`
+- listings — `wisal-backend/src/db/schema.ts:524`
 
 Clés étrangères :
 
@@ -182,6 +183,7 @@ Clés étrangères :
 - API `wisal-backend/tests/acces-simultanes.test.ts`
 - API `wisal-backend/tests/accords-preuves.test.ts`
 - API `wisal-backend/tests/accords-suites.test.ts`
+- API `wisal-backend/tests/accords-tous-chemins.test.ts`
 - API `wisal-backend/tests/account.test.ts`
 - API `wisal-backend/tests/admin-content.test.ts`
 - API `wisal-backend/tests/admin-crud-2.test.ts`
@@ -201,8 +203,10 @@ Clés étrangères :
 - API `wisal-backend/tests/backlog-final.test.ts`
 - API `wisal-backend/tests/career-matching.test.ts`
 - API `wisal-backend/tests/career.test.ts`
+- API `wisal-backend/tests/carte-coupee.test.ts`
 - API `wisal-backend/tests/cession-acces.test.ts`
 - API `wisal-backend/tests/cession-prix-fuites.test.ts`
+- API `wisal-backend/tests/cession-prix-independance.test.ts`
 - API `wisal-backend/tests/cession-prix-masque.test.ts`
 - API `wisal-backend/tests/cession-rattachement.test.ts`
 - API `wisal-backend/tests/champs-effaces.test.ts`
@@ -210,10 +214,12 @@ Clés étrangères :
 - API `wisal-backend/tests/compte-supprime.test.ts`
 - API `wisal-backend/tests/compte-traces.test.ts`
 - API `wisal-backend/tests/comptes-suites.test.ts`
+- API `wisal-backend/tests/confiance.test.ts`
 - API `wisal-backend/tests/conservation.test.ts`
 - API `wisal-backend/tests/content.test.ts`
 - API `wisal-backend/tests/correctifs-a.test.ts`
 - API `wisal-backend/tests/cv-acces-coupe.test.ts`
+- API `wisal-backend/tests/cvtheque-acces.test.ts`
 - API `wisal-backend/tests/demandes-suites.test.ts`
 - API `wisal-backend/tests/demandes.test.ts`
 - API `wisal-backend/tests/demo-data.test.ts`
@@ -237,6 +243,7 @@ Clés étrangères :
 - API `wisal-backend/tests/parcours/lead-immo.test.ts`
 - API `wisal-backend/tests/parcours/publication-annonce.test.ts`
 - API `wisal-backend/tests/projet-cabinet.test.ts`
+- API `wisal-backend/tests/projet-etats.test.ts`
 - API `wisal-backend/tests/projets-labo-comptes.test.ts`
 - API `wisal-backend/tests/projets-suites.test.ts`
 - API `wisal-backend/tests/promotion-capture.test.ts`
@@ -249,6 +256,7 @@ Clés étrangères :
 - API `wisal-backend/tests/reunion-lots.test.ts`
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
+- API `wisal-backend/tests/routes-publiques-sensibles.test.ts`
 - API `wisal-backend/tests/sauvegardes.test.ts`
 - API `wisal-backend/tests/securite-accords.test.ts`
 - API `wisal-backend/tests/securite.test.ts`
@@ -259,11 +267,13 @@ Clés étrangères :
 - API `wisal-backend/tests/stockage/stockage.test.ts`
 - API `wisal-backend/tests/structure-simultanee.test.ts`
 - API `wisal-backend/tests/structures-depart.test.ts`
+- API `wisal-backend/tests/taches-doublees.test.ts`
 - API `wisal-backend/tests/taches-fond.test.ts`
 - API `wisal-backend/tests/tags.test.ts`
 - API `wisal-backend/tests/taxonomy.test.ts`
 - API `wisal-backend/tests/transfer.test.ts`
 - API `wisal-backend/tests/unit.test.ts`
+- API `wisal-backend/tests/ux-navigation.test.ts`
 - API `wisal-backend/tests/worker-fumee.test.ts`
 - e2e `wisal-backend/e2e/audit-axe-juridique.mjs`
 - e2e `wisal-backend/e2e/check-demo-seed.mjs`
@@ -311,6 +321,7 @@ Clés étrangères :
 - site `wisal-front/src/components/career/job-card.test.tsx`
 - site `wisal-front/src/components/forms/form.test.tsx`
 - site `wisal-front/src/components/forms/saisie-gardee.test.tsx`
+- site `wisal-front/src/components/introuvable.test.tsx`
 - site `wisal-front/src/components/publish/publish-as.test.tsx`
 - site `wisal-front/src/lib/__tests__/apply-anchor.test.ts`
 - site `wisal-front/src/lib/__tests__/filtre-invalide.test.ts`

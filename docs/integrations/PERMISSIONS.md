@@ -1,6 +1,6 @@
 # Droits et autorisations
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
 
 Modèle OpenFGA : `wisal-backend/authz/model.fga`. Les droits sont toujours contrôlés par l'API ; l'admin masque seulement les écrans (SECTION_PERMISSIONS).
 
@@ -32,10 +32,10 @@ Source : `wisal-backend/authz/model.fga:8`
 | `can_access_admin` | staff | 85 | 0 |
 | `can_manage_users` | super_admin | 13 | 0 |
 | `can_manage_settings` | super_admin | 7 | 1 |
-| `can_moderate` | moderator | 19 | 0 |
+| `can_moderate` | moderator | 19 | 1 |
 | `can_manage_leads` | sales | 28 | 19 |
 | `can_edit_content` | editor | 75 | 1 |
-| `can_manage_catalog` | editor or sales | 40 | 0 |
+| `can_manage_catalog` | editor or sales | 40 | 1 |
 | `can_manage_notifications` | notifications_manager | 21 | 0 |
 | `can_manage_promotions` | sales or moderator | 5 | 0 |
 | `can_manage_orders` | sales | 12 | 0 |
@@ -78,7 +78,7 @@ Source : `wisal-backend/authz/model.fga:59`
 | `organization` | [organization] | 0 | 0 |
 | `owner` | [user] | 0 | 0 |
 | `can_edit` | owner or admin from organization or moderator from platform | 0 | 0 |
-| `can_moderate` | moderator from platform | 19 | 0 |
+| `can_moderate` | moderator from platform | 19 | 1 |
 | `can_view_private` | can_edit | 0 | 0 |
 | `can_manage_applications` | owner or admin from organization or recruiter from organization or super_admin from platform | 0 | 0 |
 | `can_delete` | owner | 0 | 0 |
@@ -153,9 +153,9 @@ Source : `wisal-backend/authz/model.fga:133`
 
 ## Routes par authentification
 
-- aucune : 102 routes
+- aucune : 104 routes
 - facultative : 21 routes
-- obligatoire : 567 routes
+- obligatoire : 570 routes
 
 Routes `/api/admin` avec un contrôle de droit identifié : 355 / 355.
 

@@ -1,12 +1,12 @@
 # Domaine : Academy et formation
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/admin/academy` ; modules `academy`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 27 routes (3 d'administration), 3 tables propres, 39 pages du site, 1 écrans d'admin, 2 tâches, 23 fichiers de tests d'API/e2e.
+- 27 routes (3 d'administration), 3 tables propres, 40 pages du site, 1 écrans d'admin, 2 tâches, 28 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : academy_registrations, academy_sessions, leads, payment_events, payments, consent_texts, lead_events, partners, lead_consents, lead_routing_rules, audit_logs, staff_notifications, notifications, academy_courses, tag_links.
 
 ## Pages du site
@@ -48,6 +48,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/
 - `/immo/type/[slug]` — `wisal-front/src/app/immo/type/[slug]/page.tsx`
 - `/immo/ville/[city]` — `wisal-front/src/app/immo/ville/[city]/page.tsx`
 - `/` — `wisal-front/src/app/page.tsx`
+- `/qui-sommes-nous` — `wisal-front/src/app/qui-sommes-nous/page.tsx`
 - `/transfer/annonce/[slug]` — `wisal-front/src/app/transfer/annonce/[slug]/page.tsx`
 - `/transfer/ceder` — `wisal-front/src/app/transfer/ceder/page.tsx`
 
@@ -58,6 +59,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/
 - `wisal-front/src/app/espace/academy/organisateur/page.tsx`
 - `wisal-front/src/app/espace/academy/page.tsx`
 - `wisal-front/src/components/academy/sessions-panel.tsx`
+- `wisal-front/src/components/introuvable.tsx`
 - `wisal-front/src/lib/academy/client.ts`
 - `wisal-front/src/lib/academy/data.ts`
 - `wisal-front/src/lib/consents.ts`
@@ -101,39 +103,39 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/
 
 ## Services backend (fonctions appelées par les routes)
 
-- upcomingCities() — `wisal-backend/src/modules/academy/academy.service.ts:399`
-- refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
+- upcomingCities() — `wisal-backend/src/modules/academy/academy.service.ts:404`
+- refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:118`
 - termLabels() — `wisal-backend/src/modules/taxonomy/taxonomy.cache.ts:25`
-- listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
-- searchCourses() — `wisal-backend/src/modules/academy/academy.service.ts:342`
-- tagsOf() — `wisal-backend/src/modules/tags/tags.service.ts:52`
-- getCourse() — `wisal-backend/src/modules/academy/academy.service.ts:412`
-- tagsOfOne() — `wisal-backend/src/modules/tags/tags.service.ts:71`
-- contactNotice() — `wisal-backend/src/modules/academy/academy.service.ts:529`
-- sitemapEntries() — `wisal-backend/src/modules/academy/academy.service.ts:486`
-- registerToSession() — `wisal-backend/src/modules/academy/academy.service.ts:554`
-- enrollElearning() — `wisal-backend/src/modules/academy/academy.service.ts:592`
-- payRegistration() — `wisal-backend/src/modules/academy/academy.service.ts:624`
-- myRegistrations() — `wisal-backend/src/modules/academy/academy.service.ts:891`
-- setRegistrationStatus() — `wisal-backend/src/modules/academy/academy.service.ts:791`
-- myTrainingOrganizations() — `wisal-backend/src/modules/academy/academy.service.ts:56`
-- myCourses() — `wisal-backend/src/modules/academy/academy.service.ts:148`
-- resolveUserTags() — `wisal-backend/src/modules/tags/tags.service.ts:113`
-- createCourse() — `wisal-backend/src/modules/academy/academy.service.ts:67`
-- setContentTags() — `wisal-backend/src/modules/tags/tags.service.ts:165`
-- managedCourseDetail() — `wisal-backend/src/modules/academy/academy.service.ts:179`
-- updateCourse() — `wisal-backend/src/modules/academy/academy.service.ts:90`
-- submitCourse() — `wisal-backend/src/modules/academy/academy.service.ts:104`
-- archiveCourse() — `wisal-backend/src/modules/academy/academy.service.ts:136`
+- listLabels() — `wisal-backend/src/modules/content/content.service.ts:168`
+- searchCourses() — `wisal-backend/src/modules/academy/academy.service.ts:346`
+- tagsOf() — `wisal-backend/src/modules/tags/tags.service.ts:54`
+- getCourse() — `wisal-backend/src/modules/academy/academy.service.ts:417`
+- tagsOfOne() — `wisal-backend/src/modules/tags/tags.service.ts:73`
+- contactNotice() — `wisal-backend/src/modules/academy/academy.service.ts:534`
+- sitemapEntries() — `wisal-backend/src/modules/academy/academy.service.ts:491`
+- registerToSession() — `wisal-backend/src/modules/academy/academy.service.ts:559`
+- enrollElearning() — `wisal-backend/src/modules/academy/academy.service.ts:597`
+- payRegistration() — `wisal-backend/src/modules/academy/academy.service.ts:629`
+- myRegistrations() — `wisal-backend/src/modules/academy/academy.service.ts:896`
+- setRegistrationStatus() — `wisal-backend/src/modules/academy/academy.service.ts:796`
+- myTrainingOrganizations() — `wisal-backend/src/modules/academy/academy.service.ts:57`
+- myCourses() — `wisal-backend/src/modules/academy/academy.service.ts:149`
+- resolveUserTags() — `wisal-backend/src/modules/tags/tags.service.ts:115`
+- createCourse() — `wisal-backend/src/modules/academy/academy.service.ts:68`
+- setContentTags() — `wisal-backend/src/modules/tags/tags.service.ts:167`
+- managedCourseDetail() — `wisal-backend/src/modules/academy/academy.service.ts:180`
+- updateCourse() — `wisal-backend/src/modules/academy/academy.service.ts:91`
+- submitCourse() — `wisal-backend/src/modules/academy/academy.service.ts:105`
+- archiveCourse() — `wisal-backend/src/modules/academy/academy.service.ts:137`
 - deleteCourse() — `wisal-backend/src/modules/listings/listings.delete.ts:256`
-- createSession() — `wisal-backend/src/modules/academy/academy.service.ts:197`
-- updateSession() — `wisal-backend/src/modules/academy/academy.service.ts:207`
-- cancelSession() — `wisal-backend/src/modules/academy/academy.service.ts:313`
-- sessionRegistrations() — `wisal-backend/src/modules/academy/academy.service.ts:849`
-- sessionRegistrationsCsv() — `wisal-backend/src/modules/academy/academy.service.ts:880`
-- listForReview() — `wisal-backend/src/modules/academy/academy.service.ts:920`
-- listSessionsForAdmin() — `wisal-backend/src/modules/academy/academy.service.ts:1038`
-- decide() — `wisal-backend/src/modules/academy/academy.service.ts:934`
+- createSession() — `wisal-backend/src/modules/academy/academy.service.ts:198`
+- updateSession() — `wisal-backend/src/modules/academy/academy.service.ts:208`
+- cancelSession() — `wisal-backend/src/modules/academy/academy.service.ts:314`
+- sessionRegistrations() — `wisal-backend/src/modules/academy/academy.service.ts:854`
+- sessionRegistrationsCsv() — `wisal-backend/src/modules/academy/academy.service.ts:885`
+- listForReview() — `wisal-backend/src/modules/academy/academy.service.ts:927`
+- listSessionsForAdmin() — `wisal-backend/src/modules/academy/academy.service.ts:1045`
+- decide() — `wisal-backend/src/modules/academy/academy.service.ts:941`
 
 ## Tables et relations
 
@@ -170,19 +172,24 @@ Clés étrangères :
 - API `wisal-backend/tests/academy.test.ts`
 - API `wisal-backend/tests/acces-croise.test.ts`
 - API `wisal-backend/tests/accords-suites.test.ts`
+- API `wisal-backend/tests/accords-tous-chemins.test.ts`
 - API `wisal-backend/tests/admin-content.test.ts`
 - API `wisal-backend/tests/admin-crud-2.test.ts`
 - API `wisal-backend/tests/api-reponses.test.ts`
 - API `wisal-backend/tests/backlog-final.test.ts`
+- API `wisal-backend/tests/carte-coupee.test.ts`
 - API `wisal-backend/tests/champs-effaces.test.ts`
 - API `wisal-backend/tests/compte-supprime.test.ts`
+- API `wisal-backend/tests/confiance.test.ts`
 - API `wisal-backend/tests/envoi-suites.test.ts`
 - API `wisal-backend/tests/espace-annonces.test.ts`
 - API `wisal-backend/tests/identite-verifiee.test.ts`
 - API `wisal-backend/tests/reunion-lots.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
+- API `wisal-backend/tests/routes-publiques-sensibles.test.ts`
 - API `wisal-backend/tests/securite-accords.test.ts`
 - API `wisal-backend/tests/seo-categories.test.ts`
+- API `wisal-backend/tests/taches-doublees.test.ts`
 - API `wisal-backend/tests/tags.test.ts`
 - API `wisal-backend/tests/taxonomy.test.ts`
 - e2e `wisal-backend/e2e/e2e-academy.mjs`
@@ -191,6 +198,7 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/parcours/donnees.mjs`
 - site `wisal-front/src/app/espace/academy/organisateur/[id]/page.test.tsx`
 - site `wisal-front/src/components/academy/sessions-panel.test.tsx`
+- site `wisal-front/src/components/introuvable.test.tsx`
 - site `wisal-front/src/lib/__tests__/filtre-invalide.test.ts`
 - site `wisal-front/src/lib/__tests__/fuseau.test.ts`
 - site `wisal-front/src/lib/__tests__/metadonnees-listes.test.ts`

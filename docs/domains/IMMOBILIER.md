@@ -1,19 +1,20 @@
 # Domaine : Immobilier dentaire
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/immo`, `/api/favorites`, `/api/account/listings`, `/api/admin/moderation`, `/api/promotions`, `/api/admin/promotions` ; modules `immo`, `listings`, `moderation`, `promotions`, `geo`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 38 routes (11 d'administration), 10 tables propres, 23 pages du site, 7 écrans d'admin, 6 tâches, 123 fichiers de tests d'API/e2e.
-- Tables écrites par les routes du domaine : promotion_exposures, listings, notifications, audit_logs, listing_promotions, reports, lead_events, leads, partners, lead_consents, lead_routing_rules, consent_texts, cabinet_project_events, project_forwards, staff_notifications, favorites, listing_photos, access_requests, payment_events, idempotency_keys, promotion_orders, payments.
+- 38 routes (11 d'administration), 10 tables propres, 26 pages du site, 7 écrans d'admin, 6 tâches, 131 fichiers de tests d'API/e2e.
+- Tables écrites par les routes du domaine : promotion_exposures, listings, notifications, audit_logs, listing_promotions, reports, lead_events, partners, lead_consents, lead_routing_rules, consent_texts, cabinet_project_events, project_forwards, staff_notifications, favorites, listing_photos, access_requests, payment_events, idempotency_keys, promotion_orders, payments.
 
 ## Pages du site
 
 - `/apercu` — `wisal-front/src/app/apercu/page.tsx`
 - `/build` — `wisal-front/src/app/build/page.tsx`
 - `/candidats` — `wisal-front/src/app/candidats/page.tsx`
+- `/career` — `wisal-front/src/app/career/page.tsx`
 - `/design` — `wisal-front/src/app/design/page.tsx`
 - `/espace/annonces` — `wisal-front/src/app/espace/annonces/page.tsx`
 - `/espace/career/candidatures-recues/[id]` — `wisal-front/src/app/espace/career/candidatures-recues/[id]/page.tsx`
@@ -34,15 +35,18 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/immo`, `/api/fav
 - `/immo/type/[slug]` — `wisal-front/src/app/immo/type/[slug]/page.tsx`
 - `/immo/ville/[city]` — `wisal-front/src/app/immo/ville/[city]/page.tsx`
 - `/` — `wisal-front/src/app/page.tsx`
+- `/qui-sommes-nous` — `wisal-front/src/app/qui-sommes-nous/page.tsx`
+- `/transfer` — `wisal-front/src/app/transfer/page.tsx`
 
 ## Composants et modules du site qui appellent l'API du domaine
 
 - `wisal-front/src/app/espace/annonces/page.tsx`
 - `wisal-front/src/app/espace/favoris/page.tsx`
 - `wisal-front/src/components/account/renew-banner.tsx`
+- `wisal-front/src/components/annonces/a-la-une-mesure.tsx`
 - `wisal-front/src/components/immo/contact-panel.tsx`
-- `wisal-front/src/components/immo/featured-beacons.tsx`
 - `wisal-front/src/components/immo/report-button.tsx`
+- `wisal-front/src/components/introuvable.tsx`
 - `wisal-front/src/components/promotions/feature-listing.tsx`
 - `wisal-front/src/components/publish/photo-manager.tsx`
 - `wisal-front/src/components/publish/publish-wizard.tsx`
@@ -70,26 +74,26 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/immo`, `/api/fav
 | POST | `/api/admin/moderation/listings/:id/contact-mode` | obligatoire | can_moderate | `wisal-backend/src/modules/moderation/moderation.routes.ts:70` |
 | GET | `/api/admin/moderation/reports` | obligatoire | can_moderate | `wisal-backend/src/modules/moderation/moderation.routes.ts:74` |
 | POST | `/api/admin/moderation/reports/:id` | obligatoire | can_moderate | `wisal-backend/src/modules/moderation/moderation.routes.ts:79` |
-| GET | `/api/immo/meta` | aucune |  | `wisal-backend/src/modules/immo/immo.routes.ts:47` |
-| GET | `/api/immo/listings` | aucune |  | `wisal-backend/src/modules/immo/immo.routes.ts:52` |
-| GET | `/api/immo/barometer` | aucune |  | `wisal-backend/src/modules/immo/immo.routes.ts:61` |
-| GET | `/api/immo/listings/:slug` | facultative |  | `wisal-backend/src/modules/immo/immo.routes.ts:74` |
-| POST | `/api/immo/listings/:id/report` | facultative |  | `wisal-backend/src/modules/immo/immo.routes.ts:78` |
-| POST | `/api/immo/listings/:id/contact` | facultative |  | `wisal-backend/src/modules/immo/immo.routes.ts:94` |
-| GET | `/api/immo/listings/:id/phone` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:121` |
-| POST | `/api/immo/listings/:id/favorite` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:125` |
-| DELETE | `/api/immo/listings/:id/favorite` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:129` |
-| GET | `/api/immo/my-listings` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:135` |
-| POST | `/api/immo/my-listings` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:139` |
-| PATCH | `/api/immo/my-listings/:id` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:148` |
-| POST | `/api/immo/my-listings/:id/photos` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:154` |
-| DELETE | `/api/immo/my-listings/:id/photos/:photoId` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:162` |
-| POST | `/api/immo/my-listings/:id/photos/order` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:168` |
-| POST | `/api/immo/my-listings/:id/submit` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:174` |
-| POST | `/api/immo/my-listings/:id/renew` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:180` |
-| POST | `/api/immo/my-listings/:id/archive` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:186` |
-| POST | `/api/immo/my-listings/:id/republish` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:193` |
-| DELETE | `/api/immo/my-listings/:id` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:200` |
+| GET | `/api/immo/meta` | aucune |  | `wisal-backend/src/modules/immo/immo.routes.ts:46` |
+| GET | `/api/immo/listings` | aucune |  | `wisal-backend/src/modules/immo/immo.routes.ts:51` |
+| GET | `/api/immo/barometer` | aucune |  | `wisal-backend/src/modules/immo/immo.routes.ts:60` |
+| GET | `/api/immo/listings/:slug` | facultative |  | `wisal-backend/src/modules/immo/immo.routes.ts:73` |
+| POST | `/api/immo/listings/:id/report` | facultative |  | `wisal-backend/src/modules/immo/immo.routes.ts:79` |
+| POST | `/api/immo/listings/:id/contact` | facultative |  | `wisal-backend/src/modules/immo/immo.routes.ts:95` |
+| GET | `/api/immo/listings/:id/phone` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:122` |
+| POST | `/api/immo/listings/:id/favorite` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:126` |
+| DELETE | `/api/immo/listings/:id/favorite` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:130` |
+| GET | `/api/immo/my-listings` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:136` |
+| POST | `/api/immo/my-listings` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:140` |
+| PATCH | `/api/immo/my-listings/:id` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:149` |
+| POST | `/api/immo/my-listings/:id/photos` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:155` |
+| DELETE | `/api/immo/my-listings/:id/photos/:photoId` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:163` |
+| POST | `/api/immo/my-listings/:id/photos/order` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:169` |
+| POST | `/api/immo/my-listings/:id/submit` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:175` |
+| POST | `/api/immo/my-listings/:id/renew` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:181` |
+| POST | `/api/immo/my-listings/:id/archive` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:187` |
+| POST | `/api/immo/my-listings/:id/republish` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:194` |
+| DELETE | `/api/immo/my-listings/:id` | obligatoire |  | `wisal-backend/src/modules/immo/immo.routes.ts:201` |
 | GET | `/api/favorites` | obligatoire |  | `wisal-backend/src/modules/listings/favorites.routes.ts:8` |
 | GET | `/api/account/listings/:id` | obligatoire |  | `wisal-backend/src/modules/automations/automations.routes.ts:132` |
 | POST | `/api/account/listings/:id/renew` | obligatoire |  | `wisal-backend/src/modules/automations/automations.routes.ts:137` |
@@ -104,54 +108,54 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/immo`, `/api/fav
 
 ## Services backend (fonctions appelées par les routes)
 
-- recordExposures() — `wisal-backend/src/modules/promotions/promotions.service.ts:216`
+- recordExposures() — `wisal-backend/src/modules/promotions/promotions.service.ts:217`
 - likeEscape() — `wisal-backend/src/modules/search/search.sql.ts:13`
-- moderateListing() — `wisal-backend/src/modules/listings/listings.service.ts:241`
-- featureFromModeration() — `wisal-backend/src/modules/promotions/promotions.service.ts:194`
-- setContactMode() — `wisal-backend/src/modules/listings/listings.service.ts:702`
+- moderateListing() — `wisal-backend/src/modules/listings/listings.service.ts:243`
+- featureFromModeration() — `wisal-backend/src/modules/promotions/promotions.service.ts:195`
+- setContactMode() — `wisal-backend/src/modules/listings/listings.service.ts:727`
 - audit() — `wisal-backend/src/modules/audit/audit.service.ts:14`
-- refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
+- refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:118`
 - termLabels() — `wisal-backend/src/modules/taxonomy/taxonomy.cache.ts:25`
-- listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
-- searchListings() — `wisal-backend/src/modules/listings/listings.service.ts:518`
+- listLabels() — `wisal-backend/src/modules/content/content.service.ts:168`
+- searchListings() — `wisal-backend/src/modules/listings/listings.service.ts:535`
 - toGeoFilters() — `wisal-backend/src/modules/geo/geo.schema.ts:158`
-- priceBarometer() — `wisal-backend/src/modules/listings/listings.service.ts:754`
-- getListingBySlug() — `wisal-backend/src/modules/listings/listings.service.ts:610`
+- priceBarometer() — `wisal-backend/src/modules/listings/listings.service.ts:780`
+- getListingBySlug() — `wisal-backend/src/modules/listings/listings.service.ts:633`
 - isExistenceProbe() — `wisal-backend/src/shared/middlewares/probe.ts:7`
-- reportListing() — `wisal-backend/src/modules/listings/listings.service.ts:735`
-- textOf() — `wisal-backend/src/modules/content/content.service.ts:147`
-- contactListing() — `wisal-backend/src/modules/listings/listings.service.ts:660`
-- revealPhone() — `wisal-backend/src/modules/listings/listings.service.ts:693`
-- toggleFavorite() — `wisal-backend/src/modules/listings/listings.service.ts:711`
-- myListings() — `wisal-backend/src/modules/listings/listings.service.ts:638`
-- createListing() — `wisal-backend/src/modules/listings/listings.service.ts:113`
-- updateListing() — `wisal-backend/src/modules/listings/listings.service.ts:194`
-- addPhotos() — `wisal-backend/src/modules/listings/listings.service.ts:321`
-- getListingOr404() — `wisal-backend/src/modules/listings/listings.service.ts:57`
-- deletePhoto() — `wisal-backend/src/modules/listings/listings.service.ts:340`
-- reorderPhotos() — `wisal-backend/src/modules/listings/listings.service.ts:352`
-- submitListing() — `wisal-backend/src/modules/listings/listings.service.ts:218`
-- renewListing() — `wisal-backend/src/modules/listings/listings.service.ts:272`
-- archiveListing() — `wisal-backend/src/modules/listings/listings.service.ts:286`
+- reportListing() — `wisal-backend/src/modules/listings/listings.service.ts:761`
+- textOf() — `wisal-backend/src/modules/content/content.service.ts:188`
+- contactListing() — `wisal-backend/src/modules/listings/listings.service.ts:685`
+- promisedCallback() — `wisal-backend/src/modules/leads/leads.parcours.ts:187`
+- revealPhone() — `wisal-backend/src/modules/listings/listings.service.ts:718`
+- toggleFavorite() — `wisal-backend/src/modules/listings/listings.service.ts:736`
+- myListings() — `wisal-backend/src/modules/listings/listings.service.ts:662`
+- createListing() — `wisal-backend/src/modules/listings/listings.service.ts:115`
+- updateListing() — `wisal-backend/src/modules/listings/listings.service.ts:196`
+- addPhotos() — `wisal-backend/src/modules/listings/listings.service.ts:323`
+- getListingOr404() — `wisal-backend/src/modules/listings/listings.service.ts:59`
+- deletePhoto() — `wisal-backend/src/modules/listings/listings.service.ts:342`
+- reorderPhotos() — `wisal-backend/src/modules/listings/listings.service.ts:354`
+- submitListing() — `wisal-backend/src/modules/listings/listings.service.ts:220`
+- renewListing() — `wisal-backend/src/modules/listings/listings.service.ts:274`
+- archiveListing() — `wisal-backend/src/modules/listings/listings.service.ts:288`
 - republishListing() — `wisal-backend/src/modules/listings/listings.delete.ts:281`
 - deleteListing() — `wisal-backend/src/modules/listings/listings.delete.ts:174`
-- listFavorites() — `wisal-backend/src/modules/listings/listings.service.ts:720`
-- assertCanEdit() — `wisal-backend/src/modules/listings/listings.service.ts:67`
-- listPromotions() — `wisal-backend/src/modules/promotions/promotions.service.ts:139`
-- createPromotion() — `wisal-backend/src/modules/promotions/promotions.service.ts:80`
+- listFavorites() — `wisal-backend/src/modules/listings/listings.service.ts:745`
+- assertCanEdit() — `wisal-backend/src/modules/listings/listings.service.ts:69`
+- listPromotions() — `wisal-backend/src/modules/promotions/promotions.service.ts:140`
+- createPromotion() — `wisal-backend/src/modules/promotions/promotions.service.ts:81`
 - envoiUnique() — `wisal-backend/src/shared/envoi-unique.ts:55`
-- updatePromotion() — `wisal-backend/src/modules/promotions/promotions.service.ts:99`
-- deletePromotion() — `wisal-backend/src/modules/promotions/promotions.service.ts:132`
-- promotionStats() — `wisal-backend/src/modules/promotions/promotions.service.ts:184`
-- onlineOffers() — `wisal-backend/src/modules/promotions/promotions.payments.ts:26`
+- updatePromotion() — `wisal-backend/src/modules/promotions/promotions.service.ts:100`
+- deletePromotion() — `wisal-backend/src/modules/promotions/promotions.service.ts:133`
+- promotionStats() — `wisal-backend/src/modules/promotions/promotions.service.ts:185`
 
 ## Tables et relations
 
-- listings — `wisal-backend/src/db/schema.ts:523`
-- listing_photos — `wisal-backend/src/db/schema.ts:615`
-- favorites — `wisal-backend/src/db/schema.ts:637`
-- reports — `wisal-backend/src/db/schema.ts:654`
-- saved_searches — `wisal-backend/src/db/schema.ts:1035`
+- listings — `wisal-backend/src/db/schema.ts:524`
+- listing_photos — `wisal-backend/src/db/schema.ts:616`
+- favorites — `wisal-backend/src/db/schema.ts:640`
+- reports — `wisal-backend/src/db/schema.ts:657`
+- saved_searches — `wisal-backend/src/db/schema.ts:1040`
 - listing_promotions — `wisal-backend/src/db/schema/notif.ts:109`
 - promotion_exposures — `wisal-backend/src/db/schema/notif.ts:140`
 - promotion_orders — `wisal-backend/src/db/schema/notif.ts:158`
@@ -198,6 +202,7 @@ Clés étrangères :
 - API `wisal-backend/tests/acces-croise.test.ts`
 - API `wisal-backend/tests/accords-preuves.test.ts`
 - API `wisal-backend/tests/accords-suites.test.ts`
+- API `wisal-backend/tests/accords-tous-chemins.test.ts`
 - API `wisal-backend/tests/account.test.ts`
 - API `wisal-backend/tests/admin-content.test.ts`
 - API `wisal-backend/tests/admin-crud-2.test.ts`
@@ -217,8 +222,10 @@ Clés étrangères :
 - API `wisal-backend/tests/backlog-final.test.ts`
 - API `wisal-backend/tests/career-matching.test.ts`
 - API `wisal-backend/tests/career.test.ts`
+- API `wisal-backend/tests/carte-coupee.test.ts`
 - API `wisal-backend/tests/cession-acces.test.ts`
 - API `wisal-backend/tests/cession-prix-fuites.test.ts`
+- API `wisal-backend/tests/cession-prix-independance.test.ts`
 - API `wisal-backend/tests/cession-prix-masque.test.ts`
 - API `wisal-backend/tests/cession-rattachement.test.ts`
 - API `wisal-backend/tests/champs-effaces.test.ts`
@@ -226,6 +233,7 @@ Clés étrangères :
 - API `wisal-backend/tests/compte-supprime.test.ts`
 - API `wisal-backend/tests/compte-traces.test.ts`
 - API `wisal-backend/tests/comptes-suites.test.ts`
+- API `wisal-backend/tests/confiance.test.ts`
 - API `wisal-backend/tests/conservation.test.ts`
 - API `wisal-backend/tests/content.test.ts`
 - API `wisal-backend/tests/correctifs-a.test.ts`
@@ -253,6 +261,7 @@ Clés étrangères :
 - API `wisal-backend/tests/parcours/lead-immo.test.ts`
 - API `wisal-backend/tests/parcours/publication-annonce.test.ts`
 - API `wisal-backend/tests/projet-cabinet.test.ts`
+- API `wisal-backend/tests/projet-etats.test.ts`
 - API `wisal-backend/tests/projets-labo-comptes.test.ts`
 - API `wisal-backend/tests/projets-suites.test.ts`
 - API `wisal-backend/tests/promotion-capture.test.ts`
@@ -265,6 +274,7 @@ Clés étrangères :
 - API `wisal-backend/tests/reunion-lots.test.ts`
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
+- API `wisal-backend/tests/routes-publiques-sensibles.test.ts`
 - API `wisal-backend/tests/sauvegardes.test.ts`
 - API `wisal-backend/tests/securite-accords.test.ts`
 - API `wisal-backend/tests/securite.test.ts`
@@ -275,11 +285,13 @@ Clés étrangères :
 - API `wisal-backend/tests/stockage/stockage.test.ts`
 - API `wisal-backend/tests/structure-simultanee.test.ts`
 - API `wisal-backend/tests/structures-depart.test.ts`
+- API `wisal-backend/tests/taches-doublees.test.ts`
 - API `wisal-backend/tests/taches-fond.test.ts`
 - API `wisal-backend/tests/tags.test.ts`
 - API `wisal-backend/tests/taxonomy.test.ts`
 - API `wisal-backend/tests/transfer.test.ts`
 - API `wisal-backend/tests/unit.test.ts`
+- API `wisal-backend/tests/ux-navigation.test.ts`
 - API `wisal-backend/tests/worker-fumee.test.ts`
 - e2e `wisal-backend/e2e/audit-axe-juridique.mjs`
 - e2e `wisal-backend/e2e/check-demo-seed.mjs`
@@ -327,6 +339,10 @@ Clés étrangères :
 - site `wisal-front/src/components/forms/form.test.tsx`
 - site `wisal-front/src/components/forms/saisie-gardee.test.tsx`
 - site `wisal-front/src/components/immo/contact-panel.test.tsx`
+- site `wisal-front/src/components/immo/filters.test.tsx`
+- site `wisal-front/src/components/immo/resultats.test.tsx`
+- site `wisal-front/src/components/introuvable.test.tsx`
+- site `wisal-front/src/components/publish/choix-annonce.test.tsx`
 - site `wisal-front/src/components/publish/envoi-photo.test.tsx`
 - site `wisal-front/src/components/publish/photo-manager.test.tsx`
 - site `wisal-front/src/components/publish/publish-as.test.tsx`
