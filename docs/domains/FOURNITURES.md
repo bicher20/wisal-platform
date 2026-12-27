@@ -1,12 +1,12 @@
 # Domaine : Fournitures
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/admin/supply` ; modules `supply`, `payments`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 54 routes (34 d'administration), 17 tables propres, 108 pages du site, 7 écrans d'admin, 0 tâches, 36 fichiers de tests d'API/e2e.
+- 54 routes (34 d'administration), 17 tables propres, 111 pages du site, 7 écrans d'admin, 0 tâches, 40 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : supply_reviews, supply_cart_items, supply_carts, supply_order_events, supply_order_items, supply_orders, supply_promo_codes, supply_promo_usages, supply_variants, cabinet_project_items, payment_events, payments, cabinet_project_events, lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, staff_notifications, supply_wishlist, supply_quotes, taxonomy_terms, audit_logs, supply_products, tag_links, supply_price_tiers, content_trash, supply_product_images, supply_flash_sale_products, supply_flash_sales, supply_shipping_cities.
 
 ## Pages du site
@@ -106,12 +106,15 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/a
 - `/` — `wisal-front/src/app/page.tsx`
 - `/paiement/echec` — `wisal-front/src/app/paiement/echec/page.tsx`
 - `/paiement/ok` — `wisal-front/src/app/paiement/ok/page.tsx`
+- `/publier` — `wisal-front/src/app/publier/page.tsx`
+- `/qui-sommes-nous` — `wisal-front/src/app/qui-sommes-nous/page.tsx`
 - `/supply/[slug]` — `wisal-front/src/app/supply/[slug]/page.tsx`
 - `/supply/commande/[code]` — `wisal-front/src/app/supply/commande/[code]/page.tsx`
 - `/supply` — `wisal-front/src/app/supply/page.tsx`
 - `/supply/panier` — `wisal-front/src/app/supply/panier/page.tsx`
 - `/supply/suivi` — `wisal-front/src/app/supply/suivi/page.tsx`
 - `/tags/[slug]` — `wisal-front/src/app/tags/[slug]/page.tsx`
+- `/tarifs` — `wisal-front/src/app/tarifs/page.tsx`
 - `/transfer/annonce/[slug]` — `wisal-front/src/app/transfer/annonce/[slug]/page.tsx`
 - `/transfer/ceder` — `wisal-front/src/app/transfer/ceder/page.tsx`
 - `/transfer/dossier/[id]` — `wisal-front/src/app/transfer/dossier/[id]/page.tsx`
@@ -123,6 +126,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/a
 ## Composants et modules du site qui appellent l'API du domaine
 
 - `wisal-front/src/app/espace/commandes/page.tsx`
+- `wisal-front/src/components/introuvable.tsx`
 - `wisal-front/src/components/supply/buy-box.tsx`
 - `wisal-front/src/components/supply/cart-context.tsx`
 - `wisal-front/src/components/supply/checkout.tsx`
@@ -204,66 +208,66 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/a
 
 ## Services backend (fonctions appelées par les routes)
 
-- shopMeta() — `wisal-backend/src/modules/supply/supply.service.ts:108`
-- searchCatalog() — `wisal-backend/src/modules/supply/supply.service.ts:170`
-- getProduct() — `wisal-backend/src/modules/supply/supply.service.ts:224`
-- tagsOfOne() — `wisal-backend/src/modules/tags/tags.service.ts:71`
+- shopMeta() — `wisal-backend/src/modules/supply/supply.service.ts:110`
+- searchCatalog() — `wisal-backend/src/modules/supply/supply.service.ts:174`
+- getProduct() — `wisal-backend/src/modules/supply/supply.service.ts:228`
+- tagsOfOne() — `wisal-backend/src/modules/tags/tags.service.ts:73`
 - peut() — `wisal-backend/src/modules/authz/authz.service.ts:47`
-- addReview() — `wisal-backend/src/modules/supply/supply.service.ts:944`
-- getCart() — `wisal-backend/src/modules/supply/supply.service.ts:366`
-- setCartItem() — `wisal-backend/src/modules/supply/supply.service.ts:372`
-- mergeCart() — `wisal-backend/src/modules/supply/supply.service.ts:391`
-- checkoutTotals() — `wisal-backend/src/modules/supply/supply.service.ts:444`
-- placeOrder() — `wisal-backend/src/modules/supply/supply.service.ts:470`
-- myOrders() — `wisal-backend/src/modules/supply/supply.service.ts:631`
-- findOrderForViewer() — `wisal-backend/src/modules/supply/supply.service.ts:624`
-- orderView() — `wisal-backend/src/modules/supply/supply.service.ts:597`
-- cancelByCustomer() — `wisal-backend/src/modules/supply/supply.service.ts:683`
-- payAgain() — `wisal-backend/src/modules/supply/supply.service.ts:705`
-- effectiveSeller() — `wisal-backend/src/modules/site/site.service.ts:140`
-- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:576`
+- addReview() — `wisal-backend/src/modules/supply/supply.service.ts:948`
+- getCart() — `wisal-backend/src/modules/supply/supply.service.ts:370`
+- setCartItem() — `wisal-backend/src/modules/supply/supply.service.ts:376`
+- mergeCart() — `wisal-backend/src/modules/supply/supply.service.ts:395`
+- checkoutTotals() — `wisal-backend/src/modules/supply/supply.service.ts:448`
+- placeOrder() — `wisal-backend/src/modules/supply/supply.service.ts:474`
+- myOrders() — `wisal-backend/src/modules/supply/supply.service.ts:635`
+- findOrderForViewer() — `wisal-backend/src/modules/supply/supply.service.ts:628`
+- orderView() — `wisal-backend/src/modules/supply/supply.service.ts:601`
+- cancelByCustomer() — `wisal-backend/src/modules/supply/supply.service.ts:687`
+- payAgain() — `wisal-backend/src/modules/supply/supply.service.ts:709`
+- effectiveSeller() — `wisal-backend/src/modules/site/site.service.ts:158`
+- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:609`
 - renderPdf() — `wisal-backend/src/modules/supply/supply.pdf.ts:36`
-- textOf() — `wisal-backend/src/modules/content/content.service.ts:147`
-- wishlist() — `wisal-backend/src/modules/supply/supply.service.ts:953`
-- toggleWish() — `wisal-backend/src/modules/supply/supply.service.ts:967`
-- myQuotes() — `wisal-backend/src/modules/supply/supply.service.ts:1046`
-- createQuote() — `wisal-backend/src/modules/supply/supply.service.ts:977`
-- getQuote() — `wisal-backend/src/modules/supply/supply.service.ts:992`
-- categoryTree() — `wisal-backend/src/modules/supply/supply.service.ts:102`
+- textOf() — `wisal-backend/src/modules/content/content.service.ts:188`
+- wishlist() — `wisal-backend/src/modules/supply/supply.service.ts:957`
+- toggleWish() — `wisal-backend/src/modules/supply/supply.service.ts:971`
+- myQuotes() — `wisal-backend/src/modules/supply/supply.service.ts:1050`
+- createQuote() — `wisal-backend/src/modules/supply/supply.service.ts:981`
+- getQuote() — `wisal-backend/src/modules/supply/supply.service.ts:996`
+- categoryTree() — `wisal-backend/src/modules/supply/supply.service.ts:104`
 - createCategory() — `wisal-backend/src/modules/supply/supply.admin.ts:35`
 - updateCategory() — `wisal-backend/src/modules/supply/supply.admin.ts:41`
 - deleteCategory() — `wisal-backend/src/modules/supply/supply.admin.ts:48`
 - adminListProducts() — `wisal-backend/src/modules/supply/supply.admin.ts:144`
-- resolveStaffTags() — `wisal-backend/src/modules/tags/tags.service.ts:131`
+- resolveStaffTags() — `wisal-backend/src/modules/tags/tags.service.ts:133`
 - createProduct() — `wisal-backend/src/modules/supply/supply.admin.ts:64`
-- setContentTags() — `wisal-backend/src/modules/tags/tags.service.ts:165`
+- setContentTags() — `wisal-backend/src/modules/tags/tags.service.ts:167`
 - adminGetProduct() — `wisal-backend/src/modules/supply/supply.admin.ts:165`
 - updateProduct() — `wisal-backend/src/modules/supply/supply.admin.ts:88`
-- trashSupplyProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:126`
-- restoreSupplyProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:137`
+- trashSupplyProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:127`
+- restoreSupplyProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:138`
 - addVariant() — `wisal-backend/src/modules/supply/supply.admin.ts:104`
 - updateVariant() — `wisal-backend/src/modules/supply/supply.admin.ts:123`
 - addImages() — `wisal-backend/src/modules/supply/supply.admin.ts:189`
 
 ## Tables et relations
 
-- supply_products — `wisal-backend/src/db/schema/supply.ts:33`
-- supply_product_images — `wisal-backend/src/db/schema/supply.ts:61`
-- supply_variants — `wisal-backend/src/db/schema/supply.ts:78`
-- supply_price_tiers — `wisal-backend/src/db/schema/supply.ts:106`
-- supply_promo_codes — `wisal-backend/src/db/schema/supply.ts:120`
-- supply_flash_sales — `wisal-backend/src/db/schema/supply.ts:145`
-- supply_flash_sale_products — `wisal-backend/src/db/schema/supply.ts:159`
-- supply_shipping_cities — `wisal-backend/src/db/schema/supply.ts:173`
-- supply_carts — `wisal-backend/src/db/schema/supply.ts:185`
-- supply_cart_items — `wisal-backend/src/db/schema/supply.ts:197`
-- supply_orders — `wisal-backend/src/db/schema/supply.ts:216`
-- supply_order_items — `wisal-backend/src/db/schema/supply.ts:255`
-- supply_order_events — `wisal-backend/src/db/schema/supply.ts:276`
-- supply_promo_usages — `wisal-backend/src/db/schema/supply.ts:295`
-- supply_reviews — `wisal-backend/src/db/schema/supply.ts:311`
-- supply_wishlist — `wisal-backend/src/db/schema/supply.ts:329`
-- supply_quotes — `wisal-backend/src/db/schema/supply.ts:347`
+- supply_products — `wisal-backend/src/db/schema/supply.ts:34`
+- supply_product_images — `wisal-backend/src/db/schema/supply.ts:62`
+- supply_variants — `wisal-backend/src/db/schema/supply.ts:81`
+- supply_price_tiers — `wisal-backend/src/db/schema/supply.ts:109`
+- supply_promo_codes — `wisal-backend/src/db/schema/supply.ts:123`
+- supply_flash_sales — `wisal-backend/src/db/schema/supply.ts:148`
+- supply_flash_sale_products — `wisal-backend/src/db/schema/supply.ts:162`
+- supply_shipping_cities — `wisal-backend/src/db/schema/supply.ts:176`
+- supply_carts — `wisal-backend/src/db/schema/supply.ts:188`
+- supply_cart_items — `wisal-backend/src/db/schema/supply.ts:200`
+- supply_orders — `wisal-backend/src/db/schema/supply.ts:219`
+- supply_order_items — `wisal-backend/src/db/schema/supply.ts:258`
+- supply_order_events — `wisal-backend/src/db/schema/supply.ts:279`
+- supply_promo_usages — `wisal-backend/src/db/schema/supply.ts:298`
+- supply_reviews — `wisal-backend/src/db/schema/supply.ts:314`
+- supply_wishlist — `wisal-backend/src/db/schema/supply.ts:332`
+- supply_quotes — `wisal-backend/src/db/schema/supply.ts:350`
 
 Clés étrangères :
 
@@ -314,7 +318,9 @@ Clés étrangères :
 - API `wisal-backend/tests/attente-suites.test.ts`
 - API `wisal-backend/tests/automations.test.ts`
 - API `wisal-backend/tests/backlog-final.test.ts`
+- API `wisal-backend/tests/carte-coupee.test.ts`
 - API `wisal-backend/tests/comptes-suites.test.ts`
+- API `wisal-backend/tests/confiance.test.ts`
 - API `wisal-backend/tests/demo-data.test.ts`
 - API `wisal-backend/tests/emails-attente.test.ts`
 - API `wisal-backend/tests/emails-comptes.test.ts`
@@ -324,8 +330,10 @@ Clés étrangères :
 - API `wisal-backend/tests/pannes-services.test.ts`
 - API `wisal-backend/tests/parcours-navigateur.test.ts`
 - API `wisal-backend/tests/projet-cabinet.test.ts`
+- API `wisal-backend/tests/projet-etats.test.ts`
 - API `wisal-backend/tests/requetes-paralleles.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
+- API `wisal-backend/tests/routes-publiques-sensibles.test.ts`
 - API `wisal-backend/tests/securite.test.ts`
 - API `wisal-backend/tests/seo.test.ts`
 - API `wisal-backend/tests/session-panne.test.ts`
@@ -343,6 +351,7 @@ Clés étrangères :
 - site `wisal-front/src/app/espace/commandes/page.test.tsx`
 - site `wisal-front/src/app/espace/relecture.test.tsx`
 - site `wisal-front/src/components/forms/saisie-gardee.test.tsx`
+- site `wisal-front/src/components/introuvable.test.tsx`
 - site `wisal-front/src/components/supply/cart-context.test.tsx`
 - site `wisal-front/src/components/supply/checkout.test.tsx`
 - site `wisal-front/src/components/supply/order-view.test.tsx`

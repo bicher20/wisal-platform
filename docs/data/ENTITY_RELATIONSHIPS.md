@@ -1,6 +1,6 @@
 # Relations entre entités
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
 
 138 clés étrangères déclarées. Diagramme complet : `docs/diagrams/DATABASE_RELATIONSHIPS.mmd`.
 
@@ -351,8 +351,10 @@ erDiagram
   cabinet_project_steps {
     uuid project_id FK
     text step
+    text block_motive
+    text block_reason
+    bigint planned_mad
     date due_date
-    text note
   }
   cabinet_project_items {
     uuid id PK
@@ -1002,24 +1004,24 @@ erDiagram
 | cv_unlocks | candidate_id | users.id | cascade | `wisal-backend/src/db/schema/career.ts:109` |
 | organization_recruiters | organization_id | organizations.id | cascade | `wisal-backend/src/db/schema/career.ts:158` |
 | organization_recruiters | user_id | users.id | cascade | `wisal-backend/src/db/schema/career.ts:158` |
-| pro_profiles | organization_id | organizations.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:30` |
-| pro_photos | profile_id | pro_profiles.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:70` |
-| project_requests | lead_id | leads.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:88` |
-| project_events | request_id | project_requests.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:115` |
-| project_forwards | request_id | project_requests.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:135` |
-| project_forwards | profile_id | pro_profiles.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:135` |
-| project_forwards | forwarded_by_id | users.id | — | `wisal-backend/src/db/schema/designbuild.ts:135` |
-| project_quotes | forward_id | project_forwards.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:161` |
-| project_quotes | created_by_id | users.id | — | `wisal-backend/src/db/schema/designbuild.ts:161` |
+| pro_profiles | organization_id | organizations.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:31` |
+| pro_photos | profile_id | pro_profiles.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:71` |
+| project_requests | lead_id | leads.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:91` |
+| project_events | request_id | project_requests.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:118` |
+| project_forwards | request_id | project_requests.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:138` |
+| project_forwards | profile_id | pro_profiles.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:138` |
+| project_forwards | forwarded_by_id | users.id | — | `wisal-backend/src/db/schema/designbuild.ts:138` |
+| project_quotes | forward_id | project_forwards.id | cascade | `wisal-backend/src/db/schema/designbuild.ts:164` |
+| project_quotes | created_by_id | users.id | — | `wisal-backend/src/db/schema/designbuild.ts:164` |
 | idempotency_keys | user_id | users.id | cascade | `wisal-backend/src/db/schema/envois.ts:6` |
-| lab_profiles | organization_id | organizations.id | cascade | `wisal-backend/src/db/schema/lab.ts:17` |
-| lab_profile_photos | organization_id | organizations.id | cascade | `wisal-backend/src/db/schema/lab.ts:41` |
-| lab_orders | lab_organization_id | organizations.id | restrict | `wisal-backend/src/db/schema/lab.ts:68` |
-| lab_orders | dentist_id | users.id | restrict | `wisal-backend/src/db/schema/lab.ts:68` |
-| lab_order_events | order_id | lab_orders.id | cascade | `wisal-backend/src/db/schema/lab.ts:102` |
-| lab_order_events | actor_id | users.id | set null | `wisal-backend/src/db/schema/lab.ts:102` |
-| lab_order_messages | order_id | lab_orders.id | cascade | `wisal-backend/src/db/schema/lab.ts:117` |
-| lab_order_messages | author_id | users.id | set null | `wisal-backend/src/db/schema/lab.ts:117` |
+| lab_profiles | organization_id | organizations.id | cascade | `wisal-backend/src/db/schema/lab.ts:18` |
+| lab_profile_photos | organization_id | organizations.id | cascade | `wisal-backend/src/db/schema/lab.ts:42` |
+| lab_orders | lab_organization_id | organizations.id | restrict | `wisal-backend/src/db/schema/lab.ts:71` |
+| lab_orders | dentist_id | users.id | restrict | `wisal-backend/src/db/schema/lab.ts:71` |
+| lab_order_events | order_id | lab_orders.id | cascade | `wisal-backend/src/db/schema/lab.ts:105` |
+| lab_order_events | actor_id | users.id | set null | `wisal-backend/src/db/schema/lab.ts:105` |
+| lab_order_messages | order_id | lab_orders.id | cascade | `wisal-backend/src/db/schema/lab.ts:120` |
+| lab_order_messages | author_id | users.id | set null | `wisal-backend/src/db/schema/lab.ts:120` |
 | media_article_meta | page_id | cms_pages.id | cascade | `wisal-backend/src/db/schema/media.ts:24` |
 | media_article_meta | category_id | taxonomy_terms.id | set null | `wisal-backend/src/db/schema/media.ts:24` |
 | staff_notification_reads | notification_id | staff_notifications.id | cascade | `wisal-backend/src/db/schema/notif.ts:42` |
@@ -1034,30 +1036,30 @@ erDiagram
 | payment_events | payment_id | payments.id | cascade | `wisal-backend/src/db/schema/payments.ts:64` |
 | credit_pack_orders | user_id | users.id | cascade | `wisal-backend/src/db/schema/payments.ts:80` |
 | cabinet_projects | owner_id | users.id | cascade | `wisal-backend/src/db/schema/projets.ts:18` |
-| cabinet_project_steps | project_id | cabinet_projects.id | cascade | `wisal-backend/src/db/schema/projets.ts:48` |
-| cabinet_project_items | project_id | cabinet_projects.id | cascade | `wisal-backend/src/db/schema/projets.ts:69` |
-| cabinet_project_events | project_id | cabinet_projects.id | cascade | `wisal-backend/src/db/schema/projets.ts:92` |
-| supply_product_images | product_id | supply_products.id | cascade | `wisal-backend/src/db/schema/supply.ts:61` |
-| supply_variants | product_id | supply_products.id | cascade | `wisal-backend/src/db/schema/supply.ts:78` |
-| supply_price_tiers | variant_id | supply_variants.id | cascade | `wisal-backend/src/db/schema/supply.ts:106` |
-| supply_flash_sale_products | flash_sale_id | supply_flash_sales.id | cascade | `wisal-backend/src/db/schema/supply.ts:159` |
-| supply_flash_sale_products | product_id | supply_products.id | cascade | `wisal-backend/src/db/schema/supply.ts:159` |
-| supply_carts | user_id | users.id | cascade | `wisal-backend/src/db/schema/supply.ts:185` |
-| supply_cart_items | cart_id | supply_carts.id | cascade | `wisal-backend/src/db/schema/supply.ts:197` |
-| supply_cart_items | variant_id | supply_variants.id | cascade | `wisal-backend/src/db/schema/supply.ts:197` |
-| supply_orders | user_id | users.id | set null | `wisal-backend/src/db/schema/supply.ts:216` |
-| supply_orders | promo_code_id | supply_promo_codes.id | set null | `wisal-backend/src/db/schema/supply.ts:216` |
-| supply_order_items | order_id | supply_orders.id | cascade | `wisal-backend/src/db/schema/supply.ts:255` |
-| supply_order_items | product_id | supply_products.id | set null | `wisal-backend/src/db/schema/supply.ts:255` |
-| supply_order_items | variant_id | supply_variants.id | set null | `wisal-backend/src/db/schema/supply.ts:255` |
-| supply_order_events | order_id | supply_orders.id | cascade | `wisal-backend/src/db/schema/supply.ts:276` |
-| supply_order_events | actor_id | users.id | set null | `wisal-backend/src/db/schema/supply.ts:276` |
-| supply_promo_usages | promo_code_id | supply_promo_codes.id | cascade | `wisal-backend/src/db/schema/supply.ts:295` |
-| supply_reviews | product_id | supply_products.id | cascade | `wisal-backend/src/db/schema/supply.ts:311` |
-| supply_reviews | user_id | users.id | cascade | `wisal-backend/src/db/schema/supply.ts:311` |
-| supply_wishlist | user_id | users.id | cascade | `wisal-backend/src/db/schema/supply.ts:329` |
-| supply_wishlist | product_id | supply_products.id | cascade | `wisal-backend/src/db/schema/supply.ts:329` |
-| supply_quotes | user_id | users.id | cascade | `wisal-backend/src/db/schema/supply.ts:347` |
+| cabinet_project_steps | project_id | cabinet_projects.id | cascade | `wisal-backend/src/db/schema/projets.ts:51` |
+| cabinet_project_items | project_id | cabinet_projects.id | cascade | `wisal-backend/src/db/schema/projets.ts:77` |
+| cabinet_project_events | project_id | cabinet_projects.id | cascade | `wisal-backend/src/db/schema/projets.ts:100` |
+| supply_product_images | product_id | supply_products.id | cascade | `wisal-backend/src/db/schema/supply.ts:62` |
+| supply_variants | product_id | supply_products.id | cascade | `wisal-backend/src/db/schema/supply.ts:81` |
+| supply_price_tiers | variant_id | supply_variants.id | cascade | `wisal-backend/src/db/schema/supply.ts:109` |
+| supply_flash_sale_products | flash_sale_id | supply_flash_sales.id | cascade | `wisal-backend/src/db/schema/supply.ts:162` |
+| supply_flash_sale_products | product_id | supply_products.id | cascade | `wisal-backend/src/db/schema/supply.ts:162` |
+| supply_carts | user_id | users.id | cascade | `wisal-backend/src/db/schema/supply.ts:188` |
+| supply_cart_items | cart_id | supply_carts.id | cascade | `wisal-backend/src/db/schema/supply.ts:200` |
+| supply_cart_items | variant_id | supply_variants.id | cascade | `wisal-backend/src/db/schema/supply.ts:200` |
+| supply_orders | user_id | users.id | set null | `wisal-backend/src/db/schema/supply.ts:219` |
+| supply_orders | promo_code_id | supply_promo_codes.id | set null | `wisal-backend/src/db/schema/supply.ts:219` |
+| supply_order_items | order_id | supply_orders.id | cascade | `wisal-backend/src/db/schema/supply.ts:258` |
+| supply_order_items | product_id | supply_products.id | set null | `wisal-backend/src/db/schema/supply.ts:258` |
+| supply_order_items | variant_id | supply_variants.id | set null | `wisal-backend/src/db/schema/supply.ts:258` |
+| supply_order_events | order_id | supply_orders.id | cascade | `wisal-backend/src/db/schema/supply.ts:279` |
+| supply_order_events | actor_id | users.id | set null | `wisal-backend/src/db/schema/supply.ts:279` |
+| supply_promo_usages | promo_code_id | supply_promo_codes.id | cascade | `wisal-backend/src/db/schema/supply.ts:298` |
+| supply_reviews | product_id | supply_products.id | cascade | `wisal-backend/src/db/schema/supply.ts:314` |
+| supply_reviews | user_id | users.id | cascade | `wisal-backend/src/db/schema/supply.ts:314` |
+| supply_wishlist | user_id | users.id | cascade | `wisal-backend/src/db/schema/supply.ts:332` |
+| supply_wishlist | product_id | supply_products.id | cascade | `wisal-backend/src/db/schema/supply.ts:332` |
+| supply_quotes | user_id | users.id | cascade | `wisal-backend/src/db/schema/supply.ts:350` |
 | tags | created_by_id | users.id | set null | `wisal-backend/src/db/schema/tags.ts:28` |
 | tag_links | tag_id | tags.id | cascade | `wisal-backend/src/db/schema/tags.ts:66` |
 | tag_links | listing_id | listings.id | cascade | `wisal-backend/src/db/schema/tags.ts:66` |
@@ -1075,49 +1077,49 @@ erDiagram
 | taxonomy_terms | created_by_id | users.id | set null | `wisal-backend/src/db/schema/taxonomy.ts:12` |
 | visuel_generations | demandeur_id | users.id | set null | `wisal-backend/src/db/schema/visuels.ts:18` |
 | visuel_variantes | generation_id | visuel_generations.id | cascade | `wisal-backend/src/db/schema/visuels.ts:46` |
-| sessions | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:99` |
-| trusted_devices | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:126` |
-| recovery_codes | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:143` |
-| otp_codes | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:159` |
-| memberships | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:209` |
-| memberships | organization_id | organizations.id | cascade | `wisal-backend/src/db/schema.ts:209` |
-| credit_transactions | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:238` |
-| outbox | acknowledged_by_id | users.id | set null | `wisal-backend/src/db/schema.ts:295` |
-| leads | stage_id | lead_stages.id | — | `wisal-backend/src/db/schema.ts:396` |
-| leads | lost_reason_id | lead_lost_reasons.id | — | `wisal-backend/src/db/schema.ts:396` |
-| leads | assignee_id | users.id | — | `wisal-backend/src/db/schema.ts:396` |
-| lead_events | lead_id | leads.id | cascade | `wisal-backend/src/db/schema.ts:476` |
-| notifications | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:495` |
-| listings | owner_id | users.id | — | `wisal-backend/src/db/schema.ts:523` |
-| listings | organization_id | organizations.id | — | `wisal-backend/src/db/schema.ts:523` |
-| listings | held_organization_id | organizations.id | set null | `wisal-backend/src/db/schema.ts:523` |
-| listing_photos | listing_id | listings.id | cascade | `wisal-backend/src/db/schema.ts:615` |
-| favorites | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:637` |
-| favorites | listing_id | listings.id | cascade | `wisal-backend/src/db/schema.ts:637` |
-| reports | reporter_id | users.id | set null | `wisal-backend/src/db/schema.ts:654` |
-| access_requests | listing_id | listings.id | cascade | `wisal-backend/src/db/schema.ts:677` |
-| access_requests | buyer_id | users.id | cascade | `wisal-backend/src/db/schema.ts:677` |
-| access_requests | lead_id | leads.id | — | `wisal-backend/src/db/schema.ts:677` |
-| document_access_logs | document_id | documents.id | cascade | `wisal-backend/src/db/schema.ts:743` |
-| products | category_id | taxonomy_terms.id | — | `wisal-backend/src/db/schema.ts:784` |
-| products | seller_id | users.id | — | `wisal-backend/src/db/schema.ts:784` |
-| product_photos | product_id | products.id | cascade | `wisal-backend/src/db/schema.ts:832` |
-| cms_page_versions | page_id | cms_pages.id | cascade | `wisal-backend/src/db/schema.ts:904` |
-| staff_role_members | role_id | staff_roles.id | cascade | `wisal-backend/src/db/schema.ts:965` |
-| staff_role_members | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:965` |
-| staff_grants | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:980` |
-| conversations | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:996` |
-| conversations | assignee_id | users.id | — | `wisal-backend/src/db/schema.ts:996` |
-| conversations | lead_id | leads.id | — | `wisal-backend/src/db/schema.ts:996` |
-| messages | conversation_id | conversations.id | cascade | `wisal-backend/src/db/schema.ts:1015` |
-| saved_searches | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:1035` |
-| partners | organization_id | organizations.id | set null | `wisal-backend/src/db/schema.ts:1088` |
-| lead_consents | lead_id | leads.id | cascade | `wisal-backend/src/db/schema.ts:1109` |
-| lead_consents | partner_id | partners.id | restrict | `wisal-backend/src/db/schema.ts:1109` |
-| lead_consents | text_version | consent_texts.version | restrict | `wisal-backend/src/db/schema.ts:1109` |
-| organization_invitations | organization_id | organizations.id | cascade | `wisal-backend/src/db/schema.ts:1139` |
-| organization_invitations | invited_by_id | users.id | set null | `wisal-backend/src/db/schema.ts:1139` |
-| ad_campaigns | organization_id | organizations.id | — | `wisal-backend/src/db/schema.ts:1174` |
+| sessions | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:100` |
+| trusted_devices | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:127` |
+| recovery_codes | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:144` |
+| otp_codes | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:160` |
+| memberships | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:210` |
+| memberships | organization_id | organizations.id | cascade | `wisal-backend/src/db/schema.ts:210` |
+| credit_transactions | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:239` |
+| outbox | acknowledged_by_id | users.id | set null | `wisal-backend/src/db/schema.ts:296` |
+| leads | stage_id | lead_stages.id | — | `wisal-backend/src/db/schema.ts:397` |
+| leads | lost_reason_id | lead_lost_reasons.id | — | `wisal-backend/src/db/schema.ts:397` |
+| leads | assignee_id | users.id | — | `wisal-backend/src/db/schema.ts:397` |
+| lead_events | lead_id | leads.id | cascade | `wisal-backend/src/db/schema.ts:477` |
+| notifications | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:496` |
+| listings | owner_id | users.id | — | `wisal-backend/src/db/schema.ts:524` |
+| listings | organization_id | organizations.id | — | `wisal-backend/src/db/schema.ts:524` |
+| listings | held_organization_id | organizations.id | set null | `wisal-backend/src/db/schema.ts:524` |
+| listing_photos | listing_id | listings.id | cascade | `wisal-backend/src/db/schema.ts:616` |
+| favorites | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:640` |
+| favorites | listing_id | listings.id | cascade | `wisal-backend/src/db/schema.ts:640` |
+| reports | reporter_id | users.id | set null | `wisal-backend/src/db/schema.ts:657` |
+| access_requests | listing_id | listings.id | cascade | `wisal-backend/src/db/schema.ts:680` |
+| access_requests | buyer_id | users.id | cascade | `wisal-backend/src/db/schema.ts:680` |
+| access_requests | lead_id | leads.id | — | `wisal-backend/src/db/schema.ts:680` |
+| document_access_logs | document_id | documents.id | cascade | `wisal-backend/src/db/schema.ts:746` |
+| products | category_id | taxonomy_terms.id | — | `wisal-backend/src/db/schema.ts:787` |
+| products | seller_id | users.id | — | `wisal-backend/src/db/schema.ts:787` |
+| product_photos | product_id | products.id | cascade | `wisal-backend/src/db/schema.ts:835` |
+| cms_page_versions | page_id | cms_pages.id | cascade | `wisal-backend/src/db/schema.ts:909` |
+| staff_role_members | role_id | staff_roles.id | cascade | `wisal-backend/src/db/schema.ts:970` |
+| staff_role_members | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:970` |
+| staff_grants | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:985` |
+| conversations | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:1001` |
+| conversations | assignee_id | users.id | — | `wisal-backend/src/db/schema.ts:1001` |
+| conversations | lead_id | leads.id | — | `wisal-backend/src/db/schema.ts:1001` |
+| messages | conversation_id | conversations.id | cascade | `wisal-backend/src/db/schema.ts:1020` |
+| saved_searches | user_id | users.id | cascade | `wisal-backend/src/db/schema.ts:1040` |
+| partners | organization_id | organizations.id | set null | `wisal-backend/src/db/schema.ts:1093` |
+| lead_consents | lead_id | leads.id | cascade | `wisal-backend/src/db/schema.ts:1114` |
+| lead_consents | partner_id | partners.id | restrict | `wisal-backend/src/db/schema.ts:1114` |
+| lead_consents | text_version | consent_texts.version | restrict | `wisal-backend/src/db/schema.ts:1114` |
+| organization_invitations | organization_id | organizations.id | cascade | `wisal-backend/src/db/schema.ts:1144` |
+| organization_invitations | invited_by_id | users.id | set null | `wisal-backend/src/db/schema.ts:1144` |
+| ad_campaigns | organization_id | organizations.id | — | `wisal-backend/src/db/schema.ts:1179` |
 
 ## Tables sans clé étrangère déclarée (16)
 
@@ -1132,10 +1134,10 @@ Liens éventuels portés par l'application (identifiants en texte, polymorphisme
 - neighborhoods — `wisal-backend/src/db/schema/geo.ts:9`
 - geo_usage — `wisal-backend/src/db/schema/maps.ts:8`
 - email_deliveries — `wisal-backend/src/db/schema/notif.ts:66`
-- supply_shipping_cities — `wisal-backend/src/db/schema/supply.ts:173`
-- settings — `wisal-backend/src/db/schema.ts:266`
-- audit_logs — `wisal-backend/src/db/schema.ts:273`
-- lead_routing_rules — `wisal-backend/src/db/schema.ts:384`
-- cms_menus — `wisal-backend/src/db/schema.ts:922`
-- email_templates — `wisal-backend/src/db/schema.ts:935`
-- newsletter_subscribers — `wisal-backend/src/db/schema.ts:1056`
+- supply_shipping_cities — `wisal-backend/src/db/schema/supply.ts:176`
+- settings — `wisal-backend/src/db/schema.ts:267`
+- audit_logs — `wisal-backend/src/db/schema.ts:274`
+- lead_routing_rules — `wisal-backend/src/db/schema.ts:385`
+- cms_menus — `wisal-backend/src/db/schema.ts:927`
+- email_templates — `wisal-backend/src/db/schema.ts:940`
+- newsletter_subscribers — `wisal-backend/src/db/schema.ts:1061`

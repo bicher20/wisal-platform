@@ -19,7 +19,7 @@
 
 - **Rien en dur** : textes via le dictionnaire de l'API (`wisal-front/AGENTS.md:45`), contrôlé par test.
 - **Jetons de design** uniquement (`wisal-front/src/app/globals.css:1`), HeroUI restylé, Phosphor.
-- **Cartes** : l'API choisit Google ou MapLibre/PMTiles (`wisal-front/src/lib/maps/provider.ts:34`).
+- **Cartes** : l'API choisit Google ou MapLibre/PMTiles (`wisal-front/src/lib/maps/choix.ts:7`).
 - **Sécurité** : CSP construite par `wisal-front/src/lib/csp.ts:53` (`'unsafe-inline'` assumé pour le cache) ; HTML du CMS nettoyé côté API avant stockage.
 - **SEO** : sitemaps, robots, JSON-LD typés (`wisal-front/src/lib/seo/jsonld.tsx:16`).
 

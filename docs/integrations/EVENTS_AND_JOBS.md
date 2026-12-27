@@ -1,6 +1,6 @@
 # Événements et tâches asynchrones
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
 
 Toutes les tâches tournent dans le processus `worker` (Compose), jamais dans le serveur web. Files BullMQ dans Redis ; boucle outbox pour les droits OpenFGA.
 
@@ -14,9 +14,9 @@ Toutes les tâches tournent dans le processus `worker` (Compose), jamais dans le
 | `daily-digest` | leads | pattern: '0 8 * * *', tz: 'Africa/Casablanca' | sendDailyDigest() | leads (lit), lead_stages (lit), staff_notifications (écrit), notifications (référence), email_templates (lit), staff_grants (lit), users (lit), email_deliveries (écrit) | `wisal-backend/src/worker.jobs.ts:64` |
 | `listing-lifecycle` | leads | pattern: '0 3 * * *', tz: 'Africa/Casablanca' | runListingLifecycle() | listings (écrit) | `wisal-backend/src/worker.jobs.ts:65` |
 | `cms-publish` | leads | every: 5 * 60 * 1000 | publishScheduled() | cms_pages (écrit/lit), audit_logs (écrit), media_assets (lit), cms_page_versions (écrit) | `wisal-backend/src/worker.jobs.ts:66` |
-| `search-alerts` | leads | pattern: '0 7 * * *', tz: 'Africa/Casablanca' | runAlerts() | saved_searches (lit), users (lit), listings (lit), organizations (lit), listing_promotions (lit), settings (lit), listing_photos (lit), email_deliveries (référence) | `wisal-backend/src/worker.jobs.ts:67` |
+| `search-alerts` | leads | pattern: '0 7 * * *', tz: 'Africa/Casablanca' | runAlerts() | saved_searches (lit), users (lit), listings (lit), organizations (lit), listing_promotions (lit), promotion_orders (référence), settings (lit), email_deliveries (référence) | `wisal-backend/src/worker.jobs.ts:67` |
 | `promotions-expire` | leads | every: 60 * 60 * 1000 | endStalePromotions() | listing_promotions (écrit), listings (référence) | `wisal-backend/src/worker.jobs.ts:68` |
-| `career-reminders` | leads | pattern: '0 9 * * *', tz: 'Africa/Casablanca' | runApplicationReminders() | job_applications (lit), listings (lit), users (lit), settings (lit), email_deliveries (référence), email_templates (lit) | `wisal-backend/src/worker.jobs.ts:69` |
+| `career-reminders` | leads | pattern: '0 9 * * *', tz: 'Africa/Casablanca' | runApplicationReminders() | job_applications (écrit/lit), listings (lit), users (lit), settings (lit), email_deliveries (référence), email_templates (lit) | `wisal-backend/src/worker.jobs.ts:69` |
 | `academy-reminders` | leads | pattern: '5 * * * *', tz: 'Africa/Casablanca' | runReminders() | academy_courses (lit), academy_registrations (lit), academy_sessions (écrit/lit), users (lit), email_deliveries (référence), content_entries (lit), email_templates (lit) | `wisal-backend/src/worker.jobs.ts:70` |
 | `geo-reassign` | leads | pattern: '30 3 * * *', tz: 'Africa/Casablanca' | reassignNeighborhoods() | listings (référence) | `wisal-backend/src/worker.jobs.ts:71` |
 | `content-trash-purge` | leads | pattern: '30 3 * * *', tz: 'Africa/Casablanca' | purgeExpiredTrash() | content_trash (lit), audit_logs (lit), documents (référence), leads (référence), listings (référence), memberships (référence), products (référence), users (lit) | `wisal-backend/src/worker.jobs.ts:72` |

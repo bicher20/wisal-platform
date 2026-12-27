@@ -1,13 +1,13 @@
 # Domaine : Équipement
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/admin/equip` ; modules `equip`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 31 routes (15 d'administration), 2 tables propres, 8 pages du site, 4 écrans d'admin, 1 tâches, 40 fichiers de tests d'API/e2e.
-- Tables écrites par les routes du domaine : lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, consent_texts, cabinet_project_events, audit_logs, project_forwards, staff_notifications, products, product_photos, taxonomy_terms, content_trash.
+- 31 routes (15 d'administration), 2 tables propres, 8 pages du site, 4 écrans d'admin, 1 tâches, 44 fichiers de tests d'API/e2e.
+- Tables écrites par les routes du domaine : lead_events, partners, notifications, lead_consents, lead_routing_rules, consent_texts, cabinet_project_events, audit_logs, project_forwards, staff_notifications, products, product_photos, taxonomy_terms, content_trash.
 
 ## Pages du site
 
@@ -27,6 +27,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/ad
 - `wisal-front/src/components/equip/compare-view.tsx`
 - `wisal-front/src/components/equip/quote-form.tsx`
 - `wisal-front/src/components/espace/resale-form.tsx`
+- `wisal-front/src/components/introuvable.tsx`
 - `wisal-front/src/lib/equip/data.ts`
 - `wisal-front/src/lib/seo/not-found-proxy.ts`
 
@@ -41,76 +42,78 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/ad
 
 | Méthode | Chemin | Auth | Droits | Source |
 |---|---|---|---|---|
-| GET | `/api/equip/meta` | aucune |  | `wisal-backend/src/modules/equip/equip.routes.ts:40` |
-| GET | `/api/equip/products` | aucune |  | `wisal-backend/src/modules/equip/equip.routes.ts:45` |
-| GET | `/api/equip/products/:slug` | facultative |  | `wisal-backend/src/modules/equip/equip.routes.ts:50` |
-| POST | `/api/equip/compare` | aucune |  | `wisal-backend/src/modules/equip/equip.routes.ts:56` |
-| POST | `/api/equip/requests` | facultative |  | `wisal-backend/src/modules/equip/equip.routes.ts:66` |
-| GET | `/api/equip/my-resales` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:90` |
-| POST | `/api/equip/my-resales` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:94` |
-| POST | `/api/equip/my-resales/:id/photos` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:112` |
-| POST | `/api/equip/my-resales/:id/submit` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:121` |
-| GET | `/api/equip/my-resales/:id` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:127` |
-| PATCH | `/api/equip/my-resales/:id` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:131` |
-| DELETE | `/api/equip/my-resales/:id/photos/:photoId` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:137` |
-| POST | `/api/equip/my-resales/:id/photos/order` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:143` |
-| POST | `/api/equip/my-resales/:id/archive` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:149` |
-| POST | `/api/equip/my-resales/:id/republish` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:155` |
-| DELETE | `/api/equip/my-resales/:id` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:162` |
-| GET | `/api/admin/equip/categories` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:172` |
-| POST | `/api/admin/equip/categories` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:175` |
-| PATCH | `/api/admin/equip/categories/:id` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:178` |
-| GET | `/api/admin/equip/products` | obligatoire | can_access_admin | `wisal-backend/src/modules/equip/equip.routes.ts:192` |
-| POST | `/api/admin/equip/products` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:199` |
-| PATCH | `/api/admin/equip/products/:id` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:203` |
-| POST | `/api/admin/equip/products/:id/status` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:207` |
-| POST | `/api/admin/equip/products/:id/photos` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:213` |
-| GET | `/api/admin/equip/import/template.csv` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:220` |
-| POST | `/api/admin/equip/import` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:224` |
-| POST | `/api/admin/equip/resales/:id/verify` | obligatoire | can_moderate | `wisal-backend/src/modules/equip/equip.routes.ts:231` |
-| POST | `/api/admin/equip/resales` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:244` |
-| POST | `/api/admin/equip/resales/:id/submit` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:248` |
-| DELETE | `/api/admin/equip/products/:id` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:252` |
-| POST | `/api/admin/equip/products/:id/restore` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:256` |
+| GET | `/api/equip/meta` | aucune |  | `wisal-backend/src/modules/equip/equip.routes.ts:42` |
+| GET | `/api/equip/products` | aucune |  | `wisal-backend/src/modules/equip/equip.routes.ts:47` |
+| GET | `/api/equip/products/:slug` | facultative |  | `wisal-backend/src/modules/equip/equip.routes.ts:52` |
+| POST | `/api/equip/compare` | aucune |  | `wisal-backend/src/modules/equip/equip.routes.ts:58` |
+| POST | `/api/equip/requests` | facultative |  | `wisal-backend/src/modules/equip/equip.routes.ts:68` |
+| GET | `/api/equip/my-resales` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:92` |
+| POST | `/api/equip/my-resales` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:96` |
+| POST | `/api/equip/my-resales/:id/photos` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:114` |
+| POST | `/api/equip/my-resales/:id/submit` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:123` |
+| GET | `/api/equip/my-resales/:id` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:129` |
+| PATCH | `/api/equip/my-resales/:id` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:133` |
+| DELETE | `/api/equip/my-resales/:id/photos/:photoId` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:139` |
+| POST | `/api/equip/my-resales/:id/photos/order` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:145` |
+| POST | `/api/equip/my-resales/:id/archive` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:151` |
+| POST | `/api/equip/my-resales/:id/republish` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:157` |
+| DELETE | `/api/equip/my-resales/:id` | obligatoire |  | `wisal-backend/src/modules/equip/equip.routes.ts:164` |
+| GET | `/api/admin/equip/categories` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:174` |
+| POST | `/api/admin/equip/categories` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:177` |
+| PATCH | `/api/admin/equip/categories/:id` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:180` |
+| GET | `/api/admin/equip/products` | obligatoire | can_access_admin | `wisal-backend/src/modules/equip/equip.routes.ts:194` |
+| POST | `/api/admin/equip/products` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:201` |
+| PATCH | `/api/admin/equip/products/:id` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:205` |
+| POST | `/api/admin/equip/products/:id/status` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:209` |
+| POST | `/api/admin/equip/products/:id/photos` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:215` |
+| GET | `/api/admin/equip/import/template.csv` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:222` |
+| POST | `/api/admin/equip/import` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:226` |
+| POST | `/api/admin/equip/resales/:id/verify` | obligatoire | can_moderate | `wisal-backend/src/modules/equip/equip.routes.ts:233` |
+| POST | `/api/admin/equip/resales` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:246` |
+| POST | `/api/admin/equip/resales/:id/submit` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:250` |
+| DELETE | `/api/admin/equip/products/:id` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:254` |
+| POST | `/api/admin/equip/products/:id/restore` | obligatoire | can_manage_catalog | `wisal-backend/src/modules/equip/equip.routes.ts:258` |
 
 ## Services backend (fonctions appelées par les routes)
 
-- categoryTree() — `wisal-backend/src/modules/equip/equip.service.ts:57`
-- refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
-- listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
-- searchCatalog() — `wisal-backend/src/modules/equip/equip.service.ts:144`
-- getProduct() — `wisal-backend/src/modules/equip/equip.service.ts:179`
+- publicCategoryTree() — `wisal-backend/src/modules/equip/equip.service.ts:70`
+- refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:118`
+- listLabels() — `wisal-backend/src/modules/content/content.service.ts:168`
+- searchCatalog() — `wisal-backend/src/modules/equip/equip.service.ts:164`
+- getProduct() — `wisal-backend/src/modules/equip/equip.service.ts:199`
 - peut() — `wisal-backend/src/modules/authz/authz.service.ts:47`
-- compare() — `wisal-backend/src/modules/equip/equip.service.ts:212`
-- requestQuote() — `wisal-backend/src/modules/equip/equip.service.ts:234`
-- myResales() — `wisal-backend/src/modules/equip/equip.service.ts:334`
-- createProduct() — `wisal-backend/src/modules/equip/equip.service.ts:265`
-- addProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:316`
-- getProductOr404() — `wisal-backend/src/modules/equip/equip.service.ts:294`
-- submitResale() — `wisal-backend/src/modules/equip/equip.service.ts:419`
-- resaleDetail() — `wisal-backend/src/modules/equip/equip.service.ts:351`
-- updateResale() — `wisal-backend/src/modules/equip/equip.service.ts:377`
-- deleteProductPhoto() — `wisal-backend/src/modules/equip/equip.service.ts:401`
-- reorderProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:412`
+- compare() — `wisal-backend/src/modules/equip/equip.service.ts:234`
+- requestQuote() — `wisal-backend/src/modules/equip/equip.service.ts:256`
+- promisedCallback() — `wisal-backend/src/modules/leads/leads.parcours.ts:187`
+- myResales() — `wisal-backend/src/modules/equip/equip.service.ts:356`
+- createProduct() — `wisal-backend/src/modules/equip/equip.service.ts:287`
+- addProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:338`
+- getProductOr404() — `wisal-backend/src/modules/equip/equip.service.ts:316`
+- submitResale() — `wisal-backend/src/modules/equip/equip.service.ts:441`
+- resaleDetail() — `wisal-backend/src/modules/equip/equip.service.ts:373`
+- updateResale() — `wisal-backend/src/modules/equip/equip.service.ts:399`
+- deleteProductPhoto() — `wisal-backend/src/modules/equip/equip.service.ts:423`
+- reorderProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:434`
 - archiveProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:299`
 - republishProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:307`
 - deleteProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:239`
-- upsertCategory() — `wisal-backend/src/modules/equip/equip.service.ts:68`
-- adminListProducts() — `wisal-backend/src/modules/equip/equip.service.ts:455`
+- categoryTree() — `wisal-backend/src/modules/equip/equip.service.ts:59`
+- upsertCategory() — `wisal-backend/src/modules/equip/equip.service.ts:76`
+- adminListProducts() — `wisal-backend/src/modules/equip/equip.service.ts:477`
 - check() — `wisal-backend/src/modules/authz/authz.service.ts:34`
-- updateProduct() — `wisal-backend/src/modules/equip/equip.service.ts:277`
+- updateProduct() — `wisal-backend/src/modules/equip/equip.service.ts:299`
 - templateCsv() — `wisal-backend/src/modules/equip/equip.import.ts:21`
 - importCatalog() — `wisal-backend/src/modules/equip/equip.import.ts:45`
-- verifyResale() — `wisal-backend/src/modules/equip/equip.service.ts:429`
-- createResaleForPractitioner() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:89`
-- submitResaleByStaff() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:106`
-- trashEquipProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:52`
-- restoreEquipProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:62`
+- verifyResale() — `wisal-backend/src/modules/equip/equip.service.ts:451`
+- createResaleForPractitioner() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:90`
+- submitResaleByStaff() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:107`
+- trashEquipProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:53`
+- restoreEquipProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:63`
 
 ## Tables et relations
 
-- products — `wisal-backend/src/db/schema.ts:784`
-- product_photos — `wisal-backend/src/db/schema.ts:832`
+- products — `wisal-backend/src/db/schema.ts:787`
+- product_photos — `wisal-backend/src/db/schema.ts:835`
 
 Clés étrangères :
 
@@ -136,6 +139,7 @@ Clés étrangères :
 
 - API `wisal-backend/tests/acces-croise.test.ts`
 - API `wisal-backend/tests/accords-suites.test.ts`
+- API `wisal-backend/tests/accords-tous-chemins.test.ts`
 - API `wisal-backend/tests/admin-crud-2.test.ts`
 - API `wisal-backend/tests/annonce-au-nom-de.test.ts`
 - API `wisal-backend/tests/annonces-moderation.test.ts`
@@ -144,8 +148,10 @@ Clés étrangères :
 - API `wisal-backend/tests/argent-paiements.test.ts`
 - API `wisal-backend/tests/authz.test.ts`
 - API `wisal-backend/tests/backlog-final.test.ts`
+- API `wisal-backend/tests/carte-coupee.test.ts`
 - API `wisal-backend/tests/champs-effaces.test.ts`
 - API `wisal-backend/tests/compte-photos.test.ts`
+- API `wisal-backend/tests/confiance.test.ts`
 - API `wisal-backend/tests/demo-data.test.ts`
 - API `wisal-backend/tests/equip.test.ts`
 - API `wisal-backend/tests/espace-annonces.test.ts`
@@ -158,6 +164,7 @@ Clés étrangères :
 - API `wisal-backend/tests/requetes-paralleles.test.ts`
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
+- API `wisal-backend/tests/routes-publiques-sensibles.test.ts`
 - API `wisal-backend/tests/seo-categories.test.ts`
 - API `wisal-backend/tests/session-panne.test.ts`
 - API `wisal-backend/tests/supply-payments.test.ts`
@@ -179,6 +186,7 @@ Clés étrangères :
 - site `wisal-front/src/components/consents/accords.test.tsx`
 - site `wisal-front/src/components/forms/form.test.tsx`
 - site `wisal-front/src/components/forms/saisie-gardee.test.tsx`
+- site `wisal-front/src/components/introuvable.test.tsx`
 - site `wisal-front/src/components/publish/envoi-photo.test.tsx`
 - site `wisal-front/src/lib/__tests__/filtre-invalide.test.ts`
 - site `wisal-front/src/lib/__tests__/metadonnees-listes.test.ts`
@@ -186,6 +194,7 @@ Clés étrangères :
 - site `wisal-front/src/lib/__tests__/page-deplacee.test.ts`
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
+- site `wisal-front/src/lib/__tests__/sans-photo.test.tsx`
 - site `wisal-front/src/lib/__tests__/visiteur-panne.test.tsx`
 - site `wisal-front/src/lib/equip/__tests__/compare-store.test.ts`
 
