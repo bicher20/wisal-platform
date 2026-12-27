@@ -14,7 +14,19 @@
 | wisal-Deploy | `726148e` | `2286f8e` | #22 |
 | wisal-platform | `da4efc0` | cette PR | ce dossier |
 
-La PR #91 a reçu ensuite `3729f3f` et `dd4d2e1`, qui corrigent seulement les outils de mesure.
+La PR #91 a reçu ensuite `3729f3f` et `dd4d2e1` (outils de mesure), `379a945` (dix crédits offerts) et `1b0c572` : les lignes d'historique écrites ensemble portaient la même heure et pouvaient s'afficher dans le désordre. Trouvé par un échec de la CI, corrigé avec un essai qui échoue sans la correction. Le site a reçu `dd977c0` (message quand les crédits manquent).
+
+Après fusion de l'API, les parcours du site et de l'admin ont été rejoués avec elle avant leur propre fusion : verts.
+
+### Versions fusionnées
+| Dépôt | `main` | Contrôles GitHub sur `main` |
+|---|---|---|
+| wisal-backend | `e6f0343`, puis `9e004aa` (parcours obligatoires, sans changement de l'API) | Verts sur `e6f0343` ; #92 verte avant fusion |
+| wisal-front | `38a235e` | Verts |
+| wisal-admin | `29e3551` | Verts |
+| wisal-Deploy | `1489a9e`, puis `a676db1` (versions de recette) | Verts sur `1489a9e` ; #23 verte avant fusion |
+
+Ces versions ont aussi démarré ensemble avec les images et le Compose de production, sur un poste, avec des comptes fictifs : tous les services sains, toutes les migrations appliquées sur une base déjà remplie, paiement par carte coupé. **Ce n'est pas un vrai serveur** : ni certificats publics, ni e-mails réels.
 
 ## 2. Essais automatiques
 
@@ -64,7 +76,7 @@ Deux agents qui n'avaient rien écrit ont relu l'API, puis le site et l'admin.
 | 15 | Routes publiques sensibles | Corrigé : limites par adresse |
 | 16 | Limites sans bloquer les lectures | Corrigé. Vérifié : vingt-quatre ouvertures à la suite dans l'admin, aucun blocage |
 
-**Accords.** Chaque formulaire a été vérifié. Un écart reste, volontairement non modifié : la CVthèque ([`RESTE_A_FAIRE.md`](RESTE_A_FAIRE.md)).
+**Accords.** Chaque formulaire a été vérifié. Une exception, décidée par le responsable le 27/12/2026 : la CVthèque ([`RESTE_A_FAIRE.md`](RESTE_A_FAIRE.md)). Essai : dix CV ouverts, le onzième refusé sans rien révéler, puis ouvert après l'ajout d'un pack.
 
 ## 5. Performance
 

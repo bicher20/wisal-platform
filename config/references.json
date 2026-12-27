@@ -98,7 +98,7 @@
  "docs/architecture/BACKEND_ARCHITECTURE.md": {
   "wisal-backend/src/app.ts": [
    {
-    "ligne": 68,
+    "ligne": 69,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -108,7 +108,7 @@
     ]
    },
    {
-    "ligne": 136,
+    "ligne": 137,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -118,7 +118,7 @@
     ]
    },
    {
-    "ligne": 103,
+    "ligne": 104,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -128,7 +128,7 @@
     ]
    },
    {
-    "ligne": 127,
+    "ligne": 128,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -138,7 +138,7 @@
     ]
    },
    {
-    "ligne": 129,
+    "ligne": 130,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -148,7 +148,7 @@
     ]
    },
    {
-    "ligne": 131,
+    "ligne": 132,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -158,7 +158,7 @@
     ]
    },
    {
-    "ligne": 132,
+    "ligne": 133,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -168,7 +168,7 @@
     ]
    },
    {
-    "ligne": 134,
+    "ligne": 135,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -180,7 +180,7 @@
   ],
   "wisal-backend/src/config/env.schema.ts": [
    {
-    "ligne": 100,
+    "ligne": 107,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -190,7 +190,7 @@
     ]
    },
    {
-    "ligne": 72,
+    "ligne": 79,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -200,7 +200,7 @@
     ]
    },
    {
-    "ligne": 82,
+    "ligne": 89,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -236,7 +236,7 @@
   ],
   "wisal-backend/src/modules/payments/cmi.ts": [
    {
-    "ligne": 59,
+    "ligne": 60,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -284,7 +284,7 @@
   ],
   "wisal-backend/src/worker.jobs.ts": [
    {
-    "ligne": 58,
+    "ligne": 59,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -294,7 +294,7 @@
     ]
    },
    {
-    "ligne": 58,
+    "ligne": 59,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -320,19 +320,19 @@
  "docs/architecture/CROSS_REPOSITORY_ARCHITECTURE.md": {
   "wisal-admin/src/app/(admin)/crm/page.tsx": [
    {
-    "ligne": 1,
+    "ligne": 170,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
-     "(début)",
-     "'use client';",
-     "import { DndContext, PointerSensor, KeyboardSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';"
+     "}",
+     "export default function Page() {",
+     "return ("
     ]
    }
   ],
   "wisal-backend/src/app.ts": [
    {
-    "ligne": 138,
+    "ligne": 139,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -356,7 +356,7 @@
   ],
   "wisal-backend/src/modules/leads/leads.service.ts": [
    {
-    "ligne": 237,
+    "ligne": 264,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -548,7 +548,7 @@
  "docs/architecture/INFRASTRUCTURE_ARCHITECTURE.md": {
   "wisal-Deploy/dokploy/docker-compose.yml": [
    {
-    "ligne": 138,
+    "ligne": 141,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -558,7 +558,7 @@
     ]
    },
    {
-    "ligne": 168,
+    "ligne": 171,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -568,7 +568,7 @@
     ]
    },
    {
-    "ligne": 190,
+    "ligne": 193,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -578,7 +578,7 @@
     ]
    },
    {
-    "ligne": 232,
+    "ligne": 235,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -588,7 +588,7 @@
     ]
    },
    {
-    "ligne": 260,
+    "ligne": 263,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -598,7 +598,7 @@
     ]
    },
    {
-    "ligne": 316,
+    "ligne": 319,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -608,7 +608,7 @@
     ]
    },
    {
-    "ligne": 355,
+    "ligne": 358,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -618,7 +618,7 @@
     ]
    },
    {
-    "ligne": 399,
+    "ligne": 402,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -628,7 +628,7 @@
     ]
    },
    {
-    "ligne": 448,
+    "ligne": 451,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -638,7 +638,7 @@
     ]
    },
    {
-    "ligne": 577,
+    "ligne": 580,
     "exemplaires": 2,
     "avant": 1,
     "extrait": [
@@ -648,7 +648,7 @@
     ]
    },
    {
-    "ligne": 503,
+    "ligne": 506,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -668,7 +668,7 @@
     ]
    },
    {
-    "ligne": 623,
+    "ligne": 626,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -678,7 +678,7 @@
     ]
    },
    {
-    "ligne": 298,
+    "ligne": 301,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -688,7 +688,7 @@
     ]
    },
    {
-    "ligne": 306,
+    "ligne": 309,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -698,7 +698,7 @@
     ]
    },
    {
-    "ligne": 307,
+    "ligne": 310,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -708,7 +708,7 @@
     ]
    },
    {
-    "ligne": 355,
+    "ligne": 358,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -758,7 +758,7 @@
   ],
   "wisal-backend/src/modules/leads/leads.jobs.ts": [
    {
-    "ligne": 27,
+    "ligne": 28,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -770,7 +770,7 @@
   ],
   "wisal-backend/src/modules/leads/leads.service.ts": [
    {
-    "ligne": 360,
+    "ligne": 394,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -794,7 +794,7 @@
   ],
   "wisal-backend/src/shared/middlewares/rateLimit.ts": [
    {
-    "ligne": 11,
+    "ligne": 12,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -842,7 +842,7 @@
  "docs/impact/RISK_REGISTER.md": {
   "wisal-Deploy/docs/09-deploiement.md": [
    {
-    "ligne": 1073,
+    "ligne": 1075,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -854,7 +854,7 @@
   ],
   "wisal-Deploy/dokploy/docker-compose.yml": [
    {
-    "ligne": 298,
+    "ligne": 301,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -880,7 +880,7 @@
   ],
   "wisal-backend/src/db/schema.ts": [
    {
-    "ligne": 501,
+    "ligne": 514,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -916,7 +916,7 @@
   ],
   "wisal-backend/src/modules/leads/leads.jobs.ts": [
    {
-    "ligne": 18,
+    "ligne": 19,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -940,7 +940,7 @@
   ],
   "wisal-backend/src/shared/middlewares/rateLimit.ts": [
    {
-    "ligne": 11,
+    "ligne": 12,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -990,7 +990,7 @@
   ],
   "wisal-backend/src/config/env.schema.ts": [
    {
-    "ligne": 73,
+    "ligne": 80,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1094,12 +1094,12 @@
   ],
   "wisal-backend/src/shared/middlewares/rateLimit.ts": [
    {
-    "ligne": 154,
+    "ligne": 192,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
      "}",
-     "export const globalLimiter = createGlobalLimiter();",
+     "export const globalLimiter = createGlobalLimiter(GLOBAL_WRITES, undefined, undefined, GLOBAL_READS);",
      "/** Estimation de valeur d'un cabinet (Transfer) : limite dédiée, indépendante de la connexion. */"
     ]
    }
@@ -1142,7 +1142,7 @@
   ],
   "wisal-Deploy/docs/09-deploiement.md": [
    {
-    "ligne": 1101,
+    "ligne": 1103,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1154,7 +1154,7 @@
   ],
   "wisal-Deploy/dokploy/docker-compose.yml": [
    {
-    "ligne": 277,
+    "ligne": 280,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1230,7 +1230,7 @@
     ]
    },
    {
-    "ligne": 263,
+    "ligne": 266,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1338,7 +1338,7 @@
   ],
   "wisal-backend/src/app.ts": [
    {
-    "ligne": 136,
+    "ligne": 137,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1348,7 +1348,7 @@
     ]
    },
    {
-    "ligne": 162,
+    "ligne": 164,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1420,7 +1420,7 @@
   ],
   "wisal-Deploy/dokploy/docker-compose.yml": [
    {
-    "ligne": 138,
+    "ligne": 141,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1430,7 +1430,7 @@
     ]
    },
    {
-    "ligne": 232,
+    "ligne": 235,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -1440,7 +1440,7 @@
     ]
    },
    {
-    "ligne": 503,
+    "ligne": 506,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [

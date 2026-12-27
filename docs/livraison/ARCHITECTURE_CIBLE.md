@@ -46,7 +46,7 @@ flowchart LR
 - Un accord = une personne, un partenaire nommé, une demande, un texte versionné, une date. Il se retire.
 - Un visiteur qui utilise l'adresse d'un compte ne donne et ne retire rien au nom du titulaire.
 - Le cédant d'un cabinet ne lit le nom et le message du repreneur qu'avec son accord.
-- **Exception à trancher : la CVthèque** (voir [`RESTE_A_FAIRE.md`](RESTE_A_FAIRE.md)).
+- **Exception assumée : la CVthèque** (décision du 27/12/2026). Le candidat choisit d'être visible ; un crédit ouvre ses coordonnées et son CV à un recruteur ; il voit qui l'a débloqué. Dix crédits offerts, puis pack ou contact avec l'équipe.
 
 ## 6. Médias
 Une seule médiathèque. `sharp` produit les largeurs 480, 960 et 1 600 en AVIF et WebP. Le studio visuel passe par une abstraction de fournisseur : `factice` en essai, `sdcpp` en local, autre moteur possible sans toucher au module. Une image créée par IA porte son origine et attend une validation humaine.

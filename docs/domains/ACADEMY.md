@@ -1,12 +1,12 @@
 # Domaine : Academy et formation
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/admin/academy` ; modules `academy`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 27 routes (3 d'administration), 3 tables propres, 38 pages du site, 1 écrans d'admin, 2 tâches, 22 fichiers de tests d'API/e2e.
+- 27 routes (3 d'administration), 3 tables propres, 39 pages du site, 1 écrans d'admin, 2 tâches, 23 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : academy_registrations, academy_sessions, leads, payment_events, payments, consent_texts, lead_events, partners, lead_consents, lead_routing_rules, audit_logs, staff_notifications, notifications, academy_courses, tag_links.
 
 ## Pages du site
@@ -39,6 +39,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/
 - `/espace/pro/demandes` — `wisal-front/src/app/espace/pro/demandes/page.tsx`
 - `/espace/pro` — `wisal-front/src/app/espace/pro/page.tsx`
 - `/espace/projets/[id]` — `wisal-front/src/app/espace/projets/[id]/page.tsx`
+- `/espace/projets/demandes/[id]` — `wisal-front/src/app/espace/projets/demandes/[id]/page.tsx`
 - `/espace/projets` — `wisal-front/src/app/espace/projets/page.tsx`
 - `/finance/demande` — `wisal-front/src/app/finance/demande/page.tsx`
 - `/finance` — `wisal-front/src/app/finance/page.tsx`
@@ -113,7 +114,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/
 - registerToSession() — `wisal-backend/src/modules/academy/academy.service.ts:554`
 - enrollElearning() — `wisal-backend/src/modules/academy/academy.service.ts:592`
 - payRegistration() — `wisal-backend/src/modules/academy/academy.service.ts:624`
-- myRegistrations() — `wisal-backend/src/modules/academy/academy.service.ts:890`
+- myRegistrations() — `wisal-backend/src/modules/academy/academy.service.ts:891`
 - setRegistrationStatus() — `wisal-backend/src/modules/academy/academy.service.ts:791`
 - myTrainingOrganizations() — `wisal-backend/src/modules/academy/academy.service.ts:56`
 - myCourses() — `wisal-backend/src/modules/academy/academy.service.ts:148`
@@ -129,10 +130,10 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/academy`, `/api/
 - updateSession() — `wisal-backend/src/modules/academy/academy.service.ts:207`
 - cancelSession() — `wisal-backend/src/modules/academy/academy.service.ts:313`
 - sessionRegistrations() — `wisal-backend/src/modules/academy/academy.service.ts:849`
-- sessionRegistrationsCsv() — `wisal-backend/src/modules/academy/academy.service.ts:879`
-- listForReview() — `wisal-backend/src/modules/academy/academy.service.ts:919`
-- listSessionsForAdmin() — `wisal-backend/src/modules/academy/academy.service.ts:1037`
-- decide() — `wisal-backend/src/modules/academy/academy.service.ts:933`
+- sessionRegistrationsCsv() — `wisal-backend/src/modules/academy/academy.service.ts:880`
+- listForReview() — `wisal-backend/src/modules/academy/academy.service.ts:920`
+- listSessionsForAdmin() — `wisal-backend/src/modules/academy/academy.service.ts:1038`
+- decide() — `wisal-backend/src/modules/academy/academy.service.ts:934`
 
 ## Tables et relations
 
@@ -155,12 +156,12 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `academy-reminders` (pattern: '5 * * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:68`
-- `payments-expire` (every: 10 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:80`
+- `academy-reminders` (pattern: '5 * * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:70`
+- `payments-expire` (every: 10 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:82`
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:260`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:263`), PostgreSQL, Redis, OpenFGA.
 - Écritures suivies d'une revalidation du cache du site (`revalidateOnWrite`).
 
 ## Tests
@@ -180,6 +181,7 @@ Clés étrangères :
 - API `wisal-backend/tests/identite-verifiee.test.ts`
 - API `wisal-backend/tests/reunion-lots.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
+- API `wisal-backend/tests/securite-accords.test.ts`
 - API `wisal-backend/tests/seo-categories.test.ts`
 - API `wisal-backend/tests/tags.test.ts`
 - API `wisal-backend/tests/taxonomy.test.ts`

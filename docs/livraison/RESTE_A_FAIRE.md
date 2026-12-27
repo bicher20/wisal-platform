@@ -4,11 +4,18 @@ Mis à jour le 27/12/2026. Criticité : **P0** bloque la mise en production, **P
 
 ## 1. Décisions du responsable
 
+Prises par Marouane le 27/12/2026 :
+
+| Sujet | Décision | État |
+|---|---|---|
+| CVthèque | **10 crédits offerts** à l'inscription, 1 crédit par CV. Au-delà : achat d'un pack, ou contact avec l'équipe. Pas d'accord candidat par candidat : le candidat choisit lui-même d'être visible, et voit qui l'a débloqué | Fait (API #91, site #52). Exception assumée à « un accord par partenaire » |
+| Images d'ambiance | Les cinq images sont acceptées, avec l'étiquette « Illustration » | Clos. De vraies photos restent préférables |
+| Juridique, dont la mesure d'audience | Validé, d'après le responsable. Aucun document n'a été versé au dépôt | Clos côté décision |
+
+Encore ouverte :
+
 | Sujet | Criticité | Pourquoi | Recommandation | Clos quand |
 |---|---|---|---|---|
-| **CVthèque** | P1 | Un candidat « visible » ouvre nom, téléphone et CV à tout recruteur payant, sans accord pour lui, et sans retour en arrière. C'est la décision du 23/12, mais elle contredit la règle « un accord par partenaire » | Le recruteur envoie une demande nommée ; le candidat accepte ou refuse ; le retrait referme l'accès | Une réponse écrite, puis environ un lot API et site |
-| Images d'ambiance | P1 | Créées par IA, étiquetées « Illustration ». Une validation humaine est obligatoire | Les regarder dans la PR du site ; remplacer par de vraies photos dès que possible | Accord dans la PR |
-| Lieu et durée de la mesure d'audience | P1 | Page légale : serveur dans l'Union européenne, 25 mois. Un ancien document disait autre chose | Faire valider par ALL MEDICAL avec la déclaration CNDP | Validation écrite |
 | Réponse « sous 2 h ouvrées » | P2 | Promesse affichée, désormais mesurée par le CRM | La retirer si le délai réel ne la tient pas en recette | Un mois de mesures |
 
 ## 2. Bloqué par un élément extérieur
@@ -19,16 +26,15 @@ Mis à jour le 27/12/2026. Criticité : **P0** bloque la mise en production, **P
 | **Serveur** | P0 | Un serveur dédié et son adresse | Responsable | `wisal-doctor` affiche WISAL PRÊT |
 | **E-mails réels** | P0 | Compte Resend et sa clé, saisie par le responsable | Responsable | E-mail d'essai reçu en recette |
 | Sauvegarde externe | P0 | Espace de stockage hors du serveur | Responsable | Restauration réussie depuis cette copie |
-| Relecture juridique | P0 | Avis d'un avocat, ICE, IF, récépissés CNDP | ALL MEDICAL | Textes validés et publiés |
+| Mentions légales à remplir | P0 | Textes validés d'après le responsable. Restent l'ICE, l'IF et les numéros de récépissé CNDP à saisir dans l'admin | ALL MEDICAL | Mentions complètes et publiées |
 | Photos réelles | P1 | Annonces, produits, réalisations, équipe | Annonceurs, équipe | Données d'exemple supprimées |
 
-## 3. À faire après la fusion des PR
+## 3. Avant la mise en production
 
 | Sujet | Criticité | Détail |
 |---|---|---|
-| Parcours Chrome obligatoires | P1, **avant le 04/01/2027** | Dans `wisal-backend/e2e/parcours/accords.mjs`, passer `projets`, `choix` et `choixEquipe` à `exige: true`. Après cette date, la CI de l'API échoue si ce n'est pas fait |
-| Versions de recette | P1 | `versions.sh proposer --recette`, puis `publier --recette` |
-| Références de `wisal-platform` | P1 | Pointeurs vers les commits de `main` |
+| Installer la recette | P0 | Dès qu'un serveur existe : procédure de `wisal-Deploy/docs/09-deploiement.md` |
+| Choisir la version de production | P0 | `versions.sh proposer --depuis-recette`, une fois la recette validée. `versions.env` désigne encore une ancienne version |
 
 ## 4. Produit
 

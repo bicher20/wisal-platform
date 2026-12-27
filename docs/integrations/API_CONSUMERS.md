@@ -1,12 +1,12 @@
 # Consommateurs de l'API (site et admin)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité du rattachement (VERIFIED : chemin littéral et méthode connue, route choisie selon l'ordre d'Express ; INFERRED : chemin calculé ou méthode dynamique ; NON_APPEL : simple mention).
 
 ## wisal-front
 
-333 appels : 255 VERIFIED, 77 INFERRED, 0 UNKNOWN, 1 NON_APPEL.
+344 appels : 264 VERIFIED, 77 INFERRED, 0 UNKNOWN, 3 NON_APPEL.
 
 | Fiabilité | Méthode | Chemin appelé | Route(s) | Source |
 |---|---|---|---|---|
@@ -40,8 +40,8 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | INFERRED | ? | `/api/transfer/my-listings/:p` | PATCH /api/transfer/my-listings/:id, DELETE /api/transfer/my-listings/:id | `wisal-front/src/app/espace/cessions/[id]/page.tsx:93` |
 | VERIFIED | POST | `/api/transfer/my-listings/:p/submit` | POST /api/transfer/my-listings/:id/submit | `wisal-front/src/app/espace/cessions/[id]/page.tsx:108` |
 | INFERRED | ? | `/api/transfer/my-listings/:p` | PATCH /api/transfer/my-listings/:id, DELETE /api/transfer/my-listings/:id | `wisal-front/src/app/espace/cessions/[id]/page.tsx:208` |
-| VERIFIED | GET | `/api/transfer/my-access-requests` | GET /api/transfer/my-access-requests | `wisal-front/src/app/espace/cessions/demandes/page.tsx:48` |
-| VERIFIED | POST | `/api/transfer/my-listings/:p/access-requests/:p` | POST /api/transfer/my-listings/:id/access-requests/:requestId | `wisal-front/src/app/espace/cessions/demandes/page.tsx:51` |
+| VERIFIED | GET | `/api/transfer/my-access-requests` | GET /api/transfer/my-access-requests | `wisal-front/src/app/espace/cessions/demandes/page.tsx:50` |
+| VERIFIED | POST | `/api/transfer/my-listings/:p/access-requests/:p` | POST /api/transfer/my-listings/:id/access-requests/:requestId | `wisal-front/src/app/espace/cessions/demandes/page.tsx:53` |
 | VERIFIED | GET | `/api/transfer/my-listings` | GET /api/transfer/my-listings | `wisal-front/src/app/espace/cessions/page.tsx:33` |
 | VERIFIED | GET | `/api/transfer/meta` | GET /api/transfer/meta | `wisal-front/src/app/espace/cessions/page.tsx:34` |
 | INFERRED | ? | `/api/transfer/my-listings` | GET /api/transfer/my-listings, POST /api/transfer/my-listings | `wisal-front/src/app/espace/cessions/page.tsx:35` |
@@ -66,9 +66,10 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | INFERRED | ? | `/api/chat/:p/messages` | POST /api/chat/:id/messages | `wisal-front/src/app/espace/messages/[id]/thread.tsx:30` |
 | VERIFIED | GET | `/api/chat` | GET /api/chat | `wisal-front/src/app/espace/messages/page.tsx:25` |
 | VERIFIED | POST | `/api/chat` | POST /api/chat | `wisal-front/src/app/espace/messages/page.tsx:69` |
-| VERIFIED | GET | `/api/leads/mine` | GET /api/leads/mine | `wisal-front/src/app/espace/page.tsx:17` |
-| VERIFIED | GET | `/api/favorites` | GET /api/favorites | `wisal-front/src/app/espace/page.tsx:18` |
-| VERIFIED | GET | `/api/chat/unread` | GET /api/chat/unread | `wisal-front/src/app/espace/page.tsx:19` |
+| VERIFIED | GET | `/api/leads/mine` | GET /api/leads/mine | `wisal-front/src/app/espace/page.tsx:33` |
+| VERIFIED | GET | `/api/chat/unread` | GET /api/chat/unread | `wisal-front/src/app/espace/page.tsx:34` |
+| VERIFIED | GET | `/api/pros/me/requests` | GET /api/pros/me/requests | `wisal-front/src/app/espace/page.tsx:35` |
+| VERIFIED | GET | `/api/projects/mine` | GET /api/projects/mine | `wisal-front/src/app/espace/page.tsx:36` |
 | VERIFIED | GET | `/api/account/sessions` | GET /api/account/sessions | `wisal-front/src/app/espace/profil/page.tsx:50` |
 | VERIFIED | PATCH | `/api/account/profile` | PATCH /api/account/profile | `wisal-front/src/app/espace/profil/page.tsx:53` |
 | VERIFIED | POST | `/api/account/password` | POST /api/account/password | `wisal-front/src/app/espace/profil/page.tsx:67` |
@@ -84,7 +85,7 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | INFERRED | ? | `/api/academy/courses/:p/enroll` | POST /api/academy/courses/:id/enroll | `wisal-front/src/components/academy/sessions-panel.tsx:57` |
 | VERIFIED | POST | `/api/academy/registrations/:p/pay` | POST /api/academy/registrations/:id/pay | `wisal-front/src/components/academy/sessions-panel.tsx:77` |
 | VERIFIED | POST | `/api/academy/registrations/:p/cancel` | POST /api/academy/registrations/:id/cancel | `wisal-front/src/components/academy/sessions-panel.tsx:82` |
-| VERIFIED | GET | `/api/chat/unread` | GET /api/chat/unread | `wisal-front/src/components/account/account-shell.tsx:61` |
+| VERIFIED | GET | `/api/chat/unread` | GET /api/chat/unread | `wisal-front/src/components/account/account-shell.tsx:76` |
 | VERIFIED | POST | `/api/invitations/view` | POST /api/invitations/view | `wisal-front/src/components/account/invitation.tsx:40` |
 | VERIFIED | POST | `/api/invitations/accept` | POST /api/invitations/accept | `wisal-front/src/components/account/invitation.tsx:53` |
 | VERIFIED | GET | `/api/account/notification-preferences` | GET /api/account/notification-preferences | `wisal-front/src/components/account/notification-preferences.tsx:40` |
@@ -111,11 +112,15 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | INFERRED | ? | `/api/auth/resend-verification` | POST /api/auth/resend-verification | `wisal-front/src/components/auth/login-flow.tsx:179` |
 | INFERRED | ? | `/api/auth/login/resend` | POST /api/auth/login/resend | `wisal-front/src/components/auth/login-flow.tsx:179` |
 | VERIFIED | POST | `/api/auth/login` | POST /api/auth/login | `wisal-front/src/components/auth/login-flow.tsx:206` |
-| VERIFIED | POST | `/api/auth/verify-email` | POST /api/auth/verify-email | `wisal-front/src/components/auth/register-flow.tsx:124` |
-| VERIFIED | POST | `/api/auth/resend-verification` | POST /api/auth/resend-verification | `wisal-front/src/components/auth/register-flow.tsx:138` |
-| VERIFIED | POST | `/api/auth/google` | POST /api/auth/google | `wisal-front/src/components/auth/register-flow.tsx:150` |
-| VERIFIED | POST | `/api/auth/register` | POST /api/auth/register | `wisal-front/src/components/auth/register-flow.tsx:164` |
+| VERIFIED | POST | `/api/auth/verify-email` | POST /api/auth/verify-email | `wisal-front/src/components/auth/register-flow.tsx:140` |
+| VERIFIED | POST | `/api/auth/resend-verification` | POST /api/auth/resend-verification | `wisal-front/src/components/auth/register-flow.tsx:154` |
+| VERIFIED | POST | `/api/auth/google` | POST /api/auth/google | `wisal-front/src/components/auth/register-flow.tsx:166` |
+| VERIFIED | POST | `/api/auth/register` | POST /api/auth/register | `wisal-front/src/components/auth/register-flow.tsx:181` |
 | VERIFIED | POST | `/api/auth/accept-terms` | POST /api/auth/accept-terms | `wisal-front/src/components/auth/terms-acceptance.tsx:54` |
+| VERIFIED | GET | `/api/projects/mine` | GET /api/projects/mine | `wisal-front/src/components/cabinet/demandes-libres.tsx:19` |
+| VERIFIED | GET | `/api/projects/mine/:p` | GET /api/projects/mine/:id | `wisal-front/src/components/cabinet/page-projet.tsx:45` |
+| VERIFIED | GET | `/api/cabinet-projects/:p/candidates` | GET /api/cabinet-projects/:id/candidates | `wisal-front/src/components/cabinet/rattacher-demarche.tsx:47` |
+| VERIFIED | POST | `/api/career/assist` | POST /api/career/assist | `wisal-front/src/components/career/accompagnement.tsx:26` |
 | VERIFIED | GET | `/api/career/jobs/:p/my-application` | GET /api/career/jobs/:id/my-application | `wisal-front/src/components/career/apply-panel.tsx:52` |
 | VERIFIED | GET | `/api/career/profile` | GET /api/career/profile | `wisal-front/src/components/career/apply-panel.tsx:53` |
 | VERIFIED | POST | `/api/career/jobs/:p/apply` | POST /api/career/jobs/:id/apply | `wisal-front/src/components/career/apply-panel.tsx:63` |
@@ -123,13 +128,14 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/career/candidates` | GET /api/career/candidates | `wisal-front/src/components/career/espace/cvtheque.tsx:40` |
 | VERIFIED | GET | `/api/career/candidates/:p` | GET /api/career/candidates/:id | `wisal-front/src/components/career/espace/cvtheque.tsx:136` |
 | VERIFIED | POST | `/api/career/candidates/:p/unlock` | POST /api/career/candidates/:id/unlock | `wisal-front/src/components/career/espace/cvtheque.tsx:138` |
-| VERIFIED | GET | `/api/career/candidates/:p/cv-link` | GET /api/career/candidates/:id/cv-link | `wisal-front/src/components/career/espace/cvtheque.tsx:182` |
-| VERIFIED | GET | `/api/career/profile` | GET /api/career/profile | `wisal-front/src/components/career/espace/hub.tsx:19` |
-| VERIFIED | GET | `/api/career/applications` | GET /api/career/applications | `wisal-front/src/components/career/espace/hub.tsx:20` |
-| VERIFIED | GET | `/api/career/my-jobs` | GET /api/career/my-jobs | `wisal-front/src/components/career/espace/hub.tsx:21` |
-| VERIFIED | PATCH | `/api/career/my-jobs/:p` | PATCH /api/career/my-jobs/:id | `wisal-front/src/components/career/espace/job-form.tsx:132` |
-| VERIFIED | POST | `/api/career/my-jobs` | POST /api/career/my-jobs | `wisal-front/src/components/career/espace/job-form.tsx:133` |
-| VERIFIED | POST | `/api/career/my-jobs/:p/submit` | POST /api/career/my-jobs/:id/submit | `wisal-front/src/components/career/espace/job-form.tsx:134` |
+| VERIFIED | GET | `/api/career/candidates/:p/cv-link` | GET /api/career/candidates/:id/cv-link | `wisal-front/src/components/career/espace/cvtheque.tsx:183` |
+| VERIFIED | GET | `/api/career/profile` | GET /api/career/profile | `wisal-front/src/components/career/espace/hub.tsx:20` |
+| VERIFIED | GET | `/api/career/applications` | GET /api/career/applications | `wisal-front/src/components/career/espace/hub.tsx:21` |
+| VERIFIED | GET | `/api/career/my-jobs` | GET /api/career/my-jobs | `wisal-front/src/components/career/espace/hub.tsx:22` |
+| VERIFIED | PATCH | `/api/career/my-jobs/:p` | PATCH /api/career/my-jobs/:id | `wisal-front/src/components/career/espace/job-form.tsx:138` |
+| VERIFIED | POST | `/api/career/my-jobs` | POST /api/career/my-jobs | `wisal-front/src/components/career/espace/job-form.tsx:139` |
+| VERIFIED | POST | `/api/cabinet-projects/:p/items` | POST /api/cabinet-projects/:id/items | `wisal-front/src/components/career/espace/job-form.tsx:141` |
+| VERIFIED | POST | `/api/career/my-jobs/:p/submit` | POST /api/career/my-jobs/:id/submit | `wisal-front/src/components/career/espace/job-form.tsx:142` |
 | VERIFIED | GET | `/api/career/my-jobs/:p/matches` | GET /api/career/my-jobs/:id/matches | `wisal-front/src/components/career/espace/matching.tsx:53` |
 | VERIFIED | GET | `/api/career/recommended-jobs` | GET /api/career/recommended-jobs | `wisal-front/src/components/career/espace/matching.tsx:96` |
 | VERIFIED | GET | `/api/career/applications` | GET /api/career/applications | `wisal-front/src/components/career/espace/my-applications.tsx:21` |
@@ -139,25 +145,25 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | DELETE | `/api/career/profile/cv` | DELETE /api/career/profile/cv | `wisal-front/src/components/career/espace/profile-editor.tsx:102` |
 | VERIFIED | GET | `/api/career/profile/cv/link` | GET /api/career/profile/cv/link | `wisal-front/src/components/career/espace/profile-editor.tsx:108` |
 | VERIFIED | PUT | `/api/career/profile` | PUT /api/career/profile | `wisal-front/src/components/career/espace/profile-editor.tsx:166` |
-| VERIFIED | GET | `/api/career/profile/unlocks` | GET /api/career/profile/unlocks | `wisal-front/src/components/career/espace/profile-editor.tsx:350` |
-| VERIFIED | GET | `/api/career/my-jobs` | GET /api/career/my-jobs | `wisal-front/src/components/career/espace/recruiter.tsx:55` |
-| VERIFIED | GET | `/api/career/my-jobs` | GET /api/career/my-jobs | `wisal-front/src/components/career/espace/recruiter.tsx:136` |
-| VERIFIED | GET | `/api/career/my-jobs/:p` | GET /api/career/my-jobs/:id | `wisal-front/src/components/career/espace/recruiter.tsx:138` |
-| VERIFIED | GET | `/api/career/my-jobs/:p/applications` | GET /api/career/my-jobs/:id/applications | `wisal-front/src/components/career/espace/recruiter.tsx:141` |
-| INFERRED | POST | `/api/career/my-jobs/:p/:p` | POST /api/career/my-jobs/:id/submit, POST /api/career/my-jobs/:id/renew, POST /api/career/my-jobs/:id/archive, POST /api/career/my-jobs/:id/republish | `wisal-front/src/components/career/espace/recruiter.tsx:144` |
-| INFERRED | ? | `/api/career/my-jobs/:p` | GET /api/career/my-jobs/:id, PATCH /api/career/my-jobs/:id, DELETE /api/career/my-jobs/:id | `wisal-front/src/components/career/espace/recruiter.tsx:184` |
-| VERIFIED | GET | `/api/career/received/:p` | GET /api/career/received/:id | `wisal-front/src/components/career/espace/recruiter.tsx:277` |
-| VERIFIED | POST | `/api/career/received/:p/status` | POST /api/career/received/:id/status | `wisal-front/src/components/career/espace/recruiter.tsx:280` |
-| VERIFIED | GET | `/api/career/received/:p/cv-link` | GET /api/career/received/:id/cv-link | `wisal-front/src/components/career/espace/recruiter.tsx:316` |
+| VERIFIED | GET | `/api/career/profile/unlocks` | GET /api/career/profile/unlocks | `wisal-front/src/components/career/espace/profile-editor.tsx:351` |
+| VERIFIED | GET | `/api/career/my-jobs` | GET /api/career/my-jobs | `wisal-front/src/components/career/espace/recruiter.tsx:45` |
+| VERIFIED | GET | `/api/career/my-jobs` | GET /api/career/my-jobs | `wisal-front/src/components/career/espace/recruiter.tsx:126` |
+| VERIFIED | GET | `/api/career/my-jobs/:p` | GET /api/career/my-jobs/:id | `wisal-front/src/components/career/espace/recruiter.tsx:128` |
+| VERIFIED | GET | `/api/career/my-jobs/:p/applications` | GET /api/career/my-jobs/:id/applications | `wisal-front/src/components/career/espace/recruiter.tsx:131` |
+| INFERRED | POST | `/api/career/my-jobs/:p/:p` | POST /api/career/my-jobs/:id/submit, POST /api/career/my-jobs/:id/renew, POST /api/career/my-jobs/:id/archive, POST /api/career/my-jobs/:id/republish | `wisal-front/src/components/career/espace/recruiter.tsx:134` |
+| INFERRED | ? | `/api/career/my-jobs/:p` | GET /api/career/my-jobs/:id, PATCH /api/career/my-jobs/:id, DELETE /api/career/my-jobs/:id | `wisal-front/src/components/career/espace/recruiter.tsx:174` |
+| VERIFIED | GET | `/api/career/received/:p` | GET /api/career/received/:id | `wisal-front/src/components/career/espace/recruiter.tsx:267` |
+| VERIFIED | POST | `/api/career/received/:p/status` | POST /api/career/received/:id/status | `wisal-front/src/components/career/espace/recruiter.tsx:270` |
+| VERIFIED | GET | `/api/career/received/:p/cv-link` | GET /api/career/received/:id/cv-link | `wisal-front/src/components/career/espace/recruiter.tsx:306` |
 | VERIFIED | GET | `/api/career/meta` | GET /api/career/meta | `wisal-front/src/components/career/espace/use-meta.ts:8` |
 | INFERRED | POST | `/api/consents/link/:p` | POST /api/consents/link/view, POST /api/consents/link/grant, POST /api/consents/link/withdraw | `wisal-front/src/components/consents/lien-accords.tsx:15` |
-| VERIFIED | GET | `/api/projects/mine` | GET /api/projects/mine | `wisal-front/src/components/designbuild/espace/my-projects.tsx:30` |
-| VERIFIED | GET | `/api/projects/mine/:p` | GET /api/projects/mine/:id | `wisal-front/src/components/designbuild/espace/my-projects.tsx:87` |
-| VERIFIED | POST | `/api/projects/mine/:p/documents` | POST /api/projects/mine/:id/documents | `wisal-front/src/components/designbuild/espace/my-projects.tsx:99` |
-| VERIFIED | POST | `/api/projects/mine/:p/cancel` | POST /api/projects/mine/:id/cancel | `wisal-front/src/components/designbuild/espace/my-projects.tsx:108` |
-| VERIFIED | POST | `/api/projects/mine/:p/professionals/:p/consent` | POST /api/projects/mine/:id/professionals/:forwardId/consent | `wisal-front/src/components/designbuild/espace/my-projects.tsx:175` |
-| VERIFIED | DELETE | `/api/projects/mine/:p/professionals/:p/consent` | DELETE /api/projects/mine/:id/professionals/:forwardId/consent | `wisal-front/src/components/designbuild/espace/my-projects.tsx:176` |
-| INFERRED | ? | `/api/projects/mine/:p/documents/:p` | DELETE /api/projects/mine/:id/documents/:docId | `wisal-front/src/components/designbuild/espace/my-projects.tsx:196` |
+| VERIFIED | POST | `/api/projects/mine/:p/choose` | POST /api/projects/mine/:id/choose | `wisal-front/src/components/designbuild/espace/devis-compares.tsx:80` |
+| VERIFIED | GET | `/api/projects/mine/:p` | GET /api/projects/mine/:id | `wisal-front/src/components/designbuild/espace/my-projects.tsx:33` |
+| VERIFIED | POST | `/api/projects/mine/:p/documents` | POST /api/projects/mine/:id/documents | `wisal-front/src/components/designbuild/espace/my-projects.tsx:45` |
+| VERIFIED | POST | `/api/projects/mine/:p/cancel` | POST /api/projects/mine/:id/cancel | `wisal-front/src/components/designbuild/espace/my-projects.tsx:54` |
+| VERIFIED | POST | `/api/projects/mine/:p/professionals/:p/consent` | POST /api/projects/mine/:id/professionals/:forwardId/consent | `wisal-front/src/components/designbuild/espace/my-projects.tsx:105` |
+| VERIFIED | DELETE | `/api/projects/mine/:p/professionals/:p/consent` | DELETE /api/projects/mine/:id/professionals/:forwardId/consent | `wisal-front/src/components/designbuild/espace/my-projects.tsx:106` |
+| INFERRED | ? | `/api/projects/mine/:p/documents/:p` | DELETE /api/projects/mine/:id/documents/:docId | `wisal-front/src/components/designbuild/espace/my-projects.tsx:126` |
 | VERIFIED | GET | `/api/pros/me/requests` | GET /api/pros/me/requests | `wisal-front/src/components/designbuild/espace/pro-requests.tsx:31` |
 | VERIFIED | GET | `/api/pros/me/requests/:p` | GET /api/pros/me/requests/:id | `wisal-front/src/components/designbuild/espace/pro-requests.tsx:77` |
 | INFERRED | ? | `/api/pros/me/requests/:p/documents/:p` | DELETE /api/pros/me/requests/:id/documents/:docId | `wisal-front/src/components/designbuild/espace/pro-requests.tsx:133` |
@@ -171,21 +177,21 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | POST | `/api/pros/me/profiles` | POST /api/pros/me/profiles | `wisal-front/src/components/designbuild/espace/pro-space.tsx:169` |
 | VERIFIED | GET | `/api/pros/meta` | GET /api/pros/meta | `wisal-front/src/components/designbuild/espace/shared.tsx:14` |
 | VERIFIED | GET | `/api/projects/documents/:p/link` | GET /api/projects/documents/:id/link | `wisal-front/src/components/designbuild/espace/shared.tsx:49` |
-| VERIFIED | POST | `/api/projects` | POST /api/projects | `wisal-front/src/components/designbuild/project-form.tsx:67` |
+| VERIFIED | POST | `/api/projects` | POST /api/projects | `wisal-front/src/components/designbuild/project-form.tsx:110` |
 | VERIFIED | POST | `/api/equip/compare` | POST /api/equip/compare | `wisal-front/src/components/equip/compare-view.tsx:28` |
-| VERIFIED | POST | `/api/equip/requests` | POST /api/equip/requests | `wisal-front/src/components/equip/quote-form.tsx:52` |
+| VERIFIED | POST | `/api/equip/requests` | POST /api/equip/requests | `wisal-front/src/components/equip/quote-form.tsx:86` |
 | VERIFIED | GET | `/api/equip/meta` | GET /api/equip/meta | `wisal-front/src/components/espace/resale-form.tsx:64` |
 | VERIFIED | POST | `/api/equip/my-resales` | POST /api/equip/my-resales | `wisal-front/src/components/espace/resale-form.tsx:85` |
 | INFERRED | ? | `/api/equip/my-resales/:p` | GET /api/equip/my-resales/:id, PATCH /api/equip/my-resales/:id, DELETE /api/equip/my-resales/:id | `wisal-front/src/components/espace/resale-form.tsx:86` |
 | VERIFIED | POST | `/api/equip/my-resales/:p/submit` | POST /api/equip/my-resales/:id/submit | `wisal-front/src/components/espace/resale-form.tsx:88` |
-| INFERRED | ? | `/api/equip/my-resales/:p` | GET /api/equip/my-resales/:id, PATCH /api/equip/my-resales/:id, DELETE /api/equip/my-resales/:id | `wisal-front/src/components/espace/resale-form.tsx:166` |
-| VERIFIED | POST | `/api/finance/requests` | POST /api/finance/requests | `wisal-front/src/components/finance/request-flow.tsx:141` |
-| VERIFIED | GET | `/api/finance/documents-checklist` | GET /api/finance/documents-checklist | `wisal-front/src/components/finance/request-flow.tsx:242` |
-| VERIFIED | POST | `/api/immo/listings/:p/contact` | POST /api/immo/listings/:id/contact | `wisal-front/src/components/immo/contact-panel.tsx:35` |
-| VERIFIED | GET | `/api/immo/listings/:p/phone` | GET /api/immo/listings/:id/phone | `wisal-front/src/components/immo/contact-panel.tsx:41` |
-| VERIFIED | GET | `/api/favorites` | GET /api/favorites | `wisal-front/src/components/immo/contact-panel.tsx:101` |
-| INFERRED | ? | `/api/immo/listings/:p/favorite` | POST /api/immo/listings/:id/favorite, DELETE /api/immo/listings/:id/favorite | `wisal-front/src/components/immo/contact-panel.tsx:105` |
-| INFERRED | POST | `/api/immo/listings` | POST /api/immo/listings/:id/report, POST /api/immo/listings/:id/contact, POST /api/immo/listings/:id/favorite | `wisal-front/src/components/immo/contact-panel.tsx:156` |
+| INFERRED | ? | `/api/equip/my-resales/:p` | GET /api/equip/my-resales/:id, PATCH /api/equip/my-resales/:id, DELETE /api/equip/my-resales/:id | `wisal-front/src/components/espace/resale-form.tsx:167` |
+| VERIFIED | POST | `/api/finance/requests` | POST /api/finance/requests | `wisal-front/src/components/finance/request-flow.tsx:146` |
+| VERIFIED | GET | `/api/finance/documents-checklist` | GET /api/finance/documents-checklist | `wisal-front/src/components/finance/request-flow.tsx:255` |
+| VERIFIED | POST | `/api/immo/listings/:p/contact` | POST /api/immo/listings/:id/contact | `wisal-front/src/components/immo/contact-panel.tsx:38` |
+| VERIFIED | GET | `/api/immo/listings/:p/phone` | GET /api/immo/listings/:id/phone | `wisal-front/src/components/immo/contact-panel.tsx:47` |
+| VERIFIED | GET | `/api/favorites` | GET /api/favorites | `wisal-front/src/components/immo/contact-panel.tsx:109` |
+| INFERRED | ? | `/api/immo/listings/:p/favorite` | POST /api/immo/listings/:id/favorite, DELETE /api/immo/listings/:id/favorite | `wisal-front/src/components/immo/contact-panel.tsx:113` |
+| INFERRED | POST | `/api/immo/listings` | POST /api/immo/listings/:id/report, POST /api/immo/listings/:id/contact, POST /api/immo/listings/:id/favorite | `wisal-front/src/components/immo/contact-panel.tsx:164` |
 | INFERRED | ? | `/api/promotions/events` | POST /api/promotions/events | `wisal-front/src/components/immo/featured-beacons.tsx:11` |
 | VERIFIED | POST | `/api/immo/listings/:p/report` | POST /api/immo/listings/:id/report | `wisal-front/src/components/immo/report-button.tsx:35` |
 | VERIFIED | GET | `/api/lab/orders/:p` | GET /api/lab/orders/:id | `wisal-front/src/components/lab/order-detail.tsx:44` |
@@ -199,7 +205,7 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | INFERRED | ? | `/api/lab/orders/:p/messages` | GET /api/lab/orders/:id/messages, POST /api/lab/orders/:id/messages | `wisal-front/src/components/lab/order-detail.tsx:291` |
 | VERIFIED | GET | `/api/lab/labs` | GET /api/lab/labs | `wisal-front/src/components/lab/order-form.tsx:40` |
 | VERIFIED | GET | `/api/lab/orders` | GET /api/lab/orders | `wisal-front/src/components/lab/order-form.tsx:52` |
-| VERIFIED | POST | `/api/lab/orders` | POST /api/lab/orders | `wisal-front/src/components/lab/order-form.tsx:127` |
+| VERIFIED | POST | `/api/lab/orders` | POST /api/lab/orders | `wisal-front/src/components/lab/order-form.tsx:128` |
 | VERIFIED | GET | `/api/lab/my-labs/:p/profile` | GET /api/lab/my-labs/:orgId/profile | `wisal-front/src/components/lab/profile-editor.tsx:98` |
 | VERIFIED | PUT | `/api/lab/my-labs/:p/profile` | PUT /api/lab/my-labs/:orgId/profile | `wisal-front/src/components/lab/profile-editor.tsx:120` |
 | VERIFIED | POST | `/api/lab/my-labs/:p/photos` | POST /api/lab/my-labs/:orgId/photos | `wisal-front/src/components/lab/profile-editor.tsx:135` |
@@ -219,9 +225,9 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | POST | `/api/supply/cart/merge` | POST /api/supply/cart/merge | `wisal-front/src/components/supply/cart-context.tsx:49` |
 | VERIFIED | GET | `/api/supply/cart` | GET /api/supply/cart | `wisal-front/src/components/supply/cart-context.tsx:64` |
 | VERIFIED | POST | `/api/supply/cart/items` | POST /api/supply/cart/items | `wisal-front/src/components/supply/cart-context.tsx:70` |
-| VERIFIED | POST | `/api/supply/quotes` | POST /api/supply/quotes | `wisal-front/src/components/supply/checkout.tsx:29` |
-| VERIFIED | POST | `/api/supply/checkout/totals` | POST /api/supply/checkout/totals | `wisal-front/src/components/supply/checkout.tsx:96` |
-| VERIFIED | POST | `/api/supply/checkout` | POST /api/supply/checkout | `wisal-front/src/components/supply/checkout.tsx:105` |
+| VERIFIED | POST | `/api/supply/quotes` | POST /api/supply/quotes | `wisal-front/src/components/supply/checkout.tsx:31` |
+| VERIFIED | POST | `/api/supply/checkout/totals` | POST /api/supply/checkout/totals | `wisal-front/src/components/supply/checkout.tsx:100` |
+| VERIFIED | POST | `/api/supply/checkout` | POST /api/supply/checkout | `wisal-front/src/components/supply/checkout.tsx:109` |
 | VERIFIED | GET | `/api/supply/orders/:p` | GET /api/supply/orders/:code | `wisal-front/src/components/supply/order-view.tsx:43` |
 | INFERRED | ? | `/api/supply/orders/:p/recu.pdf` | GET /api/supply/orders/:code/recu.pdf | `wisal-front/src/components/supply/order-view.tsx:71` |
 | VERIFIED | GET | `/api/supply/orders/:p` | GET /api/supply/orders/:code | `wisal-front/src/components/supply/order-view.tsx:129` |
@@ -236,17 +242,22 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/transfer/listings/:p/documents` | GET /api/transfer/listings/:id/documents | `wisal-front/src/components/transfer/data-room.tsx:41` |
 | VERIFIED | GET | `/api/transfer/documents/:p/link` | GET /api/transfer/documents/:id/link | `wisal-front/src/components/transfer/data-room.tsx:44` |
 | VERIFIED | GET | `/api/transfer/my-requests` | GET /api/transfer/my-requests | `wisal-front/src/components/transfer/data-room.tsx:55` |
-| VERIFIED | GET | `/api/transfer/listings/:p/documents` | GET /api/transfer/listings/:id/documents | `wisal-front/src/components/transfer/request-panel.tsx:40` |
-| VERIFIED | GET | `/api/transfer/my-requests` | GET /api/transfer/my-requests | `wisal-front/src/components/transfer/request-panel.tsx:49` |
-| VERIFIED | POST | `/api/transfer/listings/:p/access` | POST /api/transfer/listings/:id/access | `wisal-front/src/components/transfer/request-panel.tsx:152` |
-| VERIFIED | POST | `/api/transfer/listings/:p/finance` | POST /api/transfer/listings/:id/finance | `wisal-front/src/components/transfer/request-panel.tsx:248` |
-| VERIFIED | POST | `/api/leads` | POST /api/leads | `wisal-front/src/components/transfer/sell-form.tsx:54` |
+| VERIFIED | GET | `/api/transfer/share-consent` | GET /api/transfer/share-consent | `wisal-front/src/components/transfer/partage-cedant.tsx:21` |
+| VERIFIED | POST | `/api/transfer/my-requests/:p/share` | POST /api/transfer/my-requests/:id/share | `wisal-front/src/components/transfer/partage-cedant.tsx:51` |
+| VERIFIED | DELETE | `/api/transfer/my-requests/:p/share` | DELETE /api/transfer/my-requests/:id/share | `wisal-front/src/components/transfer/partage-cedant.tsx:66` |
+| VERIFIED | GET | `/api/transfer/listings/:p/documents` | GET /api/transfer/listings/:id/documents | `wisal-front/src/components/transfer/request-panel.tsx:44` |
+| VERIFIED | GET | `/api/transfer/my-requests` | GET /api/transfer/my-requests | `wisal-front/src/components/transfer/request-panel.tsx:53` |
+| VERIFIED | POST | `/api/transfer/listings/:p/access` | POST /api/transfer/listings/:id/access | `wisal-front/src/components/transfer/request-panel.tsx:160` |
+| VERIFIED | POST | `/api/transfer/listings/:p/finance` | POST /api/transfer/listings/:id/finance | `wisal-front/src/components/transfer/request-panel.tsx:264` |
+| VERIFIED | POST | `/api/leads` | POST /api/leads | `wisal-front/src/components/transfer/sell-form.tsx:57` |
 | VERIFIED | POST | `/api/transfer/valuation` | POST /api/transfer/valuation | `wisal-front/src/components/transfer/valuation-form.tsx:27` |
 | VERIFIED | GET | `/api/academy/meta` | GET /api/academy/meta | `wisal-front/src/lib/academy/client.ts:10` |
 | VERIFIED | GET | `/api/academy/manage/organizations` | GET /api/academy/manage/organizations | `wisal-front/src/lib/academy/client.ts:16` |
 | VERIFIED | GET | `/api/academy/courses` | GET /api/academy/courses | `wisal-front/src/lib/academy/data.ts:31` |
 | VERIFIED | GET | `/api/academy/courses/:p` | GET /api/academy/courses/:slug | `wisal-front/src/lib/academy/data.ts:52` |
 | VERIFIED | GET | `/api/academy/meta` | GET /api/academy/meta | `wisal-front/src/lib/academy/data.ts:64` |
+| NON_APPEL | ? | `/api/cabinet-projects` |  | `wisal-front/src/lib/cabinet/api.ts:13` |
+| NON_APPEL | ? | `/api/cabinet-projects` |  | `wisal-front/src/lib/cabinet/types.ts:1` |
 | VERIFIED | GET | `/api/career/jobs` | GET /api/career/jobs | `wisal-front/src/lib/career/data.ts:30` |
 | INFERRED | GET | `/api/career/jobs/:p` | GET /api/career/jobs/for-me, GET /api/career/jobs/:slug | `wisal-front/src/lib/career/data.ts:49` |
 | VERIFIED | GET | `/api/career/meta` | GET /api/career/meta | `wisal-front/src/lib/career/data.ts:63` |
@@ -258,7 +269,7 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/academy/courses/:p/contact-notice` | GET /api/academy/courses/:id/contact-notice | `wisal-front/src/lib/consents.ts:81` |
 | VERIFIED | GET | `/api/seo/counts` | GET /api/seo/counts | `wisal-front/src/lib/content/counts.ts:15` |
 | VERIFIED | GET | `/api/content/dictionary` | GET /api/content/dictionary | `wisal-front/src/lib/content/dictionary.ts:17` |
-| VERIFIED | GET | `/api/cms/menus/:p` | GET /api/cms/menus/:key | `wisal-front/src/lib/content/menus.ts:50` |
+| VERIFIED | GET | `/api/cms/menus/:p` | GET /api/cms/menus/:key | `wisal-front/src/lib/content/menus.ts:66` |
 | VERIFIED | GET | `/api/cms/pages/page/:p` | GET /api/cms/pages/:type/*slug | `wisal-front/src/lib/content/pages.ts:13` |
 | VERIFIED | GET | `/api/content/dictionary` | GET /api/content/dictionary | `wisal-front/src/lib/content/use-dictionary.ts:17` |
 | VERIFIED | GET | `/api/pros` | GET /api/pros | `wisal-front/src/lib/designbuild/data.ts:18` |
@@ -311,24 +322,24 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | INFERRED | ? | `/api/seo/cities` | GET /api/seo/cities | `wisal-front/src/lib/seo/not-found-proxy.ts:153` |
 | INFERRED | ? | `/api/content/dictionary` | GET /api/content/dictionary | `wisal-front/src/lib/seo/not-found-proxy.ts:157` |
 | VERIFIED | GET | `/api/seo/rubrics` | GET /api/seo/rubrics | `wisal-front/src/lib/seo/rubric.ts:14` |
-| VERIFIED | GET | `/api/seo/sitemap` | GET /api/seo/sitemap | `wisal-front/src/lib/seo/sitemap.ts:29` |
-| VERIFIED | GET | `/api/seo/sitemap/:p` | GET /api/seo/sitemap/:section | `wisal-front/src/lib/seo/sitemap.ts:47` |
-| VERIFIED | GET | `/api/cms/sitemap` | GET /api/cms/sitemap | `wisal-front/src/lib/seo/sitemap.ts:59` |
+| VERIFIED | GET | `/api/seo/sitemap` | GET /api/seo/sitemap | `wisal-front/src/lib/seo/sitemap.ts:30` |
+| VERIFIED | GET | `/api/seo/sitemap/:p` | GET /api/seo/sitemap/:section | `wisal-front/src/lib/seo/sitemap.ts:48` |
+| VERIFIED | GET | `/api/cms/sitemap` | GET /api/cms/sitemap | `wisal-front/src/lib/seo/sitemap.ts:60` |
 | INFERRED | ? | `/api/auth/csrf` | GET /api/auth/csrf | `wisal-front/src/lib/session-refresh.ts:40` |
 | INFERRED | ? | `/api/auth/refresh` | POST /api/auth/refresh | `wisal-front/src/lib/session-refresh.ts:135` |
-| VERIFIED | GET | `/api/auth/me` | GET /api/auth/me | `wisal-front/src/lib/session.ts:59` |
-| INFERRED | ? | `/api/auth/logout-all` | POST /api/auth/logout-all | `wisal-front/src/lib/session.ts:173` |
-| INFERRED | ? | `/api/auth/logout` | POST /api/auth/logout | `wisal-front/src/lib/session.ts:173` |
+| VERIFIED | GET | `/api/auth/me` | GET /api/auth/me | `wisal-front/src/lib/session.ts:61` |
+| INFERRED | ? | `/api/auth/logout-all` | POST /api/auth/logout-all | `wisal-front/src/lib/session.ts:177` |
+| INFERRED | ? | `/api/auth/logout` | POST /api/auth/logout | `wisal-front/src/lib/session.ts:177` |
 | VERIFIED | GET | `/api/site/info` | GET /api/site/info | `wisal-front/src/lib/site/info.ts:17` |
-| INFERRED | ? | `/api/supply/cart/items` | POST /api/supply/cart/items | `wisal-front/src/lib/stats/auto.ts:120` |
-| INFERRED | ? | `/api/transfer/valuation` | POST /api/transfer/valuation | `wisal-front/src/lib/stats/auto.ts:121` |
-| INFERRED | ? | `/api/auth/login` | POST /api/auth/login | `wisal-front/src/lib/stats/auto.ts:128` |
-| INFERRED | ? | `/api/auth/login/code` | POST /api/auth/login/code | `wisal-front/src/lib/stats/auto.ts:129` |
-| INFERRED | ? | `/api/auth/google` | POST /api/auth/google | `wisal-front/src/lib/stats/auto.ts:130` |
-| INFERRED | ? | `/api/auth/login` | POST /api/auth/login | `wisal-front/src/lib/stats/auto.ts:132` |
-| INFERRED | ? | `/api/auth/login/verify` | POST /api/auth/login/verify | `wisal-front/src/lib/stats/auto.ts:132` |
-| INFERRED | ? | `/api/auth/login/code/verify` | POST /api/auth/login/code/verify | `wisal-front/src/lib/stats/auto.ts:132` |
-| INFERRED | ? | `/api/auth/google` | POST /api/auth/google | `wisal-front/src/lib/stats/auto.ts:132` |
+| INFERRED | ? | `/api/supply/cart/items` | POST /api/supply/cart/items | `wisal-front/src/lib/stats/auto.ts:174` |
+| INFERRED | ? | `/api/transfer/valuation` | POST /api/transfer/valuation | `wisal-front/src/lib/stats/auto.ts:175` |
+| INFERRED | ? | `/api/auth/login` | POST /api/auth/login | `wisal-front/src/lib/stats/auto.ts:186` |
+| INFERRED | ? | `/api/auth/login/code` | POST /api/auth/login/code | `wisal-front/src/lib/stats/auto.ts:187` |
+| INFERRED | ? | `/api/auth/google` | POST /api/auth/google | `wisal-front/src/lib/stats/auto.ts:188` |
+| INFERRED | ? | `/api/auth/login` | POST /api/auth/login | `wisal-front/src/lib/stats/auto.ts:190` |
+| INFERRED | ? | `/api/auth/login/verify` | POST /api/auth/login/verify | `wisal-front/src/lib/stats/auto.ts:190` |
+| INFERRED | ? | `/api/auth/login/code/verify` | POST /api/auth/login/code/verify | `wisal-front/src/lib/stats/auto.ts:190` |
+| INFERRED | ? | `/api/auth/google` | POST /api/auth/google | `wisal-front/src/lib/stats/auto.ts:190` |
 | VERIFIED | GET | `/api/stats/config` | GET /api/stats/config | `wisal-front/src/lib/stats/config.ts:16` |
 | INFERRED | ? | `/api/stats/collect` | POST /api/stats/collect | `wisal-front/src/lib/stats/tracker.ts:72` |
 | VERIFIED | GET | `/api/supply/products` | GET /api/supply/products | `wisal-front/src/lib/supply/data.ts:34` |
@@ -346,7 +357,7 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 
 ## wisal-admin
 
-457 appels : 387 VERIFIED, 69 INFERRED, 0 UNKNOWN, 1 NON_APPEL.
+465 appels : 394 VERIFIED, 70 INFERRED, 0 UNKNOWN, 1 NON_APPEL.
 
 | Fiabilité | Méthode | Chemin appelé | Route(s) | Source |
 |---|---|---|---|---|
@@ -424,13 +435,13 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | PATCH | `/api/admin/mediatheque/:p` | PATCH /api/admin/mediatheque/:id | `wisal-admin/src/app/(admin)/cms/medias/page.tsx:230` |
 | VERIFIED | POST | `/api/admin/mediatheque/:p/replace` | POST /api/admin/mediatheque/:id/replace | `wisal-admin/src/app/(admin)/cms/medias/page.tsx:235` |
 | VERIFIED | DELETE | `/api/admin/mediatheque/:p` | DELETE /api/admin/mediatheque/:id | `wisal-admin/src/app/(admin)/cms/medias/page.tsx:239` |
-| VERIFIED | GET | `/api/admin/cms/menus/:p` | GET /api/admin/cms/menus/:key | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:177` |
-| VERIFIED | GET | `/api/admin/cms/menus/:p/versions` | GET /api/admin/cms/menus/:key/versions | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:179` |
-| VERIFIED | PUT | `/api/admin/cms/menus/:p/draft` | PUT /api/admin/cms/menus/:key/draft | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:184` |
-| VERIFIED | POST | `/api/admin/cms/menus/:p/draft/publish` | POST /api/admin/cms/menus/:key/draft/publish | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:204` |
-| VERIFIED | DELETE | `/api/admin/cms/menus/:p/draft` | DELETE /api/admin/cms/menus/:key/draft | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:208` |
-| VERIFIED | DELETE | `/api/admin/cms/menus/:p` | DELETE /api/admin/cms/menus/:key | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:215` |
-| VERIFIED | POST | `/api/admin/cms/menus/:p/versions/:p/restore` | POST /api/admin/cms/menus/:key/versions/:version/restore | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:216` |
+| VERIFIED | GET | `/api/admin/cms/menus/:p` | GET /api/admin/cms/menus/:key | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:203` |
+| VERIFIED | GET | `/api/admin/cms/menus/:p/versions` | GET /api/admin/cms/menus/:key/versions | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:205` |
+| VERIFIED | PUT | `/api/admin/cms/menus/:p/draft` | PUT /api/admin/cms/menus/:key/draft | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:210` |
+| VERIFIED | POST | `/api/admin/cms/menus/:p/draft/publish` | POST /api/admin/cms/menus/:key/draft/publish | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:230` |
+| VERIFIED | DELETE | `/api/admin/cms/menus/:p/draft` | DELETE /api/admin/cms/menus/:key/draft | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:234` |
+| VERIFIED | DELETE | `/api/admin/cms/menus/:p` | DELETE /api/admin/cms/menus/:key | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:241` |
+| VERIFIED | POST | `/api/admin/cms/menus/:p/versions/:p/restore` | POST /api/admin/cms/menus/:key/versions/:version/restore | `wisal-admin/src/app/(admin)/cms/menus/page.tsx:242` |
 | VERIFIED | GET | `/api/admin/cms/pages/:p` | GET /api/admin/cms/pages/:id | `wisal-admin/src/app/(admin)/cms/pages/[id]/page.tsx:50` |
 | VERIFIED | GET | `/api/admin/cms/pages/:p/versions` | GET /api/admin/cms/pages/:id/versions | `wisal-admin/src/app/(admin)/cms/pages/[id]/page.tsx:51` |
 | INFERRED | ? | `/api/admin/cms/pages/:p/draft` | PUT /api/admin/cms/pages/:id/draft, DELETE /api/admin/cms/pages/:id/draft | `wisal-admin/src/app/(admin)/cms/pages/[id]/page.tsx:101` |
@@ -464,13 +475,13 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | DELETE | `/api/admin/content/trash/:p` | DELETE /api/admin/content/trash/:id | `wisal-admin/src/app/(admin)/corbeille/page.tsx:30` |
 | VERIFIED | GET | `/api/admin/content/trash` | GET /api/admin/content/trash | `wisal-admin/src/app/(admin)/corbeille/page.tsx:54` |
 | VERIFIED | GET | `/api/admin/credits/:p` | GET /api/admin/credits/:id | `wisal-admin/src/app/(admin)/credits/page.tsx:23` |
-| VERIFIED | GET | `/api/admin/settings` | GET /api/admin/settings | `wisal-admin/src/app/(admin)/credits/page.tsx:24` |
-| VERIFIED | POST | `/api/admin/credits/:p` | POST /api/admin/credits/:id | `wisal-admin/src/app/(admin)/credits/page.tsx:26` |
-| VERIFIED | GET | `/api/admin/users` | GET /api/admin/users | `wisal-admin/src/app/(admin)/credits/page.tsx:105` |
-| VERIFIED | GET | `/api/admin/crm/leads/:p` | GET /api/admin/crm/leads/:id | `wisal-admin/src/app/(admin)/crm/[id]/page.tsx:45` |
-| VERIFIED | POST | `/api/admin/crm/leads/:p/activities` | POST /api/admin/crm/leads/:id/activities | `wisal-admin/src/app/(admin)/crm/[id]/page.tsx:50` |
-| VERIFIED | POST | `/api/admin/crm/leads/:p/assign` | POST /api/admin/crm/leads/:id/assign | `wisal-admin/src/app/(admin)/crm/[id]/page.tsx:53` |
-| VERIFIED | POST | `/api/admin/crm/leads/:p/invoiced` | POST /api/admin/crm/leads/:id/invoiced | `wisal-admin/src/app/(admin)/crm/[id]/page.tsx:54` |
+| VERIFIED | GET | `/api/admin/settings` | GET /api/admin/settings | `wisal-admin/src/app/(admin)/credits/page.tsx:26` |
+| VERIFIED | POST | `/api/admin/credits/:p` | POST /api/admin/credits/:id | `wisal-admin/src/app/(admin)/credits/page.tsx:28` |
+| VERIFIED | GET | `/api/admin/users` | GET /api/admin/users | `wisal-admin/src/app/(admin)/credits/page.tsx:107` |
+| VERIFIED | GET | `/api/admin/crm/leads/:p` | GET /api/admin/crm/leads/:id | `wisal-admin/src/app/(admin)/crm/[id]/page.tsx:66` |
+| VERIFIED | POST | `/api/admin/crm/leads/:p/assign` | POST /api/admin/crm/leads/:id/assign | `wisal-admin/src/app/(admin)/crm/[id]/page.tsx:71` |
+| VERIFIED | POST | `/api/admin/crm/leads/:p/invoiced` | POST /api/admin/crm/leads/:id/invoiced | `wisal-admin/src/app/(admin)/crm/[id]/page.tsx:72` |
+| VERIFIED | POST | `/api/admin/crm/leads/:p/project-reopen` | POST /api/admin/crm/leads/:id/project-reopen | `wisal-admin/src/app/(admin)/crm/[id]/page.tsx:74` |
 | VERIFIED | GET | `/api/admin/crm/config/stages` | GET /api/admin/crm/config/stages | `wisal-admin/src/app/(admin)/crm/configuration/page.tsx:31` |
 | VERIFIED | POST | `/api/admin/crm/config/stages` | POST /api/admin/crm/config/stages | `wisal-admin/src/app/(admin)/crm/configuration/page.tsx:32` |
 | VERIFIED | GET | `/api/admin/crm/config/lost-reasons` | GET /api/admin/crm/config/lost-reasons | `wisal-admin/src/app/(admin)/crm/configuration/page.tsx:65` |
@@ -479,31 +490,26 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/admin/crm/config/routing-rules` | GET /api/admin/crm/config/routing-rules | `wisal-admin/src/app/(admin)/crm/configuration/page.tsx:99` |
 | VERIFIED | PATCH | `/api/admin/crm/config/routing-rules/:p` | PATCH /api/admin/crm/config/routing-rules/:id | `wisal-admin/src/app/(admin)/crm/configuration/page.tsx:100` |
 | VERIFIED | GET | `/api/admin/crm/config/routing-rules` | GET /api/admin/crm/config/routing-rules | `wisal-admin/src/app/(admin)/crm/configuration/page.tsx:131` |
-| VERIFIED | GET | `/api/admin/crm/leads` | GET /api/admin/crm/leads | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:130` |
-| INFERRED | ? | `/api/admin/ops/leads/export.csv` | GET /api/admin/ops/leads/export.csv | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:142` |
-| INFERRED | ? | `/api/admin/ops/leads/bulk` | POST /api/admin/ops/leads/bulk | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:149` |
-| INFERRED | ? | `/api/admin/ops/leads/bulk` | POST /api/admin/ops/leads/bulk | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:156` |
-| VERIFIED | GET | `/api/admin/crm/leads` | GET /api/admin/crm/leads | `wisal-admin/src/app/(admin)/crm/page.tsx:99` |
+| VERIFIED | GET | `/api/admin/crm/leads` | GET /api/admin/crm/leads | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:70` |
+| INFERRED | ? | `/api/admin/ops/leads/export.csv` | GET /api/admin/ops/leads/export.csv | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:187` |
+| INFERRED | ? | `/api/admin/ops/leads/bulk` | POST /api/admin/ops/leads/bulk | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:194` |
+| INFERRED | ? | `/api/admin/ops/leads/bulk` | POST /api/admin/ops/leads/bulk | `wisal-admin/src/app/(admin)/crm/liste/page.tsx:201` |
+| VERIFIED | GET | `/api/admin/crm/leads` | GET /api/admin/crm/leads | `wisal-admin/src/app/(admin)/crm/page.tsx:113` |
 | INFERRED | ? | `/api/admin/partners` | GET /api/admin/partners, POST /api/admin/partners | `wisal-admin/src/app/(admin)/crm/partenaires/page.tsx:18` |
 | VERIFIED | GET | `/api/admin/partners/organizations` | GET /api/admin/partners/organizations | `wisal-admin/src/app/(admin)/crm/partenaires/page.tsx:28` |
 | VERIFIED | GET | `/api/admin/content/organizations` | GET /api/admin/content/organizations | `wisal-admin/src/app/(admin)/crm/partenaires/page.tsx:30` |
-| VERIFIED | GET | `/api/admin/settings` | GET /api/admin/settings | `wisal-admin/src/app/(admin)/design-build/page.tsx:117` |
-| VERIFIED | GET | `/api/admin/designbuild/candidates` | GET /api/admin/designbuild/candidates | `wisal-admin/src/app/(admin)/design-build/page.tsx:119` |
-| VERIFIED | POST | `/api/admin/designbuild/projects/:p/forward` | POST /api/admin/designbuild/projects/:id/forward | `wisal-admin/src/app/(admin)/design-build/page.tsx:120` |
-| VERIFIED | GET | `/api/admin/designbuild/projects/:p` | GET /api/admin/designbuild/projects/:id | `wisal-admin/src/app/(admin)/design-build/page.tsx:159` |
-| VERIFIED | POST | `/api/admin/designbuild/projects/:p/status` | POST /api/admin/designbuild/projects/:id/status | `wisal-admin/src/app/(admin)/design-build/page.tsx:162` |
-| VERIFIED | GET | `/api/admin/designbuild/projects` | GET /api/admin/designbuild/projects | `wisal-admin/src/app/(admin)/design-build/page.tsx:249` |
-| VERIFIED | GET | `/api/admin/designbuild/profiles` | GET /api/admin/designbuild/profiles | `wisal-admin/src/app/(admin)/design-build/page.tsx:290` |
-| VERIFIED | GET | `/api/pros/meta` | GET /api/pros/meta | `wisal-admin/src/app/(admin)/design-build/page.tsx:299` |
-| INFERRED | ? | `/api/admin/designbuild/profiles/:p/moderate` | POST /api/admin/designbuild/profiles/:id/moderate | `wisal-admin/src/app/(admin)/design-build/page.tsx:320` |
-| VERIFIED | GET | `/api/admin/designbuild/profiles` | GET /api/admin/designbuild/profiles | `wisal-admin/src/app/(admin)/design-build/page.tsx:392` |
-| VERIFIED | GET | `/api/admin/designbuild/candidates` | GET /api/admin/designbuild/candidates | `wisal-admin/src/app/(admin)/design-build/page.tsx:423` |
-| VERIFIED | GET | `/api/admin/designbuild/inspirations` | GET /api/admin/designbuild/inspirations | `wisal-admin/src/app/(admin)/design-build/page.tsx:445` |
-| VERIFIED | PATCH | `/api/admin/designbuild/inspirations/:p` | PATCH /api/admin/designbuild/inspirations/:id | `wisal-admin/src/app/(admin)/design-build/page.tsx:448` |
-| VERIFIED | POST | `/api/admin/designbuild/inspirations` | POST /api/admin/designbuild/inspirations | `wisal-admin/src/app/(admin)/design-build/page.tsx:448` |
-| VERIFIED | DELETE | `/api/admin/designbuild/inspirations/:p` | DELETE /api/admin/designbuild/inspirations/:id | `wisal-admin/src/app/(admin)/design-build/page.tsx:480` |
-| VERIFIED | POST | `/api/admin/designbuild/inspirations/:p/image` | POST /api/admin/designbuild/inspirations/:id/image | `wisal-admin/src/app/(admin)/design-build/page.tsx:485` |
-| VERIFIED | GET | `/api/admin/designbuild/inspirations` | GET /api/admin/designbuild/inspirations | `wisal-admin/src/app/(admin)/design-build/page.tsx:497` |
+| VERIFIED | GET | `/api/admin/designbuild/projects` | GET /api/admin/designbuild/projects | `wisal-admin/src/app/(admin)/design-build/page.tsx:81` |
+| VERIFIED | GET | `/api/admin/designbuild/profiles` | GET /api/admin/designbuild/profiles | `wisal-admin/src/app/(admin)/design-build/page.tsx:118` |
+| VERIFIED | GET | `/api/pros/meta` | GET /api/pros/meta | `wisal-admin/src/app/(admin)/design-build/page.tsx:127` |
+| INFERRED | ? | `/api/admin/designbuild/profiles/:p/moderate` | POST /api/admin/designbuild/profiles/:id/moderate | `wisal-admin/src/app/(admin)/design-build/page.tsx:148` |
+| VERIFIED | GET | `/api/admin/designbuild/profiles` | GET /api/admin/designbuild/profiles | `wisal-admin/src/app/(admin)/design-build/page.tsx:220` |
+| VERIFIED | GET | `/api/admin/designbuild/candidates` | GET /api/admin/designbuild/candidates | `wisal-admin/src/app/(admin)/design-build/page.tsx:251` |
+| VERIFIED | GET | `/api/admin/designbuild/inspirations` | GET /api/admin/designbuild/inspirations | `wisal-admin/src/app/(admin)/design-build/page.tsx:273` |
+| VERIFIED | PATCH | `/api/admin/designbuild/inspirations/:p` | PATCH /api/admin/designbuild/inspirations/:id | `wisal-admin/src/app/(admin)/design-build/page.tsx:276` |
+| VERIFIED | POST | `/api/admin/designbuild/inspirations` | POST /api/admin/designbuild/inspirations | `wisal-admin/src/app/(admin)/design-build/page.tsx:276` |
+| VERIFIED | DELETE | `/api/admin/designbuild/inspirations/:p` | DELETE /api/admin/designbuild/inspirations/:id | `wisal-admin/src/app/(admin)/design-build/page.tsx:308` |
+| VERIFIED | POST | `/api/admin/designbuild/inspirations/:p/image` | POST /api/admin/designbuild/inspirations/:id/image | `wisal-admin/src/app/(admin)/design-build/page.tsx:313` |
+| VERIFIED | GET | `/api/admin/designbuild/inspirations` | GET /api/admin/designbuild/inspirations | `wisal-admin/src/app/(admin)/design-build/page.tsx:325` |
 | VERIFIED | GET | `/api/admin/demo-data` | GET /api/admin/demo-data | `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx:36` |
 | VERIFIED | POST | `/api/admin/demo-data/purge` | POST /api/admin/demo-data/purge | `wisal-admin/src/app/(admin)/donnees-exemple/page.tsx:39` |
 | VERIFIED | GET | `/api/admin/emails/usage` | GET /api/admin/emails/usage | `wisal-admin/src/app/(admin)/emails/page.tsx:57` |
@@ -555,7 +561,7 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/admin/cms/pages` | GET /api/admin/cms/pages | `wisal-admin/src/app/(admin)/media/page.tsx:179` |
 | INFERRED | ? | `/api/admin/content/listings` | GET /api/admin/content/listings, POST /api/admin/content/listings | `wisal-admin/src/app/(admin)/moderation/a-attribuer/page.tsx:16` |
 | INFERRED | GET | `/api/admin/accounts/organizations/:p` | GET /api/admin/accounts/organizations/export.csv, GET /api/admin/accounts/organizations/:id | `wisal-admin/src/app/(admin)/moderation/a-attribuer/page.tsx:37` |
-| INFERRED | GET | `/api/:p/listings` | GET /api/immo/listings, GET /api/transfer/listings, GET /api/files/:token, GET /api/chat/:id, GET /api/pros/:slug, GET /api/inspirations/:slug, GET /api/tags/:slug, GET /api/taxonomy/:scheme | `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx:40` |
+| INFERRED | GET | `/api/:p/listings` | GET /api/immo/listings, GET /api/cabinet-projects/:id, GET /api/transfer/listings, GET /api/files/:token, GET /api/chat/:id, GET /api/pros/:slug, GET /api/inspirations/:slug, GET /api/tags/:slug, GET /api/taxonomy/:scheme | `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx:40` |
 | VERIFIED | GET | `/api/admin/promotions` | GET /api/admin/promotions | `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx:54` |
 | VERIFIED | POST | `/api/admin/promotions` | POST /api/admin/promotions | `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx:61` |
 | INFERRED | ? | `/api/admin/promotions/:p` | PATCH /api/admin/promotions/:id, DELETE /api/admin/promotions/:id | `wisal-admin/src/app/(admin)/moderation/a-la-une/page.tsx:68` |
@@ -591,7 +597,7 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | POST | `/api/admin/geo/neighborhoods/reassign` | POST /api/admin/geo/neighborhoods/reassign | `wisal-admin/src/app/(admin)/quartiers/page.tsx:117` |
 | VERIFIED | GET | `/api/admin/geo/neighborhoods` | GET /api/admin/geo/neighborhoods | `wisal-admin/src/app/(admin)/quartiers/page.tsx:146` |
 | VERIFIED | POST | `/api/admin/stats/refresh` | POST /api/admin/stats/refresh | `wisal-admin/src/app/(admin)/statistiques/page.tsx:82` |
-| VERIFIED | GET | `/api/admin/stats/export` | GET /api/admin/stats/export | `wisal-admin/src/app/(admin)/statistiques/page.tsx:133` |
+| VERIFIED | GET | `/api/admin/stats/export` | GET /api/admin/stats/export | `wisal-admin/src/app/(admin)/statistiques/page.tsx:134` |
 | VERIFIED | PATCH | `/api/admin/supply/reviews/:p` | PATCH /api/admin/supply/reviews/:id | `wisal-admin/src/app/(admin)/supply/avis/page.tsx:17` |
 | VERIFIED | GET | `/api/admin/supply/reviews` | GET /api/admin/supply/reviews | `wisal-admin/src/app/(admin)/supply/avis/page.tsx:28` |
 | VERIFIED | PATCH | `/api/admin/supply/categories/:p` | PATCH /api/admin/supply/categories/:id | `wisal-admin/src/app/(admin)/supply/categories/page.tsx:21` |
@@ -742,10 +748,23 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | INFERRED | ? | `/api/admin/content/history` | GET /api/admin/content/history | `wisal-admin/src/components/content/shared.tsx:121` |
 | VERIFIED | GET | `/api/admin/content/trash/retention` | GET /api/admin/content/trash/retention | `wisal-admin/src/components/content/shared.tsx:158` |
 | VERIFIED | GET | `/api/taxonomy/:p` | GET /api/taxonomy/:scheme | `wisal-admin/src/components/content/use-taxonomy.ts:20` |
-| VERIFIED | GET | `/api/admin/partners` | GET /api/admin/partners | `wisal-admin/src/components/crm/consents.tsx:18` |
-| VERIFIED | GET | `/api/admin/crm/leads/:p` | GET /api/admin/crm/leads/:id | `wisal-admin/src/components/crm/consents.tsx:52` |
-| VERIFIED | POST | `/api/admin/crm/leads/:p/consent-requests` | POST /api/admin/crm/leads/:id/consent-requests | `wisal-admin/src/components/crm/consents.tsx:60` |
+| INFERRED | ? | `/api/admin/designbuild/projects/:p/status` | POST /api/admin/designbuild/projects/:id/status | `wisal-admin/src/components/crm/close-modal.tsx:28` |
+| VERIFIED | GET | `/api/admin/partners` | GET /api/admin/partners | `wisal-admin/src/components/crm/consents.tsx:19` |
+| VERIFIED | GET | `/api/admin/crm/leads/:p` | GET /api/admin/crm/leads/:id | `wisal-admin/src/components/crm/consents.tsx:55` |
+| VERIFIED | POST | `/api/admin/crm/leads/:p/consent-requests` | POST /api/admin/crm/leads/:id/consent-requests | `wisal-admin/src/components/crm/consents.tsx:63` |
 | VERIFIED | GET | `/api/admin/crm/stats` | GET /api/admin/crm/stats | `wisal-admin/src/components/crm/first-response.tsx:58` |
+| VERIFIED | PATCH | `/api/admin/crm/leads/:p/follow-up` | PATCH /api/admin/crm/leads/:id/follow-up | `wisal-admin/src/components/crm/follow-up.tsx:30` |
+| VERIFIED | PATCH | `/api/admin/crm/leads/:p/follow-up` | PATCH /api/admin/crm/leads/:id/follow-up | `wisal-admin/src/components/crm/follow-up.tsx:38` |
+| VERIFIED | PATCH | `/api/admin/crm/leads/:p/priority` | PATCH /api/admin/crm/leads/:id/priority | `wisal-admin/src/components/crm/follow-up.tsx:81` |
+| VERIFIED | POST | `/api/admin/crm/leads/:p/activities` | POST /api/admin/crm/leads/:id/activities | `wisal-admin/src/components/crm/history.tsx:74` |
+| VERIFIED | PATCH | `/api/admin/crm/leads/:p/follow-up` | PATCH /api/admin/crm/leads/:id/follow-up | `wisal-admin/src/components/crm/history.tsx:75` |
+| VERIFIED | GET | `/api/projects/documents/:p/link` | GET /api/projects/documents/:id/link | `wisal-admin/src/components/crm/project-work.tsx:26` |
+| VERIFIED | GET | `/api/admin/settings` | GET /api/admin/settings | `wisal-admin/src/components/crm/project-work.tsx:55` |
+| VERIFIED | GET | `/api/admin/designbuild/candidates` | GET /api/admin/designbuild/candidates | `wisal-admin/src/components/crm/project-work.tsx:59` |
+| VERIFIED | POST | `/api/admin/designbuild/projects/:p/forward` | POST /api/admin/designbuild/projects/:id/forward | `wisal-admin/src/components/crm/project-work.tsx:60` |
+| VERIFIED | POST | `/api/admin/crm/leads/:p/project-choice` | POST /api/admin/crm/leads/:id/project-choice | `wisal-admin/src/components/crm/project-work.tsx:179` |
+| VERIFIED | POST | `/api/admin/designbuild/projects/:p/status` | POST /api/admin/designbuild/projects/:id/status | `wisal-admin/src/components/crm/project-work.tsx:221` |
+| VERIFIED | GET | `/api/admin/designbuild/projects/:p` | GET /api/admin/designbuild/projects/:id | `wisal-admin/src/components/crm/project.ts:54` |
 | VERIFIED | GET | `/api/admin/crm/config/stages` | GET /api/admin/crm/config/stages | `wisal-admin/src/components/crm/use-crm.ts:11` |
 | VERIFIED | GET | `/api/admin/crm/config/lost-reasons` | GET /api/admin/crm/config/lost-reasons | `wisal-admin/src/components/crm/use-crm.ts:15` |
 | INFERRED | ? | `/api/admin/crm/leads/:p/stage` | POST /api/admin/crm/leads/:id/stage | `wisal-admin/src/components/crm/use-crm.ts:28` |
@@ -784,10 +803,10 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/admin/moderation/listings` | GET /api/admin/moderation/listings | `wisal-admin/src/components/rubrics/listings-moderation.tsx:214` |
 | VERIFIED | GET | `/api/admin/settings` | GET /api/admin/settings | `wisal-admin/src/components/settings/setting-form.tsx:43` |
 | VERIFIED | PUT | `/api/admin/settings/:p` | PUT /api/admin/settings/:key | `wisal-admin/src/components/settings/setting-form.tsx:57` |
-| INFERRED | GET | `/api/admin/stats/:p` | GET /api/admin/stats/status, GET /api/admin/stats/overview, GET /api/admin/stats/events, GET /api/admin/stats/funnels, GET /api/admin/stats/content, GET /api/admin/stats/search, GET /api/admin/stats/vitals, GET /api/admin/stats/search-console, GET /api/admin/stats/export | `wisal-admin/src/components/stats/api.ts:96` |
-| VERIFIED | GET | `/api/admin/stats/status` | GET /api/admin/stats/status | `wisal-admin/src/components/stats/api.ts:101` |
-| VERIFIED | GET | `/api/admin/stats/status` | GET /api/admin/stats/status | `wisal-admin/src/components/stats/settings-tab.tsx:39` |
-| VERIFIED | PUT | `/api/admin/stats/settings` | PUT /api/admin/stats/settings | `wisal-admin/src/components/stats/settings-tab.tsx:41` |
+| INFERRED | GET | `/api/admin/stats/:p` | GET /api/admin/stats/status, GET /api/admin/stats/overview, GET /api/admin/stats/events, GET /api/admin/stats/funnels, GET /api/admin/stats/content, GET /api/admin/stats/search, GET /api/admin/stats/vitals, GET /api/admin/stats/search-console, GET /api/admin/stats/export | `wisal-admin/src/components/stats/api.ts:98` |
+| VERIFIED | GET | `/api/admin/stats/status` | GET /api/admin/stats/status | `wisal-admin/src/components/stats/api.ts:103` |
+| VERIFIED | GET | `/api/admin/stats/status` | GET /api/admin/stats/status | `wisal-admin/src/components/stats/settings-tab.tsx:40` |
+| VERIFIED | PUT | `/api/admin/stats/settings` | PUT /api/admin/stats/settings | `wisal-admin/src/components/stats/settings-tab.tsx:42` |
 | VERIFIED | GET | `/api/admin/supply/categories` | GET /api/admin/supply/categories | `wisal-admin/src/components/supply/api.ts:43` |
 | VERIFIED | GET | `/api/admin/supply/products` | GET /api/admin/supply/products | `wisal-admin/src/components/supply/api.ts:86` |
 | VERIFIED | GET | `/api/admin/supply/products` | GET /api/admin/supply/products | `wisal-admin/src/components/supply/api.ts:106` |
@@ -808,7 +827,7 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/admin/staff` | GET /api/admin/staff | `wisal-admin/src/lib/staff.ts:13` |
 | VERIFIED | GET | `/api/admin/crm/assignees` | GET /api/admin/crm/assignees | `wisal-admin/src/lib/staff.ts:34` |
 
-## Routes sans consommateur trouvé dans le site ni l'admin (66)
+## Routes sans consommateur trouvé dans le site ni l'admin (74)
 
 Appelées par d'autres moyens (webhooks, banque, e-mails, robots, scripts e2e) ou par un chemin que l'analyse statique ne reconstitue pas : à vérifier avant toute suppression.
 
@@ -818,28 +837,37 @@ Appelées par d'autres moyens (webhooks, banque, e-mails, robots, scripts e2e) o
 - `POST /api/payments/cmi/fail` — `wisal-backend/src/modules/payments/payments.routes.ts:64`
 - `GET /api/emails/unsubscribe` — `wisal-backend/src/modules/emails/emails.routes.ts:76`
 - `POST /api/emails/unsubscribe` — `wisal-backend/src/modules/emails/emails.routes.ts:88`
-- `DELETE /api/leads/mine/:id/consents/:partnerId` — `wisal-backend/src/modules/leads/leads.routes.ts:82`
+- `DELETE /api/leads/mine/:id/consents/:partnerId` — `wisal-backend/src/modules/leads/leads.routes.ts:88`
 - `PATCH /api/admin/partners/:id` — `wisal-backend/src/modules/consents/consents.routes.ts:52`
 - `GET /api/admin/settings/schema` — `wisal-backend/src/modules/settings/settings.routes.ts:39`
 - `POST /api/admin/settings/privacy.retention/dry-run` — `wisal-backend/src/modules/settings/settings.routes.ts:48`
-- `GET /api/immo/barometer` — `wisal-backend/src/modules/immo/immo.routes.ts:60`
-- `POST /api/immo/my-listings/:id/photos` — `wisal-backend/src/modules/immo/immo.routes.ts:153`
-- `DELETE /api/immo/my-listings/:id/photos/:photoId` — `wisal-backend/src/modules/immo/immo.routes.ts:161`
-- `POST /api/immo/my-listings/:id/photos/order` — `wisal-backend/src/modules/immo/immo.routes.ts:167`
-- `POST /api/immo/my-listings/:id/renew` — `wisal-backend/src/modules/immo/immo.routes.ts:179`
-- `POST /api/immo/my-listings/:id/archive` — `wisal-backend/src/modules/immo/immo.routes.ts:185`
-- `POST /api/immo/my-listings/:id/republish` — `wisal-backend/src/modules/immo/immo.routes.ts:192`
-- `GET /api/transfer/pricing` — `wisal-backend/src/modules/transfer/transfer.routes.ts:56`
-- `POST /api/transfer/my-listings/:id/photos` — `wisal-backend/src/modules/transfer/transfer.routes.ts:130`
-- `POST /api/transfer/my-listings/:id/renew` — `wisal-backend/src/modules/transfer/transfer.routes.ts:144`
-- `POST /api/transfer/my-listings/:id/archive` — `wisal-backend/src/modules/transfer/transfer.routes.ts:150`
-- `DELETE /api/transfer/my-listings/:id/photos/:photoId` — `wisal-backend/src/modules/transfer/transfer.routes.ts:156`
-- `POST /api/transfer/my-listings/:id/photos/order` — `wisal-backend/src/modules/transfer/transfer.routes.ts:162`
-- `POST /api/transfer/my-listings/:id/republish` — `wisal-backend/src/modules/transfer/transfer.routes.ts:169`
-- `GET /api/transfer/my-listings/:id/access-requests` — `wisal-backend/src/modules/transfer/transfer.routes.ts:188`
+- `GET /api/immo/barometer` — `wisal-backend/src/modules/immo/immo.routes.ts:61`
+- `POST /api/immo/my-listings/:id/photos` — `wisal-backend/src/modules/immo/immo.routes.ts:154`
+- `DELETE /api/immo/my-listings/:id/photos/:photoId` — `wisal-backend/src/modules/immo/immo.routes.ts:162`
+- `POST /api/immo/my-listings/:id/photos/order` — `wisal-backend/src/modules/immo/immo.routes.ts:168`
+- `POST /api/immo/my-listings/:id/renew` — `wisal-backend/src/modules/immo/immo.routes.ts:180`
+- `POST /api/immo/my-listings/:id/archive` — `wisal-backend/src/modules/immo/immo.routes.ts:186`
+- `POST /api/immo/my-listings/:id/republish` — `wisal-backend/src/modules/immo/immo.routes.ts:193`
+- `GET /api/cabinet-projects` — `wisal-backend/src/modules/projets/projets.routes.ts:22`
+- `POST /api/cabinet-projects` — `wisal-backend/src/modules/projets/projets.routes.ts:25`
+- `PATCH /api/cabinet-projects/:id` — `wisal-backend/src/modules/projets/projets.routes.ts:31`
+- `DELETE /api/cabinet-projects/:id` — `wisal-backend/src/modules/projets/projets.routes.ts:34`
+- `PUT /api/cabinet-projects/:id/steps/:step` — `wisal-backend/src/modules/projets/projets.routes.ts:41`
+- `DELETE /api/cabinet-projects/:id/items/:itemId` — `wisal-backend/src/modules/projets/projets.routes.ts:49`
+- `PUT /api/cabinet-projects/:id/leads/:leadId` — `wisal-backend/src/modules/projets/projets.routes.ts:53`
+- `DELETE /api/cabinet-projects/:id/leads/:leadId` — `wisal-backend/src/modules/projets/projets.routes.ts:56`
+- `PUT /api/cabinet-projects/:id/share` — `wisal-backend/src/modules/projets/projets.routes.ts:60`
+- `GET /api/transfer/pricing` — `wisal-backend/src/modules/transfer/transfer.routes.ts:63`
+- `POST /api/transfer/my-listings/:id/photos` — `wisal-backend/src/modules/transfer/transfer.routes.ts:147`
+- `POST /api/transfer/my-listings/:id/renew` — `wisal-backend/src/modules/transfer/transfer.routes.ts:161`
+- `POST /api/transfer/my-listings/:id/archive` — `wisal-backend/src/modules/transfer/transfer.routes.ts:167`
+- `DELETE /api/transfer/my-listings/:id/photos/:photoId` — `wisal-backend/src/modules/transfer/transfer.routes.ts:173`
+- `POST /api/transfer/my-listings/:id/photos/order` — `wisal-backend/src/modules/transfer/transfer.routes.ts:179`
+- `POST /api/transfer/my-listings/:id/republish` — `wisal-backend/src/modules/transfer/transfer.routes.ts:186`
+- `GET /api/transfer/my-listings/:id/access-requests` — `wisal-backend/src/modules/transfer/transfer.routes.ts:205`
 - `POST /api/finance/simulate` — `wisal-backend/src/modules/finance/finance.routes.ts:35`
 - `POST /api/finance/capacity` — `wisal-backend/src/modules/finance/finance.routes.ts:43`
-- `DELETE /api/finance/requests/:id/documents/:docId` — `wisal-backend/src/modules/finance/finance.routes.ts:78`
+- `DELETE /api/finance/requests/:id/documents/:docId` — `wisal-backend/src/modules/finance/finance.routes.ts:79`
 - `POST /api/equip/my-resales/:id/photos` — `wisal-backend/src/modules/equip/equip.routes.ts:112`
 - `DELETE /api/equip/my-resales/:id/photos/:photoId` — `wisal-backend/src/modules/equip/equip.routes.ts:137`
 - `POST /api/equip/my-resales/:id/photos/order` — `wisal-backend/src/modules/equip/equip.routes.ts:143`
@@ -862,7 +890,6 @@ Appelées par d'autres moyens (webhooks, banque, e-mails, robots, scripts e2e) o
 - `GET /api/ads` — `wisal-backend/src/modules/ads/ads.routes.ts:32`
 - `GET /api/ads/:id/click` — `wisal-backend/src/modules/ads/ads.routes.ts:63`
 - `GET /api/admin/promotions/:id/stats` — `wisal-backend/src/modules/promotions/promotions.routes.ts:81`
-- `POST /api/career/assist` — `wisal-backend/src/modules/career/career.routes.ts:306`
 - `GET /api/academy/sitemap` — `wisal-backend/src/modules/academy/academy.routes.ts:62`
 - `GET /api/geo/neighborhoods/at` — `wisal-backend/src/modules/geo/geo.routes.ts:25`
 - `GET /api/geo/search` — `wisal-backend/src/modules/geo/geocoding.routes.ts:70`

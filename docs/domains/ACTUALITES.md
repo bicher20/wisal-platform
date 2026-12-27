@@ -1,12 +1,12 @@
 # Domaine : Actualités et guides
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/admin/media`, `/api/cms`, `/api/admin/cms`, `/api/newsletter` ; modules `media`, `cms`, `newsletter`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 43 routes (30 d'administration), 5 tables propres, 33 pages du site, 12 écrans d'admin, 1 tâches, 38 fichiers de tests d'API/e2e.
+- 43 routes (30 d'administration), 5 tables propres, 33 pages du site, 12 écrans d'admin, 1 tâches, 39 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : cms_pages, cms_page_versions, audit_logs, cms_menus, content_entry_versions, media_assets, email_templates, taxonomy_terms, media_article_meta, tag_links, newsletter_subscribers.
 
 ## Pages du site
@@ -167,10 +167,10 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/ad
 
 ## Tables et relations
 
-- cms_pages — `wisal-backend/src/db/schema.ts:838`
-- cms_page_versions — `wisal-backend/src/db/schema.ts:884`
+- cms_pages — `wisal-backend/src/db/schema.ts:858`
+- cms_page_versions — `wisal-backend/src/db/schema.ts:904`
 - media_article_meta — `wisal-backend/src/db/schema/media.ts:24`
-- newsletter_subscribers — `wisal-backend/src/db/schema.ts:1036`
+- newsletter_subscribers — `wisal-backend/src/db/schema.ts:1056`
 - newsletter_drafts — `wisal-backend/src/db/schema/automations.ts:113`
 
 Clés étrangères :
@@ -186,11 +186,11 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `cms-publish` (every: 5 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:64`
+- `cms-publish` (every: 5 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:66`
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:260`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:263`), PostgreSQL, Redis, OpenFGA.
 
 ## Tests
 
@@ -222,6 +222,7 @@ Clés étrangères :
 - API `wisal-backend/tests/refonte-visuelle.test.ts`
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
 - API `wisal-backend/tests/rien-en-dur-3.test.ts`
+- API `wisal-backend/tests/securite-accords.test.ts`
 - API `wisal-backend/tests/securite.test.ts`
 - API `wisal-backend/tests/seo.test.ts`
 - API `wisal-backend/tests/tags.test.ts`

@@ -1,13 +1,13 @@
 # Domaine : Fournitures
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/admin/supply` ; modules `supply`, `payments`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 54 routes (34 d'administration), 17 tables propres, 105 pages du site, 7 écrans d'admin, 0 tâches, 34 fichiers de tests d'API/e2e.
-- Tables écrites par les routes du domaine : supply_reviews, supply_cart_items, supply_carts, supply_order_events, supply_order_items, supply_orders, supply_promo_codes, supply_promo_usages, supply_variants, payment_events, payments, lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, staff_notifications, supply_wishlist, supply_quotes, taxonomy_terms, audit_logs, supply_products, tag_links, supply_price_tiers, content_trash, supply_product_images, supply_flash_sale_products, supply_flash_sales, supply_shipping_cities.
+- 54 routes (34 d'administration), 17 tables propres, 108 pages du site, 7 écrans d'admin, 0 tâches, 36 fichiers de tests d'API/e2e.
+- Tables écrites par les routes du domaine : supply_reviews, supply_cart_items, supply_carts, supply_order_events, supply_order_items, supply_orders, supply_promo_codes, supply_promo_usages, supply_variants, cabinet_project_items, payment_events, payments, cabinet_project_events, lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, staff_notifications, supply_wishlist, supply_quotes, taxonomy_terms, audit_logs, supply_products, tag_links, supply_price_tiers, content_trash, supply_product_images, supply_flash_sale_products, supply_flash_sales, supply_shipping_cities.
 
 ## Pages du site
 
@@ -78,6 +78,8 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/a
 - `/espace/pro` — `wisal-front/src/app/espace/pro/page.tsx`
 - `/espace/profil` — `wisal-front/src/app/espace/profil/page.tsx`
 - `/espace/projets/[id]` — `wisal-front/src/app/espace/projets/[id]/page.tsx`
+- `/espace/projets/demandes/[id]` — `wisal-front/src/app/espace/projets/demandes/[id]/page.tsx`
+- `/espace/projets/nouveau` — `wisal-front/src/app/espace/projets/nouveau/page.tsx`
 - `/espace/projets` — `wisal-front/src/app/espace/projets/page.tsx`
 - `/espace/reventes/[id]` — `wisal-front/src/app/espace/reventes/[id]/page.tsx`
 - `/espace/reventes/nouvelle` — `wisal-front/src/app/espace/reventes/nouvelle/page.tsx`
@@ -99,6 +101,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/a
 - `/media/guides` — `wisal-front/src/app/media/guides/page.tsx`
 - `/media` — `wisal-front/src/app/media/page.tsx`
 - `/mentions-legales` — `wisal-front/src/app/mentions-legales/page.tsx`
+- `/mon-projet` — `wisal-front/src/app/mon-projet/page.tsx`
 - `/mot-de-passe-oublie` — `wisal-front/src/app/mot-de-passe-oublie/page.tsx`
 - `/` — `wisal-front/src/app/page.tsx`
 - `/paiement/echec` — `wisal-front/src/app/paiement/echec/page.tsx`
@@ -201,32 +204,32 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/supply`, `/api/a
 
 ## Services backend (fonctions appelées par les routes)
 
-- shopMeta() — `wisal-backend/src/modules/supply/supply.service.ts:106`
-- searchCatalog() — `wisal-backend/src/modules/supply/supply.service.ts:168`
-- getProduct() — `wisal-backend/src/modules/supply/supply.service.ts:222`
+- shopMeta() — `wisal-backend/src/modules/supply/supply.service.ts:108`
+- searchCatalog() — `wisal-backend/src/modules/supply/supply.service.ts:170`
+- getProduct() — `wisal-backend/src/modules/supply/supply.service.ts:224`
 - tagsOfOne() — `wisal-backend/src/modules/tags/tags.service.ts:71`
 - peut() — `wisal-backend/src/modules/authz/authz.service.ts:47`
-- addReview() — `wisal-backend/src/modules/supply/supply.service.ts:938`
-- getCart() — `wisal-backend/src/modules/supply/supply.service.ts:364`
-- setCartItem() — `wisal-backend/src/modules/supply/supply.service.ts:370`
-- mergeCart() — `wisal-backend/src/modules/supply/supply.service.ts:389`
-- checkoutTotals() — `wisal-backend/src/modules/supply/supply.service.ts:442`
-- placeOrder() — `wisal-backend/src/modules/supply/supply.service.ts:468`
-- myOrders() — `wisal-backend/src/modules/supply/supply.service.ts:625`
-- findOrderForViewer() — `wisal-backend/src/modules/supply/supply.service.ts:618`
-- orderView() — `wisal-backend/src/modules/supply/supply.service.ts:591`
-- cancelByCustomer() — `wisal-backend/src/modules/supply/supply.service.ts:677`
-- payAgain() — `wisal-backend/src/modules/supply/supply.service.ts:699`
+- addReview() — `wisal-backend/src/modules/supply/supply.service.ts:944`
+- getCart() — `wisal-backend/src/modules/supply/supply.service.ts:366`
+- setCartItem() — `wisal-backend/src/modules/supply/supply.service.ts:372`
+- mergeCart() — `wisal-backend/src/modules/supply/supply.service.ts:391`
+- checkoutTotals() — `wisal-backend/src/modules/supply/supply.service.ts:444`
+- placeOrder() — `wisal-backend/src/modules/supply/supply.service.ts:470`
+- myOrders() — `wisal-backend/src/modules/supply/supply.service.ts:631`
+- findOrderForViewer() — `wisal-backend/src/modules/supply/supply.service.ts:624`
+- orderView() — `wisal-backend/src/modules/supply/supply.service.ts:597`
+- cancelByCustomer() — `wisal-backend/src/modules/supply/supply.service.ts:683`
+- payAgain() — `wisal-backend/src/modules/supply/supply.service.ts:705`
 - effectiveSeller() — `wisal-backend/src/modules/site/site.service.ts:140`
-- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:575`
+- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:576`
 - renderPdf() — `wisal-backend/src/modules/supply/supply.pdf.ts:36`
 - textOf() — `wisal-backend/src/modules/content/content.service.ts:147`
-- wishlist() — `wisal-backend/src/modules/supply/supply.service.ts:947`
-- toggleWish() — `wisal-backend/src/modules/supply/supply.service.ts:961`
-- myQuotes() — `wisal-backend/src/modules/supply/supply.service.ts:1040`
-- createQuote() — `wisal-backend/src/modules/supply/supply.service.ts:971`
-- getQuote() — `wisal-backend/src/modules/supply/supply.service.ts:986`
-- categoryTree() — `wisal-backend/src/modules/supply/supply.service.ts:100`
+- wishlist() — `wisal-backend/src/modules/supply/supply.service.ts:953`
+- toggleWish() — `wisal-backend/src/modules/supply/supply.service.ts:967`
+- myQuotes() — `wisal-backend/src/modules/supply/supply.service.ts:1046`
+- createQuote() — `wisal-backend/src/modules/supply/supply.service.ts:977`
+- getQuote() — `wisal-backend/src/modules/supply/supply.service.ts:992`
+- categoryTree() — `wisal-backend/src/modules/supply/supply.service.ts:102`
 - createCategory() — `wisal-backend/src/modules/supply/supply.admin.ts:35`
 - updateCategory() — `wisal-backend/src/modules/supply/supply.admin.ts:41`
 - deleteCategory() — `wisal-backend/src/modules/supply/supply.admin.ts:48`
@@ -296,7 +299,7 @@ Clés étrangères :
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:260`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:263`), PostgreSQL, Redis, OpenFGA.
 - Écritures suivies d'une revalidation du cache du site (`revalidateOnWrite`).
 
 ## Tests
@@ -320,12 +323,14 @@ Clés étrangères :
 - API `wisal-backend/tests/paiements-fournitures.test.ts`
 - API `wisal-backend/tests/pannes-services.test.ts`
 - API `wisal-backend/tests/parcours-navigateur.test.ts`
+- API `wisal-backend/tests/projet-cabinet.test.ts`
 - API `wisal-backend/tests/requetes-paralleles.test.ts`
 - API `wisal-backend/tests/rien-en-dur-4.test.ts`
 - API `wisal-backend/tests/securite.test.ts`
 - API `wisal-backend/tests/seo.test.ts`
 - API `wisal-backend/tests/session-panne.test.ts`
 - API `wisal-backend/tests/session-renouvellement.test.ts`
+- API `wisal-backend/tests/stats/stats.test.ts`
 - API `wisal-backend/tests/supply-payments.test.ts`
 - e2e `wisal-backend/e2e/audit-axe-juridique.mjs`
 - e2e `wisal-backend/e2e/e2e-admin-rubriques.mjs`
@@ -349,6 +354,7 @@ Clés étrangères :
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
 - site `wisal-front/src/lib/__tests__/supply-format.test.ts`
 - site `wisal-front/src/lib/__tests__/visiteur-panne.test.tsx`
+- site `wisal-front/src/lib/stats/__tests__/auto.test.ts`
 - site `wisal-front/src/lib/stats/__tests__/tracker.test.ts`
 - admin `wisal-admin/src/__tests__/fournitures-catalogue.test.tsx`
 - admin `wisal-admin/src/__tests__/rubrics.test.ts`

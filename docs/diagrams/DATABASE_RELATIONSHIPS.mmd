@@ -1,4 +1,4 @@
-%% Généré par tools/graph.mjs depuis wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e
+%% Généré par tools/graph.mjs depuis wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1
 erDiagram
   academy_courses {
     uuid id PK
@@ -156,7 +156,7 @@ erDiagram
     proRubric rubric
     text city
     projectStatus status
-    timestamp completed_at
+    timestamp chosen_at
   }
   project_events {
     uuid id PK
@@ -333,6 +333,35 @@ erDiagram
     text label
     integer credits
     integer price_cents
+  }
+  cabinet_projects {
+    uuid id PK
+    uuid owner_id FK
+    text name
+    text kind
+    text status
+    text city
+  }
+  cabinet_project_steps {
+    uuid project_id FK
+    text step
+    date due_date
+    text note
+  }
+  cabinet_project_items {
+    uuid id PK
+    uuid project_id FK
+    text step
+    text kind
+    uuid ref_id
+  }
+  cabinet_project_events {
+    uuid id PK
+    uuid project_id FK
+    text type
+    text step
+    uuid actor_id
+    jsonb meta
   }
   supply_products {
     uuid id PK
@@ -856,6 +885,10 @@ erDiagram
   users ||--o{ payments : "refunded_by_id"
   payments ||--o{ payment_events : "payment_id"
   users ||--o{ credit_pack_orders : "user_id"
+  users ||--o{ cabinet_projects : "owner_id"
+  cabinet_projects ||--o{ cabinet_project_steps : "project_id"
+  cabinet_projects ||--o{ cabinet_project_items : "project_id"
+  cabinet_projects ||--o{ cabinet_project_events : "project_id"
   supply_products ||--o{ supply_product_images : "product_id"
   supply_products ||--o{ supply_variants : "product_id"
   supply_variants ||--o{ supply_price_tiers : "variant_id"

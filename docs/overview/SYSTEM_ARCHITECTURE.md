@@ -29,11 +29,11 @@ flowchart LR
 | Principe | Preuve |
 |---|---|
 | Une seule API pour le site et l'admin ; aucune base partagée côté front | appels `/api` uniquement : `wisal-front/src/lib/api.ts:74`, `wisal-admin/src/lib/api.ts:172` |
-| Chaîne route → validation Zod → contrôleur → service → Drizzle | `wisal-backend/AGENTS.md:63` ; montage des routes `wisal-backend/src/app.ts:136` |
+| Chaîne route → validation Zod → contrôleur → service → Drizzle | `wisal-backend/AGENTS.md:63` ; montage des routes `wisal-backend/src/app.ts:137` |
 | Toute autorisation passe par OpenFGA (`requireRelation`, `check`) | `wisal-backend/authz/model.fga:1` ; part des routes `/api/admin` contrôlées : [`PERMISSIONS.md`](../integrations/PERMISSIONS.md) |
 | Aucune tâche planifiée dans le processus web : tout passe par le worker | `wisal-backend/src/worker.ts:52` |
 | Droits OpenFGA écrits par outbox transactionnelle, appliqués par le worker | `wisal-backend/src/worker.ts:72` |
-| Revalidation du cache du site après écriture | `wisal-backend/src/app.ts:162` (revalidateOnWrite), `wisal-front/src/app/api/revalidate/route.ts:12` |
+| Revalidation du cache du site après écriture | `wisal-backend/src/app.ts:164` (revalidateOnWrite), `wisal-front/src/app/api/revalidate/route.ts:12` |
 | Versions déployées épinglées par commit | `wisal-Deploy/versions.env` |
 
 Détail : [`docs/architecture/CROSS_REPOSITORY_ARCHITECTURE.md`](../architecture/CROSS_REPOSITORY_ARCHITECTURE.md).
