@@ -1,13 +1,13 @@
 # Domaine : Cession et reprise
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/transfer`, `/api/admin/transfer`, `/api/files` ; modules `transfer`, `listings`, `documents`, `moderation`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 30 routes (2 d'administration), 5 tables propres, 105 pages du site, 5 écrans d'admin, 5 tâches, 128 fichiers de tests d'API/e2e.
-- Tables écrites par les routes du domaine : access_requests, lead_events, leads, audit_logs, partners, notifications, lead_consents, lead_routing_rules, consent_texts, project_forwards, staff_notifications, listings, listing_photos, payment_events, documents.
+- 33 routes (2 d'administration), 5 tables propres, 108 pages du site, 5 écrans d'admin, 5 tâches, 131 fichiers de tests d'API/e2e.
+- Tables écrites par les routes du domaine : access_requests, audit_logs, consent_texts, lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, cabinet_project_events, project_forwards, staff_notifications, listings, listing_photos, payment_events, documents.
 
 ## Pages du site
 
@@ -78,6 +78,8 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/transfer`, `/api
 - `/espace/pro` — `wisal-front/src/app/espace/pro/page.tsx`
 - `/espace/profil` — `wisal-front/src/app/espace/profil/page.tsx`
 - `/espace/projets/[id]` — `wisal-front/src/app/espace/projets/[id]/page.tsx`
+- `/espace/projets/demandes/[id]` — `wisal-front/src/app/espace/projets/demandes/[id]/page.tsx`
+- `/espace/projets/nouveau` — `wisal-front/src/app/espace/projets/nouveau/page.tsx`
 - `/espace/projets` — `wisal-front/src/app/espace/projets/page.tsx`
 - `/espace/reventes/[id]` — `wisal-front/src/app/espace/reventes/[id]/page.tsx`
 - `/espace/reventes/nouvelle` — `wisal-front/src/app/espace/reventes/nouvelle/page.tsx`
@@ -99,6 +101,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/transfer`, `/api
 - `/media/guides` — `wisal-front/src/app/media/guides/page.tsx`
 - `/media` — `wisal-front/src/app/media/page.tsx`
 - `/mentions-legales` — `wisal-front/src/app/mentions-legales/page.tsx`
+- `/mon-projet` — `wisal-front/src/app/mon-projet/page.tsx`
 - `/mot-de-passe-oublie` — `wisal-front/src/app/mot-de-passe-oublie/page.tsx`
 - `/` — `wisal-front/src/app/page.tsx`
 - `/paiement/echec` — `wisal-front/src/app/paiement/echec/page.tsx`
@@ -125,6 +128,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/transfer`, `/api
 - `wisal-front/src/app/espace/demandes/page.tsx`
 - `wisal-front/src/components/transfer/data-room-editor.tsx`
 - `wisal-front/src/components/transfer/data-room.tsx`
+- `wisal-front/src/components/transfer/partage-cedant.tsx`
 - `wisal-front/src/components/transfer/request-panel.tsx`
 - `wisal-front/src/components/transfer/valuation-form.tsx`
 - `wisal-front/src/lib/seo/not-found-proxy.ts`
@@ -143,35 +147,38 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/transfer`, `/api
 
 | Méthode | Chemin | Auth | Droits | Source |
 |---|---|---|---|---|
-| GET | `/api/transfer/meta` | aucune |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:47` |
-| GET | `/api/transfer/nda` | aucune |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:52` |
-| GET | `/api/transfer/pricing` | aucune |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:56` |
-| POST | `/api/transfer/valuation` | aucune |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:61` |
-| GET | `/api/transfer/listings` | aucune |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:65` |
-| GET | `/api/transfer/listings/:slug` | facultative |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:71` |
-| GET | `/api/transfer/my-requests` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:76` |
-| POST | `/api/transfer/listings/:id/access` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:81` |
-| POST | `/api/transfer/listings/:id/finance` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:86` |
-| GET | `/api/transfer/listings/:id/documents` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:91` |
-| GET | `/api/transfer/documents/:id/link` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:100` |
-| GET | `/api/transfer/my-listings` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:110` |
-| POST | `/api/transfer/my-listings` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:114` |
-| PATCH | `/api/transfer/my-listings/:id` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:124` |
-| POST | `/api/transfer/my-listings/:id/photos` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:130` |
-| POST | `/api/transfer/my-listings/:id/submit` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:138` |
-| POST | `/api/transfer/my-listings/:id/renew` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:144` |
-| POST | `/api/transfer/my-listings/:id/archive` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:150` |
-| DELETE | `/api/transfer/my-listings/:id/photos/:photoId` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:156` |
-| POST | `/api/transfer/my-listings/:id/photos/order` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:162` |
-| POST | `/api/transfer/my-listings/:id/republish` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:169` |
-| DELETE | `/api/transfer/my-listings/:id` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:176` |
-| GET | `/api/transfer/my-access-requests` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:184` |
-| GET | `/api/transfer/my-listings/:id/access-requests` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:188` |
-| POST | `/api/transfer/my-listings/:id/access-requests/:requestId` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:194` |
-| POST | `/api/transfer/my-listings/:id/documents` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:208` |
-| DELETE | `/api/transfer/my-listings/:id/documents/:docId` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:215` |
-| GET | `/api/admin/transfer/access-requests` | obligatoire | can_manage_leads | `wisal-backend/src/modules/transfer/transfer.routes.ts:227` |
-| POST | `/api/admin/transfer/access-requests/:id` | obligatoire | can_manage_leads | `wisal-backend/src/modules/transfer/transfer.routes.ts:232` |
+| GET | `/api/transfer/meta` | aucune |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:48` |
+| GET | `/api/transfer/nda` | aucune |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:53` |
+| GET | `/api/transfer/share-consent` | aucune |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:58` |
+| GET | `/api/transfer/pricing` | aucune |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:63` |
+| POST | `/api/transfer/valuation` | aucune |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:68` |
+| GET | `/api/transfer/listings` | aucune |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:72` |
+| GET | `/api/transfer/listings/:slug` | facultative |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:78` |
+| GET | `/api/transfer/my-requests` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:83` |
+| POST | `/api/transfer/my-requests/:id/share` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:89` |
+| DELETE | `/api/transfer/my-requests/:id/share` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:93` |
+| POST | `/api/transfer/listings/:id/access` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:98` |
+| POST | `/api/transfer/listings/:id/finance` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:103` |
+| GET | `/api/transfer/listings/:id/documents` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:108` |
+| GET | `/api/transfer/documents/:id/link` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:117` |
+| GET | `/api/transfer/my-listings` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:127` |
+| POST | `/api/transfer/my-listings` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:131` |
+| PATCH | `/api/transfer/my-listings/:id` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:141` |
+| POST | `/api/transfer/my-listings/:id/photos` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:147` |
+| POST | `/api/transfer/my-listings/:id/submit` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:155` |
+| POST | `/api/transfer/my-listings/:id/renew` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:161` |
+| POST | `/api/transfer/my-listings/:id/archive` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:167` |
+| DELETE | `/api/transfer/my-listings/:id/photos/:photoId` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:173` |
+| POST | `/api/transfer/my-listings/:id/photos/order` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:179` |
+| POST | `/api/transfer/my-listings/:id/republish` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:186` |
+| DELETE | `/api/transfer/my-listings/:id` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:193` |
+| GET | `/api/transfer/my-access-requests` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:201` |
+| GET | `/api/transfer/my-listings/:id/access-requests` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:205` |
+| POST | `/api/transfer/my-listings/:id/access-requests/:requestId` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:211` |
+| POST | `/api/transfer/my-listings/:id/documents` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:225` |
+| DELETE | `/api/transfer/my-listings/:id/documents/:docId` | obligatoire |  | `wisal-backend/src/modules/transfer/transfer.routes.ts:232` |
+| GET | `/api/admin/transfer/access-requests` | obligatoire | can_manage_leads | `wisal-backend/src/modules/transfer/transfer.routes.ts:244` |
+| POST | `/api/admin/transfer/access-requests/:id` | obligatoire | can_manage_leads | `wisal-backend/src/modules/transfer/transfer.routes.ts:249` |
 | GET | `/api/files/:token` | obligatoire |  | `wisal-backend/src/modules/documents/files.routes.ts:12` |
 
 ## Services backend (fonctions appelées par les routes)
@@ -179,50 +186,51 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/transfer`, `/api
 - refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
 - termLabels() — `wisal-backend/src/modules/taxonomy/taxonomy.cache.ts:25`
 - listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
-- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:575`
-- estimateValue() — `wisal-backend/src/modules/transfer/transfer.service.ts:291`
-- searchListings() — `wisal-backend/src/modules/listings/listings.service.ts:517`
-- getListingBySlug() — `wisal-backend/src/modules/listings/listings.service.ts:609`
+- shareConsent() — `wisal-backend/src/modules/transfer/transfer.service.ts:27`
+- getSetting() — `wisal-backend/src/modules/settings/settings.service.ts:576`
+- estimateValue() — `wisal-backend/src/modules/transfer/transfer.service.ts:343`
+- searchListings() — `wisal-backend/src/modules/listings/listings.service.ts:518`
+- getListingBySlug() — `wisal-backend/src/modules/listings/listings.service.ts:610`
 - isExistenceProbe() — `wisal-backend/src/shared/middlewares/probe.ts:7`
-- myRequests() — `wisal-backend/src/modules/transfer/transfer.service.ts:217`
-- requestAccess() — `wisal-backend/src/modules/transfer/transfer.service.ts:25`
-- financeDeal() — `wisal-backend/src/modules/transfer/transfer.service.ts:311`
-- getListingOr404() — `wisal-backend/src/modules/listings/listings.service.ts:56`
-- assertRoomAccess() — `wisal-backend/src/modules/transfer/transfer.service.ts:192`
+- myRequests() — `wisal-backend/src/modules/transfer/transfer.service.ts:250`
+- setShareConsent() — `wisal-backend/src/modules/transfer/transfer.service.ts:43`
+- requestAccess() — `wisal-backend/src/modules/transfer/transfer.service.ts:56`
+- financeDeal() — `wisal-backend/src/modules/transfer/transfer.service.ts:363`
+- getListingOr404() — `wisal-backend/src/modules/listings/listings.service.ts:57`
+- assertRoomAccess() — `wisal-backend/src/modules/transfer/transfer.service.ts:225`
+- roomLog() — `wisal-backend/src/modules/transfer/transfer.service.ts:335`
 - listDocuments() — `wisal-backend/src/modules/documents/documents.service.ts:227`
-- accessLog() — `wisal-backend/src/modules/documents/documents.service.ts:378`
 - getDocument() — `wisal-backend/src/modules/documents/documents.service.ts:235`
 - signedLink() — `wisal-backend/src/modules/documents/documents.service.ts:354`
-- myListings() — `wisal-backend/src/modules/listings/listings.service.ts:637`
-- createListing() — `wisal-backend/src/modules/listings/listings.service.ts:112`
-- updateListing() — `wisal-backend/src/modules/listings/listings.service.ts:193`
-- addPhotos() — `wisal-backend/src/modules/listings/listings.service.ts:320`
-- submitListing() — `wisal-backend/src/modules/listings/listings.service.ts:217`
-- renewListing() — `wisal-backend/src/modules/listings/listings.service.ts:271`
-- archiveListing() — `wisal-backend/src/modules/listings/listings.service.ts:285`
-- deletePhoto() — `wisal-backend/src/modules/listings/listings.service.ts:339`
-- reorderPhotos() — `wisal-backend/src/modules/listings/listings.service.ts:351`
+- myListings() — `wisal-backend/src/modules/listings/listings.service.ts:638`
+- createListing() — `wisal-backend/src/modules/listings/listings.service.ts:113`
+- updateListing() — `wisal-backend/src/modules/listings/listings.service.ts:194`
+- addPhotos() — `wisal-backend/src/modules/listings/listings.service.ts:321`
+- submitListing() — `wisal-backend/src/modules/listings/listings.service.ts:218`
+- renewListing() — `wisal-backend/src/modules/listings/listings.service.ts:272`
+- archiveListing() — `wisal-backend/src/modules/listings/listings.service.ts:286`
+- deletePhoto() — `wisal-backend/src/modules/listings/listings.service.ts:340`
+- reorderPhotos() — `wisal-backend/src/modules/listings/listings.service.ts:352`
 - republishListing() — `wisal-backend/src/modules/listings/listings.delete.ts:281`
 - deleteListing() — `wisal-backend/src/modules/listings/listings.delete.ts:174`
-- listRequests() — `wisal-backend/src/modules/transfer/transfer.service.ts:256`
-- revokeAccess() — `wisal-backend/src/modules/transfer/transfer.service.ts:138`
-- reopenAccess() — `wisal-backend/src/modules/transfer/transfer.service.ts:160`
-- sellerDecide() — `wisal-backend/src/modules/transfer/transfer.service.ts:102`
+- listRequests() — `wisal-backend/src/modules/transfer/transfer.service.ts:291`
+- revokeAccess() — `wisal-backend/src/modules/transfer/transfer.service.ts:171`
+- reopenAccess() — `wisal-backend/src/modules/transfer/transfer.service.ts:193`
+- sellerDecide() — `wisal-backend/src/modules/transfer/transfer.service.ts:135`
 - storeDocument() — `wisal-backend/src/modules/documents/documents.service.ts:132`
 - deleteDocument() — `wisal-backend/src/modules/documents/documents.service.ts:288`
-- staffReview() — `wisal-backend/src/modules/transfer/transfer.service.ts:78`
+- staffReview() — `wisal-backend/src/modules/transfer/transfer.service.ts:111`
 - verifyLink() — `wisal-backend/src/modules/documents/documents.service.ts:360`
 - assertCanReadDocument() — `wisal-backend/src/modules/documents/documents.access.ts:20`
 - openDocument() — `wisal-backend/src/modules/documents/documents.service.ts:327`
-- logAccess() — `wisal-backend/src/modules/documents/documents.service.ts:374`
 
 ## Tables et relations
 
-- listings — `wisal-backend/src/db/schema.ts:510`
-- listing_photos — `wisal-backend/src/db/schema.ts:602`
-- access_requests — `wisal-backend/src/db/schema.ts:664`
-- documents — `wisal-backend/src/db/schema.ts:696`
-- document_access_logs — `wisal-backend/src/db/schema.ts:723`
+- listings — `wisal-backend/src/db/schema.ts:523`
+- listing_photos — `wisal-backend/src/db/schema.ts:615`
+- access_requests — `wisal-backend/src/db/schema.ts:677`
+- documents — `wisal-backend/src/db/schema.ts:716`
+- document_access_logs — `wisal-backend/src/db/schema.ts:743`
 
 Clés étrangères :
 
@@ -241,15 +249,15 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `listing-lifecycle` (pattern: '0 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:63`
-- `promotions-expire` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:66`
-- `career-reminders` (pattern: '0 9 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:67`
-- `geo-reassign` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:69`
-- `content-trash-purge` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:70`
+- `listing-lifecycle` (pattern: '0 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:65`
+- `promotions-expire` (every: 60 * 60 * 1000) — `wisal-backend/src/worker.jobs.ts:68`
+- `career-reminders` (pattern: '0 9 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:69`
+- `geo-reassign` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:71`
+- `content-trash-purge` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:72`
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:260`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:263`), PostgreSQL, Redis, OpenFGA.
 - Fichiers : volume `storage`, service `statique` (médias publics), ClamAV pour les documents privés.
 
 ## Tests
@@ -317,6 +325,7 @@ Clés étrangères :
 - API `wisal-backend/tests/parcours/lead-immo.test.ts`
 - API `wisal-backend/tests/parcours/publication-annonce.test.ts`
 - API `wisal-backend/tests/parcours-navigateur.test.ts`
+- API `wisal-backend/tests/projet-cabinet.test.ts`
 - API `wisal-backend/tests/projets-labo-comptes.test.ts`
 - API `wisal-backend/tests/projets-suites.test.ts`
 - API `wisal-backend/tests/promotion-capture.test.ts`
@@ -330,6 +339,7 @@ Clés étrangères :
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
 - API `wisal-backend/tests/rien-en-dur-audit.test.ts`
 - API `wisal-backend/tests/sauvegardes.test.ts`
+- API `wisal-backend/tests/securite-accords.test.ts`
 - API `wisal-backend/tests/securite.test.ts`
 - API `wisal-backend/tests/seo-categories.test.ts`
 - API `wisal-backend/tests/seo.test.ts`
@@ -339,6 +349,7 @@ Clés étrangères :
 - API `wisal-backend/tests/stockage/stockage.test.ts`
 - API `wisal-backend/tests/structure-simultanee.test.ts`
 - API `wisal-backend/tests/structures-depart.test.ts`
+- API `wisal-backend/tests/suivi-demandes.test.ts`
 - API `wisal-backend/tests/taches-fond.test.ts`
 - API `wisal-backend/tests/tags.test.ts`
 - API `wisal-backend/tests/taxonomy.test.ts`
@@ -400,6 +411,7 @@ Clés étrangères :
 - site `wisal-front/src/lib/__tests__/proxy-category-redirect.test.ts`
 - site `wisal-front/src/lib/__tests__/rien-en-dur-2.test.ts`
 - site `wisal-front/src/lib/__tests__/visiteur-panne.test.tsx`
+- site `wisal-front/src/lib/stats/__tests__/auto.test.ts`
 - site `wisal-front/src/lib/stats/__tests__/tracker.test.ts`
 
 ## Dépendances envers les autres domaines

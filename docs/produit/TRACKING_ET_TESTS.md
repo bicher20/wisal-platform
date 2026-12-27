@@ -1,5 +1,9 @@
 # Tracking (taxonomie, vie privée) et plan de tests (livrable I)
 
+> **Remplacé le 27/12/2026.** Ce document est la proposition du 22/12. Les noms d'évènements de la section 2 n'ont jamais été utilisés. Font foi : le catalogue `wisal-backend/src/modules/stats/stats.catalog.ts` (liste blanche) et `wisal-backend/docs/rubriques/statistiques.md` (définitions exactes).
+>
+> Deux points de la section 4 contredisaient le code et la page légale : la mesure est conservée **25 mois** (réglable) et non 13, et les données sont sur un serveur **dans l'Union européenne**, donc hors du Maroc. À valider par ALL MEDICAL avant la mise en ligne, avec la déclaration à la CNDP.
+
 ## 1. Trois couches séparées
 
 | Couche | Outil | Contenu | Où |

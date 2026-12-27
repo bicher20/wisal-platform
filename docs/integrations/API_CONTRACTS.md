@@ -1,8 +1,8 @@
 # Contrats d'API (registre complet)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
 
-670 routes montées. Colonnes : authentification (aucune / facultative / obligatoire), droits OpenFGA au montage (`requireRelation`) et dans le handler (`check`), validation Zod, tables atteintes (lecture/écriture, par les appels du handler), consommateurs. Spécification OpenAPI : **aucune n'existe** dans les dépôts ; voir `docs/integrations/API_CONSUMERS.md` pour la conformité des appels.
+690 routes montées. Colonnes : authentification (aucune / facultative / obligatoire), droits OpenFGA au montage (`requireRelation`) et dans le handler (`check`), validation Zod, tables atteintes (lecture/écriture, par les appels du handler), consommateurs. Spécification OpenAPI : **aucune n'existe** dans les dépôts ; voir `docs/integrations/API_CONSUMERS.md` pour la conformité des appels.
 
 ## Module academy (27)
 
@@ -144,7 +144,7 @@
 | DELETE | `/api/admin/accounts/organizations/:id/invitations/:invitationId` | obligatoire | can_manage_accounts | params: invitationParams | organization_invitations (écrit), audit_logs (écrit), memberships (lit) | 0 | 1 | `wisal-backend/src/modules/admin-content/admin-ops.routes.ts:140` |
 | DELETE | `/api/admin/accounts/organizations/:id/members/:userId` | obligatoire | can_manage_accounts | params: z.object({ id: z.uuid(), userId: z.uuid() | listings (référence), memberships (lit), organization_invitations (écrit), organization_recruiters (écrit), organizations (lit) | 0 | 1 | `wisal-backend/src/modules/admin-content/admin-ops.routes.ts:144` |
 | GET | `/api/admin/ops/leads/export.csv` | obligatoire | can_access_admin, can_manage_leads | query: ops.leadsExportQuery | leads (lit), lead_stages (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/admin-content/admin-ops.routes.ts:159` |
-| POST | `/api/admin/ops/leads/bulk` | obligatoire | can_access_admin, can_manage_leads | body: ops.leadsBulkBody | lead_events (écrit), leads (écrit/lit), users (lit), lead_lost_reasons (lit), lead_stages (lit), outbox (référence) | 0 | 2 | `wisal-backend/src/modules/admin-content/admin-ops.routes.ts:165` |
+| POST | `/api/admin/ops/leads/bulk` | obligatoire | can_access_admin, can_manage_leads | body: ops.leadsBulkBody | lead_events (écrit), leads (écrit/lit), users (lit), lead_stages (lit), outbox (référence), notifications (écrit) | 0 | 2 | `wisal-backend/src/modules/admin-content/admin-ops.routes.ts:165` |
 | GET | `/api/admin/ops/supply-orders/export.csv` | obligatoire | can_access_admin, can_manage_orders | query: ops.ordersExportQuery | supply_orders (lit), leads (référence) | 0 | 1 | `wisal-backend/src/modules/admin-content/admin-ops.routes.ts:177` |
 | POST | `/api/admin/ops/supply-orders/bulk` | obligatoire | can_access_admin, can_manage_orders | body: ops.ordersBulkBody | supply_order_events (écrit), supply_orders (écrit/lit), staff_notifications (écrit/lit), users (lit), supply_promo_codes (écrit), supply_promo_usages (écrit) | 0 | 1 | `wisal-backend/src/modules/admin-content/admin-ops.routes.ts:182` |
 | GET | `/api/admin/ops/academy-registrations` | obligatoire | can_access_admin, can_moderate | query: ops.registrationsQuery | academy_courses (lit), academy_registrations (lit), users (lit), academy_sessions (lit), organizations (lit) | 0 | 1 | `wisal-backend/src/modules/admin-content/admin-ops.routes.ts:188` |
@@ -191,7 +191,7 @@
 | POST | `/api/auth/mfa/enable` | obligatoire |  | body: secondStepSchema |  | 0 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:23` |
 | POST | `/api/auth/google` | aucune |  | body: googleSchema |  | 4 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:24` |
 | POST | `/api/auth/google/complete` | aucune |  | body: googleCompleteSchema |  | 1 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:25` |
-| POST | `/api/auth/refresh` | aucune |  |  |  | 1 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:26` |
+| POST | `/api/auth/refresh` | aucune |  | query: refreshQuery |  | 1 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:26` |
 | POST | `/api/auth/logout` | aucune |  |  |  | 1 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:27` |
 | POST | `/api/auth/logout-all` | obligatoire |  |  |  | 1 | 1 | `wisal-backend/src/modules/auth/auth.routes.ts:28` |
 | POST | `/api/auth/forgot-password` | aucune |  | body: forgotSchema |  | 1 | 0 | `wisal-backend/src/modules/auth/auth.routes.ts:29` |
@@ -264,7 +264,7 @@
 | GET | `/api/career/organizations/:id/recruiters` | obligatoire |  | params: idParams | organization_recruiters (lit), users (lit), memberships (lit) | 1 | 0 | `wisal-backend/src/modules/career/career.routes.ts:291` |
 | POST | `/api/career/organizations/:id/recruiters` | obligatoire |  | params: idParams, body: recruiterGrantSchema | organization_recruiters (écrit), memberships (lit), outbox (référence), audit_logs (écrit) | 1 | 0 | `wisal-backend/src/modules/career/career.routes.ts:295` |
 | DELETE | `/api/career/organizations/:id/recruiters/:userId` | obligatoire |  | params: z.object({ id: z.uuid(), userId: z.uuid() | organization_recruiters (écrit), outbox (référence), audit_logs (écrit), memberships (lit) | 1 | 0 | `wisal-backend/src/modules/career/career.routes.ts:300` |
-| POST | `/api/career/assist` | obligatoire |  | body: assistSchema | lead_events (écrit), leads (écrit), users (lit), settings (lit), partners (écrit), notifications (écrit) | 0 | 0 | `wisal-backend/src/modules/career/career.routes.ts:306` |
+| POST | `/api/career/assist` | obligatoire |  | body: assistSchema | lead_events (écrit), leads (écrit), users (lit), settings (lit), partners (écrit), notifications (écrit) | 1 | 0 | `wisal-backend/src/modules/career/career.routes.ts:306` |
 | GET | `/api/campus/events` | aucune |  | query: z.object({ city: z.string().trim().max(80).optional(), past: z.enum(['tru | campus_events (lit) | 1 | 0 | `wisal-backend/src/modules/career/career.routes.ts:322` |
 | GET | `/api/campus/events/:slug` | aucune |  | params: z.object({ slug: z.string().regex(/^[a-z0-9-]{3,140 | campus_events (lit) | 2 | 0 | `wisal-backend/src/modules/career/career.routes.ts:342` |
 | GET | `/api/admin/campus/events` | obligatoire | can_edit_content |  | campus_events (lit) | 0 | 2 | `wisal-backend/src/modules/career/career.routes.ts:353` |
@@ -357,8 +357,8 @@
 |---|---|---|---|---|---|---|---|---|
 | GET | `/api/credits` | obligatoire |  |  | credit_transactions (lit), settings (lit) | 1 | 0 | `wisal-backend/src/modules/credits/credits.routes.ts:21` |
 | POST | `/api/credits/request` | obligatoire |  | body: z.strictObject({ packKey: z.string().max(30).optional(), message: z.string | settings (lit), lead_events (écrit), leads (lit), users (lit), credit_transactions (lit), partners (écrit) | 1 | 0 | `wisal-backend/src/modules/credits/credits.routes.ts:33` |
-| GET | `/api/admin/credits/:id` | obligatoire | can_manage_leads | params: idParams | credit_transactions (lit) | 0 | 1 | `wisal-backend/src/modules/credits/credits.routes.ts:63` |
-| POST | `/api/admin/credits/:id` | obligatoire | can_manage_leads | params: idParams, body: z.strictObject({ amount: z.number().int().min(-10_000).m | idempotency_keys (écrit/lit), settings (lit), notifications (écrit), audit_logs (écrit), credit_transactions (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/credits/credits.routes.ts:68` |
+| GET | `/api/admin/credits/:id` | obligatoire | can_manage_leads | params: idParams | credit_transactions (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/credits/credits.routes.ts:63` |
+| POST | `/api/admin/credits/:id` | obligatoire | can_manage_leads | params: idParams, body: z.strictObject({ amount: z.number().int().min(-10_000).m | idempotency_keys (écrit/lit), settings (lit), notifications (écrit), audit_logs (écrit), credit_transactions (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/credits/credits.routes.ts:70` |
 
 ## Module demo (2)
 
@@ -367,7 +367,7 @@
 | GET | `/api/admin/demo-data` | obligatoire | can_manage_users |  | academy_courses (lit), campus_events (lit), cms_pages (lit), inspirations (lit), lab_profiles (lit), leads (lit) | 0 | 1 | `wisal-backend/src/modules/demo/demo.routes.ts:13` |
 | POST | `/api/admin/demo-data/purge` | obligatoire | can_manage_users | body: z.strictObject({ confirm: z.literal('SUPPRIMER LES EXEMPLES') | academy_courses (écrit), access_requests (écrit), ad_campaigns (écrit), campus_events (écrit), cms_pages (écrit/lit), conversations (écrit) | 0 | 1 | `wisal-backend/src/modules/demo/demo.routes.ts:19` |
 
-## Module designbuild (37)
+## Module designbuild (38)
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
 |---|---|---|---|---|---|---|---|---|
@@ -379,35 +379,36 @@
 | POST | `/api/pros/me/profiles/:id/submit` | obligatoire |  | params: idParams | pro_profiles (écrit), memberships (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:60` |
 | POST | `/api/pros/me/profiles/:id/photos` | obligatoire |  | params: idParams | pro_photos (écrit/lit), pro_profiles (écrit/lit), memberships (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:63` |
 | DELETE | `/api/pros/me/profiles/:id/photos/:photoId` | obligatoire |  | params: z.object({ id: z.uuid(), photoId: z.uuid() | pro_photos (écrit), pro_profiles (écrit), memberships (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:70` |
-| GET | `/api/pros/me/requests` | obligatoire |  |  | leads (lit), memberships (lit), organizations (lit), pro_profiles (lit), project_forwards (lit), project_quotes (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:75` |
+| GET | `/api/pros/me/requests` | obligatoire |  |  | leads (lit), memberships (lit), organizations (lit), pro_profiles (lit), project_forwards (lit), project_quotes (lit) | 2 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:75` |
 | GET | `/api/pros/me/requests/:id` | obligatoire |  | params: idParams | documents (lit), project_forwards (écrit), project_quotes (lit), users (lit), lead_consents (lit), lead_events (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:78` |
-| POST | `/api/pros/me/requests/:id/quote` | obligatoire |  | params: idParams | lead_events (écrit), project_forwards (écrit/lit), project_quotes (écrit/lit), project_requests (écrit/lit), users (lit), documents (écrit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:82` |
+| POST | `/api/pros/me/requests/:id/quote` | obligatoire |  | params: idParams | lead_events (écrit), project_forwards (écrit/lit), project_quotes (écrit/lit), project_requests (écrit), users (lit), documents (écrit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:82` |
 | DELETE | `/api/pros/me/requests/:id/documents/:docId` | obligatoire |  | params: pieceParams | documents (référence), project_quotes (écrit), leads (lit), project_requests (lit), users (lit), memberships (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:98` |
-| POST | `/api/pros/me/requests/:id/decline` | obligatoire |  | params: idParams, body: s.declineSchema | lead_events (écrit), project_forwards (écrit), leads (lit), project_requests (lit), users (lit), memberships (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:102` |
+| POST | `/api/pros/me/requests/:id/decline` | obligatoire |  | params: idParams, body: s.declineSchema | lead_events (écrit), project_forwards (écrit/lit), leads (lit), project_requests (lit), memberships (lit), organizations (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:102` |
 | GET | `/api/pros/:slug` | aucune |  | params: z.object({ slug: z.string().regex(/^[a-z0-9-]{3,120 | memberships (référence), organizations (lit), pro_profiles (lit), pro_photos (lit) | 2 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:107` |
 | POST | `/api/projects` | facultative |  | body: req.auth ? s.createProjectSchema : s.guestCreateProjectSchema | leads (écrit), listings (lit), pro_profiles (lit), project_requests (écrit/lit), lead_events (écrit), users (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:120` |
-| GET | `/api/projects/mine` | obligatoire |  |  | leads (lit), project_requests (lit), organizations (lit), pro_profiles (lit), project_forwards (lit), project_quotes (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:143` |
-| GET | `/api/projects/mine/:id` | obligatoire |  | params: idParams | documents (lit), project_events (lit), leads (lit), project_requests (lit), users (lit), organizations (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:146` |
-| POST | `/api/projects/mine/:id/cancel` | obligatoire |  | params: idParams | lead_events (écrit), project_requests (écrit/lit), project_events (écrit), leads (lit), users (lit), memberships (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:149` |
-| POST | `/api/projects/mine/:id/documents` | obligatoire |  | params: idParams | documents (écrit), leads (lit), project_requests (lit), users (lit), settings (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:153` |
-| POST | `/api/projects/mine/:id/professionals/:forwardId/consent` | obligatoire |  | params: consentParams, body: grantSchema.pick({ consentVersion: true | leads (lit), pro_profiles (lit), project_forwards (lit), project_requests (lit), partners (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:161` |
-| DELETE | `/api/projects/mine/:id/professionals/:forwardId/consent` | obligatoire |  | params: consentParams | leads (lit), pro_profiles (lit), project_forwards (lit), project_requests (lit), partners (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:165` |
-| DELETE | `/api/projects/mine/:id/documents/:docId` | obligatoire |  | params: pieceParams | documents (référence) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:169` |
-| GET | `/api/projects/documents/:id/link` | obligatoire | can_manage_leads* | params: idParams | memberships (lit), pro_profiles (lit), project_forwards (lit), documents (lit), lead_consents (lit), lead_events (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:175` |
-| GET | `/api/inspirations` | aucune |  | query: s.listInspirationsQuery | inspirations (lit), tags (référence), tag_links (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:186` |
-| GET | `/api/inspirations/:slug` | aucune |  | params: z.object({ slug: z.string().regex(/^[a-z0-9-]{3,120 | inspirations (lit), organizations (lit), pro_profiles (lit), tags (référence) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:189` |
-| GET | `/api/admin/designbuild/projects` | obligatoire | can_access_admin, can_manage_leads | query: listQuery | leads (lit), project_requests (lit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:207` |
-| GET | `/api/admin/designbuild/projects/:id` | obligatoire | can_access_admin, can_manage_leads | params: idParams | documents (lit), project_events (lit), leads (lit), project_requests (lit), users (lit), organizations (lit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:210` |
-| POST | `/api/admin/designbuild/projects/:id/forward` | obligatoire | can_access_admin, can_manage_leads | params: idParams, body: s.forwardSchema | lead_events (écrit), leads (lit), memberships (lit), organizations (lit), pro_profiles (lit), project_forwards (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:213` |
-| POST | `/api/admin/designbuild/projects/:id/status` | obligatoire | can_access_admin, can_manage_leads | params: idParams, body: s.projectStatusSchema | project_requests (écrit/lit), audit_logs (écrit), notifications (écrit), project_events (écrit), leads (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:217` |
-| GET | `/api/admin/designbuild/profiles` | obligatoire | can_access_admin, can_moderate | query: profilesQuery | organizations (lit), pro_profiles (lit), pro_photos (lit) | 0 | 2 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:227` |
-| GET | `/api/admin/designbuild/candidates` | obligatoire | can_access_admin, can_manage_leads | query: s.searchProsQuery | organizations (lit), pro_profiles (lit), pro_photos (lit) | 0 | 2 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:232` |
-| POST | `/api/admin/designbuild/profiles/:id/moderate` | obligatoire | can_access_admin, can_moderate | params: idParams, body: s.moderateProfileSchema | memberships (lit), pro_profiles (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:235` |
-| GET | `/api/admin/designbuild/inspirations` | obligatoire | can_access_admin, can_edit_content |  | inspirations (lit) | 0 | 2 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:239` |
-| POST | `/api/admin/designbuild/inspirations` | obligatoire | can_access_admin, can_edit_content | body: s.inspirationSchema | inspirations (écrit), tags (lit), tag_links (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:242` |
-| PATCH | `/api/admin/designbuild/inspirations/:id` | obligatoire | can_access_admin, can_edit_content | params: idParams, body: s.updateInspirationSchema | inspirations (écrit/lit), tags (lit), tag_links (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:245` |
-| POST | `/api/admin/designbuild/inspirations/:id/image` | obligatoire | can_access_admin, can_edit_content | params: idParams | inspirations (écrit/lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:248` |
-| DELETE | `/api/admin/designbuild/inspirations/:id` | obligatoire | can_access_admin, can_edit_content | params: idParams | inspirations (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:252` |
+| GET | `/api/projects/mine` | obligatoire |  |  | leads (lit), project_requests (lit), organizations (lit), project_forwards (lit), project_quotes (lit), pro_profiles (lit) | 2 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:143` |
+| GET | `/api/projects/mine/:id` | obligatoire |  | params: idParams | documents (lit), project_events (lit), organizations (lit), project_forwards (lit), project_quotes (lit), project_requests (lit) | 2 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:146` |
+| POST | `/api/projects/mine/:id/cancel` | obligatoire |  | params: idParams | lead_events (écrit), lead_lost_reasons (lit), project_requests (écrit), leads (lit), project_events (écrit), lead_stages (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:149` |
+| POST | `/api/projects/mine/:id/choose` | obligatoire |  | params: idParams, body: s.chooseSchema | leads (lit), project_requests (lit), users (lit), documents (lit), project_events (lit), lead_events (écrit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:154` |
+| POST | `/api/projects/mine/:id/documents` | obligatoire |  | params: idParams | documents (écrit), leads (lit), project_requests (lit), users (lit), settings (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:157` |
+| POST | `/api/projects/mine/:id/professionals/:forwardId/consent` | obligatoire |  | params: consentParams, body: grantSchema.pick({ consentVersion: true | leads (lit), pro_profiles (lit), project_forwards (lit), project_requests (lit), partners (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:165` |
+| DELETE | `/api/projects/mine/:id/professionals/:forwardId/consent` | obligatoire |  | params: consentParams | leads (lit), pro_profiles (lit), project_forwards (lit), project_requests (lit), partners (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:169` |
+| DELETE | `/api/projects/mine/:id/documents/:docId` | obligatoire |  | params: pieceParams | documents (référence) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:173` |
+| GET | `/api/projects/documents/:id/link` | obligatoire | can_manage_leads* | params: idParams | memberships (lit), pro_profiles (lit), project_forwards (lit), documents (lit), lead_consents (lit), lead_events (lit) | 1 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:179` |
+| GET | `/api/inspirations` | aucune |  | query: s.listInspirationsQuery | inspirations (lit), tags (référence), tag_links (lit) | 1 | 0 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:190` |
+| GET | `/api/inspirations/:slug` | aucune |  | params: z.object({ slug: z.string().regex(/^[a-z0-9-]{3,120 | inspirations (lit), organizations (lit), pro_profiles (lit), tags (référence) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:193` |
+| GET | `/api/admin/designbuild/projects` | obligatoire | can_access_admin, can_manage_leads | query: listQuery | leads (lit), project_requests (lit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:211` |
+| GET | `/api/admin/designbuild/projects/:id` | obligatoire | can_access_admin, can_manage_leads | params: idParams | documents (lit), lead_lost_reasons (lit), project_events (lit), organizations (lit), project_forwards (lit), project_quotes (lit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:214` |
+| POST | `/api/admin/designbuild/projects/:id/forward` | obligatoire | can_access_admin, can_manage_leads | params: idParams, body: s.forwardSchema | lead_events (écrit), memberships (lit), organizations (lit), pro_profiles (lit), project_forwards (écrit/lit), project_requests (écrit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:217` |
+| POST | `/api/admin/designbuild/projects/:id/status` | obligatoire | can_access_admin, can_manage_leads | params: idParams, body: s.projectStatusSchema | project_requests (écrit), leads (lit), lead_lost_reasons (lit), lead_events (écrit), lead_stages (lit), audit_logs (écrit) | 0 | 2 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:221` |
+| GET | `/api/admin/designbuild/profiles` | obligatoire | can_access_admin, can_moderate | query: profilesQuery | organizations (lit), pro_profiles (lit), pro_photos (lit) | 0 | 2 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:231` |
+| GET | `/api/admin/designbuild/candidates` | obligatoire | can_access_admin, can_manage_leads | query: s.searchProsQuery | organizations (lit), pro_profiles (lit), pro_photos (lit) | 0 | 2 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:236` |
+| POST | `/api/admin/designbuild/profiles/:id/moderate` | obligatoire | can_access_admin, can_moderate | params: idParams, body: s.moderateProfileSchema | memberships (lit), pro_profiles (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:239` |
+| GET | `/api/admin/designbuild/inspirations` | obligatoire | can_access_admin, can_edit_content |  | inspirations (lit) | 0 | 2 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:243` |
+| POST | `/api/admin/designbuild/inspirations` | obligatoire | can_access_admin, can_edit_content | body: s.inspirationSchema | inspirations (écrit), tags (lit), tag_links (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:246` |
+| PATCH | `/api/admin/designbuild/inspirations/:id` | obligatoire | can_access_admin, can_edit_content | params: idParams, body: s.updateInspirationSchema | inspirations (écrit/lit), tags (lit), tag_links (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:249` |
+| POST | `/api/admin/designbuild/inspirations/:id/image` | obligatoire | can_access_admin, can_edit_content | params: idParams | inspirations (écrit/lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:252` |
+| DELETE | `/api/admin/designbuild/inspirations/:id` | obligatoire | can_access_admin, can_edit_content | params: idParams | inspirations (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/designbuild/designbuild.routes.ts:256` |
 
 ## Module documents (1)
 
@@ -480,10 +481,10 @@
 | POST | `/api/finance/simulate` | aucune |  | body: simulateSchema | settings (lit), content_entries (lit) | 0 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:35` |
 | POST | `/api/finance/capacity` | aucune |  | body: capacitySchema | settings (lit) | 0 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:43` |
 | POST | `/api/finance/requests` | obligatoire |  | body: financeRequestSchema | lead_events (écrit), leads (écrit), users (lit), settings (lit), partners (écrit), notifications (écrit) | 1 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:49` |
-| POST | `/api/finance/requests/:id/documents` | obligatoire |  | params: z.object({ id: z.uuid() | leads (lit), documents (écrit), settings (lit), users (lit) | 2 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:64` |
-| GET | `/api/finance/requests/:id/documents` | obligatoire |  | params: z.object({ id: z.uuid() | leads (lit), documents (lit) | 1 | 1 | `wisal-backend/src/modules/finance/finance.routes.ts:72` |
-| DELETE | `/api/finance/requests/:id/documents/:docId` | obligatoire |  | params: z.object({ id: z.uuid(), docId: z.uuid() | leads (lit), documents (lit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:78` |
-| GET | `/api/finance/documents/:docId/link` | obligatoire |  | params: z.object({ docId: z.uuid() | documents (lit), leads (lit), audit_logs (écrit) | 1 | 1 | `wisal-backend/src/modules/finance/finance.routes.ts:88` |
+| POST | `/api/finance/requests/:id/documents` | obligatoire |  | params: z.object({ id: z.uuid() | leads (lit), documents (écrit), settings (lit), users (lit) | 2 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:65` |
+| GET | `/api/finance/requests/:id/documents` | obligatoire |  | params: z.object({ id: z.uuid() | leads (lit), documents (lit) | 1 | 1 | `wisal-backend/src/modules/finance/finance.routes.ts:73` |
+| DELETE | `/api/finance/requests/:id/documents/:docId` | obligatoire |  | params: z.object({ id: z.uuid(), docId: z.uuid() | leads (lit), documents (lit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/finance/finance.routes.ts:79` |
+| GET | `/api/finance/documents/:docId/link` | obligatoire |  | params: z.object({ docId: z.uuid() | documents (lit), leads (lit), audit_logs (écrit) | 1 | 1 | `wisal-backend/src/modules/finance/finance.routes.ts:89` |
 
 ## Module geo (17)
 
@@ -511,26 +512,26 @@
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
 |---|---|---|---|---|---|---|---|---|
-| GET | `/api/immo/meta` | aucune |  |  | content_entries (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:46` |
-| GET | `/api/immo/listings` | aucune |  | query: searchImmoQuery | listings (lit), organizations (lit), listing_promotions (lit), settings (lit), listing_photos (lit) | 1 | 1 | `wisal-backend/src/modules/immo/immo.routes.ts:51` |
-| GET | `/api/immo/barometer` | aucune |  |  | listings (lit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:60` |
-| GET | `/api/immo/listings/:slug` | facultative |  | params: z.object({ slug: z.string().regex(/^[a-z0-9-]{3,120 | listings (écrit/lit), organizations (lit), listing_photos (lit) | 3 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:73` |
-| POST | `/api/immo/listings/:id/report` | facultative |  | params: idParams, body: reportSchema | reports (écrit/lit), listings (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:77` |
-| POST | `/api/immo/listings/:id/contact` | facultative |  | params: idParams ; body: req.auth ? contactListingSchema : guestContactListingSc | listings (écrit), lead_events (écrit), leads (écrit), users (lit), notifications (écrit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:93` |
-| GET | `/api/immo/listings/:id/phone` | obligatoire |  | params: idParams | users (lit), audit_logs (écrit), listings (lit) | 1 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:120` |
-| POST | `/api/immo/listings/:id/favorite` | obligatoire |  | params: idParams | favorites (écrit), listings (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:124` |
-| DELETE | `/api/immo/listings/:id/favorite` | obligatoire |  | params: idParams | favorites (écrit), listings (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:128` |
-| GET | `/api/immo/my-listings` | obligatoire |  |  | listings (lit), access_requests (lit), job_applications (lit), listing_promotions (lit), payments (lit), promotion_orders (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:134` |
-| POST | `/api/immo/my-listings` | obligatoire |  | body: createImmoSchema | listings (écrit), memberships (lit), organizations (lit), settings (lit), outbox (référence) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:138` |
-| PATCH | `/api/immo/my-listings/:id` | obligatoire |  | params: idParams, body: updateImmoSchema | listings (écrit/lit), audit_logs (écrit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:147` |
-| POST | `/api/immo/my-listings/:id/photos` | obligatoire |  | params: idParams | listing_photos (écrit/lit), listings (référence) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:153` |
-| DELETE | `/api/immo/my-listings/:id/photos/:photoId` | obligatoire |  | params: z.object({ id: z.uuid(), photoId: z.uuid() | listing_photos (écrit), listings (écrit/lit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:161` |
-| POST | `/api/immo/my-listings/:id/photos/order` | obligatoire |  | params: idParams, body: z.strictObject({ ids: z.array(z.uuid()).min(1).max(20) | listing_photos (écrit), listings (écrit/lit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:167` |
-| POST | `/api/immo/my-listings/:id/submit` | obligatoire |  | params: idParams | listing_photos (lit), listings (écrit), audit_logs (écrit), organizations (lit) | 1 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:173` |
-| POST | `/api/immo/my-listings/:id/renew` | obligatoire |  | params: idParams | listings (écrit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:179` |
-| POST | `/api/immo/my-listings/:id/archive` | obligatoire |  | params: idParams | listings (écrit), access_requests (écrit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:185` |
-| POST | `/api/immo/my-listings/:id/republish` | obligatoire |  | params: idParams | listing_photos (lit), listings (écrit), audit_logs (écrit), organizations (lit), content_trash (lit), access_requests (écrit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:192` |
-| DELETE | `/api/immo/my-listings/:id` | obligatoire |  | params: idParams | listings (lit), documents (référence), listing_photos (lit), promotion_orders (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:199` |
+| GET | `/api/immo/meta` | aucune |  |  | content_entries (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:47` |
+| GET | `/api/immo/listings` | aucune |  | query: searchImmoQuery | listings (lit), organizations (lit), listing_promotions (lit), settings (lit), listing_photos (lit) | 1 | 1 | `wisal-backend/src/modules/immo/immo.routes.ts:52` |
+| GET | `/api/immo/barometer` | aucune |  |  | listings (lit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:61` |
+| GET | `/api/immo/listings/:slug` | facultative |  | params: z.object({ slug: z.string().regex(/^[a-z0-9-]{3,120 | listings (écrit/lit), organizations (lit), listing_photos (lit) | 3 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:74` |
+| POST | `/api/immo/listings/:id/report` | facultative |  | params: idParams, body: reportSchema | audit_logs (référence), reports (écrit/lit), listings (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:78` |
+| POST | `/api/immo/listings/:id/contact` | facultative |  | params: idParams ; body: req.auth ? contactListingSchema : guestContactListingSc | listings (écrit), lead_events (écrit), leads (écrit), users (lit), notifications (écrit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:94` |
+| GET | `/api/immo/listings/:id/phone` | obligatoire |  | params: idParams | users (lit), audit_logs (écrit), listings (lit) | 1 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:121` |
+| POST | `/api/immo/listings/:id/favorite` | obligatoire |  | params: idParams | favorites (écrit), listings (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:125` |
+| DELETE | `/api/immo/listings/:id/favorite` | obligatoire |  | params: idParams | favorites (écrit), listings (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:129` |
+| GET | `/api/immo/my-listings` | obligatoire |  |  | listings (lit), access_requests (lit), job_applications (lit), listing_promotions (lit), payments (lit), promotion_orders (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:135` |
+| POST | `/api/immo/my-listings` | obligatoire |  | body: createImmoSchema | listings (écrit), memberships (lit), organizations (lit), settings (lit), outbox (référence) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:139` |
+| PATCH | `/api/immo/my-listings/:id` | obligatoire |  | params: idParams, body: updateImmoSchema | listings (écrit/lit), audit_logs (écrit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:148` |
+| POST | `/api/immo/my-listings/:id/photos` | obligatoire |  | params: idParams | listing_photos (écrit/lit), listings (référence) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:154` |
+| DELETE | `/api/immo/my-listings/:id/photos/:photoId` | obligatoire |  | params: z.object({ id: z.uuid(), photoId: z.uuid() | listing_photos (écrit), listings (écrit/lit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:162` |
+| POST | `/api/immo/my-listings/:id/photos/order` | obligatoire |  | params: idParams, body: z.strictObject({ ids: z.array(z.uuid()).min(1).max(20) | listing_photos (écrit), listings (écrit/lit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:168` |
+| POST | `/api/immo/my-listings/:id/submit` | obligatoire |  | params: idParams | listing_photos (lit), listings (écrit), audit_logs (écrit), organizations (lit) | 1 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:174` |
+| POST | `/api/immo/my-listings/:id/renew` | obligatoire |  | params: idParams | listings (écrit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:180` |
+| POST | `/api/immo/my-listings/:id/archive` | obligatoire |  | params: idParams | listings (écrit), access_requests (écrit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:186` |
+| POST | `/api/immo/my-listings/:id/republish` | obligatoire |  | params: idParams | listing_photos (lit), listings (écrit), audit_logs (écrit), organizations (lit), content_trash (lit), access_requests (écrit) | 0 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:193` |
+| DELETE | `/api/immo/my-listings/:id` | obligatoire |  | params: idParams | listings (lit), documents (référence), listing_photos (lit), promotion_orders (lit) | 2 | 0 | `wisal-backend/src/modules/immo/immo.routes.ts:200` |
 
 ## Module lab (20)
 
@@ -557,38 +558,42 @@
 | GET | `/api/lab/orders/:id/pdf` | obligatoire |  | params: id | lab_order_events (lit), lab_profiles (lit), organizations (lit), users (lit), lab_orders (lit) | 1 | 0 | `wisal-backend/src/modules/lab/lab.routes.ts:185` |
 | GET | `/api/admin/lab/orders` | obligatoire | can_supervise_lab | query: staffOrdersQuery | lab_orders (lit), organizations (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/lab/lab.routes.ts:231` |
 
-## Module leads (22)
+## Module leads (26)
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
 |---|---|---|---|---|---|---|---|---|
-| POST | `/api/leads` | facultative |  | body: req.auth ? accountLeadSchema : guestLeadSchema | lead_events (écrit), leads (écrit), users (lit), organizations (lit), settings (lit), partners (écrit) | 1 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:41` |
-| GET | `/api/leads/mine` | obligatoire |  |  | leads (lit), lead_stages (lit) | 2 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:67` |
-| GET | `/api/leads/mine/:id` | obligatoire |  | params: idParams | leads (lit), lead_stages (lit), documents (lit), lead_consents (lit), partners (lit) | 1 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:72` |
-| POST | `/api/leads/mine/:id/consents` | obligatoire |  | params: idParams, body: grantSchema | leads (référence), partners (référence) | 1 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:78` |
-| DELETE | `/api/leads/mine/:id/consents/:partnerId` | obligatoire |  | params: idParams.extend({ partnerId: z.uuid() | leads (référence), partners (lit) | 0 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:82` |
-| DELETE | `/api/leads/mine/:id/consents` | obligatoire |  | params: idParams | leads (référence), partners (lit) | 1 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:86` |
-| GET | `/api/admin/crm/leads` | obligatoire | can_access_admin, can_manage_leads* | query: adminListQuery | leads (référence), lead_stages (lit), users (lit), crm_label_links (lit), crm_labels (lit), settings (lit) | 0 | 4 | `wisal-backend/src/modules/leads/leads.routes.ts:104` |
-| GET | `/api/admin/crm/leads/:id` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams | lead_events (lit), leads (lit), lead_stages (lit), users (lit), crm_label_links (lit), crm_labels (lit) | 0 | 3 | `wisal-backend/src/modules/leads/leads.routes.ts:115` |
-| POST | `/api/admin/crm/leads/:id/stage` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: stageChangeSchema | lead_events (écrit), lead_lost_reasons (lit), leads (écrit/lit), lead_stages (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:120` |
-| POST | `/api/admin/crm/leads/:id/activities` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: activitySchema | lead_events (écrit), leads (écrit/lit), idempotency_keys (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:125` |
-| POST | `/api/admin/crm/leads/:id/consent-requests` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: consentRequestSchema | leads (référence), partners (lit), organizations (lit), users (lit), lead_events (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:131` |
-| POST | `/api/admin/crm/leads/:id/assign` | obligatoire | can_access_admin, can_manage_leads* | params: idParams, body: assignSchema | lead_events (écrit), leads (écrit/lit), users (lit), outbox (référence), notifications (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:137` |
-| POST | `/api/admin/crm/leads/:id/invoiced` | obligatoire | can_access_admin, can_manage_leads* | params: idParams | lead_events (écrit), leads (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:142` |
-| GET | `/api/admin/crm/assignees` | obligatoire | can_access_admin, can_manage_leads |  | staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:148` |
-| GET | `/api/admin/crm/stats` | obligatoire | can_access_admin, can_manage_leads | query: statsQuery | lead_lost_reasons (lit), leads (lit), lead_stages (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:152` |
-| GET | `/api/admin/crm/config/stages` | obligatoire | can_access_admin, can_manage_leads* |  | lead_stages (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:166` |
-| GET | `/api/admin/crm/config/lost-reasons` | obligatoire | can_access_admin, can_manage_leads* |  | lead_lost_reasons (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:170` |
-| POST | `/api/admin/crm/config/stages` | obligatoire | can_manage_leads, can_access_admin | body: stageUpsertSchema | leads (lit), lead_stages (écrit/lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:178` |
-| POST | `/api/admin/crm/config/lost-reasons` | obligatoire | can_manage_leads, can_access_admin | body: lostReasonUpsertSchema | audit_logs (écrit), lead_lost_reasons (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:182` |
-| GET | `/api/admin/crm/config/routing-rules` | obligatoire | can_manage_leads, can_access_admin |  | lead_routing_rules (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:192` |
-| POST | `/api/admin/crm/config/routing-rules` | obligatoire | can_manage_leads, can_access_admin | body: routingRuleSchema | lead_routing_rules (écrit), audit_logs (écrit), staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:195` |
-| PATCH | `/api/admin/crm/config/routing-rules/:id` | obligatoire | can_manage_leads, can_access_admin | params: idParams, body: routingRulePatchSchema | lead_routing_rules (écrit/lit), audit_logs (écrit), staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:201` |
+| POST | `/api/leads` | facultative |  | body: req.auth ? accountLeadSchema : guestLeadSchema | lead_events (écrit), leads (écrit), users (lit), organizations (lit), settings (lit), partners (écrit) | 1 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:47` |
+| GET | `/api/leads/mine` | obligatoire |  |  | leads (lit), lead_stages (lit), partners (référence) | 2 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:73` |
+| GET | `/api/leads/mine/:id` | obligatoire |  | params: idParams | leads (lit), lead_stages (lit), documents (lit), lead_consents (lit), partners (lit) | 1 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:78` |
+| POST | `/api/leads/mine/:id/consents` | obligatoire |  | params: idParams, body: grantSchema | leads (référence), partners (référence) | 1 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:84` |
+| DELETE | `/api/leads/mine/:id/consents/:partnerId` | obligatoire |  | params: idParams.extend({ partnerId: z.uuid() | leads (référence), partners (lit) | 0 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:88` |
+| DELETE | `/api/leads/mine/:id/consents` | obligatoire |  | params: idParams | leads (référence), partners (lit) | 1 | 0 | `wisal-backend/src/modules/leads/leads.routes.ts:92` |
+| GET | `/api/admin/crm/leads` | obligatoire | can_access_admin, can_manage_leads* | query: adminListQuery | leads (référence), lead_stages (lit), users (lit), crm_label_links (lit), crm_labels (lit), settings (lit) | 0 | 4 | `wisal-backend/src/modules/leads/leads.routes.ts:110` |
+| GET | `/api/admin/crm/leads/:id` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams | leads (lit), lead_stages (lit), users (lit), crm_label_links (lit), crm_labels (lit), settings (lit) | 0 | 3 | `wisal-backend/src/modules/leads/leads.routes.ts:121` |
+| POST | `/api/admin/crm/leads/:id/stage` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: stageChangeSchema | lead_events (écrit), leads (écrit/lit), lead_stages (lit), lead_lost_reasons (lit), project_requests (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:126` |
+| PATCH | `/api/admin/crm/leads/:id/follow-up` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: followUpSchema | lead_events (écrit), leads (écrit) | 0 | 3 | `wisal-backend/src/modules/leads/leads.routes.ts:131` |
+| PATCH | `/api/admin/crm/leads/:id/priority` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: prioritySchema | lead_events (écrit), leads (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:135` |
+| POST | `/api/admin/crm/leads/:id/project-choice` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: projectChoiceSchema | project_requests (lit), users (lit), leads (lit), audit_logs (écrit), documents (lit), lead_events (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:141` |
+| POST | `/api/admin/crm/leads/:id/project-reopen` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams | lead_events (écrit), project_requests (lit), audit_logs (écrit), leads (lit), documents (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:147` |
+| POST | `/api/admin/crm/leads/:id/activities` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: activitySchema | lead_events (écrit), leads (écrit/lit), idempotency_keys (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:152` |
+| POST | `/api/admin/crm/leads/:id/consent-requests` | obligatoire | can_access_admin, can_manage*, can_manage_leads* | params: idParams, body: consentRequestSchema | leads (référence), partners (lit), organizations (lit), project_requests (lit), users (lit), lead_events (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:158` |
+| POST | `/api/admin/crm/leads/:id/assign` | obligatoire | can_access_admin, can_manage_leads* | params: idParams, body: assignSchema | lead_events (écrit), leads (écrit/lit), users (lit), outbox (référence), notifications (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:164` |
+| POST | `/api/admin/crm/leads/:id/invoiced` | obligatoire | can_access_admin, can_manage_leads* | params: idParams | lead_events (écrit), leads (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:169` |
+| GET | `/api/admin/crm/assignees` | obligatoire | can_access_admin, can_manage_leads |  | staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:175` |
+| GET | `/api/admin/crm/stats` | obligatoire | can_access_admin, can_manage_leads | query: statsQuery | lead_lost_reasons (lit), leads (lit), lead_stages (lit), lead_events (lit), settings (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:179` |
+| GET | `/api/admin/crm/config/stages` | obligatoire | can_access_admin, can_manage_leads* |  | lead_stages (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:193` |
+| GET | `/api/admin/crm/config/lost-reasons` | obligatoire | can_access_admin, can_manage_leads* |  | lead_lost_reasons (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:197` |
+| POST | `/api/admin/crm/config/stages` | obligatoire | can_manage_leads, can_access_admin | body: stageUpsertSchema | leads (lit), lead_stages (écrit/lit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:205` |
+| POST | `/api/admin/crm/config/lost-reasons` | obligatoire | can_manage_leads, can_access_admin | body: lostReasonUpsertSchema | audit_logs (écrit), lead_lost_reasons (écrit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:209` |
+| GET | `/api/admin/crm/config/routing-rules` | obligatoire | can_manage_leads, can_access_admin |  | lead_routing_rules (lit) | 0 | 2 | `wisal-backend/src/modules/leads/leads.routes.ts:219` |
+| POST | `/api/admin/crm/config/routing-rules` | obligatoire | can_manage_leads, can_access_admin | body: routingRuleSchema | lead_routing_rules (écrit), audit_logs (écrit), staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:222` |
+| PATCH | `/api/admin/crm/config/routing-rules/:id` | obligatoire | can_manage_leads, can_access_admin | params: idParams, body: routingRulePatchSchema | lead_routing_rules (écrit/lit), audit_logs (écrit), staff_grants (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/leads/leads.routes.ts:228` |
 
 ## Module listings (1)
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
 |---|---|---|---|---|---|---|---|---|
-| GET | `/api/favorites` | obligatoire |  |  | favorites (lit), listings (lit), listing_photos (lit) | 3 | 0 | `wisal-backend/src/modules/listings/favorites.routes.ts:8` |
+| GET | `/api/favorites` | obligatoire |  |  | favorites (lit), listings (lit), listing_photos (lit) | 2 | 0 | `wisal-backend/src/modules/listings/favorites.routes.ts:8` |
 
 ## Module media (11)
 
@@ -629,7 +634,7 @@
 | POST | `/api/admin/moderation/listings/:id/feature` | obligatoire | can_moderate | params: idParams, body: z.strictObject({ days: z.number().int().min(1).max(365). | listing_promotions (écrit), audit_logs (écrit), listings (lit) | 0 | 1 | `wisal-backend/src/modules/moderation/moderation.routes.ts:62` |
 | POST | `/api/admin/moderation/listings/:id/contact-mode` | obligatoire | can_moderate | params: idParams, body: z.strictObject({ mode: z.enum(['wisal', 'direct']) | listings (écrit), audit_logs (écrit) | 0 | 1 | `wisal-backend/src/modules/moderation/moderation.routes.ts:70` |
 | GET | `/api/admin/moderation/reports` | obligatoire | can_moderate | query: z.object({ status: z.enum(['open', 'resolved', 'dismissed']).default('ope | reports (lit) | 0 | 1 | `wisal-backend/src/modules/moderation/moderation.routes.ts:74` |
-| POST | `/api/admin/moderation/reports/:id` | obligatoire | can_moderate | params: idParams, body: z.strictObject({ status: z.enum(['resolved', 'dismissed' | audit_logs (écrit), reports (écrit) | 0 | 1 | `wisal-backend/src/modules/moderation/moderation.routes.ts:79` |
+| POST | `/api/admin/moderation/reports/:id` | obligatoire | can_moderate | params: idParams, body: z.strictObject({ status: z.enum(['resolved', 'dismissed' | audit_logs (écrit), reports (écrit/lit) | 0 | 1 | `wisal-backend/src/modules/moderation/moderation.routes.ts:79` |
 
 ## Module newsletter (3)
 
@@ -667,6 +672,23 @@
 | GET | `/api/admin/payments` | obligatoire | can_manage_orders | query: z.object({ status: z.enum(['created', 'paid', 'failed', 'expired', 'cance | payments (lit) | 0 | 1 | `wisal-backend/src/modules/payments/payments.routes.ts:82` |
 | GET | `/api/admin/payments/:id/events` | obligatoire | can_manage_orders | params: z.object({ id: z.uuid() | payment_events (lit) | 0 | 1 | `wisal-backend/src/modules/payments/payments.routes.ts:98` |
 | POST | `/api/admin/payments/:id/refund` | obligatoire | can_manage_payments | params: z.object({ id: z.uuid() | idempotency_keys (écrit/lit), payments (écrit/lit), audit_logs (écrit), payment_events (écrit) | 0 | 1 | `wisal-backend/src/modules/payments/payments.routes.ts:101` |
+
+## Module projets (12)
+
+| Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
+|---|---|---|---|---|---|---|---|---|
+| GET | `/api/cabinet-projects` | obligatoire |  |  | cabinet_project_steps (lit), leads (référence), cabinet_projects (lit), organizations (lit), users (lit) | 0 | 0 | `wisal-backend/src/modules/projets/projets.routes.ts:22` |
+| POST | `/api/cabinet-projects` | obligatoire |  | body: s.createProjectSchema | cabinet_projects (écrit), cabinet_project_steps (écrit), idempotency_keys (écrit/lit), cabinet_project_events (écrit), documents (référence), leads (référence) | 0 | 0 | `wisal-backend/src/modules/projets/projets.routes.ts:25` |
+| GET | `/api/cabinet-projects/:id` | obligatoire |  | params: s.idParams | documents (référence), leads (référence), cabinet_project_steps (lit), cabinet_projects (lit), organizations (lit), users (lit) | 0 | 1 | `wisal-backend/src/modules/projets/projets.routes.ts:28` |
+| PATCH | `/api/cabinet-projects/:id` | obligatoire |  | params: s.idParams, body: s.patchProjectSchema | cabinet_projects (écrit/lit), cabinet_project_events (écrit), documents (référence), leads (référence), users (lit), cabinet_project_items (lit) | 0 | 0 | `wisal-backend/src/modules/projets/projets.routes.ts:31` |
+| DELETE | `/api/cabinet-projects/:id` | obligatoire |  | params: s.idParams | cabinet_projects (écrit) | 0 | 0 | `wisal-backend/src/modules/projets/projets.routes.ts:34` |
+| GET | `/api/cabinet-projects/:id/candidates` | obligatoire |  | params: s.idParams | cabinet_project_items (lit), leads (référence), listings (lit), supply_orders (lit), cabinet_projects (lit), organizations (lit) | 1 | 0 | `wisal-backend/src/modules/projets/projets.routes.ts:38` |
+| PUT | `/api/cabinet-projects/:id/steps/:step` | obligatoire |  | params: s.stepParams, body: s.stepSchema | cabinet_projects (écrit), cabinet_project_steps (écrit/lit), cabinet_project_events (écrit), documents (référence), leads (référence) | 0 | 0 | `wisal-backend/src/modules/projets/projets.routes.ts:41` |
+| POST | `/api/cabinet-projects/:id/items` | obligatoire |  | params: s.idParams, body: s.itemSchema | cabinet_projects (lit), documents (référence), leads (référence), pro_profiles (lit) | 1 | 0 | `wisal-backend/src/modules/projets/projets.routes.ts:45` |
+| DELETE | `/api/cabinet-projects/:id/items/:itemId` | obligatoire |  | params: s.itemParams | cabinet_project_items (écrit), cabinet_projects (lit), cabinet_project_events (écrit) | 0 | 0 | `wisal-backend/src/modules/projets/projets.routes.ts:49` |
+| PUT | `/api/cabinet-projects/:id/leads/:leadId` | obligatoire |  | params: s.leadParams | cabinet_projects (lit), leads (écrit), documents (référence) | 0 | 0 | `wisal-backend/src/modules/projets/projets.routes.ts:53` |
+| DELETE | `/api/cabinet-projects/:id/leads/:leadId` | obligatoire |  | params: s.leadParams | leads (écrit), cabinet_projects (lit), cabinet_project_events (écrit) | 0 | 0 | `wisal-backend/src/modules/projets/projets.routes.ts:56` |
+| PUT | `/api/cabinet-projects/:id/share` | obligatoire |  | params: s.idParams, body: s.shareSchema | cabinet_projects (écrit), memberships (lit), cabinet_project_events (écrit), documents (référence), leads (référence) | 0 | 0 | `wisal-backend/src/modules/projets/projets.routes.ts:60` |
 
 ## Module promotions (9)
 
@@ -726,7 +748,7 @@
 | GET | `/api/admin/stats/status` | obligatoire | can_view_stats |  |  | 0 | 3 | `wisal-backend/src/modules/stats/stats.routes.ts:77` |
 | GET | `/api/admin/stats/overview` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:80` |
 | GET | `/api/admin/stats/events` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:83` |
-| GET | `/api/admin/stats/funnels` | obligatoire | can_view_stats |  | leads (référence), lead_stages (lit), supply_orders (lit) | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:86` |
+| GET | `/api/admin/stats/funnels` | obligatoire | can_view_stats |  | leads (référence), lead_stages (lit), supply_orders (référence) | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:86` |
 | GET | `/api/admin/stats/content` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:89` |
 | GET | `/api/admin/stats/search` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:92` |
 | GET | `/api/admin/stats/vitals` | obligatoire | can_view_stats |  |  | 0 | 1 | `wisal-backend/src/modules/stats/stats.routes.ts:95` |
@@ -853,39 +875,42 @@
 | POST | `/api/admin/team-notifications/feed/read` | obligatoire | can_access_admin | body: z.strictObject({ ids: z.union([z.literal('all'), z.array(z.uuid()).min(1). | staff_notification_reads (écrit), staff_notifications (lit) | 0 | 1 | `wisal-backend/src/modules/team-notifications/team-notifications.routes.ts:65` |
 | GET | `/api/admin/team-notifications/deliveries` | obligatoire | can_access_admin, can_manage_notifications | query: deliveriesQuery | email_deliveries (lit) | 0 | 1 | `wisal-backend/src/modules/team-notifications/team-notifications.routes.ts:79` |
 
-## Module transfer (29)
+## Module transfer (32)
 
 | Méthode | Chemin | Auth | Droits | Validation | Tables (lecture/écriture) | Site | Admin | Source |
 |---|---|---|---|---|---|---|---|---|
-| GET | `/api/transfer/meta` | aucune |  |  | content_entries (lit) | 3 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:47` |
-| GET | `/api/transfer/nda` | aucune |  |  |  | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:52` |
-| GET | `/api/transfer/pricing` | aucune |  |  | settings (lit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:56` |
-| POST | `/api/transfer/valuation` | aucune |  | body: valuationSchema | settings (lit) | 2 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:61` |
-| GET | `/api/transfer/listings` | aucune |  | query: searchTransferQuery | listings (lit), organizations (lit), listing_promotions (lit), settings (lit), listing_photos (lit) | 1 | 1 | `wisal-backend/src/modules/transfer/transfer.routes.ts:65` |
-| GET | `/api/transfer/listings/:slug` | facultative |  | params: z.object({ slug: z.string().regex(/^[a-z0-9-]{3,120 | listings (écrit/lit), organizations (lit), listing_photos (lit) | 3 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:71` |
-| GET | `/api/transfer/my-requests` | obligatoire |  |  | access_requests (lit), listings (lit) | 3 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:76` |
-| POST | `/api/transfer/listings/:id/access` | obligatoire |  | params: idParams, body: accessRequestSchema | access_requests (écrit/lit), lead_events (écrit), leads (écrit), users (lit), audit_logs (écrit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:81` |
-| POST | `/api/transfer/listings/:id/finance` | obligatoire |  | params: idParams, body: financeDealSchema | lead_events (écrit), leads (écrit), users (lit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:86` |
-| GET | `/api/transfer/listings/:id/documents` | obligatoire |  | params: idParams | listings (lit), access_requests (lit), documents (lit), document_access_logs (lit) | 2 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:91` |
-| GET | `/api/transfer/documents/:id/link` | obligatoire |  | params: idParams | listings (lit), access_requests (lit), documents (lit), audit_logs (écrit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:100` |
-| GET | `/api/transfer/my-listings` | obligatoire |  |  | listings (lit), access_requests (lit), job_applications (lit), listing_promotions (lit), payments (lit), promotion_orders (lit) | 3 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:110` |
-| POST | `/api/transfer/my-listings` | obligatoire |  | body: createTransferSchema | listings (écrit), memberships (lit), organizations (lit), settings (lit), outbox (référence) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:114` |
-| PATCH | `/api/transfer/my-listings/:id` | obligatoire |  | params: idParams, body: updateTransferSchema | listings (écrit/lit), audit_logs (écrit) | 2 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:124` |
-| POST | `/api/transfer/my-listings/:id/photos` | obligatoire |  | params: idParams | listing_photos (écrit/lit), listings (référence) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:130` |
-| POST | `/api/transfer/my-listings/:id/submit` | obligatoire |  | params: idParams | listing_photos (lit), listings (écrit), audit_logs (écrit), organizations (lit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:138` |
-| POST | `/api/transfer/my-listings/:id/renew` | obligatoire |  | params: idParams | listings (écrit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:144` |
-| POST | `/api/transfer/my-listings/:id/archive` | obligatoire |  | params: idParams | listings (écrit), access_requests (écrit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:150` |
-| DELETE | `/api/transfer/my-listings/:id/photos/:photoId` | obligatoire |  | params: z.object({ id: z.uuid(), photoId: z.uuid() | listing_photos (écrit), listings (écrit/lit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:156` |
-| POST | `/api/transfer/my-listings/:id/photos/order` | obligatoire |  | params: idParams, body: z.strictObject({ ids: z.array(z.uuid()).min(1).max(20) | listing_photos (écrit), listings (écrit/lit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:162` |
-| POST | `/api/transfer/my-listings/:id/republish` | obligatoire |  | params: idParams | listing_photos (lit), listings (écrit), audit_logs (écrit), organizations (lit), content_trash (lit), access_requests (écrit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:169` |
-| DELETE | `/api/transfer/my-listings/:id` | obligatoire |  | params: idParams | listings (lit), documents (référence), listing_photos (lit), promotion_orders (lit) | 2 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:176` |
-| GET | `/api/transfer/my-access-requests` | obligatoire |  |  | access_requests (lit), listings (lit), users (lit), audit_logs (référence) | 2 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:184` |
-| GET | `/api/transfer/my-listings/:id/access-requests` | obligatoire |  | params: idParams | access_requests (lit), listings (lit), users (lit), audit_logs (référence) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:188` |
-| POST | `/api/transfer/my-listings/:id/access-requests/:requestId` | obligatoire |  | params: z.object({ id: z.uuid(), requestId: z.uuid() | access_requests (écrit/lit), listings (lit), outbox (référence), notifications (écrit), audit_logs (écrit), users (lit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:194` |
-| POST | `/api/transfer/my-listings/:id/documents` | obligatoire |  | params: idParams | documents (écrit), settings (lit), users (lit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:208` |
-| DELETE | `/api/transfer/my-listings/:id/documents/:docId` | obligatoire |  | params: z.object({ id: z.uuid(), docId: z.uuid() | documents (lit), audit_logs (écrit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:215` |
-| GET | `/api/admin/transfer/access-requests` | obligatoire | can_manage_leads | query: z.object({ status: z.enum(['requested', 'prequalified', 'approved', 'decl | access_requests (lit), listings (lit), users (lit), audit_logs (référence) | 0 | 1 | `wisal-backend/src/modules/transfer/transfer.routes.ts:227` |
-| POST | `/api/admin/transfer/access-requests/:id` | obligatoire | can_manage_leads | params: idParams, body: z.strictObject({ decision: z.enum(['prequalify', 'declin | access_requests (écrit/lit), listings (lit), outbox (référence), notifications (écrit), audit_logs (écrit), users (lit) | 0 | 1 | `wisal-backend/src/modules/transfer/transfer.routes.ts:232` |
+| GET | `/api/transfer/meta` | aucune |  |  | content_entries (lit) | 3 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:48` |
+| GET | `/api/transfer/nda` | aucune |  |  |  | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:53` |
+| GET | `/api/transfer/share-consent` | aucune |  |  |  | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:58` |
+| GET | `/api/transfer/pricing` | aucune |  |  | settings (lit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:63` |
+| POST | `/api/transfer/valuation` | aucune |  | body: valuationSchema | settings (lit) | 2 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:68` |
+| GET | `/api/transfer/listings` | aucune |  | query: searchTransferQuery | listings (lit), organizations (lit), listing_promotions (lit), settings (lit), listing_photos (lit) | 1 | 1 | `wisal-backend/src/modules/transfer/transfer.routes.ts:72` |
+| GET | `/api/transfer/listings/:slug` | facultative |  | params: z.object({ slug: z.string().regex(/^[a-z0-9-]{3,120 | listings (écrit/lit), organizations (lit), listing_photos (lit) | 3 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:78` |
+| GET | `/api/transfer/my-requests` | obligatoire |  |  | access_requests (lit), listings (lit) | 3 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:83` |
+| POST | `/api/transfer/my-requests/:id/share` | obligatoire |  | params: idParams, body: shareConsentSchema | access_requests (écrit/lit), audit_logs (écrit), consent_texts (écrit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:89` |
+| DELETE | `/api/transfer/my-requests/:id/share` | obligatoire |  | params: idParams | access_requests (écrit/lit), audit_logs (écrit), consent_texts (écrit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:93` |
+| POST | `/api/transfer/listings/:id/access` | obligatoire |  | params: idParams, body: accessRequestSchema | access_requests (écrit/lit), lead_events (écrit), leads (écrit), users (lit), audit_logs (écrit), consent_texts (écrit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:98` |
+| POST | `/api/transfer/listings/:id/finance` | obligatoire |  | params: idParams, body: financeDealSchema | lead_events (écrit), leads (écrit), users (lit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:103` |
+| GET | `/api/transfer/listings/:id/documents` | obligatoire |  | params: idParams | listings (lit), access_requests (lit), documents (lit), document_access_logs (lit), users (lit) | 2 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:108` |
+| GET | `/api/transfer/documents/:id/link` | obligatoire |  | params: idParams | listings (lit), access_requests (lit), documents (lit), audit_logs (écrit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:117` |
+| GET | `/api/transfer/my-listings` | obligatoire |  |  | listings (lit), access_requests (lit), job_applications (lit), listing_promotions (lit), payments (lit), promotion_orders (lit) | 3 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:127` |
+| POST | `/api/transfer/my-listings` | obligatoire |  | body: createTransferSchema | listings (écrit), memberships (lit), organizations (lit), settings (lit), outbox (référence) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:131` |
+| PATCH | `/api/transfer/my-listings/:id` | obligatoire |  | params: idParams, body: updateTransferSchema | listings (écrit/lit), audit_logs (écrit) | 2 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:141` |
+| POST | `/api/transfer/my-listings/:id/photos` | obligatoire |  | params: idParams | listing_photos (écrit/lit), listings (référence) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:147` |
+| POST | `/api/transfer/my-listings/:id/submit` | obligatoire |  | params: idParams | listing_photos (lit), listings (écrit), audit_logs (écrit), organizations (lit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:155` |
+| POST | `/api/transfer/my-listings/:id/renew` | obligatoire |  | params: idParams | listings (écrit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:161` |
+| POST | `/api/transfer/my-listings/:id/archive` | obligatoire |  | params: idParams | listings (écrit), access_requests (écrit), audit_logs (écrit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:167` |
+| DELETE | `/api/transfer/my-listings/:id/photos/:photoId` | obligatoire |  | params: z.object({ id: z.uuid(), photoId: z.uuid() | listing_photos (écrit), listings (écrit/lit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:173` |
+| POST | `/api/transfer/my-listings/:id/photos/order` | obligatoire |  | params: idParams, body: z.strictObject({ ids: z.array(z.uuid()).min(1).max(20) | listing_photos (écrit), listings (écrit/lit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:179` |
+| POST | `/api/transfer/my-listings/:id/republish` | obligatoire |  | params: idParams | listing_photos (lit), listings (écrit), audit_logs (écrit), organizations (lit), content_trash (lit), access_requests (écrit) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:186` |
+| DELETE | `/api/transfer/my-listings/:id` | obligatoire |  | params: idParams | listings (lit), documents (référence), listing_photos (lit), promotion_orders (lit) | 2 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:193` |
+| GET | `/api/transfer/my-access-requests` | obligatoire |  |  | access_requests (lit), listings (lit), users (lit), audit_logs (référence) | 2 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:201` |
+| GET | `/api/transfer/my-listings/:id/access-requests` | obligatoire |  | params: idParams | access_requests (lit), listings (lit), users (lit), audit_logs (référence) | 0 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:205` |
+| POST | `/api/transfer/my-listings/:id/access-requests/:requestId` | obligatoire |  | params: z.object({ id: z.uuid(), requestId: z.uuid() | access_requests (écrit/lit), listings (lit), outbox (référence), notifications (écrit), audit_logs (écrit), users (lit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:211` |
+| POST | `/api/transfer/my-listings/:id/documents` | obligatoire |  | params: idParams | documents (écrit), settings (lit), users (lit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:225` |
+| DELETE | `/api/transfer/my-listings/:id/documents/:docId` | obligatoire |  | params: z.object({ id: z.uuid(), docId: z.uuid() | documents (lit), audit_logs (écrit) | 1 | 0 | `wisal-backend/src/modules/transfer/transfer.routes.ts:232` |
+| GET | `/api/admin/transfer/access-requests` | obligatoire | can_manage_leads | query: z.object({ status: z.enum(['requested', 'prequalified', 'approved', 'decl | access_requests (lit), listings (lit), users (lit), audit_logs (référence) | 0 | 1 | `wisal-backend/src/modules/transfer/transfer.routes.ts:244` |
+| POST | `/api/admin/transfer/access-requests/:id` | obligatoire | can_manage_leads | params: idParams, body: z.strictObject({ decision: z.enum(['prequalify', 'declin | access_requests (écrit/lit), listings (lit), outbox (référence), notifications (écrit), audit_logs (écrit), users (lit) | 0 | 1 | `wisal-backend/src/modules/transfer/transfer.routes.ts:249` |
 
 ## Module visuels (7)
 

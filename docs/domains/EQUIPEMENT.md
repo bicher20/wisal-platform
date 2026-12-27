@@ -1,13 +1,13 @@
 # Domaine : Équipement
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/admin/equip` ; modules `equip`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 31 routes (15 d'administration), 2 tables propres, 8 pages du site, 4 écrans d'admin, 1 tâches, 39 fichiers de tests d'API/e2e.
-- Tables écrites par les routes du domaine : lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, consent_texts, audit_logs, project_forwards, staff_notifications, products, product_photos, taxonomy_terms, content_trash.
+- 31 routes (15 d'administration), 2 tables propres, 8 pages du site, 4 écrans d'admin, 1 tâches, 40 fichiers de tests d'API/e2e.
+- Tables écrites par les routes du domaine : lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, consent_texts, cabinet_project_events, audit_logs, project_forwards, staff_notifications, products, product_photos, taxonomy_terms, content_trash.
 
 ## Pages du site
 
@@ -78,30 +78,30 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/ad
 - categoryTree() — `wisal-backend/src/modules/equip/equip.service.ts:57`
 - refreshContentCache() — `wisal-backend/src/modules/content/content.service.ts:111`
 - listLabels() — `wisal-backend/src/modules/content/content.service.ts:135`
-- searchCatalog() — `wisal-backend/src/modules/equip/equip.service.ts:134`
-- getProduct() — `wisal-backend/src/modules/equip/equip.service.ts:169`
+- searchCatalog() — `wisal-backend/src/modules/equip/equip.service.ts:144`
+- getProduct() — `wisal-backend/src/modules/equip/equip.service.ts:179`
 - peut() — `wisal-backend/src/modules/authz/authz.service.ts:47`
-- compare() — `wisal-backend/src/modules/equip/equip.service.ts:202`
-- requestQuote() — `wisal-backend/src/modules/equip/equip.service.ts:224`
-- myResales() — `wisal-backend/src/modules/equip/equip.service.ts:323`
-- createProduct() — `wisal-backend/src/modules/equip/equip.service.ts:254`
-- addProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:305`
-- getProductOr404() — `wisal-backend/src/modules/equip/equip.service.ts:283`
-- submitResale() — `wisal-backend/src/modules/equip/equip.service.ts:408`
-- resaleDetail() — `wisal-backend/src/modules/equip/equip.service.ts:340`
-- updateResale() — `wisal-backend/src/modules/equip/equip.service.ts:366`
-- deleteProductPhoto() — `wisal-backend/src/modules/equip/equip.service.ts:390`
-- reorderProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:401`
+- compare() — `wisal-backend/src/modules/equip/equip.service.ts:212`
+- requestQuote() — `wisal-backend/src/modules/equip/equip.service.ts:234`
+- myResales() — `wisal-backend/src/modules/equip/equip.service.ts:334`
+- createProduct() — `wisal-backend/src/modules/equip/equip.service.ts:265`
+- addProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:316`
+- getProductOr404() — `wisal-backend/src/modules/equip/equip.service.ts:294`
+- submitResale() — `wisal-backend/src/modules/equip/equip.service.ts:419`
+- resaleDetail() — `wisal-backend/src/modules/equip/equip.service.ts:351`
+- updateResale() — `wisal-backend/src/modules/equip/equip.service.ts:377`
+- deleteProductPhoto() — `wisal-backend/src/modules/equip/equip.service.ts:401`
+- reorderProductPhotos() — `wisal-backend/src/modules/equip/equip.service.ts:412`
 - archiveProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:299`
 - republishProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:307`
 - deleteProduct() — `wisal-backend/src/modules/listings/listings.delete.ts:239`
 - upsertCategory() — `wisal-backend/src/modules/equip/equip.service.ts:68`
-- adminListProducts() — `wisal-backend/src/modules/equip/equip.service.ts:444`
+- adminListProducts() — `wisal-backend/src/modules/equip/equip.service.ts:455`
 - check() — `wisal-backend/src/modules/authz/authz.service.ts:34`
-- updateProduct() — `wisal-backend/src/modules/equip/equip.service.ts:266`
+- updateProduct() — `wisal-backend/src/modules/equip/equip.service.ts:277`
 - templateCsv() — `wisal-backend/src/modules/equip/equip.import.ts:21`
 - importCatalog() — `wisal-backend/src/modules/equip/equip.import.ts:45`
-- verifyResale() — `wisal-backend/src/modules/equip/equip.service.ts:418`
+- verifyResale() — `wisal-backend/src/modules/equip/equip.service.ts:429`
 - createResaleForPractitioner() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:89`
 - submitResaleByStaff() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:106`
 - trashEquipProduct() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:52`
@@ -109,8 +109,8 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/equip`, `/api/ad
 
 ## Tables et relations
 
-- products — `wisal-backend/src/db/schema.ts:764`
-- product_photos — `wisal-backend/src/db/schema.ts:812`
+- products — `wisal-backend/src/db/schema.ts:784`
+- product_photos — `wisal-backend/src/db/schema.ts:832`
 
 Clés étrangères :
 
@@ -124,11 +124,11 @@ Clés étrangères :
 
 ## Tâches asynchrones
 
-- `content-trash-purge` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:70`
+- `content-trash-purge` (pattern: '30 3 * * *', tz: 'Africa/Casablanca') — `wisal-backend/src/worker.jobs.ts:72`
 
 ## Infrastructure
 
-- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:260`), PostgreSQL, Redis, OpenFGA.
+- API et worker : services `api` et `worker` (`wisal-Deploy/dokploy/docker-compose.yml:263`), PostgreSQL, Redis, OpenFGA.
 - Écritures suivies d'une revalidation du cache du site (`revalidateOnWrite`).
 - Fichiers : volume `storage`, service `statique` (médias publics), ClamAV pour les documents privés.
 
@@ -153,6 +153,7 @@ Clés étrangères :
 - API `wisal-backend/tests/matrice-droits.test.ts`
 - API `wisal-backend/tests/paiements-fournitures.test.ts`
 - API `wisal-backend/tests/pannes-services.test.ts`
+- API `wisal-backend/tests/projet-cabinet.test.ts`
 - API `wisal-backend/tests/recherche.test.ts`
 - API `wisal-backend/tests/requetes-paralleles.test.ts`
 - API `wisal-backend/tests/rien-en-dur-2.test.ts`
@@ -174,6 +175,7 @@ Clés étrangères :
 - e2e `wisal-backend/e2e/seed-equip.mjs`
 - e2e `wisal-backend/e2e/staff-session.mjs`
 - site `wisal-front/src/app/espace/panne-saisie.test.tsx`
+- site `wisal-front/src/components/cabinet/rattachement.test.tsx`
 - site `wisal-front/src/components/consents/accords.test.tsx`
 - site `wisal-front/src/components/forms/form.test.tsx`
 - site `wisal-front/src/components/forms/saisie-gardee.test.tsx`

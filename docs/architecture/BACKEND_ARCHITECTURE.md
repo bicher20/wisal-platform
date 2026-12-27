@@ -6,8 +6,8 @@ Registres complets générés : [routes](../integrations/API_CONTRACTS.md), [tab
 
 | Processus | Point d'entrée | Rôle |
 |---|---|---|
-| web | `wisal-backend/src/server.ts:1` → `wisal-backend/src/app.ts:68` | API HTTP |
-| worker | `wisal-backend/src/worker.ts:27` | e-mails (file `emails`), tâches (`leads`, traitements dans `wisal-backend/src/worker.jobs.ts:58`), studio visuel (`visuels`), revalidation du site, boucle outbox |
+| web | `wisal-backend/src/server.ts:1` → `wisal-backend/src/app.ts:69` | API HTTP |
+| worker | `wisal-backend/src/worker.ts:27` | e-mails (file `emails`), tâches (`leads`, traitements dans `wisal-backend/src/worker.jobs.ts:59`), studio visuel (`visuels`), revalidation du site, boucle outbox |
 
 ## Organisation
 
@@ -18,23 +18,23 @@ Registres complets générés : [routes](../integrations/API_CONTRACTS.md), [tab
 
 ## Chaîne d'une requête
 
-`wisal-backend/src/app.ts:136` : routeur `/api` → `contentCacheMiddleware` (libellés) → `globalLimiter` (Redis) → `csrfProtection` → `requireTermsForWrites` → routeurs de modules (à la suite, dans le même fichier). Erreurs : `wisal-backend/src/shared/middlewares/errorHandler.ts:24` (format `{code, message, details?}`, détails masqués en production).
+`wisal-backend/src/app.ts:137` : routeur `/api` → `contentCacheMiddleware` (libellés) → `globalLimiter` (Redis) → `csrfProtection` → `requireTermsForWrites` → routeurs de modules (à la suite, dans le même fichier). Erreurs : `wisal-backend/src/shared/middlewares/errorHandler.ts:24` (format `{code, message, details?}`, détails masqués en production).
 
-Exceptions montées hors du routeur `/api` (sans limite globale ni CSRF) : webhook Resend (`wisal-backend/src/app.ts:103`), mesure « À la une » (`wisal-backend/src/app.ts:127`), rappels CMI (`wisal-backend/src/app.ts:129`), logo des e-mails et désinscription (`wisal-backend/src/app.ts:131`, `wisal-backend/src/app.ts:132`), mesure d'audience `/api/stats` (`wisal-backend/src/app.ts:134`).
+Exceptions montées hors du routeur `/api` (sans limite globale ni CSRF) : webhook Resend (`wisal-backend/src/app.ts:104`), mesure « À la une » (`wisal-backend/src/app.ts:128`), rappels CMI (`wisal-backend/src/app.ts:130`), logo des e-mails et désinscription (`wisal-backend/src/app.ts:132`, `wisal-backend/src/app.ts:133`), mesure d'audience `/api/stats` (`wisal-backend/src/app.ts:135`).
 
 ## Intégrations externes
 
 | Service | Usage | Preuve |
 |---|---|---|
 | Resend | e-mails transactionnels, webhook de délivrance | `wisal-backend/src/shared/email/mailer.ts:1` |
-| CMI | paiements (signature SHA-512) | `wisal-backend/src/modules/payments/cmi.ts:59` |
-| Google | Maps, Places, géocodage (`GOOGLE_MAPS_BROWSER_KEY`), connexion (`GOOGLE_CLIENT_ID`) | `wisal-backend/src/config/env.schema.ts:100`, `wisal-backend/src/config/env.schema.ts:72` |
-| Photon | géocodage de secours auto-hébergé (`PHOTON_URL`) | `wisal-backend/src/config/env.schema.ts:82` |
+| CMI | paiements (signature SHA-512) | `wisal-backend/src/modules/payments/cmi.ts:60` |
+| Google | Maps, Places, géocodage (`GOOGLE_MAPS_BROWSER_KEY`), connexion (`GOOGLE_CLIENT_ID`) | `wisal-backend/src/config/env.schema.ts:107`, `wisal-backend/src/config/env.schema.ts:79` |
+| Photon | géocodage de secours auto-hébergé (`PHOTON_URL`) | `wisal-backend/src/config/env.schema.ts:89` |
 | ClamAV | antivirus des documents privés | `wisal-backend/src/modules/documents/antivirus.ts:12` |
 | OpenFGA | autorisations | `wisal-backend/src/modules/authz/authz.service.ts:34` |
 
 ## Points de fragilité mesurés
 
-- Une seule file BullMQ (`leads`) porte les tâches planifiées (`wisal-backend/src/worker.jobs.ts:58`), cinq à la fois : des tâches lentes retardent les contrôles de SLA.
+- Une seule file BullMQ (`leads`) porte les tâches planifiées (`wisal-backend/src/worker.jobs.ts:59`), cinq à la fois : des tâches lentes retardent les contrôles de SLA.
 - Cycle d'imports entre les fichiers de `src/db/schema/` (`reports/AUDIT.md`).
 - Des routes sont sans consommateur dans le site ni l'admin : webhooks, rappels bancaires, scripts, ou routes orphelines à confirmer ([liste](../integrations/API_CONSUMERS.md)).

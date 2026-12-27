@@ -1,6 +1,6 @@
 # Flux de données (parcours métier)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@0cec01e, wisal-front@49519d5, wisal-admin@0c50ad5, wisal-Deploy@726148e). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@9e004aa, wisal-front@38a235e, wisal-admin@29e3551, wisal-Deploy@a676db1). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque parcours part d'une route réelle et suit l'index : appel du site → route (contrôles) → fonctions → tables écrites → tâches qui relisent ces tables → écrans de l'admin qui consomment des routes lisant ces tables. Seules les relations trouvées dans le code sont dessinées.
 
@@ -13,7 +13,7 @@ Professionnel
 Site : src/components/immo/contact-panel.tsx
       │
       ▼
-API POST /api/immo/listings/:id/contact  (src/modules/immo/immo.routes.ts:93)
+API POST /api/immo/listings/:id/contact  (src/modules/immo/immo.routes.ts:94)
       ├── authentification : facultative
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -25,7 +25,7 @@ Fonctions : contactListing()
 PostgreSQL (écrit) : listings, lead_events, leads
       ├── effets transverses : notifications
       │
-      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest, listing-lifecycle, promotions-expire, career-reminders, geo-reassign
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, leads-follow-up, daily-digest, listing-lifecycle, promotions-expire, career-reminders, geo-reassign
       ▼
 Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/components/accounts/account-status.tsx
 ```
@@ -39,7 +39,7 @@ Professionnel
 Site : src/components/transfer/sell-form.tsx
       │
       ▼
-API POST /api/leads  (src/modules/leads/leads.routes.ts:41)
+API POST /api/leads  (src/modules/leads/leads.routes.ts:47)
       ├── authentification : facultative
       ├── validation : Zod (validate)
       ├── droits : aucun
@@ -51,7 +51,7 @@ Fonctions : clientLeadData(), createLead(), saleData(), assertSellsFor()
 PostgreSQL (écrit) : lead_events, leads, partners, lead_consents, lead_routing_rules
       ├── effets transverses : notifications
       │
-      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, leads-follow-up, daily-digest
       ▼
 Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/components/accounts/account-status.tsx
 ```
@@ -77,7 +77,7 @@ Fonctions : createLead()
 PostgreSQL (écrit) : lead_events, leads, partners, lead_consents, lead_routing_rules
       ├── effets transverses : notifications
       │
-      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, leads-follow-up, daily-digest
       ▼
 Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/components/accounts/account-status.tsx
 ```
@@ -103,7 +103,7 @@ Fonctions : registerToSession()
 PostgreSQL (écrit) : academy_registrations, academy_sessions, leads
       ├── effets transverses : —
       │
-      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest, academy-reminders, payments-expire
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, leads-follow-up, daily-digest, academy-reminders, payments-expire
       ▼
 Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/components/accounts/account-status.tsx
 ```
@@ -155,7 +155,7 @@ Fonctions : createProject()
 PostgreSQL (écrit) : leads, project_requests, lead_events, project_events
       ├── effets transverses : —
       │
-      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, daily-digest
+      ├── tâches qui relisent ces données : sla-check, sla-sweep, leads-recontact, leads-follow-up, daily-digest
       ▼
 Admin : src/app/(admin)/crm/liste/page.tsx, src/app/(admin)/crm/page.tsx, src/app/(admin)/finance/page.tsx, src/components/accounts/account-status.tsx
 ```
@@ -178,7 +178,7 @@ API POST /api/supply/checkout  (src/modules/supply/supply.routes.ts:110)
 Fonctions : placeOrder()
       │
       ▼
-PostgreSQL (écrit) : supply_cart_items, supply_order_events, supply_order_items, supply_orders, supply_promo_codes, supply_promo_usages, supply_variants, payment_events, payments
+PostgreSQL (écrit) : supply_cart_items, supply_order_events, supply_order_items, supply_orders, supply_promo_codes, supply_promo_usages, supply_variants, cabinet_project_items, payment_events, payments
       ├── effets transverses : —
       │
       ├── tâches qui relisent ces données : payments-expire
@@ -235,6 +235,6 @@ PostgreSQL (écrit) : idempotency_keys, lab_order_events, lab_orders
       │
       ├── tâches qui relisent ces données : idempotency-purge
       ▼
-Admin : src/app/(admin)/crm/[id]/page.tsx, src/app/(admin)/credits/page.tsx, src/app/(admin)/chat/page.tsx, src/app/(admin)/publicites/page.tsx
+Admin : src/components/crm/history.tsx, src/app/(admin)/credits/page.tsx, src/app/(admin)/chat/page.tsx, src/app/(admin)/publicites/page.tsx
 ```
 

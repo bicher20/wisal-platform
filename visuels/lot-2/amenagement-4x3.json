@@ -1,0 +1,26 @@
+{
+  "id": "amenagement-4x3",
+  "usage": "Rubrique Aménagement (concept)",
+  "statut": "proposee",
+  "origine": "ia",
+  "fournisseur": "sdcpp-local (stable-diffusion.cpp master-1307-0a45f1e, Metal, Apple M2)",
+  "modele": {
+    "diffusion": "flux1-schnell-Q4_0.gguf (city96/FLUX.1-schnell-gguf, Apache-2.0)",
+    "vae": "ae.safetensors (lodestones/Chroma, Apache-2.0)",
+    "clip_l": "clip_l.safetensors (comfyanonymous/flux_text_encoders, Apache-2.0)",
+    "t5": "t5-v1_1-xxl-encoder-Q4_K_M.gguf (city96, Apache-2.0)"
+  },
+  "prompt": "interior photograph of a calm dental treatment room corridor with oak slatted wall, rounded white partition, a glass door, a sterilization room with closed white cabinets visible behind the glass, indirect ceiling light, terrazzo floor, nobody in the room, editorial photograph, realistic, natural soft side light from a window, warm neutral white balance, white plaster walls, light natural oak wood, navy blue textiles, small teal accents, lived-in but tidy, eye-level 35mm lens, subtle film grain, no text, no logo, no watermark",
+  "parametres": {
+    "steps": 4,
+    "cfg_scale": 1,
+    "sampler_name": "euler",
+    "width": 1152,
+    "height": 864,
+    "seed": 551
+  },
+  "octets": 1717310,
+  "duree_s": 252,
+  "date": "2026-12-27T00:12:17.226Z",
+  "droits": "Illustration générée par IA, modèles sous Apache-2.0 ; à légender « Illustration » si le contexte peut laisser croire à une photo réelle ; jamais pour une annonce, un produit ou une réalisation réels"
+}
