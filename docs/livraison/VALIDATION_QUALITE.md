@@ -14,7 +14,7 @@
 | wisal-Deploy | `726148e` | `2286f8e` | #22 |
 | wisal-platform | `da4efc0` | cette PR | ce dossier |
 
-La PR #91 a reçu ensuite `3729f3f`, qui corrige seulement l'outil de comparaison des mesures.
+La PR #91 a reçu ensuite `3729f3f` et `dd4d2e1`, qui corrigent seulement les outils de mesure.
 
 ## 2. Essais automatiques
 
@@ -82,19 +82,21 @@ Machine GitHub de 4 cœurs, base, API et générateur de charge ensemble. **Ces 
 | Recherche immobilière par texte et suggestions | **Objectif manqué, avant comme après.** Texte à 20 utilisateurs : 95 % des réponses sous 720 à 900 ms |
 
 ### Montée en charge
-50 000 annonces ([exécution](https://github.com/bicher20/wisal-backend/actions/runs/52034289538)). Aucune erreur.
+50 000 annonces, cinq comptes d'équipe ([exécution](https://github.com/bicher20/wisal-backend/actions/runs/52041123090)). Aucune erreur.
 
-| Utilisateurs | Requêtes par seconde | 95 % des réponses sous |
-|---|---|---|
-| 50 | 43,8 | 1,9 s |
-| 100 | 45,4 | 3,5 s |
-| 200 | 45,0 | 7,2 s |
-| 400 | 45,0 | 14,8 s |
+| Utilisateurs simulés | Requêtes par seconde, `main` | Nouvelle API | 95 % des réponses sous, `main` | Nouvelle API |
+|---|---|---|---|---|
+| 50 | 69,6 | 64,4 | 0,8 s | 1,0 s |
+| 100 | 70,4 | 65,1 | 2,0 s | 2,1 s |
+| 200 | 72,3 | 65,9 | 4,0 s | 4,6 s |
+| 400 | 71,8 | 65,9 | 8,8 s | 9,8 s |
 
-Le débit plafonne dès 50 utilisateurs simulés. La mesure de `main`, sur une machine plus rapide, plafonnait à 72 requêtes par seconde. La comparaison ci-dessus, sur une même machine, n'attribue pas cet écart au nouveau code. À refaire sur le vrai serveur.
+- Même modèle de processeur, mais deux exécutions distinctes : l'écart d'environ 8 % est indicatif. Les indicateurs du CRM et les entonnoirs, plus longs à calculer, peuvent en expliquer une partie.
+- Une première exécution, sur un processeur plus lent, avait plafonné à 45 requêtes par seconde.
+- Le débit plafonne dès 50 utilisateurs simulés, avant comme après. À refaire sur le vrai serveur.
 
-
-- **Endurance :** une heure à 50 utilisateurs, exécution en cours au moment d'écrire ces lignes.
+- **Endurance :** une heure à 50 utilisateurs, 152 062 requêtes, aucune erreur, 95 % des réponses sous 1,9 s, mémoire stable ([exécution](https://github.com/bicher20/wisal-backend/actions/runs/52041119881)).
+- **Premier essai d'endurance échoué** : 14 885 refus sur 232 166. L'outil faisait passer le travail de toute l'équipe par un seul compte, au-delà de la nouvelle limite de 3 000 lectures par quart d'heure. L'outil répartit maintenant ce travail sur cinq comptes ; la limite n'a pas changé.
 - **Pages, en local :** la page du projet s'affiche en 0,4 à 0,6 s.
 - **Images :** les cinq ambiances pèsent de 29 à 68 Ko.
 
