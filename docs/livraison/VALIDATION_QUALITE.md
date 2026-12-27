@@ -1,0 +1,125 @@
+# Validation de la qualité
+
+27/12/2026. Ce document couvre la mission Wisal Discover. La campagne précédente (pannes, restauration, 12 domaines, sécurité) reste dans [`reports/VALIDATION_PREPRODUCTION.md`](../../reports/VALIDATION_PREPRODUCTION.md).
+
+**Rien n'a tourné sur un vrai serveur.** Chaque ligne dit où l'essai a eu lieu.
+
+## 1. Versions essayées
+
+| Dépôt | `main` au départ | Version essayée | PR |
+|---|---|---|---|
+| wisal-backend | `0cec01e` | `42dd485` | #90 et #91 |
+| wisal-front | `49519d5` | `da78fad` | #52 |
+| wisal-admin | `0c50ad5` | `d50ed39` | #50 |
+| wisal-Deploy | `726148e` | `2286f8e` | #22 |
+| wisal-platform | `da4efc0` | cette PR | ce dossier |
+
+La PR #91 a reçu ensuite `3729f3f`, qui corrige seulement l'outil de comparaison des mesures.
+
+## 2. Essais automatiques
+
+| Type | Quoi | Où | Résultat |
+|---|---|---|---|
+| Unitaire et intégration | API : règles, base réelle, droits, migrations | Linux, CI | 1 732 sur 1 732 |
+| Unitaire et composants | Site | Linux | 797 sur 797 |
+| Unitaire et composants | Admin | Linux | 691 sur 691 |
+| Règles de code, types, construction | Les trois applications | Linux, CI | Verts |
+| Droits | Chaque route, chaque rôle de l'équipe | Linux | 13 sur 13 |
+| Migrations | 0064 à 0066 sur base vide et sur base déjà remplie ; retour arrière | Linux, local | Vert. Toutes les migrations appliquées, 21 demandes conservées |
+| Navigateur | 13 parcours complets, dont le projet de cabinet sur téléphone | Chrome, Linux | 13 sur 13, et 12 sur 12 avec les anciens écrans |
+| Navigateur, sur GitHub | Les trois nouvelles branches ensemble | Chrome, CI | 13 sur 13 ([exécution](https://github.com/bicher20/wisal-backend/actions/runs/52034286162)) |
+| Accessibilité | axe-core, WCAG 2.2 A et AA, douze écrans en deux tailles | Chrome, local | 0 défaut sur 24 vues. Témoin fautif bien détecté |
+| Déploiement | Configuration, `wisal-doctor`, certificats, antivirus, sauvegarde | CI | Verts |
+| Secrets, dépendances | gitleaks, osv-scanner | CI | Verts dans les cinq dépôts |
+
+Chaque défaut corrigé a son essai. Retirer la correction pour voir l'essai échouer a été fait pendant la campagne précédente, pas systématiquement pendant celle-ci.
+
+## 3. Relectures indépendantes
+Deux agents qui n'avaient rien écrit ont relu l'API, puis le site et l'admin.
+
+| Relecture | Constats | État |
+|---|---|---|
+| API | 7, aucun critique. Le plus sensible : un visiteur pouvait deviner qu'une adresse a un compte | Corrigés |
+| Site et admin | 13. Le plus gênant : le formulaire en étapes se bloquait après rechargement et retour | Corrigés |
+| Suite complète | 1 régression : un compteur en panne bloquait tous les e-mails | Corrigée |
+
+## 4. Sécurité : les 16 points
+
+| N° | Point | État |
+|---|---|---|
+| 1 | Rappel CMI | **Bloqué** : documentation manquante. Paiement coupé par un interrupteur |
+| 2 | Paiements annulés, doublés, tardifs | Tenu |
+| 3 | Sessions du site et de l'admin | Corrigé. Essayé dans Chrome seulement |
+| 4 | Accès aux documents privés | Tenu : droit relu à chaque ouverture |
+| 5 | Photos et documents d'un compte supprimé | Tenu |
+| 6 | Réglages Google et quotas | Tenu |
+| 7 | Plafond des générations d'images | Tenu |
+| 8 | Quota d'e-mails en envois simultanés | Corrigé |
+| 9 | Signalements et gestes du CRM rejoués | Corrigé |
+| 10 | Annulations et remboursements | Tenu |
+| 11 | Fichiers envoyés | Tenu |
+| 12 | Liens signés | Tenu |
+| 13 | Fin des droits après retrait d'un accord | Tenu |
+| 14 | Pièces d'un compte supprimé ou suspendu | Tenu. E-mails nominatifs coupés |
+| 15 | Routes publiques sensibles | Corrigé : limites par adresse |
+| 16 | Limites sans bloquer les lectures | Corrigé. Vérifié : vingt-quatre ouvertures à la suite dans l'admin, aucun blocage |
+
+**Accords.** Chaque formulaire a été vérifié. Un écart reste, volontairement non modifié : la CVthèque ([`RESTE_A_FAIRE.md`](RESTE_A_FAIRE.md)).
+
+## 5. Performance
+
+Machine GitHub de 4 cœurs, base, API et générateur de charge ensemble. **Ces chiffres comparent des versions ; ils ne prédisent pas la production.**
+
+### Ancienne et nouvelle API, même machine
+50 000 annonces, passages alternés, toutes les routes de lecture mesurées, seules puis à 20 utilisateurs ([exécution](https://github.com/bicher20/wisal-backend/actions/runs/52037567354)). C'est la seule comparaison valable : d'une exécution à l'autre, les machines GitHub vont du simple au double.
+
+| Constat | Résultat |
+|---|---|
+| Réponses | Identiques à l'octet près sur 44 adresses publiques |
+| Pages publiques | Pas de ralentissement au-delà du bruit de la machine |
+| CRM : indicateurs, route seule | 102 ms avant, 147 ms après. Objectif tenu |
+| Statistiques : entonnoirs, route seule | 13 ms avant, 19 ms après. Objectif tenu |
+| Recherche immobilière par texte et suggestions | **Objectif manqué, avant comme après.** Texte à 20 utilisateurs : 95 % des réponses sous 720 à 900 ms |
+
+### Montée en charge
+50 000 annonces ([exécution](https://github.com/bicher20/wisal-backend/actions/runs/52034289538)). Aucune erreur.
+
+| Utilisateurs | Requêtes par seconde | 95 % des réponses sous |
+|---|---|---|
+| 50 | 43,8 | 1,9 s |
+| 100 | 45,4 | 3,5 s |
+| 200 | 45,0 | 7,2 s |
+| 400 | 45,0 | 14,8 s |
+
+Le débit plafonne dès 50 utilisateurs simulés. La mesure de `main`, sur une machine plus rapide, plafonnait à 72 requêtes par seconde. La comparaison ci-dessus, sur une même machine, n'attribue pas cet écart au nouveau code. À refaire sur le vrai serveur.
+
+
+- **Endurance :** une heure à 50 utilisateurs, exécution en cours au moment d'écrire ces lignes.
+- **Pages, en local :** la page du projet s'affiche en 0,4 à 0,6 s.
+- **Images :** les cinq ambiances pèsent de 29 à 68 Ko.
+
+## 6. Écrans
+64 comparaisons dans [`CAPTURES_AVANT_APRES`](CAPTURES_AVANT_APRES/README.md). 88 vues relevées en 1 440 et 390 px : aucun défilement horizontal.
+
+## 7. Recette : les 15 étapes demandées
+La procédure détaillée est dans `wisal-Deploy/docs/09-deploiement.md`. Elle n'est pas recopiée ici.
+
+| Étape | Où | Déjà essayé |
+|---|---|---|
+| 1 Installation, 2 Configuration | Étapes 1 à 8 | Non, serveur réel requis |
+| 3 Démarrage, 4 Services | Étape 9, § 9 | Pile complète en local |
+| 5 Base | § 11.3 et 11.4 | Base vide et base remplie |
+| 6 Santé | § 10 et 20 | `wisal-doctor`, 125 contrôles |
+| 7 Utilisateur | § 17 | 13 parcours Chrome |
+| 8 E-mail | § 10, n° 9 et 10 | Boîte locale seulement |
+| 9 Stockage, 10 Pièces jointes | § 10, n° 13 et 14 | En local |
+| 11 Antivirus | § 10, n° 14 | Vrai ClamAV, en CI |
+| 12 Sauvegarde, 13 Restauration | § 13 | En CI, petit volume |
+| 14 Certificats | § 10, n° 7 | Vrai Traefik, autorité d'essai, en CI |
+| 15 Retour arrière | § 12 | Scripts essayés, pas de serveur |
+
+## 8. Ce qui n'a pas été vérifié
+- Un vrai serveur, de vrais e-mails, un vrai paiement, un stockage extérieur.
+- Safari, Firefox, un vrai téléphone.
+- Un lecteur d'écran.
+- De vrais utilisateurs. C'est la preuve qui manque le plus.

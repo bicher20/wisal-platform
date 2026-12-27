@@ -1,5 +1,7 @@
 # Livrables V5 : produit, UX, médias, vidéo (premier passage, 22/12/2026)
 
+> **Suite du 27/12/2026 :** le projet de cabinet, la nouvelle navigation, le CRM et le dossier de livraison sont dans [`docs/livraison`](../livraison/RAPPORT_FINAL_PRODUIT.md). Ce dossier-ci garde l'historique du premier passage.
+
 | Livrable | Document | Vérification |
 |---|---|---|
 | A. Diagnostic produit<br>B. Diagnostic technique<br>C. Diagnostic UX/UI | [DIAGNOSTIC.md](DIAGNOSTIC.md) | `node outils-v5/verifier-diagnostic.mjs` : les 12 rubriques, la divergence Git remesurée et les chemins cités existent |

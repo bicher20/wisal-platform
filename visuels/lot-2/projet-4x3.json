@@ -1,0 +1,26 @@
+{
+  "id": "projet-4x3",
+  "usage": "Page « Mon projet de cabinet » et accueil",
+  "statut": "proposee",
+  "origine": "ia",
+  "fournisseur": "sdcpp-local (stable-diffusion.cpp master-1307-0a45f1e, Metal, Apple M2)",
+  "modele": {
+    "diffusion": "flux1-schnell-Q4_0.gguf (city96/FLUX.1-schnell-gguf, Apache-2.0)",
+    "vae": "ae.safetensors (lodestones/Chroma, Apache-2.0)",
+    "clip_l": "clip_l.safetensors (comfyanonymous/flux_text_encoders, Apache-2.0)",
+    "t5": "t5-v1_1-xxl-encoder-Q4_K_M.gguf (city96, Apache-2.0)"
+  },
+  "prompt": "a large architectural floor plan of a small clinic unrolled on an oak table, two pairs of hands of adults pointing at it, material samples of white tile and oak wood, a tape measure and a pencil, an empty bright room under renovation with tall windows in the background, faces out of frame, editorial photograph, realistic, natural soft side light from a window, warm neutral white balance, white plaster walls, light natural oak wood, navy blue textiles, small teal accents, lived-in but tidy, eye-level 35mm lens, subtle film grain, no text, no logo, no watermark",
+  "parametres": {
+    "steps": 4,
+    "cfg_scale": 1,
+    "sampler_name": "euler",
+    "width": 1152,
+    "height": 864,
+    "seed": 511
+  },
+  "octets": 1838659,
+  "duree_s": 278,
+  "date": "2026-12-27T00:00:01.565Z",
+  "droits": "Illustration générée par IA, modèles sous Apache-2.0 ; à légender « Illustration » si le contexte peut laisser croire à une photo réelle ; jamais pour une annonce, un produit ou une réalisation réels"
+}
