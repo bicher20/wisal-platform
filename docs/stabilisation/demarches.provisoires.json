@@ -1,0 +1,766 @@
+[
+  {
+    "id": "ordre-inscription",
+    "titre": "S'inscrire au tableau de l'Ordre avant d'exercer",
+    "categorie": "autorisation",
+    "organisme": "Ordre national des médecins dentistes (ONMD), conseil régional",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/10/04/%D8%B8%D9%87%D9%8A%D8%B1%20%D8%B4%D8%B1%D9%8A%D9%81%201.07.41%20%D8%A8%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%2007.05%20%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%D8%A8%D9%87%D9%8A%D8%A6%D8%A9%20%D8%A3%D8%B7%D8%A8%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86%20%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-1728051644544.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes du secteur privé",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Aucun acte de la profession n'est permis dans le secteur privé sans inscription au tableau. Exercer sans inscription est assimilé à l'exercice illégal. Le président du conseil régional décide dans les trente jours de la demande. La cotisation annuelle se paie à la remise de la décision. Conditions : Doctorat marocain en médecine dentaire ou diplôme reconnu équivalent, situation régulière vis-à-vis du service militaire, pas de condamnation définitive visée par la loi, pas d'inscription à un autre ordre. Le délai peut aller jusqu'à six mois si un diplôme étranger doit être vérifié (article 9).",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Pratique actuelle du conseil régional, montant de la cotisation, texte exact en vigueur (auprès de : Ordre)"
+  },
+  {
+    "id": "ordre-dossier",
+    "titre": "Préparer le dossier d'inscription à l'Ordre",
+    "categorie": "document à préparer",
+    "organisme": "Ordre national des médecins dentistes (ONMD), conseil régional",
+    "url": "https://www.sgg.gov.ma/Portals/0/profession_reglementee/Decret_2.07.936_Fr.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes de nationalité marocaine, secteur privé",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Formulaire du conseil régional ; deux copies certifiées du diplôme ou titre ; bulletin n° 3 du casier judiciaire ; copie certifiée de la carte d'identité ; déclaration sur l'honneur de non-inscription à un autre ordre ; deux photos ; adresse professionnelle choisie. Dépôt contre récépissé. Conditions : Le casier judiciaire doit dater de moins de trois mois. L'adresse du futur cabinet doit donc être connue au dépôt.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Liste de pièces réellement demandée aujourd'hui, dépôt en ligne éventuel (auprès de : Ordre)"
+  },
+  {
+    "id": "ordre-refus",
+    "titre": "Contester un refus d'inscription",
+    "categorie": "dépend de la situation",
+    "organisme": "Ordre national des médecins dentistes (ONMD), conseil national",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/10/04/%D8%B8%D9%87%D9%8A%D8%B1%20%D8%B4%D8%B1%D9%8A%D9%81%201.07.41%20%D8%A8%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%2007.05%20%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%D8%A8%D9%87%D9%8A%D8%A6%D8%A9%20%D8%A3%D8%B7%D8%A8%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86%20%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-1728051644544.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Demandeur dont l'inscription est refusée",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Le refus doit être motivé. L'appel se fait devant le conseil national dans les trente jours de la notification écrite ; le conseil national statue dans les trente jours. Le recours en annulation relève du tribunal administratif. Conditions : Seulement en cas de refus.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Forme du recours et délai devant le tribunal (auprès de : Avocat)"
+  },
+  {
+    "id": "etranger-autorisation",
+    "titre": "Obtenir l'autorisation d'exercer si vous êtes de nationalité étrangère",
+    "categorie": "autorisation",
+    "organisme": "Secrétariat général du Gouvernement (SGG)",
+    "url": "https://www.sgg.gov.ma/Portals/0/profession_reglementee/Procedure_medecin_dentiste.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes de nationalité étrangère",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Demande au Secrétaire général du Gouvernement avec l'adresse professionnelle, le diplôme et son équivalence, le titre de séjour, le casier judiciaire, le certificat de nationalité, une déclaration sur l'honneur et des photos. Une taxe pour service rendu est due. L'inscription à l'Ordre vient ensuite. Conditions : Être ressortissant d'un État lié au Maroc par un accord d'installation, ou être marié à une personne marocaine ; séjour régulier. Aucun montant ni délai n'est donné dans la procédure lue.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Montant de la taxe, nombre d'exemplaires (le décret et la page du SGG diffèrent), liste des États liés par accord (auprès de : SGG, Ordre)"
+  },
+  {
+    "id": "changement-adresse",
+    "titre": "Déclarer ou demander un changement d'adresse professionnelle",
+    "categorie": "démarche administrative",
+    "organisme": "Ordre national des médecins dentistes (ONMD), conseil régional",
+    "url": "https://www.sgg.gov.ma/Portals/0/profession_reglementee/Decret_2.07.936_Fr.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes déjà inscrits",
+    "projets": [
+      "takeover",
+      "extension"
+    ],
+    "conditions": "Dans le même ressort régional : déclaration au conseil régional contre récépissé. Vers un autre ressort : demande au conseil régional du nouveau lieu, qui décide dans les trente jours. Conditions : Règles propres aux médecins dentistes étrangers : autorisation du SGG en cas de sortie de la province ou préfecture.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Application à une reprise de cabinet et à un agrandissement avec nouvelle adresse (auprès de : Ordre)"
+  },
+  {
+    "id": "deontologie-local",
+    "titre": "Choisir un local compatible avec la déontologie",
+    "categorie": "obligation professionnelle",
+    "organisme": "Ordre national des médecins dentistes (ONMD)",
+    "url": "https://www.sgg.gov.ma/Portals/0/profession_reglementee/code_deontologie_fr.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes du secteur privé",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "La profession ne s'exerce pas en boutique ni dans un local où se tient une activité commerciale. Les conditions d'exercice ne doivent pas compromettre la qualité des soins. Conditions : Le code de 1999 reste visé par la loi 07-05 (article 79), qui remplace « chirurgien-dentiste » par « médecin dentiste ».",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Lecture pratique : rez-de-chaussée commercial, centre commercial, immeuble mixte (auprès de : Ordre)"
+  },
+  {
+    "id": "deontologie-plaque",
+    "titre": "Respecter les règles de la plaque professionnelle",
+    "categorie": "obligation professionnelle",
+    "organisme": "Ordre national des médecins dentistes (ONMD)",
+    "url": "https://www.sgg.gov.ma/Portals/0/profession_reglementee/code_deontologie_fr.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes du secteur privé",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Le code limite les mentions de la plaque (nom, prénom, qualité, spécialité, diplôme, jours et heures, étage, téléphone, titres reconnus) et fixe ses dimensions à 25 sur 30 centimètres. Conditions : En cas de reprise, le dahir de 1960 (article 7) demandait d'enlever la plaque du prédécesseur ; son maintien en vigueur est à confirmer.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Enseigne, vitrophanie, signalétique d'immeuble, taxe communale éventuelle (auprès de : Ordre, commune)"
+  },
+  {
+    "id": "deontologie-annonce",
+    "titre": "Faire agréer l'annonce d'ouverture, de fermeture ou de transfert",
+    "categorie": "autorisation",
+    "organisme": "Ordre national des médecins dentistes (ONMD)",
+    "url": "https://www.sgg.gov.ma/Portals/0/profession_reglementee/code_deontologie_fr.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes du secteur privé",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "Les communiqués d'ouverture, de fermeture ou de transfert de cabinet sont soumis à l'agrément préalable de l'instance nationale de l'Ordre. La réclame et la publicité, directes ou indirectes, sont interdites. Conditions : Le code vise le « conseil supérieur », instance de l'ancien ordre. L'Ordre a publié un rappel sur la publicité dans les réseaux sociaux le 30/11/2026 (page ouverte, texte du communiqué non lisible).",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Instance compétente aujourd'hui, forme de la demande, cas des sites web et réseaux sociaux (auprès de : Ordre)"
+  },
+  {
+    "id": "association-contrat",
+    "titre": "Soumettre à l'Ordre un projet d'exercice à plusieurs",
+    "categorie": "formalité juridique",
+    "organisme": "Ordre national des médecins dentistes (ONMD), conseil national",
+    "url": "https://www.sgg.gov.ma/Portals/0/profession_reglementee/code_deontologie_fr.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Praticiens qui s'associent ou se font aider par un confrère",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "Pas d'exercice conjoint sans contrat écrit respectant l'indépendance de chacun. L'association n'est ouverte qu'entre médecins dentistes autorisés. Les projets de contrat sont soumis au conseil national. Conditions : Seulement en cas d'association, de collaboration ou de société.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Formes de société permises aux médecins dentistes, contrats types existants, entrée d'un associé non praticien (auprès de : Ordre, avocat)"
+  },
+  {
+    "id": "cessation-cedant",
+    "titre": "Avertir l'Ordre quand on cesse d'exercer",
+    "categorie": "démarche administrative",
+    "organisme": "Ordre national des médecins dentistes (ONMD)",
+    "url": "https://www.sgg.gov.ma/Portals/0/profession_reglementee/code_deontologie_fr.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Praticien qui cède ou ferme son cabinet",
+    "projets": [
+      "takeover"
+    ],
+    "conditions": "Le médecin dentiste qui cesse d'exercer avertit l'Ordre, qui en accuse réception. Toute modification de situation professionnelle est aussi à signaler. Conditions : Concerne le cédant ; utile à demander par le repreneur.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Pièces et délai attendus (auprès de : Ordre)"
+  },
+  {
+    "id": "cabinet-unique",
+    "titre": "Vérifier si un second cabinet est permis",
+    "categorie": "dépend de la situation",
+    "organisme": "Ordre national des médecins dentistes (ONMD) ; SGG",
+    "url": "https://www.sgg.gov.ma/Portals/0/profession_reglementee/dahir_60_fr.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Praticien qui possède déjà un cabinet",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "Le dahir de 1960 prévoit un seul cabinet, dans la localité du domicile professionnel. La loi 07-05 abroge ce dahir pour ce qui touche à l'autorisation d'exercer des dentistes du secteur privé. On ne peut pas dire, à la lecture, si la règle du cabinet unique demeure. Conditions : Second site, cabinet secondaire ou rachat en plus du cabinet actuel.",
+    "certitude": "à confirmer",
+    "aConfirmer": "Maintien de la règle du cabinet unique et exceptions (auprès de : Ordre, avocat)"
+  },
+  {
+    "id": "radio-regime",
+    "titre": "Radiologie : obtenir l'autorisation ou faire la déclaration",
+    "categorie": "autorisation",
+    "organisme": "Agence marocaine de sûreté et de sécurité nucléaires et radiologiques (AMSSNuR)",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/10/18/%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5%20%D9%88%D8%A7%D9%84%D8%AA%D8%B5%D8%A7%D8%B1%D9%8A%D8%AD%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%B4%D8%B7%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%88%D9%85%D8%B5%D8%A7%D8%AF%D8%B1%20%D8%A7%D9%84%D8%A7%D8%B4%D8%B9%D8%A7%D8%B9%D8%A7%D8%AA-1729241981251.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Cabinets équipés d'un appareil à rayons X",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension",
+      "equipment"
+    ],
+    "conditions": "Les appareils émettant des rayonnements ionisants relèvent de la catégorie II, divisée en cinq classes. Classes I à IV : autorisation de l'Agence. Classe V : déclaration à l'Agence. Pour un usage médical, le dossier d'autorisation comprend entre autres l'attestation d'inscription à l'Ordre (le décret cite les cabinets de médecine dentaire), les plans, les qualifications, un rapport de sûreté et le certificat d'enregistrement de l'appareil. Conditions : La classe des appareils dentaires (rétro-alvéolaire, panoramique, cone beam) est fixée par un arrêté non lu. Pour les classes III et IV, le décret fixe un délai maximal de deux mois à compter du dossier complet ; une autorisation dure cinq ans au plus.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Classe de chaque appareil dentaire ; effet du projet de décret 2-26-11 (2026) qui modifie le décret 2-20-131 (auprès de : AMSSNuR)"
+  },
+  {
+    "id": "radio-reprise",
+    "titre": "Radiologie : refaire la démarche en cas de reprise ou de modification",
+    "categorie": "autorisation",
+    "organisme": "AMSSNuR",
+    "url": "https://adala.justice.gov.ma/api/uploads/2026/06/10/Dahir%20n%C2%BA%201-14-149%20portant%20promulgation%20de%20la%20loi%20n%C2%B0%20142-12-1781082641193.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Repreneurs, cabinets qui déplacent ou remplacent un appareil",
+    "projets": [
+      "takeover",
+      "extension",
+      "equipment"
+    ],
+    "conditions": "Un changement d'exploitant, d'affectation des locaux, une extension ou une modification de l'appareil demande une nouvelle autorisation. Sous le régime de la déclaration, la modification est notifiée avant. L'arrêt d'utilisation d'un appareil est aussi à signaler. Conditions : L'autorisation du cédant ne suffit donc pas au repreneur quand l'appareil relève de l'autorisation.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Pièces allégées éventuelles en cas de reprise sans travaux (auprès de : AMSSNuR)"
+  },
+  {
+    "id": "radio-revente",
+    "titre": "Radiologie : attestation avant la revente d'un appareil",
+    "categorie": "document à préparer",
+    "organisme": "AMSSNuR ; organisme agréé",
+    "url": "https://adala.justice.gov.ma/api/uploads/2026/06/10/Dahir%20n%C2%BA%201-14-149%20portant%20promulgation%20de%20la%20loi%20n%C2%B0%20142-12-1781082641193.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Vendeur d'un appareil de radiologie d'occasion",
+    "projets": [
+      "takeover",
+      "equipment"
+    ],
+    "conditions": "Avant la revente, l'exploitant fait établir par un organisme agréé une attestation de maintenance régulière et de maintien des performances. L'utilisateur assure la maintenance et le contrôle de qualité à sa charge. Conditions : Vise les appareils à usage médical inscrits sur la liste homologuée.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Liste des organismes agréés, application aux appareils dentaires cédés avec un cabinet (auprès de : AMSSNuR)"
+  },
+  {
+    "id": "radio-local",
+    "titre": "Radiologie : aménager la salle et porter un dosimètre",
+    "categorie": "obligation professionnelle",
+    "organisme": "AMSSNuR ; ministère de la Santé",
+    "url": "https://adala.justice.gov.ma/api/uploads/2025/01/24/%D9%85%D8%B1%D8%B3%D9%88%D9%85%20%D8%B1%D9%82%D9%85%202.97.132%20%D9%8A%D8%AA%D8%B9%D9%84%D9%82%D8%A8%20%D8%A3%D9%88%20%D8%B7%D8%A8%20%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86-1737713655200.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Cabinets équipés d'un appareil à rayons X",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension",
+      "equipment"
+    ],
+    "conditions": "Locaux aménagés et signalés, personnel qualifié, équipements de protection, port d'un dosimètre par le praticien et ses aides. L'annexe décrit une salle de radiologie d'au moins 18 m² et 4 m de large, avec portes plombées. Conditions : Texte pris pour une loi abrogée (005-71), maintenu tant qu'il n'est ni abrogé ni contraire à la loi 142-12 (article 186). Rien ne permet de dire si les dimensions de l'annexe s'appliquent à un appareil dentaire intra-oral : ne pas les afficher comme exigence.",
+    "certitude": "à confirmer",
+    "aConfirmer": "Règles d'aménagement propres à la radiologie dentaire ; dosimétrie applicable aujourd'hui (auprès de : AMSSNuR)"
+  },
+  {
+    "id": "radio-formation",
+    "titre": "Radiologie : suivre la formation en radioprotection",
+    "categorie": "obligation professionnelle",
+    "organisme": "Ordre national des médecins dentistes (ONMD) ; AMSSNuR",
+    "url": "http://onmd.ma/webroot/uploads/file_c4ca4238a0b923820dcc509a6f75849b_20260211132623.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes du secteur privé utilisant des rayons X",
+    "projets": [
+      "creation",
+      "takeover",
+      "equipment"
+    ],
+    "conditions": "Le guide présente la formation en radioprotection comme une obligation réglementaire, à renouveler périodiquement. Volume minimal indiqué : 21 heures sur trois jours. Conditions : Le guide ne cite pas l'article exact qui fonde l'obligation et ne donne pas la périodicité.",
+    "certitude": "indiqué par une page officielle",
+    "aConfirmer": "Base légale précise, périodicité, organismes reconnus (auprès de : Ordre, AMSSNuR)"
+  },
+  {
+    "id": "dechets-tri",
+    "titre": "Trier, conditionner et stocker les déchets de soins",
+    "categorie": "obligation professionnelle",
+    "organisme": "Autorités chargées de la santé et de l'environnement",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/10/31/%D9%85%D8%B1%D8%B3%D9%88%D9%85%20%D8%B1%D9%82%D9%85%202.09.139%20%D9%8A%D8%AA%D8%B9%D9%84%D9%82%20%D8%A8%D8%AA%D8%AF%D8%A8%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-1730369446934.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Producteurs de déchets médicaux",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "Tri à la source par catégorie, sacs et récipients de couleurs définies (piquants-coupants dans un récipient jaune rigide), étiquetage, local de stockage fermé. Un registre note les quantités et l'origine. Conditions : En dessous de dix kilos par jour de déchets des catégories 1 et 2, l'organisation est allégée : une personne qualifiée désignée et le registre suffisent.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Application pratique au cabinet dentaire, dont l'amalgame et les dents extraites (auprès de : Ordre, délégation de la Santé)"
+  },
+  {
+    "id": "dechets-collecte",
+    "titre": "Confier les déchets à un collecteur autorisé et garder les bordereaux",
+    "categorie": "obligation professionnelle",
+    "organisme": "Ministère de la Santé",
+    "url": "https://www.sgg.gov.ma/Portals/0/textesconsolides/28_00.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Producteurs de déchets médicaux",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "La collecte et le transport sont réservés aux titulaires d'une autorisation. Chaque remise s'accompagne d'un bordereau de suivi, conservé au moins cinq ans. Il est interdit d'enfouir ces déchets sur place ou de les éliminer hors des lieux prévus. Conditions : Le décret prévoit aussi un rapport mensuel de chaque intervenant aux autorités chargées de l'environnement et de la santé.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Liste des collecteurs autorisés par région ; portée du rapport mensuel et de la communication annuelle (article 37) pour un petit cabinet (auprès de : Délégation de la Santé)"
+  },
+  {
+    "id": "dm-enregistrement",
+    "titre": "Acheter seulement des dispositifs médicaux enregistrés",
+    "categorie": "obligation professionnelle",
+    "organisme": "Autorité chargée des dispositifs médicaux",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/03/27/dispositifs%20m%C3%A9dicaux-1711529908455.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Exploitant d'un établissement de santé public ou privé",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension",
+      "equipment"
+    ],
+    "conditions": "L'exploitant ne peut pas acquérir un dispositif médical non enregistré. La mise sur le marché suppose un certificat d'enregistrement : à demander au fournisseur. Conditions : La loi parle d'« établissement de santé » ; l'inclusion du cabinet dentaire est probable mais non écrite. Les dispositifs sur mesure sont dispensés d'enregistrement (article 13).",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Application au cabinet dentaire ; service compétent aujourd'hui (ministère ou agence du médicament) ; moyen de vérifier un certificat (auprès de : AMMPS / ministère de la Santé)"
+  },
+  {
+    "id": "dm-occasion",
+    "titre": "Vérifier l'enregistrement d'un matériel d'occasion ou reconditionné",
+    "categorie": "dépend de la situation",
+    "organisme": "Autorité chargée des dispositifs médicaux",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/10/16/%D9%85%D8%B1%D8%B3%D9%88%D9%85%20%D8%B1%D9%82%D9%85%202.14.607%20%D8%A8%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%2084.12%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%D8%A8%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9-1729072641128.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Acheteurs et vendeurs de matériel d'occasion",
+    "projets": [
+      "takeover",
+      "equipment"
+    ],
+    "conditions": "Les dispositifs usagés ou remis à neuf ont un enregistrement limité à leur durée de vie restante. Un arrêté fixe l'âge et les catégories admis. Conditions : Le texte ne dit pas si la vente directe de matériel entre deux praticiens, ou avec un cabinet, est une « mise sur le marché ».",
+    "certitude": "à confirmer",
+    "aConfirmer": "Régime de la vente entre confrères ; arrêté sur l'âge et les catégories (non trouvé) (auprès de : AMMPS, avocat)"
+  },
+  {
+    "id": "dm-maintenance",
+    "titre": "Assurer la maintenance des équipements concernés",
+    "categorie": "obligation professionnelle",
+    "organisme": "Autorité chargée des dispositifs médicaux",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/03/27/dispositifs%20m%C3%A9dicaux-1711529908455.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Exploitants de dispositifs médicaux",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension",
+      "equipment"
+    ],
+    "conditions": "L'exploitant garantit une maintenance continue, selon un contrat avec le fabricant ou un établissement qualifié. Conditions : Seulement pour les dispositifs d'une liste fixée par arrêté, que nous n'avons pas trouvée.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Liste des dispositifs concernés (autoclave, fauteuil, radiologie ?) (auprès de : AMMPS)"
+  },
+  {
+    "id": "dm-incident",
+    "titre": "Signaler un incident lié à un dispositif médical",
+    "categorie": "obligation professionnelle",
+    "organisme": "Autorité chargée des dispositifs médicaux",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/03/27/dispositifs%20m%C3%A9dicaux-1711529908455.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Professionnels de santé utilisateurs",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension",
+      "equipment"
+    ],
+    "conditions": "Le professionnel signale à l'administration, dans les 48 heures, tout incident ou risque d'incident dont il a connaissance. Conditions : Pour un appareil à rayons X, la loi 142-12 (article 106) prévoit aussi un signalement sans délai à l'AMSSNuR.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Formulaire et adresse de signalement (auprès de : AMMPS)"
+  },
+  {
+    "id": "cndp-patients",
+    "titre": "Demander l'autorisation CNDP pour les dossiers patients",
+    "categorie": "autorisation",
+    "organisme": "Commission nationale de contrôle de la protection des données (CNDP)",
+    "url": "https://www.cndp.ma/wp-content/uploads/2025/12/Deliberation-n%c2%b0-D-941-2025-du-28112025-relative-au-modele-de-demande-dautorisation-type-pour-les-traitements-de-suivi-des-patients-20251203.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Tout responsable d'un traitement de suivi des patients",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Les données de santé sont sensibles : leur traitement demande une autorisation préalable. La délibération fournit un modèle type (rendez-vous, suivi, diagnostic, soins). Elle prévoit consentement et information du patient, sécurité, et contrat avec les sous-traitants. Un transfert à l'étranger demande une autorisation. Conditions : Les autres finalités demandent une autorisation spécifique. Le délai de mise en conformité des traitements existants est resté en blanc dans le document publié.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Adaptation aux cabinets dentaires (les visas citent les médecins et les laboratoires) ; transfert de l'autorisation lors d'une reprise ; démarche commune Ordre-CNDP (auprès de : CNDP, Ordre)"
+  },
+  {
+    "id": "cndp-videosurveillance",
+    "titre": "Demander l'autorisation CNDP avant de filmer",
+    "categorie": "dépend de la situation",
+    "organisme": "CNDP",
+    "url": "https://www.cndp.ma/wp-content/uploads/2025/12/Deliberation-n%c2%b0-D-942-2025-du-28112025-relative-au-modele-type-de-demande-dautorisation-de-mise-en-place-dun-systeme-de-videosurveillance-dans-les-etablissements-de-sante.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Établissements de santé équipés de caméras",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "Un modèle d'autorisation existe pour les caméras servant au suivi des patients. La conservation est limitée à six mois après la sortie du patient. Pas de caméra dans les espaces réservés au personnel. Conditions : Seulement si des caméras sont installées. Une caméra de sécurité à l'entrée relève peut-être d'un autre régime.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Régime d'une caméra de sécurité dans un cabinet (auprès de : CNDP)"
+  },
+  {
+    "id": "cndp-personnel",
+    "titre": "Notifier à la CNDP la gestion du personnel",
+    "categorie": "démarche administrative",
+    "organisme": "CNDP",
+    "url": "https://www.cndp.ma/wp-content/uploads/2025/07/CNDP_Procedure-de-Notification-des-traitements_20250724.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Employeurs",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "La CNDP prévoit un formulaire d'autorisation conforme à une délibération pour la gestion des ressources humaines (F-113), avec un modèle de contrat de travail contenant une clause sur les données. Conditions : Seulement si le cabinet emploie du personnel.",
+    "certitude": "indiqué par une page officielle",
+    "aConfirmer": "Formulaire à utiliser pour un très petit employeur (auprès de : CNDP)"
+  },
+  {
+    "id": "fiscal-existence",
+    "titre": "Déclarer le début d'activité aux impôts",
+    "categorie": "fiscal et social",
+    "organisme": "Direction générale des impôts (DGI)",
+    "url": "https://www.tgr.gov.ma/wps/wcm/connect/9856b6bb-dee8-4578-bfe8-ef1521dcc80f/CGI+2026+FR.pdf?MOD=AJPERES",
+    "verifieLe": "2026-12-27",
+    "public": "Professionnels imposés à l'impôt sur le revenu ou sur les sociétés",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Une déclaration d'identité fiscale et une déclaration d'existence sont à remettre au service des impôts dans les trente jours du début d'activité. Conditions : Pour une société, le délai de la déclaration d'existence court à partir de la constitution.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Imprimé unique ou séparé, dépôt en ligne, attribution de l'ICE (auprès de : Expert-comptable)"
+  },
+  {
+    "id": "fiscal-taxe-pro",
+    "titre": "S'inscrire à la taxe professionnelle",
+    "categorie": "fiscal et social",
+    "organisme": "DGI ; commune",
+    "url": "https://adala.justice.gov.ma/api/uploads/2026/07/27/Dahir%20n%C2%B0%201-07-195%20portant%20promulgation%20de%20la%20loi%20n%C2%B0%2047-06%20relative%20%C3%A0%20la%20fiscalit%C3%A9%20des%20collectivit%C3%A9s%20locales-1785161433649.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Toute personne exerçant une activité professionnelle",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension",
+      "equipment"
+    ],
+    "conditions": "Déclaration d'inscription dans les trente jours du début d'activité, puis, pour ceux qui tiennent une comptabilité, déclaration des locaux et du matériel au plus tard le 31 janvier de l'année suivante. Les ajouts de matériel ou de locaux se déclarent dans le même délai, l'année qui suit. Le numéro d'identification s'affiche dans le cabinet. Conditions : Une activité nouvellement créée est exonérée cinq ans. La loi exclut de cette notion le changement d'exploitant et le transfert d'activité : une reprise n'y ouvre donc pas droit à ce titre.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Classe et taux applicables ; situation exacte en cas de reprise ; déclaration du matériel d'occasion (auprès de : Expert-comptable)"
+  },
+  {
+    "id": "fiscal-tva",
+    "titre": "TVA : les soins dentaires sont exonérés",
+    "categorie": "fiscal et social",
+    "organisme": "DGI",
+    "url": "https://www.tgr.gov.ma/wps/wcm/connect/9856b6bb-dee8-4578-bfe8-ef1521dcc80f/CGI+2026+FR.pdf?MOD=AJPERES",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes du secteur privé",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension",
+      "equipment"
+    ],
+    "conditions": "Les prestations des médecins dentistes sont exonérées de TVA sans droit à déduction. La TVA payée sur le matériel et les travaux n'est donc en principe pas récupérable et pèse sur le budget. Conditions : Vise les prestations fournies par le praticien. Les autres opérations ne sont pas couvertes par cette phrase du code. La loi de finances 2027 modifie d'autres points de l'article 91, pas celui-ci selon l'extrait lu.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Taux de TVA par type de matériel, activités hors exonération (auprès de : Expert-comptable)"
+  },
+  {
+    "id": "fiscal-declaration-annuelle",
+    "titre": "Déclarer chaque année ses revenus professionnels",
+    "categorie": "fiscal et social",
+    "organisme": "DGI",
+    "url": "https://www.sgg.gov.ma/BO/FR/2873/2026/BO_7568-bis_Fr.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Professionnels au régime du résultat net réel ou simplifié",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Le code 2026 fixe la déclaration annuelle du revenu global avant le 1er mai pour ces régimes. La loi de finances 2027 impose une déclaration par procédé électronique. Conditions : Une société relève d'autres règles.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Date limite et modalités 2027 dans la version consolidée du code ; choix du régime (auprès de : Expert-comptable)"
+  },
+  {
+    "id": "fiscal-regimes-exclus",
+    "titre": "Vérifier les régimes simplifiés fermés aux dentistes",
+    "categorie": "fiscal et social",
+    "organisme": "DGI",
+    "url": "https://www.tgr.gov.ma/wps/wcm/connect/9856b6bb-dee8-4578-bfe8-ef1521dcc80f/CGI+2026+FR.pdf?MOD=AJPERES",
+    "verifieLe": "2026-12-27",
+    "public": "Praticiens en nom propre",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Les chirurgiens-dentistes figurent sur la liste des professions exclues du régime de l'auto-entrepreneur, et sur une liste de 2009 prise pour l'ancien bénéfice forfaitaire. Conditions : Le lien entre la liste de 2009 et l'actuelle contribution professionnelle unique n'a pas été établi.",
+    "certitude": "à confirmer",
+    "aConfirmer": "Accès ou non à la contribution professionnelle unique (auprès de : Expert-comptable)"
+  },
+  {
+    "id": "fiscal-comptabilite",
+    "titre": "Tenir une comptabilité",
+    "categorie": "fiscal et social",
+    "organisme": "DGI",
+    "url": "https://www.tgr.gov.ma/wps/wcm/connect/9856b6bb-dee8-4578-bfe8-ef1521dcc80f/CGI+2026+FR.pdf?MOD=AJPERES",
+    "verifieLe": "2026-12-27",
+    "public": "Professionnels imposés sur leurs revenus professionnels",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Le code demande une comptabilité, aussi sous format électronique, et un inventaire en fin d'exercice. Les doubles des factures délivrées à des clients professionnels se conservent dix ans. La loi de finances 2027 prévoit une facturation électronique progressive, selon un seuil de chiffre d'affaires fixé par règlement. Conditions : Ces règles ne visent pas les personnes au régime de la contribution professionnelle unique. Le texte de 2027 est publié sous une forme abrégée : on ne peut pas dire à sa seule lecture s'il touche un praticien dont les soins sont exonérés de TVA.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Durée de conservation des autres pièces ; étendue des obligations selon le régime ; calendrier et application de la facture électronique aux soins exonérés (auprès de : Expert-comptable)"
+  },
+  {
+    "id": "fiscal-cession",
+    "titre": "Enregistrer et déclarer la cession du cabinet",
+    "categorie": "fiscal et social",
+    "organisme": "DGI",
+    "url": "https://www.tgr.gov.ma/wps/wcm/connect/9856b6bb-dee8-4578-bfe8-ef1521dcc80f/CGI+2026+FR.pdf?MOD=AJPERES",
+    "verifieLe": "2026-12-27",
+    "public": "Cédants et repreneurs",
+    "projets": [
+      "takeover"
+    ],
+    "conditions": "La cession d'une clientèle est soumise à l'enregistrement dans les trente jours de l'acte. Le cédant souscrit dans les quarante-cinq jours sa déclaration de revenu et l'inventaire des biens, et déclare la cession au titre de la taxe professionnelle. Conditions : Le code parle de « clientèles » ; son application à une patientèle médicale et les droits dus sont à faire vérifier.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Droits d'enregistrement, imposition du cédant, licéité et rédaction de la cession de patientèle (auprès de : Expert-comptable, avocat)"
+  },
+  {
+    "id": "social-amo-praticien",
+    "titre": "Demander son immatriculation AMO et retraite",
+    "categorie": "fiscal et social",
+    "organisme": "Caisse nationale de sécurité sociale (CNSS)",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/11/19/R%C3%A9gime%20de%20pensions,%20pour%20les%20cat%C3%A9gories%20des%20professionnels,%20des%20travailleurs%20ind%C3%A9pendants%20et%20des%20personnes%20non%20salari%C3%A9es%20exer%C3%A7ant%20une%20activit%C3%A9%20lib%C3%A9rale,%20en%20ce%20qui%20concerne%20les%20m%C3%A9decins%20dentistes-1732024853942.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes exerçant à titre libéral",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Le praticien demande son immatriculation à la CNSS au plus tard le dernier jour du mois où elle prend effet. L'effet part du premier jour du mois qui suit le début de l'assujettissement. Les cotisations sont mensuelles, sur un revenu forfaitaire qui dépend de l'ancienneté : trois ou quatre fois le salaire minimum légal annuel. Conditions : Trois fois avant 5 ans et après 35 ans d'exercice, quatre fois entre les deux. La loi 98-15 exclut les personnes déjà couvertes par un autre régime obligatoire.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Taux de cotisation en vigueur, application effective du volet retraite, modification postérieure éventuelle (auprès de : CNSS, expert-comptable)"
+  },
+  {
+    "id": "amo-convention",
+    "titre": "Se situer par rapport à la convention AMO",
+    "categorie": "dépend de la situation",
+    "organisme": "Agence nationale de l'assurance maladie (ANAM) ; CNSS",
+    "url": "http://onmd.ma/webroot/uploads/file_e4da3b7fbbce2345d7772b0674a318d5.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes du secteur privé",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "La convention s'applique à tous les praticiens libéraux inscrits, sauf déclaration expresse de refus adressée à l'ANAM, aux organismes et à l'Ordre. Conditions : Convention de 2006, signée avec l'ancien ordre. Une version plus récente n'a pas été trouvée.",
+    "certitude": "à confirmer",
+    "aConfirmer": "Convention en vigueur, effets du refus, démarche actuelle (auprès de : Ordre, ANAM)"
+  },
+  {
+    "id": "amo-inpe",
+    "titre": "Demander ou mettre à jour l'INPE",
+    "categorie": "démarche administrative",
+    "organisme": "ANAM",
+    "url": "https://onmd.ma/webroot/uploads/file_c51ce410c124a10e0db5e4b97fc2af39_20260504083352.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Médecins dentistes du secteur privé",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "L'identifiant national des professionnels de santé se demande par formulaire : première demande ou mise à jour. Le formulaire demande l'adresse professionnelle, le numéro d'inscription à l'Ordre, l'identifiant à la taxe professionnelle et l'ICE. Conditions : Il se remplit donc après l'inscription à l'Ordre et l'enregistrement fiscal.",
+    "certitude": "indiqué par une page officielle",
+    "aConfirmer": "Caractère obligatoire, délai, mise à jour lors d'une reprise ou d'un déménagement (auprès de : Ordre, ANAM)"
+  },
+  {
+    "id": "travail-ouverture",
+    "titre": "Déclarer l'ouverture à l'inspection du travail",
+    "categorie": "démarche administrative",
+    "organisme": "Inspection du travail",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/04/30/code%20du%20travail-1714463246806.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Cabinets qui emploient du personnel",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "Toute personne soumise au code du travail qui ouvre un établissement avec des salariés le déclare à l'inspection du travail. Une déclaration est aussi prévue pour de nouvelles embauches ou un déménagement avec du personnel. Conditions : Seulement avec des salariés. Version lue consolidée au 26/10/2011.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Modifications depuis 2011 ; formulaire (auprès de : Expert-comptable, inspection du travail)"
+  },
+  {
+    "id": "travail-embauche",
+    "titre": "Préparer les documents de l'employeur",
+    "categorie": "document à préparer",
+    "organisme": "Inspection du travail",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/04/30/code%20du%20travail-1714463246806.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Cabinets qui emploient du personnel",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Informations écrites à l'embauche (horaires, repos, sécurité, paie, numéro CNSS), bulletin de paie, livre de paie, locaux propres et sûrs. Un contrat écrit se fait en deux exemplaires aux signatures légalisées. Conditions : Le code n'impose pas ici un écrit dans tous les cas. En cas de reprise, le sort des contrats en cours est à vérifier.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Transfert des salariés lors d'une reprise ; médecine du travail pour un cabinet libéral (auprès de : Avocat, expert-comptable)"
+  },
+  {
+    "id": "social-cnss-employeur",
+    "titre": "Affilier le cabinet et immatriculer les salariés à la CNSS",
+    "categorie": "fiscal et social",
+    "organisme": "CNSS",
+    "url": "https://www.acaps.ma/fr/files/dahir1-72-184pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Cabinets qui emploient du personnel",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "Les salariés des professions libérales sont assujettis à la sécurité sociale. L'employeur s'affilie et immatricule chaque salarié et apprenti. Conditions : Seulement avec du personnel. Le délai n'est pas dans l'extrait lu ; les pages de la CNSS étaient inaccessibles.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Délai et procédure en ligne actuels, taux, transfert d'affiliation en cas de reprise (auprès de : CNSS, expert-comptable)"
+  },
+  {
+    "id": "social-accident-travail",
+    "titre": "Assurer les salariés contre les accidents du travail",
+    "categorie": "fiscal et social",
+    "organisme": "Assureur ; ACAPS",
+    "url": "https://www.acaps.ma/sites/default/files/accident_de_travail_fr.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Cabinets qui emploient du personnel",
+    "projets": [
+      "creation",
+      "takeover"
+    ],
+    "conditions": "L'ACAPS indique que l'employeur soumis au régime de la CNSS souscrit une assurance accidents du travail et affiche un résumé de la loi avec le nom de l'assureur. Conditions : Seulement avec du personnel. La loi 18-12 elle-même n'a pas été lue.",
+    "certitude": "indiqué par une page officielle",
+    "aConfirmer": "Texte de la loi 18-12, stagiaires et remplaçants (auprès de : Avocat, assureur)"
+  },
+  {
+    "id": "urba-affectation",
+    "titre": "Vérifier que le local peut accueillir un cabinet",
+    "categorie": "dépend de la situation",
+    "organisme": "Commune ; agence urbaine",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/06/26/%D8%A7%D9%84%D8%AA%D8%B9%D9%85%D9%8A%D8%B1-1719398558186.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Tout projet dans un local existant ou neuf",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "La loi interdit de changer l'usage pour lequel le permis de construire, le permis d'habiter ou le certificat de conformité ont été délivrés. Un bâtiment non destiné au logement demande un certificat de conformité avant usage. Conditions : Point clé pour un appartement transformé en cabinet. L'article 58 dépend de l'usage inscrit au permis.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Procédure de changement d'affectation, règlement de copropriété, règles du plan d'aménagement (auprès de : Architecte, commune, avocat)"
+  },
+  {
+    "id": "urba-refection",
+    "titre": "Demander un permis de réfection pour de petits travaux",
+    "categorie": "autorisation",
+    "organisme": "Commune",
+    "url": "https://adala.justice.gov.ma/api/uploads/2025/10/21/D%C3%A9cret%20n%C2%B0%202-18-577%20%20approuvant%20le%20r%C3%A8glement%20g%C3%A9n%C3%A9ral%20de%20construction%20fixant%20la%20forme%20et%20les%20conditions%20de%20d%C3%A9livrance%20des%20autorisations%20et%20des%20pi%C3%A8-1761035957074.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Cabinets faisant de menus travaux dans un bâtiment existant",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "Dépôt au bureau d'ordre de la commune, ou au guichet unique s'il existe. Le permis est délivré par le président de la commune dans les dix jours ouvrables. Il vaut six mois, sans renouvellement. Conditions : Seulement pour les menus travaux de l'annexe 4 qui ne demandent pas de permis de construire.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Liste de l'annexe 4 (non lue), dépôt sur Rokhas (auprès de : Architecte, commune)"
+  },
+  {
+    "id": "urba-permis",
+    "titre": "Demander un permis de construire pour des travaux plus lourds",
+    "categorie": "autorisation",
+    "organisme": "Commune",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/06/26/%D8%A7%D9%84%D8%AA%D8%B9%D9%85%D9%8A%D8%B1-1719398558186.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Projets de construction ou de modification",
+    "projets": [
+      "creation",
+      "extension"
+    ],
+    "conditions": "Le permis est délivré par le président du conseil communal, après avis et visas. Le silence gardé deux mois vaut accord selon la loi. Le permis tombe si les travaux n'ont pas commencé dans l'année. Conditions : La limite entre menus travaux et permis dépend du projet. Ne pas compter sur l'accord tacite sans conseil.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Travaux qui font passer du permis de réfection au permis de construire (auprès de : Architecte)"
+  },
+  {
+    "id": "incendie-erp",
+    "titre": "Faire vérifier la sécurité incendie du local",
+    "categorie": "dépend de la situation",
+    "organisme": "Protection civile ; commune",
+    "url": "https://www.sgg.gov.ma/Portals/0/lois/PD_%202-14-499_FR.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Cabinets recevant du public",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "Le règlement classe les établissements recevant du public selon leur type et leur effectif, dont les établissements de soins sans hébergement. Le texte lu limite aussi l'accueil, dans un immeuble d'habitation, d'activités médicales utilisant des rayons X. Conditions : Le texte intégral lu est la version PROJET, pas l'annexe publiée au B.O. 6306. L'exclusion touchant la radiologie en immeuble d'habitation doit être vérifiée avant tout affichage.",
+    "certitude": "à confirmer",
+    "aConfirmer": "Texte publié ; classement d'un cabinet dentaire ; règle sur la radiologie en immeuble d'habitation ; avis de la Protection civile requis ou non (auprès de : Protection civile, architecte)"
+  },
+  {
+    "id": "accessibilite",
+    "titre": "Prévoir l'accès des personnes handicapées",
+    "categorie": "obligation professionnelle",
+    "organisme": "Commune ; autorité chargée de l'urbanisme",
+    "url": "https://adala.justice.gov.ma/api/uploads/2024/08/23/%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%2010.03%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D9%84%D9%82%20%D8%A8%D8%A7%D9%84%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%D8%AA-1724422923999.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Bâtiments ouverts au public",
+    "projets": [
+      "creation",
+      "extension"
+    ],
+    "conditions": "La loi vise les bâtiments ouverts au public et cite les bâtiments de santé. Elle prévoit des passages adaptés et des équipements accessibles. Conditions : La portée pour un petit cabinet dans un immeuble existant n'est pas précisée dans la loi.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Application à un cabinet en étage ou à une simple rénovation ; normes techniques (auprès de : Architecte)"
+  },
+  {
+    "id": "bail-professionnel",
+    "titre": "Signer un bail professionnel écrit avec état des lieux",
+    "categorie": "formalité juridique",
+    "organisme": "Parties au bail",
+    "url": "https://adala.justice.gov.ma/api/uploads/2026/04/15/%D8%B8%D9%87%D9%8A%D8%B1%20%D8%B4%D8%B1%D9%8A%D9%81%20%D8%B1%D9%82%D9%85%201.13.111%20%D8%B5%D8%A7%D8%AF%D8%B1%20%D9%81%D9%8A-1776242288111.pdf",
+    "verifieLe": "2026-12-27",
+    "public": "Praticiens locataires",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "La loi régit les locaux à usage d'habitation ou professionnel loués plus de trente jours. Le bail est écrit, à date certaine, et décrit le local, l'usage, le loyer et les charges. Un état des lieux est joint à l'entrée et à la sortie. Conditions : La loi 49-16 sur les baux commerciaux cite les cliniques et les cabinets de radiologie, pas les cabinets dentaires. L'application de la loi 67-12 au cabinet dentaire est notre déduction.",
+    "certitude": "établi par un texte lu",
+    "aConfirmer": "Loi applicable au bail du cabinet ; cession du bail au repreneur ; travaux et usage de soins autorisés par le bailleur (auprès de : Avocat)"
+  },
+  {
+    "id": "societe-creation",
+    "titre": "Créer une société en ligne, si vous en choisissez une",
+    "categorie": "dépend de la situation",
+    "organisme": "OMPIC, plateforme Direct Entreprise",
+    "url": "https://www.directentreprise.ma/",
+    "verifieLe": "2026-12-27",
+    "public": "Projets portés par une société",
+    "projets": [
+      "creation",
+      "takeover",
+      "extension"
+    ],
+    "conditions": "La plateforme propose de réserver un nom commercial, de créer ou de modifier une entreprise et de déposer des actes. Conditions : Un praticien en nom propre n'est pas concerné sur la seule base de cette page. Rien de lu ne dit quelles sociétés sont ouvertes aux médecins dentistes.",
+    "certitude": "indiqué par une page officielle",
+    "aConfirmer": "Forme de société permise, ordre des étapes avec l'accord de l'Ordre (auprès de : Avocat, Ordre)"
+  }
+]
