@@ -2,6 +2,8 @@
 
 Mis à jour le 27/12/2026. Criticité : **P0** bloque la mise en production, **P1** à faire avant ou juste après la recette, **P2** amélioration, **P3** plus tard.
 
+Suite du 27/12/2026 : l'audit UX, ses corrections et ses propres points ouverts sont dans [`docs/stabilisation`](../stabilisation/README.md).
+
 ## 1. Décisions du responsable
 
 Prises par Marouane le 27/12/2026 :
