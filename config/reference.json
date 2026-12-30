@@ -2,29 +2,29 @@
     "wisal-front": {
         "url": "https://github.com/bicher20/wisal-front",
         "branche": "main",
-        "sha": "e44e1f1b824bf8d9ba43f5d8f45bc80c23eed7d9",
-        "date": "2026-12-27T16:55:21Z",
-        "synchronisation": "main du 27/12/2026 après fusion de la stabilisation UX (docs/stabilisation/ETAT_FINAL_CINQ_DEPOTS.md)"
+        "sha": "49103601dd453932ef224fece5328e311c336a1a",
+        "date": "2026-12-29T23:21:45Z",
+        "synchronisation": "main du 30/12/2026 après contre-recette (docs/stabilisation/CONTRE_RECETTE.md)"
     },
     "wisal-backend": {
         "url": "https://github.com/bicher20/wisal-backend",
         "branche": "main",
-        "sha": "aba6f17b5fdb17cd9f6420f3f2e13f8f0b543db2",
-        "date": "2026-12-27T17:42:53Z",
-        "synchronisation": "main du 27/12/2026 après fusion de la stabilisation UX (docs/stabilisation/ETAT_FINAL_CINQ_DEPOTS.md)"
+        "sha": "6824f6eb5113cc41dd7f61ff4cdef8dab393d03e",
+        "date": "2026-12-30T00:03:31Z",
+        "synchronisation": "main du 30/12/2026 après contre-recette (docs/stabilisation/CONTRE_RECETTE.md)"
     },
     "wisal-admin": {
         "url": "https://github.com/bicher20/wisal-admin",
         "branche": "main",
-        "sha": "1577adf8cf37413b077574d3dc1a61229d0008a1",
-        "date": "2026-12-27T16:55:25Z",
-        "synchronisation": "main du 27/12/2026 après fusion de la stabilisation UX (docs/stabilisation/ETAT_FINAL_CINQ_DEPOTS.md)"
+        "sha": "59c77d016522caa157a766b500a50bf885304fa3",
+        "date": "2026-12-30T00:03:36Z",
+        "synchronisation": "main du 30/12/2026 après contre-recette (docs/stabilisation/CONTRE_RECETTE.md)"
     },
     "wisal-Deploy": {
         "url": "https://github.com/bicher20/wisal-Deploy",
         "branche": "main",
-        "sha": "a9efd8b86167ad77dc64787a92db8329565b1cb7",
-        "date": "2026-12-27T17:08:55Z",
-        "synchronisation": "main du 27/12/2026 après fusion de la stabilisation UX (docs/stabilisation/ETAT_FINAL_CINQ_DEPOTS.md)"
+        "sha": "ffe8bcab1cb37352af1d1c8bf2e621e5f05a0699",
+        "date": "2026-12-30T00:40:43Z",
+        "synchronisation": "main du 30/12/2026 après contre-recette (docs/stabilisation/CONTRE_RECETTE.md)"
     }
 }

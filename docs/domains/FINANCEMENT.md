@@ -1,12 +1,12 @@
 # Domaine : Financement
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@6824f6e, wisal-front@4910360, wisal-admin@59c77d0, wisal-Deploy@ffe8bca). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modules `finance`, `leads`, `documents`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 9 routes (0 d'administration), 3 tables propres, 3 pages du site, 2 écrans d'admin, 7 tâches, 109 fichiers de tests d'API/e2e.
+- 9 routes (0 d'administration), 3 tables propres, 3 pages du site, 2 écrans d'admin, 7 tâches, 110 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : lead_events, leads, partners, notifications, lead_consents, lead_routing_rules, consent_texts, cabinet_project_events, audit_logs, project_forwards, staff_notifications, documents.
 
 ## Pages du site
@@ -50,7 +50,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/finance` ; modul
 - listLabels() — `wisal-backend/src/modules/content/content.service.ts:168`
 - simulate() — `wisal-backend/src/modules/finance/finance.service.ts:16`
 - capacity() — `wisal-backend/src/modules/finance/finance.service.ts:42`
-- createLead() — `wisal-backend/src/modules/leads/leads.service.ts:265`
+- createLead() — `wisal-backend/src/modules/leads/leads.service.ts:267`
 - promisedCallback() — `wisal-backend/src/modules/leads/leads.parcours.ts:187`
 - assertLeadDocAccess() — `wisal-backend/src/modules/finance/finance.access.ts:8`
 - storeDocument() — `wisal-backend/src/modules/documents/documents.service.ts:132`
@@ -121,6 +121,7 @@ Aucun droit OpenFGA sur les routes publiques du domaine.
 - API `wisal-backend/tests/comptes-securite.test.ts`
 - API `wisal-backend/tests/comptes-suites.test.ts`
 - API `wisal-backend/tests/conservation.test.ts`
+- API `wisal-backend/tests/contre-recette.test.ts`
 - API `wisal-backend/tests/correctifs-a.test.ts`
 - API `wisal-backend/tests/crm-relances.test.ts`
 - API `wisal-backend/tests/cv-acces-coupe.test.ts`

@@ -1,6 +1,6 @@
 # Flux de données (parcours métier)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@6824f6e, wisal-front@4910360, wisal-admin@59c77d0, wisal-Deploy@ffe8bca). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque parcours part d'une route réelle et suit l'index : appel du site → route (contrôles) → fonctions → tables écrites → tâches qui relisent ces tables → écrans de l'admin qui consomment des routes lisant ces tables. Seules les relations trouvées dans le code sont dessinées.
 

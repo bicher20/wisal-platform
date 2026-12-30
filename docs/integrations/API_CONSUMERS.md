@@ -1,6 +1,6 @@
 # Consommateurs de l'API (site et admin)
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@6824f6e, wisal-front@4910360, wisal-admin@59c77d0, wisal-Deploy@ffe8bca). Ne pas modifier à la main : relancer `wisal graph`.
 
 Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité du rattachement (VERIFIED : chemin littéral et méthode connue, route choisie selon l'ordre d'Express ; INFERRED : chemin calculé ou méthode dynamique ; NON_APPEL : simple mention).
 
@@ -126,10 +126,10 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/career/profile` | GET /api/career/profile | `wisal-front/src/components/career/apply-panel.tsx:53` |
 | VERIFIED | POST | `/api/career/jobs/:p/apply` | POST /api/career/jobs/:id/apply | `wisal-front/src/components/career/apply-panel.tsx:63` |
 | VERIFIED | POST | `/api/career/jobs/:p/apply` | POST /api/career/jobs/:id/apply | `wisal-front/src/components/career/apply-panel.tsx:65` |
-| VERIFIED | GET | `/api/career/candidates` | GET /api/career/candidates | `wisal-front/src/components/career/espace/cvtheque.tsx:40` |
-| VERIFIED | GET | `/api/career/candidates/:p` | GET /api/career/candidates/:id | `wisal-front/src/components/career/espace/cvtheque.tsx:136` |
-| VERIFIED | POST | `/api/career/candidates/:p/unlock` | POST /api/career/candidates/:id/unlock | `wisal-front/src/components/career/espace/cvtheque.tsx:138` |
-| VERIFIED | GET | `/api/career/candidates/:p/cv-link` | GET /api/career/candidates/:id/cv-link | `wisal-front/src/components/career/espace/cvtheque.tsx:183` |
+| VERIFIED | GET | `/api/career/candidates` | GET /api/career/candidates | `wisal-front/src/components/career/espace/cvtheque.tsx:41` |
+| VERIFIED | GET | `/api/career/candidates/:p` | GET /api/career/candidates/:id | `wisal-front/src/components/career/espace/cvtheque.tsx:141` |
+| VERIFIED | POST | `/api/career/candidates/:p/unlock` | POST /api/career/candidates/:id/unlock | `wisal-front/src/components/career/espace/cvtheque.tsx:143` |
+| VERIFIED | GET | `/api/career/candidates/:p/cv-link` | GET /api/career/candidates/:id/cv-link | `wisal-front/src/components/career/espace/cvtheque.tsx:194` |
 | VERIFIED | GET | `/api/career/profile` | GET /api/career/profile | `wisal-front/src/components/career/espace/hub.tsx:20` |
 | VERIFIED | GET | `/api/career/applications` | GET /api/career/applications | `wisal-front/src/components/career/espace/hub.tsx:21` |
 | VERIFIED | GET | `/api/career/my-jobs` | GET /api/career/my-jobs | `wisal-front/src/components/career/espace/hub.tsx:22` |
@@ -272,7 +272,7 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/content/dictionary` | GET /api/content/dictionary | `wisal-front/src/lib/content/dictionary.ts:17` |
 | VERIFIED | GET | `/api/cms/menus/:p` | GET /api/cms/menus/:key | `wisal-front/src/lib/content/menus.ts:68` |
 | VERIFIED | GET | `/api/cms/pages/page/:p` | GET /api/cms/pages/:type/*slug | `wisal-front/src/lib/content/pages.ts:13` |
-| VERIFIED | GET | `/api/content/dictionary` | GET /api/content/dictionary | `wisal-front/src/lib/content/use-dictionary.ts:17` |
+| VERIFIED | GET | `/api/content/dictionary` | GET /api/content/dictionary | `wisal-front/src/lib/content/use-dictionary.ts:23` |
 | VERIFIED | GET | `/api/pros` | GET /api/pros | `wisal-front/src/lib/designbuild/data.ts:18` |
 | INFERRED | GET | `/api/pros/:p` | GET /api/pros/meta, GET /api/pros/:slug | `wisal-front/src/lib/designbuild/data.ts:37` |
 | VERIFIED | GET | `/api/pros/meta` | GET /api/pros/meta | `wisal-front/src/lib/designbuild/data.ts:47` |
@@ -707,10 +707,10 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | INFERRED | ? | `/api/admin/content/courses/bulk` | GET /api/admin/content/courses/:id, PATCH /api/admin/content/courses/:id, DELETE /api/admin/content/courses/:id, POST /api/admin/content/courses/bulk | `wisal-admin/src/components/content/content-courses.tsx:397` |
 | VERIFIED | GET | `/api/admin/content/courses/export.csv` | GET /api/admin/content/courses/export.csv | `wisal-admin/src/components/content/content-courses.tsx:439` |
 | VERIFIED | GET | `/api/admin/content/courses` | GET /api/admin/content/courses | `wisal-admin/src/components/content/content-courses.tsx:457` |
-| INFERRED | ? | `/api/admin/content/listings` | GET /api/admin/content/listings, POST /api/admin/content/listings | `wisal-admin/src/components/content/content-listings.tsx:68` |
-| INFERRED | ? | `/api/admin/content/listings/bulk` | GET /api/admin/content/listings/:id, PATCH /api/admin/content/listings/:id, DELETE /api/admin/content/listings/:id, POST /api/admin/content/listings/bulk | `wisal-admin/src/components/content/content-listings.tsx:69` |
-| VERIFIED | GET | `/api/admin/content/listings/export.csv` | GET /api/admin/content/listings/export.csv | `wisal-admin/src/components/content/content-listings.tsx:108` |
-| VERIFIED | GET | `/api/admin/content/listings` | GET /api/admin/content/listings | `wisal-admin/src/components/content/content-listings.tsx:117` |
+| INFERRED | ? | `/api/admin/content/listings` | GET /api/admin/content/listings, POST /api/admin/content/listings | `wisal-admin/src/components/content/content-listings.tsx:69` |
+| INFERRED | ? | `/api/admin/content/listings/bulk` | GET /api/admin/content/listings/:id, PATCH /api/admin/content/listings/:id, DELETE /api/admin/content/listings/:id, POST /api/admin/content/listings/bulk | `wisal-admin/src/components/content/content-listings.tsx:70` |
+| VERIFIED | GET | `/api/admin/content/listings/export.csv` | GET /api/admin/content/listings/export.csv | `wisal-admin/src/components/content/content-listings.tsx:109` |
+| VERIFIED | GET | `/api/admin/content/listings` | GET /api/admin/content/listings | `wisal-admin/src/components/content/content-listings.tsx:118` |
 | VERIFIED | GET | `/api/pros/meta` | GET /api/pros/meta | `wisal-admin/src/components/content/content-pros.tsx:61` |
 | VERIFIED | POST | `/api/admin/content/pros` | POST /api/admin/content/pros | `wisal-admin/src/components/content/content-pros.tsx:118` |
 | VERIFIED | GET | `/api/admin/content/organizations` | GET /api/admin/content/organizations | `wisal-admin/src/components/content/content-pros.tsx:121` |
@@ -792,7 +792,7 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | GET | `/api/geo/place/:p` | GET /api/geo/place/:placeId | `wisal-admin/src/components/geo/location-picker.tsx:218` |
 | VERIFIED | GET | `/api/admin/organizations` | GET /api/admin/organizations | `wisal-admin/src/components/identity-decision.tsx:17` |
 | UNKNOWN | PATCH | `/api/admin/images/:p/:p` |  | `wisal-admin/src/components/image-origin.tsx:27` |
-| VERIFIED | GET | `/api/admin/team-notifications/settings` | GET /api/admin/team-notifications/settings | `wisal-admin/src/components/notification-warnings.tsx:9` |
+| VERIFIED | GET | `/api/admin/team-notifications/settings` | GET /api/admin/team-notifications/settings | `wisal-admin/src/components/notification-warnings.tsx:13` |
 | INFERRED | ? | `/api/admin/ops/job-applications/export.csv` | GET /api/admin/ops/job-applications/export.csv | `wisal-admin/src/components/ops/ops-tables.tsx:46` |
 | VERIFIED | GET | `/api/admin/ops/job-applications` | GET /api/admin/ops/job-applications | `wisal-admin/src/components/ops/ops-tables.tsx:57` |
 | INFERRED | ? | `/api/admin/ops/academy-registrations/bulk` | POST /api/admin/ops/academy-registrations/bulk | `wisal-admin/src/components/ops/ops-tables.tsx:110` |
@@ -826,9 +826,9 @@ Chaque appel `/api` du code non testé, la route qu'il atteint et la fiabilité 
 | VERIFIED | POST | `/api/geo/usage` | POST /api/geo/usage | `wisal-admin/src/lib/maps/provider.ts:36` |
 | INFERRED | ? | `/api/auth/csrf` | GET /api/auth/csrf | `wisal-admin/src/lib/session-refresh.ts:42` |
 | INFERRED | ? | `/api/auth/refresh` | POST /api/auth/refresh | `wisal-admin/src/lib/session-refresh.ts:142` |
-| VERIFIED | GET | `/api/auth/me` | GET /api/auth/me | `wisal-admin/src/lib/session.ts:83` |
-| VERIFIED | POST | `/api/auth/logout` | POST /api/auth/logout | `wisal-admin/src/lib/session.ts:118` |
-| VERIFIED | POST | `/api/auth/logout-all` | POST /api/auth/logout-all | `wisal-admin/src/lib/session.ts:147` |
+| VERIFIED | GET | `/api/auth/me` | GET /api/auth/me | `wisal-admin/src/lib/session.ts:88` |
+| VERIFIED | POST | `/api/auth/logout` | POST /api/auth/logout | `wisal-admin/src/lib/session.ts:123` |
+| VERIFIED | POST | `/api/auth/logout-all` | POST /api/auth/logout-all | `wisal-admin/src/lib/session.ts:152` |
 | VERIFIED | GET | `/api/admin/staff` | GET /api/admin/staff | `wisal-admin/src/lib/staff.ts:13` |
 | VERIFIED | GET | `/api/admin/crm/assignees` | GET /api/admin/crm/assignees | `wisal-admin/src/lib/staff.ts:34` |
 

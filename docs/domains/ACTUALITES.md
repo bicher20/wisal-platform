@@ -1,12 +1,12 @@
 # Domaine : Actualités et guides
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@6824f6e, wisal-front@4910360, wisal-admin@59c77d0, wisal-Deploy@ffe8bca). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/media`, `/api/admin/media`, `/api/cms`, `/api/admin/cms`, `/api/newsletter` ; modules `media`, `cms`, `newsletter`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 43 routes (30 d'administration), 5 tables propres, 34 pages du site, 12 écrans d'admin, 1 tâches, 42 fichiers de tests d'API/e2e.
+- 43 routes (30 d'administration), 5 tables propres, 34 pages du site, 12 écrans d'admin, 1 tâches, 43 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : cms_pages, cms_page_versions, audit_logs, cms_menus, content_entry_versions, media_assets, email_templates, taxonomy_terms, media_article_meta, tag_links, newsletter_subscribers.
 
 ## Pages du site
@@ -199,6 +199,7 @@ Clés étrangères :
 - API `wisal-backend/tests/accords-preuves.test.ts`
 - API `wisal-backend/tests/admin-content.test.ts`
 - API `wisal-backend/tests/alerts-newsletter-ads.test.ts`
+- API `wisal-backend/tests/articles-rediges.test.ts`
 - API `wisal-backend/tests/automations.test.ts`
 - API `wisal-backend/tests/cms-edition.test.ts`
 - API `wisal-backend/tests/cms-locale-legal.test.ts`

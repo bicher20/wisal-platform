@@ -38,7 +38,7 @@ Preuves : `wisal-front/src/lib/api.ts:28` (serverGet), `wisal-front/src/lib/api.
 
 ## 3. Le CRM interne, point de convergence
 
-Toutes les rubriques qui génèrent une demande passent par le moteur de leads unique (`wisal-backend/src/modules/leads/leads.service.ts:265`, `createLead`), directement (`POST /api/leads`) ou par leur service (contact immo, financement, projet). L'admin traite ces demandes dans le CRM (`wisal-admin/src/app/(admin)/crm/page.tsx:172`). Les parcours complets, dessinés depuis le code : [`DATA_FLOWS.md`](../data/DATA_FLOWS.md).
+Toutes les rubriques qui génèrent une demande passent par le moteur de leads unique (`wisal-backend/src/modules/leads/leads.service.ts:267`, `createLead`), directement (`POST /api/leads`) ou par leur service (contact immo, financement, projet). L'admin traite ces demandes dans le CRM (`wisal-admin/src/app/(admin)/crm/page.tsx:172`). Les parcours complets, dessinés depuis le code : [`DATA_FLOWS.md`](../data/DATA_FLOWS.md).
 
 Le CRM est **interne** (demandes adressées à Wisal). Aucune table de patients n'existe ; seule `lab_orders` porte une référence patient pseudonymisée (`wisal-backend/src/db/schema/lab.ts:82`).
 

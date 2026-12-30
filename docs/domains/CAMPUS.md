@@ -1,6 +1,6 @@
 # Domaine : Campus
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@6824f6e, wisal-front@4910360, wisal-admin@59c77d0, wisal-Deploy@ffe8bca). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/campus`, `/api/admin/campus` ; modules `career`. Tout le reste est déduit du code.
 
@@ -42,10 +42,10 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/campus`, `/api/a
 
 ## Services backend (fonctions appelées par les routes)
 
-- evenementAVenir() — `wisal-backend/src/modules/career/career.service.ts:674`
+- evenementAVenir() — `wisal-backend/src/modules/career/career.service.ts:681`
 - uniqueSlug() — `wisal-backend/src/shared/utils/slug.ts:16`
 - audit() — `wisal-backend/src/modules/audit/audit.service.ts:14`
-- updateCampusEvent() — `wisal-backend/src/modules/career/career.service.ts:660`
+- updateCampusEvent() — `wisal-backend/src/modules/career/career.service.ts:667`
 - trashCampusEvent() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:169`
 - restoreCampusEvent() — `wisal-backend/src/modules/admin-content/admin-content.catalog.ts:179`
 

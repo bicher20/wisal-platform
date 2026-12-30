@@ -1,6 +1,6 @@
 # Carte des dépendances
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@6824f6e, wisal-front@4910360, wisal-admin@59c77d0, wisal-Deploy@ffe8bca). Ne pas modifier à la main : relancer `wisal graph`.
 
 Dépendances entre modules du backend (imports statiques), puis dossiers du site et de l'admin vers les modules d'API qu'ils appellent. Une flèche « A → B » signifie : modifier B peut casser A.
 
@@ -36,8 +36,8 @@ Dépendances entre modules du backend (imports statiques), puis dossiers du site
 | leads | audit, auth, authz, consents, content, designbuild, documents, emails, finance, notifications, organizations, projets, search, settings, shared, stats, tags, taxonomy, team-notifications | academy, account, admin, admin-content, ads, auth, automations, career, cms, consents, content, credits, designbuild, emails, equip, finance, immo, listings, maintenance, moderation, projets, promotions, stats, supply, transfer, visuels |
 | listings | admin-content, audit, authz, confiance, content, documents, geo, leads, notifications, organizations, payments, promotions, search, settings, shared, tags, transfer, uploads | academy, account, admin-content, alerts, automations, career, documents, equip, immo, moderation, organizations, projets, promotions, search, seo, transfer, uploads |
 | maintenance | audit, leads, settings, shared |  |
-| media | audit, authz, cms, content, search, shared, tags, taxonomy | automations, cms, seo |
-| mediatheque | audit, authz, search, settings, shared, stockage, uploads | ads, cms, seo, stockage, visuels |
+| media | audit, authz, cms, content, mediatheque, search, shared, tags, taxonomy | automations, cms, seo |
+| mediatheque | audit, authz, search, settings, shared, stockage, uploads | ads, cms, media, seo, stockage, visuels |
 | mfa | audit, organizations, shared | admin, auth |
 | moderation | audit, authz, leads, listings, promotions, search, shared |  |
 | newsletter | auth, content, emails, shared | automations |
