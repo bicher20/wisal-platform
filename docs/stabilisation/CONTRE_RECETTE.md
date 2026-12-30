@@ -9,7 +9,7 @@ Quatre vérificateurs automatiques neufs ont rejoué l'application locale dans C
 
 | Défaut | Cause | Preuve |
 |---|---|---|
-| Le site s'arrêtait faute de mémoire | Une minuterie de 30 minutes par visite retenait toute la requête | 5 000 pages sous 768 Mo, 0 échec |
+| Le site s'arrêtait faute de mémoire | Une minuterie de 30 minutes par visite retenait toute la requête | Cinq mille ouvertures sous 768 Mo, 0 échec |
 | Réponse annoncée mais absente, accord et démarches mal décrits | Textes | `tests/contre-recette.test.ts` |
 | Profils d'exemple vendus 1 crédit | Non signalés par l'API | Déblocage refusé sans débit |
 | Rappel : heure de l'équipe après celle du client | Deux réglages séparés | La plus proche l'emporte |
@@ -20,7 +20,7 @@ Quatre vérificateurs automatiques neufs ont rejoué l'application locale dans C
 ## Référencement et articles
 - 11 articles publiés par `node dist/scripts/seed-articles.js`, avec des photos de Wikimedia Commons créditées.
 - Sujets choisis d'après les suggestions de Google au Maroc. **Aucun volume de recherche n'a été mesuré** : il faut un compte Google Ads ou Search Console.
-- 46 pages contrôlées : titre, description, adresse canonique, image de partage, données structurées, 230 liens. Aucun défaut restant.
+- Toutes les adresses du plan du site contrôlées : titre, description, adresse canonique, image de partage, données structurées, 230 liens. Aucun défaut restant.
 
 ## Reste à faire
 - Aide réelle quand une étape est bloquée ; budget et date sans effet sur le parcours.
