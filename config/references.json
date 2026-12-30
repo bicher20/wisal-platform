@@ -356,7 +356,7 @@
   ],
   "wisal-backend/src/modules/leads/leads.service.ts": [
    {
-    "ligne": 265,
+    "ligne": 267,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -770,7 +770,7 @@
   ],
   "wisal-backend/src/modules/leads/leads.service.ts": [
    {
-    "ligne": 395,
+    "ligne": 400,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -842,7 +842,7 @@
  "docs/impact/RISK_REGISTER.md": {
   "wisal-Deploy/docs/09-deploiement.md": [
    {
-    "ligne": 1076,
+    "ligne": 1077,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [
@@ -971,7 +971,7 @@
     "avant": 1,
     "extrait": [
      "else if (me.kind !== 'staff') router.replace('/acces-refuse');",
-     "else if (!me.mfaEnabled) router.replace(`/securite?suite=${encodeURIComponent(pathname)}`);",
+     "else if (mfaMissing(me)) router.replace(`/securite?suite=${encodeURIComponent(pathname)}`);",
      "}, [isPending, unreachable, me, pathname, router]);"
     ]
    }
@@ -1142,7 +1142,7 @@
   ],
   "wisal-Deploy/docs/09-deploiement.md": [
    {
-    "ligne": 1104,
+    "ligne": 1105,
     "exemplaires": 1,
     "avant": 1,
     "extrait": [

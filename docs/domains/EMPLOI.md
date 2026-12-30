@@ -1,12 +1,12 @@
 # Domaine : Emploi
 
-> Généré par `tools/docs.mjs` depuis le code (wisal-backend@aba6f17, wisal-front@e44e1f1, wisal-admin@1577adf, wisal-Deploy@a9efd8b). Ne pas modifier à la main : relancer `wisal graph`.
+> Généré par `tools/docs.mjs` depuis le code (wisal-backend@6824f6e, wisal-front@4910360, wisal-admin@59c77d0, wisal-Deploy@ffe8bca). Ne pas modifier à la main : relancer `wisal graph`.
 
 Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/admin/career` ; modules `career`. Tout le reste est déduit du code.
 
 ## Vue d'ensemble
 
-- 39 routes (2 d'administration), 6 tables propres, 16 pages du site, 1 écrans d'admin, 5 tâches, 133 fichiers de tests d'API/e2e.
+- 39 routes (2 d'administration), 6 tables propres, 16 pages du site, 1 écrans d'admin, 5 tâches, 134 fichiers de tests d'API/e2e.
 - Tables écrites par les routes du domaine : candidate_profiles, tag_links, audit_logs, documents, job_application_events, job_applications, listings, notifications, access_requests, payment_events, cv_unlocks, organization_recruiters, lead_events, leads, partners, lead_consents, lead_routing_rules, consent_texts, cabinet_project_events, project_forwards, staff_notifications.
 
 ## Pages du site
@@ -113,12 +113,12 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/a
 - setProfileCv() — `wisal-backend/src/modules/career/career.service.ts:83`
 - removeProfileCv() — `wisal-backend/src/modules/career/career.service.ts:97`
 - signedLink() — `wisal-backend/src/modules/documents/documents.service.ts:354`
-- myUnlocks() — `wisal-backend/src/modules/career/career.service.ts:508`
+- myUnlocks() — `wisal-backend/src/modules/career/career.service.ts:515`
 - apply() — `wisal-backend/src/modules/career/career.service.ts:118`
 - myApplicationFor() — `wisal-backend/src/modules/career/career.service.ts:177`
 - myApplications() — `wisal-backend/src/modules/career/career.service.ts:160`
 - withdraw() — `wisal-backend/src/modules/career/career.service.ts:193`
-- manageableJobs() — `wisal-backend/src/modules/career/career.service.ts:519`
+- manageableJobs() — `wisal-backend/src/modules/career/career.service.ts:526`
 - assertRecruiter() — `wisal-backend/src/modules/career/career.service.ts:50`
 - createListing() — `wisal-backend/src/modules/listings/listings.service.ts:115`
 - updateListing() — `wisal-backend/src/modules/listings/listings.service.ts:196`
@@ -134,7 +134,7 @@ Points d'entrée (config/domaines.json) : préfixes d'API `/api/career`, `/api/a
 - applicationForRecruiter() — `wisal-backend/src/modules/career/career.service.ts:268`
 - setApplicationStatus() — `wisal-backend/src/modules/career/career.service.ts:292`
 - applicationCvLink() — `wisal-backend/src/modules/career/career.service.ts:325`
-- searchCandidates() — `wisal-backend/src/modules/career/career.service.ts:399`
+- searchCandidates() — `wisal-backend/src/modules/career/career.service.ts:405`
 
 ## Tables et relations
 
@@ -217,6 +217,7 @@ Clés étrangères :
 - API `wisal-backend/tests/confiance.test.ts`
 - API `wisal-backend/tests/conservation.test.ts`
 - API `wisal-backend/tests/content.test.ts`
+- API `wisal-backend/tests/contre-recette.test.ts`
 - API `wisal-backend/tests/correctifs-a.test.ts`
 - API `wisal-backend/tests/cv-acces-coupe.test.ts`
 - API `wisal-backend/tests/cvtheque-acces.test.ts`
@@ -316,6 +317,7 @@ Clés étrangères :
 - site `wisal-front/src/components/account/structure-identity.test.tsx`
 - site `wisal-front/src/components/account/team.test.tsx`
 - site `wisal-front/src/components/career/apply-panel.test.tsx`
+- site `wisal-front/src/components/career/espace/cvtheque.test.tsx`
 - site `wisal-front/src/components/career/espace/profile-editor.test.tsx`
 - site `wisal-front/src/components/career/espace/recruiter.test.tsx`
 - site `wisal-front/src/components/career/job-card.test.tsx`
